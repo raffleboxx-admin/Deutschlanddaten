@@ -37,7 +37,9 @@ Geprüft am 8. Dezember 2026 mit `wrangler pages dev` und einem echten Browser (
 - Seite: Straßenkarte (OpenFreeMap), Hamburger Gebäudekacheln, Bahnnetz, Pegel und Leitungen erscheinen.
   Die sechs Ebenennamen von Open Infrastructure Map stimmen. Der Dienst nennt die Quelle
   `https://openinframap.org/map.json` allerdings "DEPRECATED"; sie kann also wegfallen.
-- Nicht geprüft: die Adresssuche (Photon war aus der Prüfumgebung nicht erreichbar) und der Deploy auf Cloudflare.
+- Deploy: Cloudflare Pages baut aus diesem Repo (Produktion `main`, https://lagebild-dah.pages.dev). Die
+  Schnittstelle und die Gebäudekacheln antworten dort mit echten Daten.
+- Nicht geprüft: die Adresssuche (Photon war aus der Prüfumgebung nicht erreichbar).
 
 ## Was fehlt
 

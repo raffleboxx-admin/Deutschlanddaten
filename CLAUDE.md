@@ -31,8 +31,9 @@ Handy-Darstellung (Sonnenregler verdeckte den Zoom-Knopf, behoben), Lizenzen Wet
 
 Offen:
 
-1. Deploy auf Cloudflare Pages (`npx wrangler pages deploy public --project-name lagebild`). Vor dem
-   öffentlichen Deploy die Punkte unter "Bekannte Mängel" zu den Datenquellen beachten.
+1. Deploy: Das Pages-Projekt `lagebild` ist mit diesem GitHub-Repo verbunden und baut bei jedem Push
+   (Produktion: `main`, Adresse `lagebild-dah.pages.dev`; jeder andere Branch bekommt eine öffentliche
+   Vorschau-Adresse). `wrangler pages deploy` geht aus Cloud-Sitzungen nicht, weil der Proxy den Upload blockiert.
 2. Adresssuche (Photon) im Browser prüfen; aus der Cloud-Sitzung nicht erreichbar.
 3. Open Infrastructure Map kennzeichnet `map.json` als "DEPRECATED". Nachfolger suchen oder Ebene absichern.
 
