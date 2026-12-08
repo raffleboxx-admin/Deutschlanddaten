@@ -1,0 +1,75 @@
+# Lagebild Deutschland: Übergabe an Claude Code
+
+Stand 8. Dezember 2026. Dieses Projekt entstand in einer Chat-Sitzung ohne Zugriff auf Behördenserver,
+Kartendienste oder Cloudflare. Vieles ist deshalb nur gegen Platzhalter geprüft. Erst lesen, dann bauen.
+
+## Ziel
+
+Ein öffentlich sichtbares Open-Data-Projekt mit echtem Nutzwert: eine Karte, API first, alles auf Cloudflare.
+Richtung: ein lebender 3D-Stadtzwilling (Vorbild: Stadtmodell mit amtlichen Gebäuden, Bäumen, Nahverkehr,
+Wetter, rund 150 offenen Quellen). Erste Stadt: Hamburg. Zielgruppe: alle Nutzer, nicht eine Branche.
+
+## Was es gibt
+
+- `public/index.html`: die ganze Anwendung in einer Datei (MapLibre GL 4.7.1, d3, topojson). Daten der Kreise
+  sind eingebettet. Deutschland als Kreissäulen, beim Hineinzoomen Straßenkarte (OpenFreeMap, Stil dark),
+  Gebäude in 3D, Leitungen (Open Infrastructure Map), Adresssuche (Photon), Sonnenregler, Live-Abschnitt.
+- `public/tiles/hh/`: Hamburger LoD2-Gebäude als Vektorkacheln (z13/z14, Ebene `b`, Felder `h` mittlere
+  Dachhöhe und `r` Firsthöhe). `public/hh/netz.json`: Gleise, Tunnel-Ebenen, Stationen.
+- `public/data/`: `ebenen.json` (23 Ebenen mit Metadaten), `kreise.json` (Werte je Kreis), `kreise_geo.json`.
+- `functions/api/`: `v1/punkt`, `v1/kreis/[ags]`, `live/wetter`, `live/pegel`. Helfer in `lib/core.js`.
+- `test/functions.test.mjs`: `npm test`, läuft ohne Cloudflare.
+- `tools/pipeline/`: die Skripte, mit denen Daten und Seite erzeugt wurden. Sie enthalten feste Pfade der
+  Chat-Umgebung (`/home/claude/...`) und sind als Vorlage gedacht, nicht als lauffähige Pipeline.
+  `index.html` wurde durch Textersetzung in Stufen erzeugt (basis_index.html -> gen_street.py -> gen_cf.py);
+  das sollte durch normalen, aufgeteilten Quellcode ersetzt werden.
+
+## Stand der Prüfung (8. Dezember 2026, in Claude Code)
+
+Erledigt, Einzelheiten in der README: Straßenkarte, Leitungen (Ebenennamen stimmen), `live/wetter`, `live/pegel`,
+Handy-Darstellung (Sonnenregler verdeckte den Zoom-Knopf, behoben), Lizenzen Wetter und Pegel, Kartenbeschriftung auf Deutsch.
+
+Offen:
+
+1. Deploy auf Cloudflare Pages (`npx wrangler pages deploy public --project-name lagebild`). Vor dem
+   öffentlichen Deploy die Punkte unter "Bekannte Mängel" zu den Datenquellen beachten.
+2. Adresssuche (Photon) im Browser prüfen; aus der Cloud-Sitzung nicht erreichbar.
+3. Open Infrastructure Map kennzeichnet `map.json` als "DEPRECATED". Nachfolger suchen oder Ebene absichern.
+
+## Bekannte Mängel in den Daten
+
+- Alle 23 Ebenen gelten je Kreis (400 Einheiten). Die Karte zoomt bis zum Haus, die Daten nicht.
+- Kriminalität, Unfälle, Zensus und Hamburger Gebäude kommen aus privaten GitHub-Projekten, nicht direkt
+  von den Behörden. Quellen stehen in der README. Für die Veröffentlichung aus den Originalen neu aufbauen.
+- Unfälle 2024: 268.519 in den Daten gegen 290.701 amtlich (Destatis), rund 92 %. Ob die Lücke über die
+  Länder gleich verteilt ist, ist offen (Thüringen 260 je 100.000, Schleswig-Holstein 396).
+- Kleine Fallzahlen: Raub auf der Straße hat in 236 von 400 Kreisen unter 20 Fälle, Autodiebstahl in 136,
+  Taschendiebstahl in 123, Wohnungseinbruch in 43. Die Karte färbt sie trotzdem; nur der Trend ist geschützt.
+- Trend seit 2019: In 9 Kreisen sind die 2019er Werte wegen Gebietsänderungen geschätzt (09472, 12065,
+  14511, 14522, 14523, 14524, 16061, 16063, 16064). Nicht gekennzeichnet.
+- Zensus: aus dem 1-km-Gitter hochgerechnet, unterdrückte Zellen fehlen. Leerstand bundesweit 4,5 % statt
+  amtlich 4,3 %. Mieten stimmen für Berlin, Potsdam, München mit den amtlichen Werten überein.
+- Hamburg: Gebäude nur als Block auf mittlerer Dachhöhe, Tunneltiefen geschätzt (7 m je Ebene).
+
+## Reihenfolge, die sich anbietet
+
+1. Deployen und die Liste "Nie geprüft" abarbeiten.
+2. Kleine Fallzahlen ausgrauen, geschätzte Kreise kennzeichnen, Unfall-Ebene mit Vollständigkeitshinweis.
+3. Zensus als 100-m- oder 1-km-Gitter für echte Nachbarschaftswerte (Quelle: zensus2022.de, Gitterdaten;
+   oder das Projekt JsLth/z22data). Als Vektorkacheln (PMTiles auf R2) statt als JSON.
+4. Daten aus Originalquellen: BKA (PKS-Kreistabellen), unfallatlas.statistikportal.de (Punktdaten mit
+   Koordinaten, also adressgenau nutzbar), Transparenzportal Hamburg (LoD2, Baumkataster, hvv GTFS).
+5. Fehlende Themen: Bodenrichtwerte und Preise, Einkommen, Schulen und Ärzte, Lärm, Hochwasser, Luft,
+   Breitband. Für Hamburg: Wasser und Bäume als 3D, Bahnen nach Fahrplan.
+6. Echte Schatten und Dachformen brauchen eine eigene 3D-Ebene (three.js als MapLibre-Custom-Layer);
+   ein funktionierender Ansatz mit Sonnenstand und Schattenwurf liegt in `tools/pipeline/hamburg_ausschnitt.py`
+   (Datenaufbereitung) und wurde als eigenständige three.js-Seite gebaut.
+
+## Regeln für dieses Projekt
+
+- Jede Zahl braucht Quelle, Stand und Lizenz in der Antwort der Schnittstelle und sichtbar auf der Seite.
+- Nichts erfinden: Fehlt eine Quelle, bleibt die Ebene leer und sagt das.
+- hvv-Echtzeitdaten (Geofox) nicht öffentlich zeigen, solange die Bedingungen nicht selbst geprüft sind.
+  Hinweis darauf stammt aus der README des Projekts HamburgUnderground3D.
+- Adressen werden nicht gespeichert.
+- Texte auf der Seite auf Deutsch, sachlich, ohne Rang-Aussagen, die die Daten nicht tragen.

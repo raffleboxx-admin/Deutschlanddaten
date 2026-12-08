@@ -1,0 +1,11 @@
+{
+  "name": "lagebild",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler pages dev public",
+    "deploy": "wrangler pages deploy public --project-name lagebild",
+    "test": "node test/functions.test.mjs"
+  },
+  "devDependencies": { "wrangler": "^4" }
+}
