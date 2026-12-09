@@ -18,7 +18,10 @@ Wetter, rund 150 offenen Quellen). Erste Stadt: Hamburg. Zielgruppe: alle Nutzer
 - `public/tiles/hh/`: Hamburger LoD2-Gebäude als Vektorkacheln (z13/z14, Ebene `b`, Felder `h` mittlere
   Dachhöhe und `r` Firsthöhe). `public/hh/netz.json`: Gleise, Tunnel-Ebenen, Stationen.
 - `public/data/`: `ebenen.json` (23 Ebenen mit Metadaten), `kreise.json` (Werte je Kreis), `kreise_geo.json`.
-- `functions/api/`: `v1/punkt`, `v1/kreis/[ags]`, `live/wetter`, `live/pegel`, `live/warnungen` (DWD-Warnungen je Kreis),
+- `public/data/gitter/`: Zensus-2022-Gitter 1 km (Einwohner, Miete, Leerstand, Eigentümerquote, Alter), erzeugt mit
+  `python3 tools/gitter/build.py` direkt aus den Dateien von destatis.de (lauffähig, lädt selbst). Karte: Rasterbild ab Zoom 9,2
+  für Miete, Leerstand, Alter; Klick zeigt die Zelle. Rechenkern in `lib/gitter.js`.
+- `functions/api/`: `v1/punkt` (mit `gitter_1km`), `v1/gitter`, `v1/kreis/[ags]`, `live/wetter`, `live/pegel`, `live/warnungen` (DWD-Warnungen je Kreis),
   `live/luft` (UBA-Stationen), `live/hochwasser` (LHP-Pegel), `live/strom` (SMARD).
 - `docs/recherche/`: Katalog weiterer Datenquellen mit Prüfstand und Rangliste, Vergleich mit bestehenden Angeboten. Helfer in `lib/core.js`.
 - `test/functions.test.mjs`: `npm test`, läuft ohne Cloudflare.
@@ -45,7 +48,7 @@ Offen:
 
 ## Bekannte Mängel in den Daten
 
-- Alle 23 Ebenen gelten je Kreis (400 Einheiten). Die Karte zoomt bis zum Haus, die Daten nicht.
+- Die 23 Ebenen gelten je Kreis (400 Einheiten). Feiner sind nur die fünf Zensus-Felder im 1-km-Gitter; das 100-m-Gitter fehlt noch.
 - Kriminalität, Unfälle, Zensus und Hamburger Gebäude kommen aus privaten GitHub-Projekten, nicht direkt
   von den Behörden. Quellen stehen in der README. Für die Veröffentlichung aus den Originalen neu aufbauen.
 - Unfälle 2024: 268.519 in den Daten gegen 290.701 amtlich (Destatis), rund 92 %. Ob die Lücke über die
@@ -64,7 +67,7 @@ Offen:
 
 1. Deployen und die Liste "Nie geprüft" abarbeiten.
 2. Unfall-Ebene mit Vollständigkeitshinweis. (Kleine Fallzahlen und geschätzte Kreise sind erledigt.)
-3. Zensus als 100-m- oder 1-km-Gitter für echte Nachbarschaftswerte (Quelle: zensus2022.de, Gitterdaten;
+3. (1-km-Gitter ist erledigt, offen ist 100 m.) Zensus als 100-m- oder 1-km-Gitter für echte Nachbarschaftswerte (Quelle: zensus2022.de, Gitterdaten;
    oder das Projekt JsLth/z22data). Als Vektorkacheln (PMTiles auf R2) statt als JSON.
 4. Daten aus Originalquellen: BKA (PKS-Kreistabellen), unfallatlas.statistikportal.de (Punktdaten mit
    Koordinaten, also adressgenau nutzbar), Transparenzportal Hamburg (LoD2, Baumkataster, hvv GTFS).

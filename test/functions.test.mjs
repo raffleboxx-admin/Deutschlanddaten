@@ -94,3 +94,16 @@ r = await hochwasser.onRequestGet(); j = await r.json();
 assert.equal(j.anzahl, 1); assert.equal(j.ohne_daten, 1); assert.equal(j.pegel[0].klasse, 2); assert.equal(j.pegel[0].klassenname, 'mittleres Hochwasser'); assert.equal(j.pegel[0].land, 'BB'); assert.equal(j.pegel[0].lat, 52.9855);
 globalThis.fetch = realFetch;
 console.log('hochwasser ok (mit Platzhalter)');
+
+// Zensus-Gitter: Projektion gegen das Rechenbeispiel der EPSG (Guidance Note 7-2) und echte Zellen
+const { laea } = await import('../lib/gitter.js');
+const gitter = await import('../functions/api/v1/gitter.js');
+let [gx, gy] = laea(5, 50); assert.ok(Math.abs(gx - 3962799.45) < 0.01 && Math.abs(gy - 2999718.85) < 0.01, 'LAEA ' + gx + ' ' + gy);
+[gx, gy] = laea(10, 52); assert.ok(Math.abs(gx - 4321000) < 1e-6 && Math.abs(gy - 3210000) < 1e-6);
+r = await gitter.onRequestGet(ctx('/api/v1/gitter?lat=52.5219&lon=13.4132')); j = await r.json();
+assert.match(j.zelle.id, /^CRS3035RES1000mN\d{7}E\d{7}$/); assert.ok(j.werte.einwohner.wert > 3000, 'Berlin Mitte dicht besiedelt'); assert.ok(j.werte.miete.wert > 5 && j.werte.miete.wert < 25); assert.ok(j.lizenz.includes('dl-de/by-2-0')); assert.ok(j.stand.includes('2022'));
+const berlin = j;
+r = await gitter.onRequestGet(ctx('/api/v1/gitter?lat=54.2&lon=7.6')); j = await r.json(); assert.equal(j.werte.einwohner.wert, null); // Nordsee
+r = await gitter.onRequestGet(ctx('/api/v1/gitter?lat=1&lon=1')); assert.equal(r.status, 400);
+r = await punkt.onRequestGet(ctx('/api/v1/punkt?lat=52.5219&lon=13.4132')); j = await r.json(); assert.equal(j.gitter_1km.zelle.id, berlin.zelle.id);
+console.log('gitter ok:', berlin.zelle.id, 'Einwohner', berlin.werte.einwohner.wert, 'Miete', berlin.werte.miete.wert);

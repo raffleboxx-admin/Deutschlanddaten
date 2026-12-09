@@ -23,6 +23,7 @@ Lokal testen: `npm run dev` (Seite und Schnittstelle), `npm test` (nur die Schni
 |---|---|
 | `GET /api/v1/punkt?lat=53.55&lon=9.99` | Kreis zur Koordinate und alle 23 Ebenen im einheitlichen Format |
 | `GET /api/v1/kreis/02000` | Dasselbe für einen Kreisschlüssel |
+| `GET /api/v1/gitter?lat=&lon=` | Zensus-2022-Werte der 1-km-Gitterzelle: Einwohner, Miete, Leerstand, Eigentümerquote, Durchschnittsalter. Dieselben Werte stehen in `v1/punkt` unter `gitter_1km` |
 | `GET /api/live/wetter?lat=&lon=` | Aktuelles Wetter der nächsten DWD-Station, 10 Minuten zwischengespeichert |
 | `GET /api/live/pegel` | Aktuelle Wasserstände aller Pegel des Bundes, 5 Minuten zwischengespeichert |
 | `GET /api/live/warnungen` | Amtliche Wetterwarnungen des DWD je Kreis mit Stufe 1 bis 4, 5 Minuten zwischengespeichert |
@@ -83,3 +84,14 @@ Geprüft am 8. Dezember 2026 mit `wrangler pages dev` und einem echten Browser (
 | Hochwasserlage | Länderübergreifendes Hochwasserportal (LHP), Hochwasserzentralen der Länder; Beta-Schnittstelle | CC BY 4.0 |
 | Strommix | Bundesnetzagentur \| SMARD.de | CC BY 4.0 |
 | Wasserstände | Pegelonline, Wasserstraßen- und Schifffahrtsverwaltung des Bundes | dl-de/zero-2-0 (laut pegelonline.wsv.de, Nutzungsbedingungen) |
+
+## Zensus-Gitter 1 km
+
+`python3 tools/gitter/build.py` lädt fünf Gitterdateien des Zensus 2022 direkt von destatis.de und schreibt `public/data/gitter/`
+(je Feld ein gepacktes Raster für die Karte, dazu Blöcke von 32 x 32 Zellen für die Schnittstelle, zusammen rund 7 MB).
+Quelle: Statistische Ämter des Bundes und der Länder, Stichtag 15. Mai 2022, Lizenz dl-de/by-2-0.
+Auf der Karte erscheint das Gitter für Miete, Leerstand und Durchschnittsalter ab der Stadtansicht; ein Klick zeigt die Werte der Zelle.
+Die Farbklassen sind nach Einwohnern gewichtet. Zellen ohne veröffentlichten Wert bleiben leer; Werte mit eingeschränktem Aussagewert
+(in den Originaldateien „KLAMMERN“) sind in der Schnittstelle mit `eingeschraenkt` und auf der Seite mit Stern gekennzeichnet.
+Die Umrechnung der Koordinaten (ETRS89-LAEA, EPSG:3035) ist gegen das Rechenbeispiel der EPSG getestet.
+Das 100-m-Gitter ist noch nicht eingebaut; dafür wären Kacheln (PMTiles auf R2) nötig. Die Kreiswerte der Wohn-Ebenen stammen weiter aus der Aufbereitung Dritter.

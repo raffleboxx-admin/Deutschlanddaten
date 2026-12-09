@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lagebild Deutschland</title>
-<meta name="description" content="Interaktive Deutschlandkarte der polizeilich erfassten Kriminalität in allen 400 Kreisen und kreisfreien Städten, Berichtsjahr 2025 mit Vergleich zu 2019. Man gibt eine Postleitzahl oder einen Ort ein, wählt ein Delikt wie Wohnungseinbruch, Fahrraddiebstahl oder Gewaltkriminalität als Kartenebene und sieht Häufigkeit, Rang, Trend und Aufklärungsquote. Dunkle, drehbare 3D-Karte: jeder Kreis ist eine leuchtende Säule, deren Höhe den Wert zeigt. Zusätzlich Verkehrsunfälle 2024 sowie Miete, Leerstand, Heizungsart und Durchschnittsalter aus dem Zensus 2022. Auch: Kriminalitätsatlas, Crime Map, Sicherheitsatlas, PKS-Karte.">
+<meta name="description" content="Offene Deutschlandkarte für alle 400 Kreise und kreisfreien Städte: aktuelle Wetterwarnungen, Luftqualität, Hochwasserlage und Strommix, dazu Miete, Leerstand und Alter aus dem Zensus 2022 bis ins 1-km-Gitter, Verkehrsunfälle und polizeilich erfasste Kriminalität. Adresse eingeben oder Kreis antippen; jede Zahl mit Quelle, Stand und Lizenz, auch über eine offene Schnittstelle.">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@500;700&family=Albert+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -219,9 +219,9 @@ try{
        {id:'i-tm',type:'circle','source-layer':'telecoms_mast',minzoom:11,paint:{'circle-color':'#4dd6ff','circle-radius':3,'circle-stroke-color':'#0b1020','circle-stroke-width':1}}
       ].forEach(l=>{if(add({...l,source:l['source-layer'].startsWith('power')?'oimp':'oimt'}))INF.push(l.id)});
     }catch(e){}
-    ready=true;draw3d();setTimeout(()=>{risen=true;draw3d()},300);initExtras();
+    ready=true;draw3d();setTimeout(()=>{risen=true;draw3d()},300);initExtras();drawGrid();
     const hit=e=>{const f=map.queryRenderedFeatures(e.point,{layers:['k3d','kfill'].filter(id=>map.getLayer(id))});return f.length?f[0].properties.i:null};
-    map.on('click',e=>{const i=hit(e);if(i!=null){stopOrbit();select(i,null,false)}});
+    map.on('click',e=>{const i=hit(e);if(i!=null){stopOrbit();ptNext=map.getZoom()>=9.2?{lon:e.lngLat.lng,lat:e.lngLat.lat}:null;select(i,null,false)}});
     const tip=$('#tip');
     map.on('mousemove',e=>{const i=map.getZoom()<11?hit(e):null;if(i==null){tip.style.opacity=0;map.getCanvas().style.cursor='';return}const v=cur[i];map.getCanvas().style.cursor='pointer';
       tip.innerHTML='<b>'+esc(K[i].name)+'</b>'+(S.live?LIVE[S.live].tip(v):v==null?(S.metric==='hz'&&small(K[i],S.layer)?'unter '+MIN+' Fälle, nicht eingefärbt':'zu wenige Fälle'):show[S.metric](v)+(S.metric==='hz'?suffix(byId[S.layer]):'')+(S.metric==='trend'&&est(K[i],S.layer)?'<br>2019 geschätzt':''));tip.style.opacity=1;
@@ -382,6 +382,56 @@ const LIVE_MS=6*60*1000; let lastLive=Date.now();
 async function refreshLive(){if(document.hidden)return;lastLive=Date.now();pegelP=null;warnP=null;luftP=null;hwP=null;stromP=null;loadStrom();drawWarn().then(()=>{if(S.live){const id=S.live;LIVE[id].get().then(d=>{liveData[id]=d;if(S.live===id){paint();render()}})}});const list=await getPegel(),src=map&&ready&&map.getSource('pegel');if(src&&list&&list.length)src.setData(pegelFC(list));loadLive(true)}
 setInterval(refreshLive,LIVE_MS);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastLive>LIVE_MS)refreshLive()});
 
+// Zensus-Gitter 1 km: Rasterbild auf der Karte ab der Stadtansicht, Werte der Zelle über /api/v1/gitter
+const GRID={miete:1,leerstand:1,alter:1}, GB={w:5.8,e:15.1,s:47.2,n:55.1}, gcache={};
+const laea=(()=>{const A=6378137,E2=0.00669438002290,E=Math.sqrt(E2),R=Math.PI/180,q=x=>(1-E2)*(x/(1-E2*x*x)-Math.log((1-E*x)/(1+E*x))/(2*E)),QP=q(1),RQ=A*Math.sqrt(QP/2),S0=Math.sin(52*R),B0=Math.asin(q(S0)/QP),D=A*Math.cos(52*R)/Math.sqrt(1-E2*S0*S0)/(RQ*Math.cos(B0));
+  return (lon,lat)=>{const b=Math.asin(q(Math.sin(lat*R))/QP),dl=(lon-10)*R,k=RQ*Math.sqrt(2/(1+Math.sin(B0)*Math.sin(b)+Math.cos(B0)*Math.cos(b)*Math.cos(dl)));return [4321000+k*D*Math.cos(b)*Math.sin(dl),3210000+k/D*(Math.cos(B0)*Math.sin(b)-Math.sin(B0)*Math.cos(b)*Math.cos(dl))]}})();
+const unlaea=(x,y,lon,lat)=>{for(let n=0;n<6;n++){const p=laea(lon,lat),a=laea(lon+1e-4,lat),b=laea(lon,lat+1e-4),ax=(a[0]-p[0])/1e-4,ay=(a[1]-p[1])/1e-4,bx=(b[0]-p[0])/1e-4,by=(b[1]-p[1])/1e-4,dx=x-p[0],dy=y-p[1],det=ax*by-bx*ay;lon+=(dx*by-bx*dy)/det;lat+=(ax*dy-dx*ay)/det}return [lon,lat]};
+let gmetaP=null; const gmeta=()=>gmetaP||(gmetaP=fetch('data/gitter/meta.json').then(r=>r.ok?r.json():null).catch(()=>null));
+const graw=id=>gcache[id]||(gcache[id]=(async()=>{const r=await fetch('data/gitter/'+id+'.u16.gz');if(!r.ok)return null;let buf=await r.arrayBuffer();const h=new Uint8Array(buf,0,2);
+  if(h[0]===0x1f&&h[1]===0x8b)buf=await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();return new Uint16Array(buf)})().catch(()=>null));
+// Farbklassen nach Einwohnern gewichtet: in jeder Klasse lebt etwa ein Siebtel der Bevölkerung, sonst wären Städte einfarbig
+const gload=async id=>{const [M,g,pop]=await Promise.all([gmeta(),graw(id),graw('einwohner')]);if(!M||!g||!pop)return null;if(g.G)return g.G;const f=M.felder.find(x=>x.id===id),a=[];let sum=0;
+  for(let i=0;i<g.length;i++)if(g[i]&&pop[i]){const w=pop[i]-1;a.push([(g[i]&0x7fff)-1,w]);sum+=w}
+  a.sort((x,y)=>x[0]-y[0]);const th=[];let acc=0,k=1;for(const [v,w] of a){acc+=w;while(k<SEQ.length&&acc>=sum*k/SEQ.length){th.push(v/f.faktor);k++}}
+  return g.G={M:M,g:g,f:f,th:th}};
+const mercY=lat=>Math.log(Math.tan(Math.PI/4+lat*Math.PI/360)), unmercY=y=>(2*Math.atan(Math.exp(y))-Math.PI/2)*180/Math.PI;
+function gridImage(G){ // ein Bildpunkt je rund 250 m; Projektion auf einem groben Netz gerechnet und dazwischen linear
+  const W=2400,y1=mercY(GB.n),y0=mercY(GB.s),Hh=Math.round(W*(y1-y0)/((GB.e-GB.w)*Math.PI/180)),c=document.createElement('canvas');c.width=W;c.height=Hh;
+  const ctx=c.getContext('2d'),img=ctx.createImageData(W,Hh),px=new Uint32Array(img.data.buffer),R=G.M.raster,ST=16,nx=Math.ceil(W/ST)+1,ny=Math.ceil(Hh/ST)+1,mx=new Float64Array(nx*ny),my=new Float64Array(nx*ny);
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const p=laea(GB.w+(GB.e-GB.w)*(i*ST+.5)/W,unmercY(y1-(y1-y0)*(j*ST+.5)/Hh));mx[j*nx+i]=p[0];my[j*nx+i]=p[1]}
+  const col=SEQ.map(h=>{const v=parseInt(h.slice(1),16);return 0xff000000|((v&255)<<16)|(v&0xff00)|(v>>16)}),th=G.th,lut=new Uint32Array(32768);
+  for(let code=1;code<32768;code++){const v=(code-1)/G.f.faktor;let k=0;while(k<th.length&&v>=th[k])k++;lut[code]=col[k]}
+  for(let y=0;y<Hh;y++){const j=Math.floor(y/ST),fy=(y%ST)/ST;for(let x=0;x<W;x++){const i=Math.floor(x/ST),fx=(x%ST)/ST,a=j*nx+i,b=a+nx;
+    const X=(mx[a]*(1-fx)+mx[a+1]*fx)*(1-fy)+(mx[b]*(1-fx)+mx[b+1]*fx)*fy,Y=(my[a]*(1-fx)+my[a+1]*fx)*(1-fy)+(my[b]*(1-fx)+my[b+1]*fx)*fy,cx=Math.floor((X-R.x0)/1000),cy=Math.floor((Y-R.y0)/1000);
+    if(cx>=0&&cy>=0&&cx<R.spalten&&cy<R.zeilen){const code=G.g[cy*R.spalten+cx]&0x7fff;if(code)px[y*W+x]=lut[code]}}}
+  ctx.putImageData(img,0,0);return c.toDataURL('image/png')}
+let gridShown=null;
+async function drawGrid(){if(!map||!ready)return;const id=!S.live&&GRID[S.layer]?S.layer:null;
+  if(map.getLayer('kfill'))map.setPaintProperty('kfill','fill-opacity',id?.01:['interpolate',['linear'],['zoom'],9.2,.55,12,.22,15,.1]);
+  if(map.getLayer('gitter'))map.setLayoutProperty('gitter','visibility',id?'visible':'none');
+  const leg=$('#gleg');if(!id){gridShown=null;if(leg)leg.innerHTML='';return}
+  const G=await gload(id);if(S.layer!==id||S.live)return;
+  if(!G){if(leg)leg.innerHTML='Das Zensus-Gitter ist gerade nicht erreichbar.';return}
+  if(gridShown!==id){const url=gridImage(G),co=[[GB.w,GB.n],[GB.e,GB.n],[GB.e,GB.s],[GB.w,GB.s]],src=map.getSource('gitter');
+    if(src)src.updateImage({url:url,coordinates:co});else{map.addSource('gitter',{type:'image',url:url,coordinates:co});const sym=map.getStyle().layers.find(l=>l.type==='symbol');
+      try{map.addLayer({id:'gitter',type:'raster',source:'gitter',minzoom:9.2,paint:{'raster-resampling':'nearest','raster-opacity':['interpolate',['linear'],['zoom'],9.2,.8,13,.6,16,.4],'raster-fade-duration':0}},map.getLayer('kline')?'kline':sym&&sym.id)}catch(e){}}
+    gridShown=id}
+  const th=G.th,nf1=v=>f1.format(v);if($('#gleg'))$('#gleg').innerHTML='<strong>Ab der Stadtansicht: '+esc(G.f.name)+' im 1-km-Gitter, '+esc(G.f.einheit)+'</strong><div class="sw">'+SEQ.map((c,i)=>'<div><i style="background:'+c+'"></i><span>'+(i===0?'< '+nf1(th[0]):nf1(th[i-1]))+'</span></div>').join('')+'</div><div class="hint" style="margin-top:4px">Zensus 2022, Stichtag 15. Mai 2022, dl-de/by-2-0. In jeder Farbklasse lebt etwa ein Siebtel der Bevölkerung. Leere Zellen: kein Wert veröffentlicht. Zelle antippen für die Werte.</div>'}
+let ptNext=null,zseq=0;
+function drawCell(z){if(!map||!ready)return;let g={type:'FeatureCollection',features:[]};
+  if(z&&S.pt){const m=z.zelle.mittelpunkt_epsg3035,h=z.zelle.seitenlaenge_m/2,r=[[-h,-h],[h,-h],[h,h],[-h,h],[-h,-h]].map(d=>unlaea(m[0]+d[0],m[1]+d[1],S.pt.lon,S.pt.lat));g.features.push({type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[r]}})}
+  const src=map.getSource('zelle');if(src)src.setData(g);else{map.addSource('zelle',{type:'geojson',data:g});try{map.addLayer({id:'zelle',type:'line',source:'zelle',paint:{'line-color':'#ffffff','line-width':2.5}})}catch(e){}}}
+async function loadZelle(){const el=$('#zelle'),my=++zseq;if(!el||S.sel==null||!S.pt){drawCell(null);return}
+  el.innerHTML='<h3>An dieser Stelle · Gitterzelle 1 km</h3><p class="src">Die Werte der Nachbarschaft werden geladen.</p>';
+  let z=null;try{const r=await fetch('api/v1/gitter?lat='+S.pt.lat.toFixed(4)+'&lon='+S.pt.lon.toFixed(4));if(r.ok)z=await r.json()}catch(e){}
+  if(my!==zseq||!$('#zelle'))return;
+  if(!z){$('#zelle').innerHTML='<h3>An dieser Stelle · Gitterzelle 1 km</h3><p class="src">Die Gitterwerte sind gerade nicht erreichbar.</p>';drawCell(null);return}
+  const W=z.werte,one=k=>{const w=W[k];return '<div class="tile" title="'+esc(z.erklaerung[k])+'"><b>'+(w.wert==null?'–':(k==='einwohner'?fmt(w.wert):f1.format(w.wert))+(w.eingeschraenkt?'*':''))+'</b><span>'+esc(w.name)+', '+esc(w.einheit)+(w.wert==null?': kein Wert veröffentlicht':'')+'</span></div>'};
+  $('#zelle').innerHTML='<h3>An dieser Stelle · Gitterzelle 1 km</h3><div class="tiles">'+Object.keys(W).map(one).join('')+'</div>'+(Object.values(W).some(w=>w.eingeschraenkt)?'<p class="src">* Aussagewert eingeschränkt, da der Zahlenwert statistisch relativ unsicher ist.</p>':'')+
+    '<p class="src">Quelle: '+esc(z.quelle)+', '+esc(z.stand)+', '+esc(z.lizenz)+'. Die weiß umrandete Zelle ist 1 km breit; einzelne Werte sind durch die Geheimhaltung leicht verändert. Die Koordinate wird nicht gespeichert.</p>';
+  drawCell(z)}
+
 // Farbskala
 let scale,cur=[];
 function rescale(){
@@ -393,12 +443,12 @@ function rescale(){
   H=cur.map(v=>v==null?600:Math.max(600,S.metric==='trend'?Math.min(Math.abs(v),60)/60*H0*.85:S.metric==='aq'?Math.min(v,100)/100*H0*.7:(lo0?.1+.9*Math.min((v-lo0)/(cap-lo0),1.25):Math.min(v/cap,1.3))*H0));
 }
 function paint(){
-  rescale(); draw3d(); setTimeout(warnLegend,0);
+  rescale(); draw3d(); setTimeout(warnLegend,0); setTimeout(drawGrid,0);
   if(S.live){const X=LIVE[S.live];if(X.draw&&liveData[S.live])X.draw(liveData[S.live]);$('#legend').innerHTML=X.legend(liveData[S.live]);return}
   const l=byId[S.layer], cols=scale.range(), th=S.metric==='trend'?scale.domain():scale.quantiles();
   const lab=cols.map((c,i)=>i===0?'< '+show[S.metric](th[0]).replace(' %',''):(S.metric==='trend'&&i===3?'±5':show[S.metric](th[i-1]).replace(' %','')));
   $('#legend').innerHTML='<strong>'+esc(l.name)+' '+l.jahr+': '+mlab(l)+(S.metric!=='hz'?' in %':'')+'</strong><div class="sw">'+cols.map((c,i)=>'<div><i style="background:'+c+'"></i><span>'+lab[i]+'</span></div>').join('')+'</div>'+
-    (cur.some(v=>v==null)?'<div style="margin-top:6px"><i style="display:inline-block;width:10px;height:10px;background:'+NODATA+';border:1px solid #3a4470;vertical-align:-1px"></i> '+(S.metric==='hz'?'unter '+MIN+' Fälle: nicht eingefärbt':'zu wenige Fälle für eine Aussage')+'</div>':'')+(S.metric==='trend'?'<div style="margin-top:6px"><i style="display:inline-block;width:10px;height:10px;border:1.5px dashed #fff;vertical-align:-1px"></i> gestrichelt umrandet: Wert für 2019 geschätzt</div>':'')+'<div id="wleg" style="margin-top:6px"></div><div class="hint" style="margin-top:6px">Höhe und Farbe zeigen denselben Wert'+(S.metric==='trend'?' (Höhe: Stärke der Veränderung)':'')+'. Hineinzoomen zeigt Straßen, Häuser in 3D und Leitungen. Rechtsklick oder zwei Finger drehen.</div>';
+    (cur.some(v=>v==null)?'<div style="margin-top:6px"><i style="display:inline-block;width:10px;height:10px;background:'+NODATA+';border:1px solid #3a4470;vertical-align:-1px"></i> '+(S.metric==='hz'?'unter '+MIN+' Fälle: nicht eingefärbt':'zu wenige Fälle für eine Aussage')+'</div>':'')+(S.metric==='trend'?'<div style="margin-top:6px"><i style="display:inline-block;width:10px;height:10px;border:1.5px dashed #fff;vertical-align:-1px"></i> gestrichelt umrandet: Wert für 2019 geschätzt</div>':'')+'<div id="gleg" style="margin-top:8px"></div><div id="wleg" style="margin-top:6px"></div><div class="hint" style="margin-top:6px">Höhe und Farbe zeigen denselben Wert'+(S.metric==='trend'?' (Höhe: Stärke der Veränderung)':'')+'. Hineinzoomen zeigt Straßen, Häuser in 3D und Leitungen. Rechtsklick oder zwei Finger drehen.</div>';
 }
 
 // Ebenen- und Kennzahlwahl
@@ -439,11 +489,11 @@ function rowsHtml(k,isBund){
     return head+'<li><button class="row" data-l="'+l.id+'" aria-current="'+(l.id===S.layer)+'" title="'+esc(l.text)+'"><span class="n">'+esc(l.name)+'</span><span class="v"'+(sm?' style="color:var(--dim)"':'')+'>'+fv(l,hz)+'</span>'+
       (isBund?'<span></span>':sm?'<span style="color:var(--dim);font-size:11px">unter '+MIN+' Fälle</span>':'<span class="track" title="'+f1.format(r)+'-facher Bundeswert"><i style="left:'+pos+'%"></i></span>')+'<span class="t">'+trendHtml(t,!isBund&&est(k,l.id))+'</span></button></li>'}).join('')+'</ul>';
 }
-const READ='<h3>So liest man die Karte</h3><ul class="read"><li>Gezählt wird, was die Polizei erfasst hat. Taten, die niemand anzeigt, fehlen.</li><li>Verkehrsunfälle stammen aus dem Unfallatlas 2024 und zählen nur Unfälle mit Verletzten oder Getöteten.</li><li>Miete, Leerstand, Heizung und Alter stammen aus dem Zensus vom Mai 2022. Mieten sind Bestandsmieten, keine Angebotspreise von heute.</li><li>Fälle zählen am Tatort, Einwohner am Wohnort. Städte mit vielen Pendlern, Touristen, Bahnhöfen oder Flughäfen liegen deshalb höher.</li><li>Ein Wert gilt für den ganzen Kreis. Über eine einzelne Straße oder ein Viertel sagt er nichts.</li><li>Der Trend vergleicht Fälle je Einwohner 2019 und 2025 auf gleicher Bevölkerungsbasis. Bei weniger als '+MIN+' Fällen im Ausgangsjahr wird kein Trend gezeigt.</li><li>Kreise mit weniger als '+MIN+' Fällen im Berichtsjahr sind auf der Karte grau und haben keinen Rang.</li><li>In '+EST.size+' Kreisen ist der Wert für 2019 wegen Gebietsänderungen geschätzt. Ihr Trend trägt einen Stern, auf der Trendkarte sind sie gestrichelt umrandet.</li></ul>'+
-  '<p class="src">Quelle: Polizeiliche Kriminalstatistik, Bundeskriminalamt, Kreistabellen 2019 und 2025, aufbereitet mit pksR-data 2026.2 (Ö. F. Çoban). Bevölkerung: INKAR, BBSR Bonn 2026. Lizenz dl-de/by-2-0. Keine amtlichen Zahlen des BKA; die Summe der Kreise liegt leicht unter der Bundeszahl. Verkehrsunfälle: Unfallatlas, Statistische Ämter des Bundes und der Länder, 2024, dl-de/by-2-0, Kreissummen aus dem Projekt germany-accident-blackspots (R. Rana); bezogen auf dieselbe Einwohnerzahl wie die Kriminalitätswerte. Wohnen: Zensus 2022, Statistische Ämter des Bundes und der Länder, dl-de/by-2-0, aus dem 1-km-Gitter (z22data, J. Lieth) auf Kreise hochgerechnet; unterdrückte Zellen fehlen, daher leichte Abweichungen von amtlichen Kreiswerten möglich. Kreisgrenzen: © GeoBasis-DE / BKG (VG250). Straßenkarte und Gebäude: OpenFreeMap, © OpenMapTiles, Daten von OpenStreetMap-Mitwirkenden. Strom- und Datenleitungen: Open Infrastructure Map auf Basis von OpenStreetMap; erfasst ist nur, was Freiwillige kartiert haben. Gebäude in Hamburg: Freie und Hansestadt Hamburg, Landesbetrieb Geoinformation und Vermessung, 3D-Gebäudemodell LoD2-DE, dl-de/by-2-0. Bahnnetz Hamburg: © OpenStreetMap-Mitwirkende (ODbL) und hvv Fahrplandaten (dl-de/by-2-0), aufbereitet im Projekt HamburgUnderground3D. Wetter: Deutscher Wetterdienst über Bright Sky. Wetterwarnungen: Deutscher Wetterdienst über Bright Sky, CC BY 4.0. Luftqualität: Umweltbundesamt mit Daten der Messnetze der Länder und des Bundes, dl-de/by-2-0, durch diese Seite auf Kreise zugeordnet. Hochwasser: Länderübergreifendes Hochwasserportal (LHP), CC BY 4.0, durch diese Seite auf Kreise zugeordnet. Strom: Bundesnetzagentur | SMARD.de, CC BY 4.0. Wasserstände: Pegelonline der Wasserstraßen- und Schifffahrtsverwaltung des Bundes. Wetter, Warnungen und Wasserstände erneuern sich alle sechs Minuten von selbst. Die Adresssuche schickt die Eingabe an den Dienst Photon von komoot.<br>Schnittstelle: <code>/api/v1/punkt?lat=53.55&amp;lon=9.99</code> · <code>/api/v1/kreis/02000</code> · <code>/api/live/wetter?lat=&amp;lon=</code> · <code>/api/live/pegel</code> · <code>/api/live/warnungen</code> · <code>/api/live/luft</code> · <code>/api/live/hochwasser</code> · <code>/api/live/strom</code></p>';
+const READ='<h3>So liest man die Karte</h3><ul class="read"><li>Gezählt wird, was die Polizei erfasst hat. Taten, die niemand anzeigt, fehlen.</li><li>Verkehrsunfälle stammen aus dem Unfallatlas 2024 und zählen nur Unfälle mit Verletzten oder Getöteten.</li><li>Miete, Leerstand, Heizung und Alter stammen aus dem Zensus vom Mai 2022. Mieten sind Bestandsmieten, keine Angebotspreise von heute.</li><li>Fälle zählen am Tatort, Einwohner am Wohnort. Städte mit vielen Pendlern, Touristen, Bahnhöfen oder Flughäfen liegen deshalb höher.</li><li>Ein Wert gilt für den ganzen Kreis. Über eine einzelne Straße oder ein Viertel sagt er nichts. Ausnahme: Miete, Leerstand und Alter gibt es ab der Stadtansicht zusätzlich im 1-km-Gitter des Zensus.</li><li>Der Trend vergleicht Fälle je Einwohner 2019 und 2025 auf gleicher Bevölkerungsbasis. Bei weniger als '+MIN+' Fällen im Ausgangsjahr wird kein Trend gezeigt.</li><li>Kreise mit weniger als '+MIN+' Fällen im Berichtsjahr sind auf der Karte grau und haben keinen Rang.</li><li>In '+EST.size+' Kreisen ist der Wert für 2019 wegen Gebietsänderungen geschätzt. Ihr Trend trägt einen Stern, auf der Trendkarte sind sie gestrichelt umrandet.</li></ul>'+
+  '<p class="src">Quelle: Polizeiliche Kriminalstatistik, Bundeskriminalamt, Kreistabellen 2019 und 2025, aufbereitet mit pksR-data 2026.2 (Ö. F. Çoban). Bevölkerung: INKAR, BBSR Bonn 2026. Lizenz dl-de/by-2-0. Keine amtlichen Zahlen des BKA; die Summe der Kreise liegt leicht unter der Bundeszahl. Verkehrsunfälle: Unfallatlas, Statistische Ämter des Bundes und der Länder, 2024, dl-de/by-2-0, Kreissummen aus dem Projekt germany-accident-blackspots (R. Rana); bezogen auf dieselbe Einwohnerzahl wie die Kriminalitätswerte. Wohnen: Zensus 2022, Statistische Ämter des Bundes und der Länder, dl-de/by-2-0, aus dem 1-km-Gitter (z22data, J. Lieth) auf Kreise hochgerechnet; unterdrückte Zellen fehlen, daher leichte Abweichungen von amtlichen Kreiswerten möglich. Gitterwerte 1 km: Statistische Ämter des Bundes und der Länder, Zensus 2022, Gitterdaten direkt von destatis.de, dl-de/by-2-0. Kreisgrenzen: © GeoBasis-DE / BKG (VG250). Straßenkarte und Gebäude: OpenFreeMap, © OpenMapTiles, Daten von OpenStreetMap-Mitwirkenden. Strom- und Datenleitungen: Open Infrastructure Map auf Basis von OpenStreetMap; erfasst ist nur, was Freiwillige kartiert haben. Gebäude in Hamburg: Freie und Hansestadt Hamburg, Landesbetrieb Geoinformation und Vermessung, 3D-Gebäudemodell LoD2-DE, dl-de/by-2-0. Bahnnetz Hamburg: © OpenStreetMap-Mitwirkende (ODbL) und hvv Fahrplandaten (dl-de/by-2-0), aufbereitet im Projekt HamburgUnderground3D. Wetter: Deutscher Wetterdienst über Bright Sky. Wetterwarnungen: Deutscher Wetterdienst über Bright Sky, CC BY 4.0. Luftqualität: Umweltbundesamt mit Daten der Messnetze der Länder und des Bundes, dl-de/by-2-0, durch diese Seite auf Kreise zugeordnet. Hochwasser: Länderübergreifendes Hochwasserportal (LHP), CC BY 4.0, durch diese Seite auf Kreise zugeordnet. Strom: Bundesnetzagentur | SMARD.de, CC BY 4.0. Wasserstände: Pegelonline der Wasserstraßen- und Schifffahrtsverwaltung des Bundes. Wetter, Warnungen und Wasserstände erneuern sich alle sechs Minuten von selbst. Die Adresssuche schickt die Eingabe an den Dienst Photon von komoot.<br>Schnittstelle: <code>/api/v1/punkt?lat=53.55&amp;lon=9.99</code> · <code>/api/v1/kreis/02000</code> · <code>/api/live/wetter?lat=&amp;lon=</code> · <code>/api/live/pegel</code> · <code>/api/live/warnungen</code> · <code>/api/live/luft</code> · <code>/api/live/hochwasser</code> · <code>/api/live/strom</code></p>';
 function render(){
   const l=byId[S.layer], i=S.sel;
-  if(S.live){file.innerHTML=LIVE[S.live].panel(liveData[S.live],i)+(i==null?READ:'<div id="live"></div><h3>Alle Ebenen in diesem Kreis</h3>'+rowsHtml(K[i],false)+'<button class="share" id="share">Link zu diesem Kreis kopieren</button>'+READ);loadLive();loadStrom();return}
+  if(S.live){file.innerHTML=LIVE[S.live].panel(liveData[S.live],i)+(i==null?READ:'<div id="zelle"></div><div id="live"></div><h3>Alle Ebenen in diesem Kreis</h3>'+rowsHtml(K[i],false)+'<button class="share" id="share">Link zu diesem Kreis kopieren</button>'+READ);loadLive();loadStrom();loadZelle();return}
   if(i==null){
     const order=d3.range(K.length).filter(j=>cur[j]!=null).sort((a,b)=>cur[b]-cur[a]), b=bund.v[l.id];
     const list=a=>'<ol class="rank">'+a.map(j=>'<li><button data-k="'+j+'"><span>'+esc(K[j].name)+(K[j].bez.includes('Stadt')?'':' <span style="color:var(--dim)">'+esc(K[j].bez)+'</span>')+'</span><span>'+show[S.metric](cur[j])+'</span></button></li>').join('')+'</ol>';
@@ -462,9 +512,9 @@ function render(){
       '<div class="tile"><b>'+(sm?'–':f1.format(r)+'×')+'</b><span>des Bundeswerts</span></div>'+
       '<div class="tile"><b class="'+(t>=5?'up':t<=-5?'down':'')+'">'+(t==null?'–':show.trend(t))+'</b><span>'+(t==null?(l.trend?'zu wenige Fälle für Trend':'kein Vergleich mit 2019'):'Häufigkeit seit 2019'+(e19?', Wert für 2019 geschätzt':''))+'</span></div></div>'+
       (l.aq?'<p class="plain" style="font-size:13.5px;color:var(--mute)">Aufgeklärt: '+(aq==null?'bei so wenigen Fällen nicht aussagekräftig':fmt(aq)+' % der Fälle')+'.</p>':'')+(l.hinweis?'<p class="note">'+esc(l.hinweis)+'</p>':'')+hist(i)+'</div>'+
-      '<div id="live"></div><h3>Alle Ebenen in diesem Kreis</h3>'+rowsHtml(k,false)+'<button class="share" id="share">Link zu diesem Kreis kopieren</button>'+READ;
+      '<div id="zelle"></div><div id="live"></div><h3>Alle Ebenen in diesem Kreis</h3>'+rowsHtml(k,false)+'<button class="share" id="share">Link zu diesem Kreis kopieren</button>'+READ;
   }
-  loadLive();loadStrom();
+  loadLive();loadStrom();loadZelle();
 }
 file.onclick=e=>{
   const r=e.target.closest('.row'); if(r)return setLayer(r.dataset.l);
@@ -473,7 +523,7 @@ file.onclick=e=>{
   if(e.target.id==='share'){const u=location.href.split('#')[0]+'#k-'+K[S.sel].ags;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>e.target.textContent='Link kopiert',()=>e.target.textContent=u)}
 };
 function select(i,pin,fly){
-  S.sel=i; S.pin=pin||null;
+  S.sel=i; S.pin=pin||null; S.pt=i==null?null:pin?{lon:pin.lon,lat:pin.lat}:ptNext; ptNext=null;
   const f=i==null?null:featOf[i];
   if(fly||pin)stopOrbit();
   draw3d(); if(f&&fly)flyTo(f,pin); else if(!f)go(flat?{...HOME,pitch:0,bearing:0}:HOME,1400);
