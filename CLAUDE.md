@@ -1,4 +1,4 @@
-# Lagebild Deutschland: Übergabe an Claude Code
+# Deutschland Digital Twin (vormals Lagebild Deutschland): Übergabe an Claude Code
 
 Stand 8. Dezember 2026. Dieses Projekt entstand in einer Chat-Sitzung ohne Zugriff auf Behördenserver,
 Kartendienste oder Cloudflare. Vieles ist deshalb nur gegen Platzhalter geprüft. Erst lesen, dann bauen.
@@ -26,7 +26,7 @@ Wetter, rund 150 offenen Quellen). Erste Stadt: Hamburg. Zielgruppe: alle Nutzer
 - `functions/api/`: `v1/ort` (bündelt alles je Koordinate), `v1/punkt` (mit `gitter_1km`), `v1/gitter`, `v1/kreis/[ags]`, `live/wetter`, `live/pegel`, `live/warnungen` (DWD-Warnungen je Kreis),
   `live/luft` (UBA-Stationen), `live/hochwasser` (LHP-Pegel), `live/baustellen` (Baustellen aus Hamburg, Baden-Württemberg, Berlin), `live/radar` (DWD-Regenradar, Bild und Verlauf am Punkt), `live/strom` (SMARD).
 - Starkregen-Hinweiskarte des BKG als WMS-Überlagerung (Knopf ≋, ab Zoom 12, zwei Szenarien); keine Punktwerte, solange die Antwort des Dienstes nicht verstanden ist.
-- Bauprojekte (Knopf 🚧, `drawBau()`): gemeldete Baustellen der drei Länder mit offenen Daten (`live/baustellen`, dl-de/by-2-0), Straßen im Bau aus den OpenFreeMap-Kacheln (Klassen `…_construction`, OSM, ODbL), Bahnstrecken im Bau aus `public/data/bahnbau.json` (`tools/bahnbau/build.py`, DB InfraGO, CC BY 4.0, ohne Bauzeiten) und Vorhaben des Bundesverkehrswegeplans 2030 aus `public/data/vorhaben.json` (`tools/vorhaben/build.py`, BMV/PRINS, CC BY 4.0, Planungsstand 2016, ohne Baufortschritt). Weitere Quellen und ihr Prüfstand in `docs/recherche/bauprojekte.md` (einbaubar: BASt-Arbeitsstellen; ohne Lizenz: verkehr.autobahn.de, DB BauInfoPortal).
+- Bauprojekte (Knopf 🚧, `drawBau()`): gemeldete Baustellen der drei Länder mit offenen Daten (`live/baustellen`, dl-de/by-2-0), Autobahn-Arbeitsstellen der BASt aus `public/data/arbeitsstellen.json` (`tools/arbeitsstellen/build.py`, CC BY 4.0, Lage auf Anschlussstellen genau; `.github/workflows/daten.yml` erneuert die Datei zweimal täglich auf `main`), Straßen im Bau aus den OpenFreeMap-Kacheln (Klassen `…_construction`, OSM, ODbL), Bahnstrecken im Bau aus `public/data/bahnbau.json` (`tools/bahnbau/build.py`, DB InfraGO, CC BY 4.0, ohne Bauzeiten) und Vorhaben des Bundesverkehrswegeplans 2030 aus `public/data/vorhaben.json` (`tools/vorhaben/build.py`, BMV/PRINS, CC BY 4.0, Planungsstand 2016, ohne Baufortschritt). Weitere Quellen und ihr Prüfstand in `docs/recherche/bauprojekte.md` (ohne Lizenz: verkehr.autobahn.de, DB BauInfoPortal).
 - `docs/recherche/bedarf.md`: Bedarf von Privatleuten und Firmen, Ranglisten, rechtliche Grenzen (kein Adress-Score über Personen, § 37a BDSG).
 - `docs/recherche/`: Katalog weiterer Datenquellen mit Prüfstand und Rangliste, Vergleich mit bestehenden Angeboten. Helfer in `lib/core.js`.
 - `test/functions.test.mjs`: `npm test`, läuft ohne Cloudflare.
