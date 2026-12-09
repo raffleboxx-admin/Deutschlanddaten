@@ -25,8 +25,19 @@ Lokal testen: `npm run dev` (Seite und Schnittstelle), `npm test` (nur die Schni
 | `GET /api/v1/kreis/02000` | Dasselbe für einen Kreisschlüssel |
 | `GET /api/live/wetter?lat=&lon=` | Aktuelles Wetter der nächsten DWD-Station, 10 Minuten zwischengespeichert |
 | `GET /api/live/pegel` | Aktuelle Wasserstände aller Pegel des Bundes, 5 Minuten zwischengespeichert |
+| `GET /api/live/warnungen` | Amtliche Wetterwarnungen des DWD je Kreis mit Stufe 1 bis 4, 5 Minuten zwischengespeichert |
 
 Jedes Modul nennt Wert, Einheit, Bezugsjahr, Bundeswert, Lizenz und Hinweise. Adressen werden nirgends gespeichert.
+
+## Wie sich die Seite aktuell hält
+
+- Wetter, Wetterwarnungen und Wasserstände holt die Seite über `functions/api/live/` und erneuert sie alle
+  sechs Minuten, solange sie sichtbar ist.
+- Die Kreisdaten lädt die Seite beim Öffnen aus `public/data/ebenen.json` und `public/data/kreise.json`.
+  Wer diese Dateien auf `main` ersetzt, aktualisiert Seite und Schnittstelle zugleich; `index.html` enthält
+  nur noch die Kreisgrenzen.
+- Die Statistiken selbst (Kriminalität, Unfälle, Zensus) erscheinen jährlich oder seltener und werden noch
+  von Hand eingespielt.
 
 ## Stand der Prüfung
 
@@ -64,4 +75,5 @@ Geprüft am 8. Dezember 2026 mit `wrangler pages dev` und einem echten Browser (
 | Leitungen | Open Infrastructure Map auf Basis von OpenStreetMap; Bereitstellung nach bestem Bemühen | ODbL |
 | Adresssuche | Photon (komoot) auf Basis von OpenStreetMap | ODbL |
 | Wetter | Deutscher Wetterdienst über Bright Sky | CC BY 4.0 (laut dwd.de, Rechtliche Hinweise) |
+| Wetterwarnungen | Deutscher Wetterdienst über Bright Sky | CC BY 4.0 |
 | Wasserstände | Pegelonline, Wasserstraßen- und Schifffahrtsverwaltung des Bundes | dl-de/zero-2-0 (laut pegelonline.wsv.de, Nutzungsbedingungen) |

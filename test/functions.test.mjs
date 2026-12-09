@@ -40,3 +40,16 @@ assert.ok(j.module.filter((m) => m.faelle != null).every((m) => (m.faelle < 20) 
 r = await kreis.onRequestGet(ctx('/api/v1/kreis/02000', { ags: '02000' })); j = await r.json();
 assert.ok(j.module.every((m) => !m.vergleich_2019_geschaetzt && !m.kleine_fallzahl));
 console.log('kennzeichnung ok');
+
+// Wetterwarnungen je Kreis (mit Platzhalter für Bright Sky)
+const warnungen = await import('../functions/api/live/warnungen.js');
+assert.equal(warnungen.kreisVonZelle(807338014), '07338'); assert.equal(warnungen.kreisVonZelle(702000106), '02000'); assert.equal(warnungen.kreisVonZelle(501000001), null);
+globalThis.fetch = async () => new Response(JSON.stringify({ alerts: [
+  { status: 'actual', severity: 'severe', event_de: 'GLATTEIS', headline_de: 'Amtliche UNWETTERWARNUNG vor GLATTEIS', onset: '2026-12-09T06:00:00+00:00', expires: '2026-12-09T13:00:00+00:00', warn_cell_ids: [807338014, 807338011, 702000106] },
+  { status: 'actual', severity: 'minor', event_de: 'FROST', headline_de: 'Amtliche WARNUNG vor FROST', onset: '2026-12-09T00:00:00+00:00', expires: '2026-12-09T09:00:00+00:00', warn_cell_ids: [807338014] },
+  { status: 'test', severity: 'extreme', event_de: 'TEST', warn_cell_ids: [811000000] },
+] }));
+r = await warnungen.onRequestGet(); j = await r.json();
+assert.equal(j.anzahl_kreise, 2); assert.equal(j.kreise['07338'].stufe, 3); assert.equal(j.kreise['07338'].warnungen.length, 2); assert.equal(j.kreise['02000'].warnungen[0].ereignis, 'GLATTEIS'); assert.ok(!j.kreise['11000']);
+globalThis.fetch = realFetch;
+console.log('warnungen ok (mit Platzhalter)');
