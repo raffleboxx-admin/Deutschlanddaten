@@ -253,3 +253,19 @@ console.log('ort ok');
   assert.equal((await api.onRequestGet(ctx('/api/v1/vergabe?lat=53.55&lon=9.99&umkreis=900'))).status, 400);
   console.log('vergabe ok:', echt.ausschreibungen.length, 'Ausschreibungen,', echt.zuschlaege.length, 'Zuschläge'); }
 
+// Gewerke, Vorinformationen, Marktübersicht, Feed und Kalender
+{ const vg = await import('../lib/vergabe.js'); const api = await import('../functions/api/v1/vergabe.js'); const feed = await import('../functions/api/v1/feed/vergabe.js');
+  assert.equal(vg.gewerk({ cpv: '45311000', titel: 'x' }), 'elektro'); assert.equal(vg.gewerk({ cpv: '45234100', titel: 'x' }), 'gleis'); assert.equal(vg.gewerk({ cpv: '45233120', titel: 'x' }), 'tiefbau');
+  assert.equal(vg.gewerk({ cpv: '45000000', titel: 'Neubau Kita, Los 7 Trockenbauarbeiten' }), 'ausbau'); assert.equal(vg.gewerk({ cpv: '45000000', titel: 'Vorhaben' }), 'sonstiges');
+  const alle = await (await api.onRequestGet(ctx('/api/v1/vergabe?lat=53.55&lon=9.99'))).json(), el = await (await api.onRequestGet(ctx('/api/v1/vergabe?lat=53.55&lon=9.99&gewerk=elektro'))).json();
+  assert.equal(Object.values(alle.gewerke).reduce((s, g) => s + g.offen, 0), alle.ausschreibungen.anzahl); assert.equal(el.ausschreibungen.anzahl, alle.gewerke.elektro.offen); assert.ok(el.ausschreibungen.liste.every(x => x.gewerk === 'elektro'));
+  assert.ok(Array.isArray(alle.markt.auftragnehmer) && alle.markt.auftragnehmer.length <= 8 && alle.markt.hinweis); assert.ok('anzahl' in alle.vorinformationen);
+  assert.equal((await api.onRequestGet(ctx('/api/v1/vergabe?lat=53.55&lon=9.99&gewerk=unsinn'))).status, 400);
+  const f = await feed.onRequestGet(ctx('/api/v1/feed/vergabe?lat=53.55&lon=9.99&gewerk=elektro')), xml = await f.text();
+  assert.equal(f.status, 200); assert.ok(/atom\+xml/.test(f.headers.get('content-type'))); assert.ok(xml.startsWith('<?xml') && xml.includes('<entry>') && xml.includes('CC0')); assert.ok(!/&(?!amp;|lt;|gt;|quot;|apos;)/.test(xml), 'Feed ist sauber maskiert');
+  const { readFileSync, existsSync } = await import('node:fs');
+  for (const s of ['quellen', 'impressum', 'datenschutz', 'ueber']) assert.ok(existsSync(new URL(`../public/${s}.html`, import.meta.url)), s + '.html fehlt');
+  const idx = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8'); assert.ok(!/fonts\.googleapis|unpkg\.com|cdnjs\.cloudflare/.test(idx), 'keine Schriften oder Bibliotheken von Dritten');
+  const q = readFileSync(new URL('../public/quellen.html', import.meta.url), 'utf8'); for (const a of ['vergabe', 'bauwetter', 'haltestellen', 'unfaelle']) assert.ok(q.includes(`id="${a}"`), 'Anker ' + a);
+  console.log('gewerke/feed/seiten ok:', alle.ausschreibungen.anzahl, 'offen,', el.ausschreibungen.anzahl, 'Elektro,', alle.vorinformationen.anzahl, 'angekündigt'); }
+

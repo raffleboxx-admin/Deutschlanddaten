@@ -57,13 +57,13 @@ def tag_laden(tag, punkte):
             if m:
                 d, t = min(m)
                 fristen[n.rsplit('.', 1)[0]] = d.decode()[:10] + ('T' + t.decode()[:5] if t else '')
-    aus, zu = [], []
+    aus, zu, vor = [], [], []
     for n in z.namelist():
         d = json.loads(z.read(n))
         for r in d.get('releases', []):
             t = r.get('tender') or {}
             art = r.get('tag') or []
-            if t.get('mainProcurementCategory') != 'works' or not ({'tender', 'award'} & set(art)):
+            if t.get('mainProcurementCategory') != 'works' or not ({'tender', 'award', 'planning'} & set(art)):
                 continue
             regionen = [((i.get('deliveryAddress') or {}).get('region'), (i.get('deliveryAddress') or {}).get('locality')) for i in t.get('items', [])]
             nuts = next((a for a, _ in regionen if a and a in punkte), None)
@@ -71,7 +71,10 @@ def tag_laden(tag, punkte):
             cpv = next(((i.get('classification') or {}).get('id') for i in t.get('items', []) if (i.get('classification') or {}).get('scheme') == 'CPV'), None)
             kopf = {'id': r['id'], 'verfahren_id': t.get('id'), 'tag': tag, 'titel': kurz(t.get('title'), 160), 'auftraggeber': kurz((r.get('buyer') or {}).get('name') or (t.get('procuringEntity') or {}).get('name'), 90),
                     'nuts': nuts, 'ort': kurz(ort, 50) if ort else None, 'cpv': cpv}
-            if 'tender' in art:
+            if 'planning' in art and 'tender' not in art and 'award' not in art:
+                wert = (t.get('value') or {}).get('amount')
+                vor.append({**kopf, 'wert_geschaetzt': wert if wert and wert > 1 else None})
+            elif 'tender' in art:
                 wert = (t.get('value') or {}).get('amount')
                 aus.append({**kopf, 'frist': fristen.get(n.rsplit('.', 1)[0]), 'wert_geschaetzt': wert if wert and wert > 1 else None,
                             'verfahren': VERFAHREN.get(t.get('procurementMethod')), 'lose': len(t.get('lots', [])) or None,
@@ -82,7 +85,7 @@ def tag_laden(tag, punkte):
                 summe = sum(werte)
                 zu.append({**kopf, 'auftragnehmer': [kurz(f, 80) for f in dict.fromkeys(firmen)][:4], 'wert': round(summe) if summe > 1 else None,
                            'datum': next((a.get('date', '')[:10] for a in r.get('awards', []) if a.get('date')), None)})
-    return aus, zu
+    return aus, zu, vor
 
 
 def main():
@@ -94,13 +97,14 @@ def main():
     da = set(alt.get('tage', [])) & set(fenster)
     aus = [x for x in alt.get('ausschreibungen', []) if x['tag'] in da]
     zu = [x for x in alt.get('zuschlaege', []) if x['tag'] in da]
+    vor = [x for x in alt.get('vorinformationen', []) if x['tag'] in da]
     for tag in fenster:
         if tag in da:
             continue
         erg = tag_laden(tag, punkte)
         if erg is None:
             continue                      # Tag (noch) nicht veröffentlicht; beim nächsten Lauf erneut versuchen
-        aus += erg[0]; zu += erg[1]; da.add(tag)
+        aus += erg[0]; zu += erg[1]; vor += erg[2]; da.add(tag)
         print(tag, len(erg[0]), 'Ausschreibungen,', len(erg[1]), 'Zuschläge', flush=True)
     # je Verfahren nur die jüngste Fassung der Ausschreibung (Berichtigungen ersetzen die ältere)
     juengste = {}
@@ -108,7 +112,8 @@ def main():
         juengste[x['verfahren_id'] or x['id']] = x
     aus = sorted(juengste.values(), key=lambda x: (x['tag'], x['id']), reverse=True)
     zu = sorted({x['id']: x for x in zu}.values(), key=lambda x: (x['tag'], x['id']), reverse=True)
-    benutzt = {x['nuts'] for x in aus + zu if x['nuts']}
+    vor = sorted({x['id']: x for x in vor}.values(), key=lambda x: (x['tag'], x['id']), reverse=True)
+    benutzt = {x['nuts'] for x in aus + zu + vor if x['nuts']}
     out = {
         'quelle': 'Bekanntmachungsservice des Bundes (Datenservice Öffentlicher Einkauf), oeffentlichevergabe.de',
         'quelle_url': 'https://oeffentlichevergabe.de', 'lizenz': 'CC0', 'lizenz_url': 'https://opendefinition.org/licenses/cc-zero/',
@@ -119,10 +124,10 @@ def main():
                    'Maßgeblich sind allein die Bekanntmachung und die Vergabeunterlagen beim Auftraggeber; Fristen dort prüfen.',
         'lage': 'Punkt der Kreis-Beschriftung (NUTS 3, Eurostat/GISCO, © EuroGeographics)',
         'tage': sorted(da), 'kreise': {k: v for k, v in punkte.items() if k in benutzt},
-        'ausschreibungen': aus, 'zuschlaege': zu,
+        'ausschreibungen': aus, 'zuschlaege': zu, 'vorinformationen': vor,
     }
     ZIEL.write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-    print(len(aus), 'Ausschreibungen,', len(zu), 'Zuschläge,', len(da), 'Tage,', ZIEL.stat().st_size // 1024, 'KB;',
+    print(len(aus), 'Ausschreibungen,', len(zu), 'Zuschläge,', len(vor), 'Vorinformationen,', len(da), 'Tage,', ZIEL.stat().st_size // 1024, 'KB;',
           sum(1 for x in aus if x['frist']), 'mit Frist,', sum(1 for x in aus if not x['nuts']), 'ohne Kreis')
 
 

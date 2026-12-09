@@ -1,0 +1,19 @@
+@import url('vendor/fonts.css');
+:root{color-scheme:dark;--bg:#0b1020;--panel:#11172b;--line:#232b45;--ink:#eef0f7;--mute:#98a1bd;--dim:#5e6785;--glow:#ffd166;--warm:#ff8a4c;--cool:#39c0ae}
+*{box-sizing:border-box}html{background:var(--bg)}
+body{margin:0;font:400 16px/1.6 'Albert Sans',system-ui,sans-serif;color:#c9cfe2;background:var(--bg)}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;padding:14px 20px;border-bottom:1px solid var(--line)}
+.brand{margin:0;font:700 30px/1 'Saira Extra Condensed',sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);text-decoration:none}.brand span{color:var(--glow)}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-left:auto;font-size:14px}nav a{color:var(--mute);text-decoration:none}nav a:hover,nav a[aria-current]{color:var(--ink)}
+main{max-width:780px;margin:0 auto;padding:28px 20px 80px}
+h1{font:700 52px/1 'Saira Extra Condensed',sans-serif;letter-spacing:.03em;text-transform:uppercase;color:var(--ink);margin:18px 0 10px}
+h2{font:700 30px/1.1 'Saira Extra Condensed',sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);margin:44px 0 8px;scroll-margin-top:16px}
+h3{font:600 17px/1.3 'Albert Sans',sans-serif;color:var(--ink);margin:26px 0 4px;scroll-margin-top:16px}
+p{margin:10px 0}a{color:var(--glow)}.lead{font-size:18px;color:var(--ink)}.klein{font-size:13.5px;color:var(--mute)}
+code{font:400 13px 'DM Mono',monospace;color:var(--mute);word-break:break-all}
+dl.q{display:grid;grid-template-columns:110px 1fr;gap:3px 14px;margin:8px 0 0;font-size:14.5px}dl.q dt{color:var(--dim)}dl.q dd{margin:0}
+.karte{padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:14px 0}
+.warn{border-left:3px solid var(--warm);padding:10px 14px;background:#1a2038;border-radius:0 8px 8px 0}
+ul{padding-left:20px}li{margin:5px 0}
+.toc{columns:2;font-size:14.5px;padding:0;list-style:none}.toc li{margin:3px 0}
+@media (max-width:640px){h1{font-size:40px}dl.q{grid-template-columns:1fr}dl.q dt{margin-top:6px}.toc{columns:1}nav{margin-left:0}}
