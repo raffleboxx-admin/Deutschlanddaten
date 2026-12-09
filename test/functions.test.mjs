@@ -227,3 +227,29 @@ console.log('ort ok');
   const o = await (await (await import('../functions/api/v1/ort.js')).onRequestGet(ctx('/api/v1/ort?lat=48.1372&lon=11.5755'))).json();
   assert.equal(o.haltestellen.radius_m, 1000); assert.ok(o.haltestellen.haltestellen.length <= 8 && o.haltestellen.haltestellen[0].name === 'Marienplatz');
   console.log('haltestellen ok:', j.anzahl, 'in 500 m, nächste', j.haltestellen[0].name, j.haltestellen[0].entfernung_m, 'm'); }
+
+// Bauwetter: Auswertung der Arbeitszeit mit festen Schwellen
+{ const bw = await import('../functions/api/live/bauwetter.js');
+  const st = (tag, h, t, p, g) => ({ timestamp: `${tag}T${String(h).padStart(2, '0')}:00:00+01:00`, temperature: t, precipitation: p, wind_gust_speed: g, wind_speed: g / 2 });
+  const stunden = []; for (let h = 0; h < 24; h++) { stunden.push(st('2026-12-10', h, h < 6 ? -2 : 3, 0, 20)); stunden.push(st('2026-12-11', h, 8, 1, 80)); stunden.push(st('2026-12-09', h, 10, 0, 10)); }
+  const t = bw.auswerten(stunden, '2026-12-10');
+  assert.equal(t.length, 2); assert.equal(t[0].tag, '2026-12-10'); assert.equal(t[0].wochentag, 'Donnerstag'); assert.equal(t[0].stunden_arbeitszeit, 12);
+  assert.deepEqual(t[0].merkmale, ['kalt', 'nachtfrost']); assert.equal(t[0].temperatur_min, 3); assert.equal(t[0].temperatur_min_ganzer_tag, -2);
+  assert.deepEqual(t[1].merkmale, ['regen', 'sturm']); assert.equal(t[1].niederschlag_mm, 12); assert.equal(t[1].stunden_mit_niederschlag, 12);
+  console.log('bauwetter ok'); }
+
+// Öffentliche Bauaufträge im Umkreis: Auswahl nach Kreis, offen nach Frist, Quelle und Lizenz genannt
+{ const vg = await import('../lib/vergabe.js'); const api = await import('../functions/api/v1/vergabe.js'); const { readFileSync } = await import('node:fs');
+  const d = { hinweis: 'h', quelle: 'q', stand: 's', lizenz: 'CC0', tage: ['2026-12-01', '2026-12-08'], kreise: { DE600: [9.99, 53.55, 'Hamburg'], DE212: [11.57, 48.14, 'München'] },
+    ausschreibungen: [{ id: 'a', tag: '2026-12-01', titel: 'Offen', nuts: 'DE600', frist: '2026-12-20T10:00' }, { id: 'b', tag: '2026-12-01', titel: 'Abgelaufen', nuts: 'DE600', frist: '2026-12-05' },
+      { id: 'c', tag: '2026-12-08', titel: 'Ohne Frist', nuts: 'DE600' }, { id: 'e', tag: '2026-10-01', titel: 'Alt ohne Frist', nuts: 'DE600' }, { id: 'f', tag: '2026-12-08', titel: 'Fern', nuts: 'DE212', frist: '2026-12-30' }, { id: 'g', tag: '2026-12-08', titel: 'Ohne Kreis', nuts: null, frist: '2026-12-30' }],
+    zuschlaege: [{ id: 'z', tag: '2026-12-08', titel: 'Vergeben', nuts: 'DE600', auftragnehmer: ['Bau GmbH'], wert: 1000 }, { id: 'y', tag: '2026-12-08', titel: 'Fern vergeben', nuts: 'DE212', auftragnehmer: [] }] };
+  const r = vg.vergabeImUmkreis(d, 9.99, 53.55, 50, 40, new Date('2026-12-09T12:00:00Z'));
+  assert.deepEqual(r.ausschreibungen.liste.map(x => x.titel), ['Offen', 'Ohne Frist']); assert.equal(r.ausschreibungen.neu_seit_7_tagen, 1); assert.equal(r.bundesweit.ausschreibungen_offen, 4); assert.equal(r.bundesweit.ohne_kreisangabe, 1);
+  assert.equal(r.zuschlaege.anzahl, 1); assert.equal(r.zuschlaege.summe_wert_eur, 1000); assert.ok(r.ausschreibungen.liste[0].link.endsWith('noticeId=a')); assert.equal(r.lizenz, 'CC0');
+  const echt = JSON.parse(readFileSync(new URL('../public/data/vergabe.json', import.meta.url), 'utf8'));
+  assert.equal(echt.lizenz, 'CC0'); assert.ok(echt.ausschreibungen.length > 500 && echt.zuschlaege.length > 500); assert.ok(echt.ausschreibungen.every(x => x.id && x.tag && x.titel)); assert.ok(echt.ausschreibungen.filter(x => x.unterlagen).every(x => /^https?:\/\//.test(x.unterlagen)));
+  const j = await (await api.onRequestGet(ctx('/api/v1/vergabe?lat=53.55&lon=9.99'))).json(); assert.equal(j.umkreis_km, 50); assert.ok(j.quelle && j.stand && j.hinweis); assert.ok(j.ausschreibungen.liste.every(x => x.entfernung_km <= 50));
+  assert.equal((await api.onRequestGet(ctx('/api/v1/vergabe?lat=53.55&lon=9.99&umkreis=900'))).status, 400);
+  console.log('vergabe ok:', echt.ausschreibungen.length, 'Ausschreibungen,', echt.zuschlaege.length, 'Zuschläge'); }
+

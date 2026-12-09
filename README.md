@@ -23,6 +23,8 @@ Lokal testen: `npm run dev` (Seite und Schnittstelle), `npm test` (nur die Schni
 |---|---|
 | `GET /api/v1/punkt?lat=53.55&lon=9.99` | Kreis zur Koordinate und alle 23 Ebenen im einheitlichen Format |
 | `GET /api/v1/kreis/02000` | Dasselbe für einen Kreisschlüssel |
+| `GET /api/v1/vergabe?lat=&lon=&umkreis=50` | Offene Bauausschreibungen und vergebene Bauaufträge öffentlicher Auftraggeber im Umkreis (10 bis 200 km), mit Frist, Auftraggeber, Link zur Bekanntmachung und zu den Unterlagen, Auftragnehmer und Auftragswert |
+| `GET /api/live/bauwetter?lat=&lon=` | Vorhersage für sieben Tage, ausgewertet für die Arbeitszeit 6 bis 18 Uhr: Temperatur, Niederschlag, Böen und feste Merkmale (Frost, unter 5 °C, viel Regen, starke Böen) |
 | `GET /api/v1/haltestellen?lat=&lon=&radius=500` | Haltestellen im Umkreis (50 bis 2000 m) mit Verkehrsmitteln, Linien und Abfahrten an einem Werktag, Samstag und Sonntag laut Soll-Fahrplan |
 | `GET /api/v1/unfaelle?lat=&lon=&radius=300` | Unfälle mit Personenschaden im Umkreis (50 bis 1000 m) aus dem Unfallatlas, mit Summen je Jahr, Kategorie und Beteiligung und den einzelnen Punkten |
 | `GET /api/live/baustellen` | Gemeldete Baustellen und Sperrungen aus Hamburg, Baden-Württemberg und Berlin mit Zeitraum und Geometrie |
@@ -102,6 +104,16 @@ Die Farbklassen sind nach Einwohnern gewichtet. Zellen ohne veröffentlichten We
 (in den Originaldateien „KLAMMERN“) sind in der Schnittstelle mit `eingeschraenkt` und auf der Seite mit Stern gekennzeichnet.
 Die Umrechnung der Koordinaten (ETRS89-LAEA, EPSG:3035) ist gegen das Rechenbeispiel der EPSG getestet.
 Das 100-m-Gitter ist noch nicht eingebaut; dafür wären Kacheln (PMTiles auf R2) nötig. Die Kreiswerte der Wohn-Ebenen stammen weiter aus der Aufbereitung Dritter.
+
+## Für Bauunternehmen
+
+Erste Zielgruppe mit eigenem Block in der Ortsauskunft (direkt unter der Kurzliste, `loadBau()` in `index.html`):
+
+- **Öffentliche Bauaufträge.** `python3 tools/vergabe/build.py` lädt die Tagesexporte des Bekanntmachungsservice des Bundes (oeffentlichevergabe.de, Lizenz CC0 laut Datensatz und Open-Data-Richtlinie der Seite) und schreibt die Bekanntmachungen der Art Bauleistung der letzten 60 Tage nach `public/data/vergabe.json`: Ausschreibungen mit Auftraggeber, Angebotsfrist (aus dem eForms-XML), Link zu den Vergabeunterlagen und geschätztem Wert, Zuschläge mit Auftragnehmer und Auftragswert, soweit gemeldet. Schon geladene Tage werden nicht erneut geholt; der Daten-Workflow läuft zweimal täglich. `v1/vergabe` wählt nach Entfernung zum Mittelpunkt des Kreises (NUTS 3, Punkte von Eurostat/GISCO). Grenzen: Die Lage ist der Kreis des Erfüllungsorts, nicht die Baustelle; Aufträge unterhalb der EU-Schwellen sind enthalten, aber nicht vollständig, weil nur oberhalb eine Meldepflicht an den Dienst besteht; fehlt die Frist in den Daten, gilt eine Ausschreibung 21 Tage nach Veröffentlichung als offen. Maßgeblich ist immer die Bekanntmachung beim Auftraggeber.
+- **Bauwetter.** `live/bauwetter` wertet die Vorhersage des DWD (über Bright Sky, CC BY 4.0) für die Arbeitszeit von 6 bis 18 Uhr aus und setzt feste Merkmale: Frost, unter +5 °C (Grenze für Beton- und Mauerarbeiten nach DIN EN 13670 mit DIN 1045-3), ab 5 mm Niederschlag, Böen ab 50 und ab 72 km/h. Die Schwellen stehen in der Antwort; Grenzwerte für Kran und Gerüst nennt die Seite bewusst nicht, sie stehen in der Betriebsanleitung.
+- Schon vorhanden und für die Baustelle nützlich: Sperrungen und Baustellen im Umfeld, Arbeitsstellen auf Autobahnen, Starkregen-Hinweiskarte, Leitungen in der Karte.
+
+Noch offen für diese Zielgruppe: Baugrund und Grundwasser, Schnee- und Windlastzonen, Bodenrichtwerte, Bebauungspläne, private Bauvorhaben (Baugenehmigungen gibt es offen nur als Statistik je Kreis).
 
 ## Haltestellen an der Adresse
 

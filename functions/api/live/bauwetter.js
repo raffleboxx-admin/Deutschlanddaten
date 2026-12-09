@@ -1,0 +1,58 @@
+// GET /api/live/bauwetter?lat=&lon=  ->  Vorhersage für die nächsten sieben Tage, ausgewertet für die Arbeitszeit auf der Baustelle (DWD über Bright Sky)
+import { json, coords } from '../../../lib/core.js';
+
+export const ARBEIT_VON = 6, ARBEIT_BIS = 18, TAGE = 7;
+export const SCHWELLEN = { frost_grad: 0, kalt_grad: 5, regen_mm: 5, boeen_kmh: 50, sturm_kmh: 72 };
+const HINWEIS = {
+  frost: 'Frost in der Arbeitszeit',
+  kalt: 'unter +5 °C in der Arbeitszeit: Für Beton- und Mauerarbeiten gelten dann besondere Regeln (unter anderem DIN EN 13670 mit DIN 1045-3).',
+  nachtfrost: 'Frost in der Nacht davor oder danach',
+  regen: 'ab 5 mm Niederschlag in der Arbeitszeit',
+  boeen: 'Böen ab 50 km/h',
+  sturm: 'Böen ab 72 km/h (20 m/s)',
+};
+const fmtTag = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' });
+const fmtStd = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', hour: '2-digit', hourCycle: 'h23' });
+const r1 = (v) => (v == null ? null : Math.round(v * 10) / 10);
+
+export function auswerten(stunden, heute) {
+  const tage = new Map();
+  for (const s of stunden) {
+    const t = new Date(s.timestamp), tag = fmtTag.format(t), h = Number(fmtStd.format(t));
+    if (tag < heute) continue;
+    if (!tage.has(tag)) tage.set(tag, { alle: [], arbeit: [] });
+    const e = tage.get(tag); e.alle.push(s); if (h >= ARBEIT_VON && h < ARBEIT_BIS) e.arbeit.push(s);
+  }
+  const min = (a, f) => a.reduce((m, s) => (s[f] == null ? m : m == null ? s[f] : Math.min(m, s[f])), null);
+  const max = (a, f) => a.reduce((m, s) => (s[f] == null ? m : m == null ? s[f] : Math.max(m, s[f])), null);
+  return [...tage.entries()].sort().slice(0, TAGE).map(([tag, e]) => {
+    const a = e.arbeit, tmin = min(a, 'temperature'), nmin = min(e.alle, 'temperature'), regen = a.length ? a.reduce((s, x) => s + (x.precipitation || 0), 0) : null, boe = max(a, 'wind_gust_speed');
+    const merk = [];
+    if (tmin != null && tmin < SCHWELLEN.frost_grad) merk.push('frost'); else if (tmin != null && tmin < SCHWELLEN.kalt_grad) merk.push('kalt');
+    if (!merk.includes('frost') && nmin != null && nmin < SCHWELLEN.frost_grad) merk.push('nachtfrost');
+    if (regen != null && regen >= SCHWELLEN.regen_mm) merk.push('regen');
+    if (boe != null && boe >= SCHWELLEN.sturm_kmh) merk.push('sturm'); else if (boe != null && boe >= SCHWELLEN.boeen_kmh) merk.push('boeen');
+    return { tag, wochentag: new Intl.DateTimeFormat('de-DE', { timeZone: 'UTC', weekday: 'long' }).format(new Date(tag + 'T12:00:00Z')), stunden_arbeitszeit: a.length,
+      temperatur_min: r1(tmin), temperatur_max: r1(max(a, 'temperature')), temperatur_min_ganzer_tag: r1(nmin),
+      niederschlag_mm: r1(regen), stunden_mit_niederschlag: a.filter((x) => (x.precipitation || 0) >= 0.1).length, boeen_max_kmh: r1(boe), wind_max_kmh: r1(max(a, 'wind_speed')), merkmale: merk };
+  });
+}
+
+export async function onRequestGet(ctx) {
+  const c = coords(new URL(ctx.request.url));
+  if (c.error) return json({ error: c.error }, 400, 0);
+  const lat = c.lat.toFixed(2), lon = c.lon.toFixed(2), jetzt = new Date(), heute = fmtTag.format(jetzt), ende = fmtTag.format(new Date(jetzt.getTime() + (TAGE + 1) * 864e5));
+  try {
+    const res = await fetch(`https://api.brightsky.dev/weather?lat=${lat}&lon=${lon}&date=${heute}&last_date=${ende}&tz=Europe/Berlin`, { cf: { cacheTtl: 1800, cacheEverything: true } });
+    if (!res.ok) return json({ error: 'Der Wetterdienst antwortet gerade nicht.', status: res.status }, 502, 30);
+    const d = await res.json(), tage = auswerten(d.weather || [], heute).filter((t) => t.stunden_arbeitszeit > 0), s = (d.sources || []).find((x) => x.observation_type === 'forecast') || (d.sources || [])[0] || {};
+    return json({
+      anfrage: { lat: c.lat, lon: c.lon }, gilt_fuer: `Vorhersagepunkt des DWD in der Nähe, Arbeitszeit ${ARBEIT_VON} bis ${ARBEIT_BIS} Uhr`,
+      station: s.station_name || null, entfernung_m: s.distance ?? null, tage, schwellen: SCHWELLEN, merkmale: HINWEIS,
+      hinweis: 'Vorhersage, kein Messwert; je weiter der Tag entfernt ist, desto unsicherer. Die Merkmale sind feste Schwellen und ersetzen keine Entscheidung vor Ort. Grenzwerte für Kran, Gerüst und Hebebühne stehen in der jeweiligen Betriebsanleitung.',
+      quelle: 'Deutscher Wetterdienst (Vorhersage MOSMIX und Messungen) über Bright Sky', lizenz: 'CC BY 4.0', abgerufen: jetzt.toISOString(),
+    }, 200, 1800);
+  } catch (e) {
+    return json({ error: 'Der Wetterdienst ist nicht erreichbar.' }, 502, 30);
+  }
+}
