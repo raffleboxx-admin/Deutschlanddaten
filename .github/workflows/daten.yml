@@ -2,7 +2,7 @@
 name: Daten erneuern
 on:
   schedule:
-    - cron: '17 5,17 * * *'   # zweimal täglich (UTC); die BASt veröffentlicht die Arbeitsstellen zweimal am Tag
+    - cron: '17 5,17 * * *'   # zweimal täglich (UTC): Arbeitsstellen der BASt und öffentliche Bauaufträge
     - cron: '43 3 * * 1'      # montags zusätzlich Bahnstrecken im Bau, Vorhaben des Bundes und Haltestellen mit Abfahrten
   workflow_dispatch:
 permissions:
@@ -23,6 +23,8 @@ jobs:
           node-version: '20'
       - name: Arbeitsstellen auf Autobahnen (BASt)
         run: python3 tools/arbeitsstellen/build.py
+      - name: Öffentliche Bauaufträge (Bekanntmachungsservice des Bundes)
+        run: python3 tools/vergabe/build.py
       - name: Bahnstrecken im Bau, Vorhaben des Bundes, Haltestellen
         if: github.event_name == 'workflow_dispatch' || github.event.schedule == '43 3 * * 1'
         run: |
