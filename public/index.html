@@ -42,7 +42,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 </style>
 <div class="app">
 <header class="top">
-  <h1 class="brand">Lagebild <span>Deutschland</span> <small>Wohnen, Verkehr und Kriminalität in allen 400 Kreisen</small></h1>
+  <h1 class="brand">Lagebild <span>Deutschland</span> <small>Was jetzt gilt und wie es vor Ort aussieht, in allen 400 Kreisen</small></h1>
   <div class="search" role="combobox" aria-expanded="false" aria-owns="hits" aria-haspopup="listbox">
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#98a1bd" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
     <input id="q" type="search" autocomplete="off" spellcheck="false" aria-label="Adresse, Postleitzahl oder Ort suchen" aria-controls="hits" placeholder="Adresse, PLZ oder Ort, z. B. Marienplatz 1 München">
@@ -52,9 +52,11 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 
 <style>
 .stage{position:relative;display:flex;flex-direction:column;min-height:0;min-width:0}
-.layers{display:flex;gap:8px;padding:12px 20px;overflow-x:auto;scrollbar-width:thin;border-bottom:1px solid var(--line)}
+.layers{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 20px;border-bottom:1px solid var(--line)}
+.lsel{display:none;flex:1 1 100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#0f1630;color:var(--ink);font:500 15px var(--body)}
 .chip{flex:none;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--mute);font-size:13.5px;white-space:nowrap;transition:background .2s,color .2s}
 .tabs{display:flex;flex:none;padding:3px;margin-right:6px;border:1px solid var(--line);border-radius:999px}.tab{padding:5px 13px;border:0;border-radius:999px;background:none;color:var(--mute);font-size:13.5px;font-weight:600;white-space:nowrap}.tab:hover{color:var(--ink)}.tab[aria-pressed=true]{background:#28315a;color:var(--ink)}.metric[hidden]{display:none}
+@media (max-width:900px){.layers .chip{display:none}.lsel{display:block}.tabs{flex:1 1 100%;margin-right:0}.tab{flex:1;padding:7px 6px}}
 .chip:hover{color:var(--ink);border-color:#3a4470}
 .chip[aria-pressed=true]{background:var(--glow);border-color:var(--glow);color:#1a1405;font-weight:600}
 .mapwrap{position:relative;flex:1;min-height:0;background:radial-gradient(60% 55% at 50% 45%,#141c38 0,var(--bg) 100%)}
@@ -130,7 +132,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .rowhead span{white-space:nowrap}.rowhead span:nth-child(n+2){text-align:right}.rowhead span:nth-child(3){text-align:center}
 .rank{margin:0;padding:0;list-style:none;counter-reset:r}
 .rank button{display:flex;justify-content:space-between;gap:10px;width:100%;padding:8px;border:0;border-top:1px solid var(--line);background:none;text-align:left;font-size:14px}
-.rank button:hover{background:#19203a}.rank button span:last-child{font-variant-numeric:tabular-nums;color:var(--mute)}
+.rank button:hover{background:#19203a}.rank button span:last-child{font-variant-numeric:tabular-nums;color:var(--mute);text-align:right}
 .read{margin:0;padding-left:18px;color:#c9cfe2;font-size:13.5px}.read li{margin:0 0 7px}
 .src{margin:18px 0 0;font-size:12px;line-height:1.5;color:var(--dim)}.src code{font:400 11.5px var(--mono);color:var(--mute)}
 .share{margin:16px 0 0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:none;font-size:13px;color:var(--mute)}
@@ -161,7 +163,7 @@ try{[meta,K]=await Promise.all(['data/ebenen.json','data/kreise.json'].map(u=>fe
 catch(e){file.innerHTML='<p class="eyebrow">Fehler</p><h2>Keine Daten</h2><p class="plain">Die Daten der Kreise konnten nicht geladen werden. Bitte die Seite neu laden.</p>';return}
 const L=meta.ebenen, byId=Object.fromEntries(L.map(l=>[l.id,l])), byAgs=Object.fromEntries(K.map((k,i)=>[k.ags,i]));
 const GR=['Wohnen','Verkehr','Kriminalität'].filter(g=>L.some(l=>l.gruppe===g)).concat([...new Set(L.map(l=>l.gruppe))].filter(g=>!['Wohnen','Verkehr','Kriminalität'].includes(g))), LO=GR.flatMap(g=>L.filter(l=>l.gruppe===g)), lastOf={};
-const S={layer:LO[0].id,metric:'hz',sel:null,pin:null};
+const S={live:null,layer:LO[0].id,metric:'hz',sel:null,pin:null};
 
 // Kennzahlen je Kreis und Ebene
 const val={hz:(k,l)=>{const v=k.v[l];return v[0]==null?null:(byId[l].art==='wert'?v[0]:v[0]/k.pop*1e5)},
@@ -185,8 +187,8 @@ const SMALL=matchMedia('(max-width:900px)').matches;
 const HOME={longitude:10.4,latitude:SMALL?50.6:51.0,zoom:SMALL?4.5:5.25,pitch:48,bearing:-12};
 let map=null,ready=false,risen=false,flat=false,infra=true,marker=null,H=[],orbit=!matchMedia('(prefers-reduced-motion:reduce)').matches;
 const KL=['k3d','kfill','kline','ksel'], INF=[];
-const gj=()=>({type:'FeatureCollection',features:fc.features.map(f=>({type:'Feature',geometry:f.geometry,properties:{i:f.i,c:cur[f.i]==null?NODATA:scale(cur[f.i]),h:risen?H[f.i]:0}}))});
-function draw3d(){if(!ready)return;map.getSource('kreise').setData(gj());map.setFilter('ksel',['==',['get','i'],S.sel==null?-1:S.sel]);if(map.getLayer('kest'))map.setLayoutProperty('kest','visibility',S.metric==='trend'&&byId[S.layer].trend?'visible':'none');
+const gj=()=>({type:'FeatureCollection',features:fc.features.map(f=>({type:'Feature',geometry:f.geometry,properties:{i:f.i,c:cur[f.i]==null?(S.live?'#2a3048':NODATA):scale(cur[f.i]),h:risen?H[f.i]:0}}))});
+function draw3d(){if(!ready)return;map.getSource('kreise').setData(gj());map.setFilter('ksel',['==',['get','i'],S.sel==null?-1:S.sel]);if(map.getLayer('kest'))map.setLayoutProperty('kest','visibility',!S.live&&S.metric==='trend'&&byId[S.layer].trend?'visible':'none');if(map.getLayer('kwarn'))map.setLayoutProperty('kwarn','visibility',warnOn&&S.live!=='warn'?'visible':'none');if(map.getLayer('luftpt'))map.setLayoutProperty('luftpt','visibility',S.live==='luft'?'visible':'none');
   if(marker){marker.remove();marker=null}
   if(S.pin)marker=new maplibregl.Marker({color:'#ffd166'}).setLngLat([S.pin.lon,S.pin.lat]).addTo(map)}
 function kreisAt(lon,lat){const p=[lon,lat];for(const f of fc.features){const b=f.bb;if(lon>=b[0][0]&&lon<=b[1][0]&&lat>=b[0][1]&&lat<=b[1][1]&&d3.geoContains(f,p))return f.i}return null}
@@ -208,21 +210,21 @@ try{
     try{map.addSource('hh',{type:'vector',tiles:[location.origin+location.pathname.replace(/[^/]*$/,'')+'tiles/hh/{z}/{x}/{y}.pbf'],minzoom:13,maxzoom:14,bounds:[9.7,53.38,10.33,53.75],attribution:'Gebäude Hamburg: LGV Hamburg, dl-de/by-2-0'});
       add({id:'hh3d',type:'fill-extrusion',source:'hh','source-layer':'b',minzoom:12.5,layout:{visibility:'none'},paint:{'fill-extrusion-color':['interpolate',['linear'],['get','h'],0,'#33406b',25,'#6475b8',70,'#b7a1c9',140,'#ffd166'],'fill-extrusion-height':['get','h'],'fill-extrusion-opacity':.94,'fill-extrusion-vertical-gradient':true}});
     }catch(e){}
-    try{map.addSource('oim',{type:'vector',url:'https://openinframap.org/map.json'});
+    try{const oa='© OpenStreetMap, Open Infrastructure Map';map.addSource('oimp',{type:'vector',tiles:['https://openinframap.org/map/power/{z}/{x}/{y}.pbf'],maxzoom:17,attribution:oa});map.addSource('oimt',{type:'vector',tiles:['https://openinframap.org/map/telecoms/{z}/{x}/{y}.pbf'],maxzoom:17,attribution:oa});
       [{id:'i-sub',type:'fill','source-layer':'power_substation',minzoom:11,paint:{'fill-color':'#ffb347','fill-opacity':.35}},
        {id:'i-pl',type:'line','source-layer':'power_line',minzoom:7,paint:{'line-color':'#ffb347','line-opacity':.85,'line-width':['interpolate',['linear'],['zoom'],7,.6,14,2.2]}},
        {id:'i-pt',type:'circle','source-layer':'power_tower',minzoom:13,paint:{'circle-color':'#ffb347','circle-radius':2.2}},
        {id:'i-dc',type:'fill','source-layer':'telecoms_data_center',minzoom:9,paint:{'fill-color':'#4dd6ff','fill-opacity':.5}},
        {id:'i-tl',type:'line','source-layer':'telecoms_communication_line',minzoom:7,paint:{'line-color':'#4dd6ff','line-opacity':.85,'line-width':['interpolate',['linear'],['zoom'],7,.6,14,2],'line-dasharray':[3,2]}},
        {id:'i-tm',type:'circle','source-layer':'telecoms_mast',minzoom:11,paint:{'circle-color':'#4dd6ff','circle-radius':3,'circle-stroke-color':'#0b1020','circle-stroke-width':1}}
-      ].forEach(l=>{if(add({...l,source:'oim'}))INF.push(l.id)});
+      ].forEach(l=>{if(add({...l,source:l['source-layer'].startsWith('power')?'oimp':'oimt'}))INF.push(l.id)});
     }catch(e){}
     ready=true;draw3d();setTimeout(()=>{risen=true;draw3d()},300);initExtras();
     const hit=e=>{const f=map.queryRenderedFeatures(e.point,{layers:['k3d','kfill'].filter(id=>map.getLayer(id))});return f.length?f[0].properties.i:null};
     map.on('click',e=>{const i=hit(e);if(i!=null){stopOrbit();select(i,null,false)}});
     const tip=$('#tip');
     map.on('mousemove',e=>{const i=map.getZoom()<11?hit(e):null;if(i==null){tip.style.opacity=0;map.getCanvas().style.cursor='';return}const v=cur[i];map.getCanvas().style.cursor='pointer';
-      tip.innerHTML='<b>'+esc(K[i].name)+'</b>'+(v==null?(S.metric==='hz'&&small(K[i],S.layer)?'unter '+MIN+' Fälle, nicht eingefärbt':'zu wenige Fälle'):show[S.metric](v)+(S.metric==='hz'?suffix(byId[S.layer]):'')+(S.metric==='trend'&&est(K[i],S.layer)?'<br>2019 geschätzt':''));tip.style.opacity=1;
+      tip.innerHTML='<b>'+esc(K[i].name)+'</b>'+(S.live?LIVE[S.live].tip(v):v==null?(S.metric==='hz'&&small(K[i],S.layer)?'unter '+MIN+' Fälle, nicht eingefärbt':'zu wenige Fälle'):show[S.metric](v)+(S.metric==='hz'?suffix(byId[S.layer]):'')+(S.metric==='trend'&&est(K[i],S.layer)?'<br>2019 geschätzt':''));tip.style.opacity=1;
       tip.style.left=Math.min(innerWidth-tip.offsetWidth-8,e.originalEvent.clientX+14)+'px';tip.style.top=(e.originalEvent.clientY+16)+'px'});
     map.on('mouseout',()=>tip.style.opacity=0);
     ['dragstart','zoomstart','rotatestart','pitchstart'].forEach(ev=>map.on(ev,e=>{if(e.originalEvent)stopOrbit()}));
@@ -239,7 +241,7 @@ $('#zre').onclick=()=>{stopOrbit();go(flat?{...HOME,pitch:0,bearing:0}:HOME,1400
 $('#z3d').onclick=()=>{flat=!flat;stopOrbit();$('#z3d').setAttribute('aria-pressed',!flat);if(!ready)return;
   map.setLayoutProperty('k3d','visibility',flat?'none':'visible');if(map.getLayer('b3d'))map.setLayoutProperty('b3d','visibility',flat?'none':'visible');
   map.setLayerZoomRange('kfill',flat?0:9.2,24);go(flat?{pitch:0,bearing:0}:{pitch:HOME.pitch,bearing:HOME.bearing},700)};
-$('#zwarn').onclick=()=>{warnOn=!warnOn;$('#zwarn').setAttribute('aria-pressed',warnOn);if(ready&&map.getLayer('kwarn'))map.setLayoutProperty('kwarn','visibility',warnOn?'visible':'none');warnLegend()};
+$('#zwarn').onclick=()=>{warnOn=!warnOn;$('#zwarn').setAttribute('aria-pressed',warnOn);if(ready&&map.getLayer('kwarn'))map.setLayoutProperty('kwarn','visibility',warnOn&&S.live!=='warn'?'visible':'none');warnLegend()};
 $('#zinf').onclick=()=>{infra=!infra;$('#zinf').setAttribute('aria-pressed',infra);if(ready)INF.forEach(id=>map.setLayoutProperty(id,'visibility',infra?'visible':'none'))};
 function flyTo(f,pin){if(pin)return go({longitude:pin.lon,latitude:pin.lat,zoom:pin.z||16.2,pitch:flat?0:60},2200);
   const [[x0,y0],[x1,y1]]=f.bb,z=Math.max(7.4,Math.min(10.5,Math.log2(360/Math.max(x1-x0,(y1-y0)*1.6))-.6));go({longitude:f.c[0],latitude:f.c[1],zoom:z,pitch:flat?0:50},1600)}
@@ -267,10 +269,10 @@ const getWarn=()=>warnP||(warnP=fetch('api/live/warnungen').then(r=>r.ok?r.json(
 const warnFC=()=>({type:'FeatureCollection',features:WARN?fc.features.filter(f=>WARN.kreise[K[f.i].ags]).map(f=>({type:'Feature',geometry:f.geometry,properties:{s:WARN.kreise[K[f.i].ags].stufe}})):[]});
 async function drawWarn(){WARN=await getWarn();if(!map||!ready)return;const src=map.getSource('warn');
   if(src)src.setData(warnFC());else{map.addSource('warn',{type:'geojson',data:warnFC(),attribution:'Wetterwarnungen: Deutscher Wetterdienst, CC BY 4.0'});
-    try{map.addLayer({id:'kwarn',type:'line',source:'warn',filter:['>=',['get','s'],2],layout:{visibility:warnOn?'visible':'none','line-join':'round'},paint:{'line-color':['match',['get','s'],1,WCOL[1],2,WCOL[2],3,WCOL[3],WCOL[4]],'line-width':['interpolate',['linear'],['zoom'],5,['match',['get','s'],1,.8,2,1.6,2.6],10,['match',['get','s'],1,2,2,3,4.5]],'line-opacity':.95}})}catch(e){}}
+    try{map.addLayer({id:'kwarn',type:'line',source:'warn',filter:['>=',['get','s'],2],layout:{visibility:warnOn&&S.live!=='warn'?'visible':'none','line-join':'round'},paint:{'line-color':['match',['get','s'],1,WCOL[1],2,WCOL[2],3,WCOL[3],WCOL[4]],'line-width':['interpolate',['linear'],['zoom'],5,['match',['get','s'],1,.8,2,1.6,2.6],10,['match',['get','s'],1,2,2,3,4.5]],'line-opacity':.95}})}catch(e){}}
   warnLegend()}
 function warnLegend(){const el=$('#wleg');if(!el)return;const n=WARN?[1,2,3,4].map(s=>Object.values(WARN.kreise).filter(k=>k.stufe===s).length):[];
-  el.innerHTML=warnOn&&WARN&&n.slice(1).some(x=>x)?'Umrandet: amtliche Wetterwarnung jetzt · '+[2,3,4].filter(s=>n[s-1]).map(s=>'<i style="display:inline-block;width:10px;height:10px;border:2px solid '+WCOL[s]+';vertical-align:-1px"></i> '+WNAME[s]).join(' · '):''} const getPegel=()=>pegelP||(pegelP=fetch('api/live/pegel').then(r=>r.ok?r.json():null).then(j=>j&&j.pegel||null).catch(()=>null));
+  el.innerHTML=warnOn&&S.live!=='warn'&&WARN&&n.slice(1).some(x=>x)?'Umrandet: amtliche Wetterwarnung jetzt · '+[2,3,4].filter(s=>n[s-1]).map(s=>'<i style="display:inline-block;width:10px;height:10px;border:2px solid '+WCOL[s]+';vertical-align:-1px"></i> '+WNAME[s]).join(' · '):''} const getPegel=()=>pegelP||(pegelP=fetch('api/live/pegel').then(r=>r.ok?r.json():null).then(j=>j&&j.pegel||null).catch(()=>null));
 const km=(a,b,c,d)=>{const x=(d-b)*rad*Math.cos((a+c)/2*rad),y=(c-a)*rad;return Math.hypot(x,y)*6371};
 const zeit=iso=>{try{return new Date(iso).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Berlin'})+' Uhr'}catch(e){return ''}};
 function initExtras(){
@@ -304,18 +306,67 @@ async function loadLive(quiet){const el=document.getElementById('live');if(!el)r
   let h='<h3>Jetzt vor Ort</h3>';
   if(w&&w.temperatur!=null)h+='<div class="tiles" style="margin-top:0"><div class="tile"><b>'+f1.format(w.temperatur)+' °C</b><span>'+esc(w.zustand||'Temperatur')+'</span></div><div class="tile"><b>'+(w.wind==null?'–':fmt(w.wind)+' km/h')+'</b><span>Wind</span></div><div class="tile"><b>'+(w.niederschlag==null?'–':f1.format(w.niederschlag)+' mm')+'</b><span>Regen in der letzten Stunde</span></div></div><p class="src" style="margin-top:8px">'+esc(w.quelle)+(w.station?', Station '+esc(w.station):'')+(w.zeit?', gemessen '+esc(zeit(w.zeit)):'')+'</p>';
   if(pg&&pg.length){const n=pg.map(p=>({p,d:km(lat,lon,p.lat,p.lon)})).sort((a,b)=>a.d-b.d)[0];if(n.d<60)h+='<p class="plain" style="font-size:13.5px">Nächster Pegel: '+esc(n.p.name)+(n.p.gewaesser?' ('+esc(n.p.gewaesser)+')':'')+', '+fmt(n.p.wert)+' '+esc(n.p.einheit)+' um '+esc(zeit(n.p.zeit))+', '+fmt(n.d)+' km entfernt.</p>'}
-  if(W){const kw=W.kreise[K[S.sel].ags];h+=kw?'<ul class="read" style="margin-top:10px">'+kw.warnungen.map(x=>'<li><b style="color:'+WCOL[x.stufe]+'">'+esc(WNAME[x.stufe])+':</b> '+esc(x.ueberschrift||x.ereignis||'')+(x.bis?', bis '+esc(zeit(x.bis)):'')+'</li>').join('')+'</ul><p class="src" style="margin-top:6px">Wetterwarnungen: '+esc(W.quelle)+', '+esc(W.lizenz)+'. Gilt für mindestens eine Gemeinde des Kreises.</p>':'<p class="plain" style="font-size:13.5px">Keine amtliche Wetterwarnung für diesen Kreis.</p>'}
+  if(W&&S.live!=='warn'){const kw=W.kreise[K[S.sel].ags];h+=kw?'<ul class="read" style="margin-top:10px">'+kw.warnungen.map(x=>'<li><b style="color:'+WCOL[x.stufe]+'">'+esc(WNAME[x.stufe])+':</b> '+esc(x.ueberschrift||x.ereignis||'')+(x.bis?', bis '+esc(zeit(x.bis)):'')+'</li>').join('')+'</ul><p class="src" style="margin-top:6px">Wetterwarnungen: '+esc(W.quelle)+', '+esc(W.lizenz)+'. Gilt für mindestens eine Gemeinde des Kreises.</p>':'<p class="plain" style="font-size:13.5px">Keine amtliche Wetterwarnung für diesen Kreis.</p>'}
   if(!(w&&w.temperatur!=null)&&!(pg&&pg.length)&&!W)h+='<p class="src" style="margin:0">Live-Daten sind gerade nicht erreichbar. Sie kommen über die Schnittstelle dieser Seite und stehen erst nach dem Veröffentlichen auf Cloudflare bereit.</p>';
   el.innerHTML=h}
 
+// Live-Ebenen des Reiters "Jetzt": Wert je Kreis aus einem Live-Dienst
+const liveData={}, wtime=W=>W&&W.abgerufen?zeit(W.abgerufen):'';
+const LIVE={warn:{name:'Wetterwarnungen',text:'Amtliche Warnungen des Deutschen Wetterdienstes, höchste Stufe je Kreis',get:getWarn,
+  val:(W,k)=>W.kreise[k.ags]?W.kreise[k.ags].stufe:null, color:v=>WCOL[v], height:v=>.12+.2*v,
+  tip:v=>v==null?'keine amtliche Wetterwarnung':WNAME[v],
+  legend:W=>'<strong>Amtliche Wetterwarnungen jetzt'+(W?', Stand '+esc(wtime(W)):'')+'</strong>'+(W?'<div class="sw">'+[1,2,3,4].map(s=>'<div><i style="background:'+WCOL[s]+'"></i><span>'+['','Warnung','markant','Unwetter','extrem'][s]+'</span></div>').join('')+'</div><div style="margin-top:6px"><i style="display:inline-block;width:10px;height:10px;background:#2a3048;border:1px solid #3a4470;vertical-align:-1px"></i> keine Warnung</div><div class="hint" style="margin-top:6px">Gefärbt ist die höchste Stufe im Kreis. Warnungen gelten für Gemeinden; ein Kreis ist gefärbt, sobald eine seiner Gemeinden betroffen ist.</div>':'<div>Die Warnungen sind gerade nicht erreichbar.</div>'),
+  panel:(W,i)=>{const src=W?'<p class="src" style="margin-top:10px">Quelle: '+esc(W.quelle)+', '+esc(W.lizenz)+', abgerufen '+esc(wtime(W))+'. '+esc(W.hinweis)+' Erneuert sich alle sechs Minuten.</p>':'';
+    const item=x=>'<li><b style="color:'+WCOL[x.stufe]+'">'+esc(WNAME[x.stufe])+':</b> '+esc(x.ueberschrift||x.ereignis||'')+(x.bis?', bis '+esc(zeit(x.bis)):'')+'</li>';
+    if(i==null){if(!W)return '<p class="eyebrow">Jetzt · bundesweit</p><h2>Deutschland</h2><div class="hero"><div class="what"><span>Wetterwarnungen</span><span class="key">DWD</span></div><p class="plain">Die Warnungen werden geladen oder sind gerade nicht erreichbar.</p></div>';
+      const ks=Object.entries(W.kreise).filter(([a])=>byAgs[a]!=null).sort((a,b)=>b[1].stufe-a[1].stufe), n=s=>ks.filter(([,k])=>k.stufe===s).length;
+      return '<p class="eyebrow">Jetzt · bundesweit</p><h2>Deutschland</h2><div class="hero"><div class="what"><span>Wetterwarnungen</span><span class="key">DWD</span></div><p class="big num">'+ks.length+'<small>von '+K.length+' Kreisen mit amtlicher Wetterwarnung, Stand '+esc(wtime(W))+'</small></p>'+
+        '<div class="tiles">'+[3,2,1].map(s=>'<div class="tile"><b style="color:'+WCOL[s]+'">'+(s===3?n(3)+n(4):n(s))+'</b><span>'+(s===3?'Unwetter oder Vorabinformation':WNAME[s])+'</span></div>').join('')+'</div></div>'+
+        (ks.length?'<h3>Höchste Stufen</h3><ol class="rank">'+ks.slice(0,12).map(([a,k])=>'<li><button data-k="'+byAgs[a]+'"><span>'+esc(K[byAgs[a]].name)+'</span><span style="color:'+WCOL[k.stufe]+'">'+esc((k.warnungen[0].ereignis||'').toLowerCase().replace(/(^|[\s-])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()))+'</span></button></li>').join('')+'</ol>':'<p class="plain">Zurzeit gibt es keine amtlichen Wetterwarnungen.</p>')+src+'<div id="strom"></div>'}
+    const k=K[i],kw=W&&W.kreise[k.ags];
+    return '<button class="back" id="back">← Deutschland</button><p class="eyebrow">'+esc(k.bez)+' · '+esc(k.land)+(S.pin?' · gesucht: '+esc(S.pin.label):'')+'</p><h2>'+esc(k.name)+'</h2><div class="hero"><div class="what"><span>Wetterwarnungen</span><span class="key">DWD</span></div>'+
+      (!W?'<p class="plain">Die Warnungen sind gerade nicht erreichbar.</p>':kw?'<p class="big num" style="font-size:44px;color:'+WCOL[kw.stufe]+'">'+esc(WNAME[kw.stufe])+'<small>höchste Stufe im Kreis, Stand '+esc(wtime(W))+'</small></p><ul class="read">'+kw.warnungen.map(item).join('')+'</ul>':'<p class="big num" style="font-size:44px">Keine Warnung<small>Stand '+esc(wtime(W))+'</small></p>')+src+'</div>'}}};
+
+const LCOL=['#4dd6c1','#8fd16a','#ffd166','#ff8a4c','#e0457b'], LNAME=['sehr gut','gut','mäßig','schlecht','sehr schlecht'], STOFFE=[['pm25','Feinstaub PM2,5'],['pm10','Feinstaub PM10'],['no2','Stickstoffdioxid'],['o3','Ozon'],['so2','Schwefeldioxid']];
+let luftP=null; const getLuft=()=>luftP||(luftP=fetch('api/live/luft').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.stationen)return null;j.byK={};j.stationen.forEach(st=>{const i=kreisAt(st.lon,st.lat);st.k=i;if(i!=null)(j.byK[i]=j.byK[i]||[]).push(st)});return j}).catch(()=>null));
+const lstd=D=>D&&D.juengste_stunde_ab?zeit(D.juengste_stunde_ab).replace(' Uhr','')+' bis '+zeit(new Date(+new Date(D.juengste_stunde_ab)+36e5).toISOString()):'';
+const lsrc=D=>'<p class="src" style="margin-top:10px">Quelle: '+esc(D.quelle)+', '+esc(D.lizenz)+'. Auf Kreise zugeordnet durch diese Seite. '+esc(D.hinweis)+' Erneuert sich alle sechs Minuten.</p>';
+const lstat=st=>'<li><b style="color:'+LCOL[st.index]+'">'+esc(st.name)+': '+LNAME[st.index]+'</b>'+(st.art?' ('+esc(st.art)+')':'')+'<br>'+STOFFE.filter(([k])=>st.werte[k]!=null).map(([k,n])=>n+' '+fmt(st.werte[k])).join(' · ')+' µg/m³</li>';
+LIVE.luft={name:'Luftqualität',text:'Luftqualitätsindex der Messstationen des Umweltbundesamts und der Länder, schlechteste Station je Kreis',get:getLuft,
+  val:(D,k)=>{const a=D.byK[byAgs[k.ags]];return a?Math.max(...a.map(x=>x.index)):null}, color:v=>LCOL[v], height:v=>.1+.16*v,
+  tip:v=>v==null?'keine Messstation im Kreis':'Luft: '+LNAME[v],
+  draw:D=>{if(!map||!ready)return;const g={type:'FeatureCollection',features:D.stationen.map(st=>({type:'Feature',properties:{x:st.index},geometry:{type:'Point',coordinates:[st.lon,st.lat]}}))},src=map.getSource('luft');
+    if(src)src.setData(g);else{map.addSource('luft',{type:'geojson',data:g,attribution:'Luft: Umweltbundesamt, dl-de/by-2-0'});try{map.addLayer({id:'luftpt',type:'circle',source:'luft',paint:{'circle-radius':['interpolate',['linear'],['zoom'],5,2.5,10,7],'circle-color':['match',['get','x'],0,LCOL[0],1,LCOL[1],2,LCOL[2],3,LCOL[3],LCOL[4]],'circle-stroke-color':'#0b1020','circle-stroke-width':1}})}catch(e){}}},
+  legend:D=>'<strong>Luftqualität jetzt'+(D?', Stunde '+esc(lstd(D)):'')+'</strong>'+(D?'<div class="sw">'+LNAME.map((n,i)=>'<div><i style="background:'+LCOL[i]+'"></i><span>'+n+'</span></div>').join('')+'</div><div style="margin-top:6px"><i style="display:inline-block;width:10px;height:10px;background:#2a3048;border:1px solid #3a4470;vertical-align:-1px"></i> keine Messstation im Kreis</div><div class="hint" style="margin-top:6px">Punkte sind die Messstationen. Der Kreis trägt die Farbe seiner schlechtesten Station; sie steht für ihren Standort, nicht für den ganzen Kreis.</div>':'<div>Die Luftdaten sind gerade nicht erreichbar.</div>'),
+  panel:(D,i)=>{const head='<div class="what"><span>Luftqualität</span><span class="key">UBA</span></div>';
+    if(i==null){if(!D)return '<p class="eyebrow">Jetzt · bundesweit</p><h2>Deutschland</h2><div class="hero">'+head+'<p class="plain">Die Luftdaten werden geladen oder sind gerade nicht erreichbar.</p></div><div id="strom"></div>';
+      const n=LNAME.map((x,c)=>D.stationen.filter(st=>st.index===c).length), worst=D.stationen.filter(st=>st.k!=null).sort((a,b)=>b.index-a.index||(b.werte.pm25||0)-(a.werte.pm25||0)).slice(0,10);
+      return '<p class="eyebrow">Jetzt · bundesweit</p><h2>Deutschland</h2><div class="hero">'+head+'<p class="big num">'+D.anzahl+'<small>Messstationen mit Werten, Stunde '+esc(lstd(D))+'</small></p>'+
+        '<div class="tiles">'+[[0,1],[2],[3,4]].map(g=>'<div class="tile"><b style="color:'+LCOL[g[g.length-1]]+'">'+g.reduce((s,c)=>s+n[c],0)+'</b><span>'+g.map(c=>LNAME[c]).join(' oder ')+'</span></div>').join('')+'</div></div>'+
+        '<h3>Stationen mit der höchsten Klasse</h3><ol class="rank">'+worst.map(st=>'<li><button data-k="'+st.k+'"><span>'+esc(st.name)+' <span style="color:var(--dim)">'+esc(K[st.k].name)+'</span></span><span style="color:'+LCOL[st.index]+'">'+LNAME[st.index]+'</span></button></li>').join('')+'</ol>'+lsrc(D)+'<div id="strom"></div>'}
+    const k=K[i],a=D&&D.byK[i];
+    return '<button class="back" id="back">← Deutschland</button><p class="eyebrow">'+esc(k.bez)+' · '+esc(k.land)+(S.pin?' · gesucht: '+esc(S.pin.label):'')+'</p><h2>'+esc(k.name)+'</h2><div class="hero">'+head+
+      (!D?'<p class="plain">Die Luftdaten sind gerade nicht erreichbar.</p>':a?'<p class="big num" style="font-size:44px;color:'+LCOL[Math.max(...a.map(x=>x.index))]+'">'+LNAME[Math.max(...a.map(x=>x.index))]+'<small>schlechteste von '+a.length+' Station'+(a.length>1?'en':'')+' im Kreis, Stunde '+esc(lstd(D))+'</small></p><ul class="read">'+a.slice().sort((x,y)=>y.index-x.index).map(lstat).join('')+'</ul>':'<p class="big num" style="font-size:44px">Keine Station<small>in diesem Kreis misst niemand für den Luftqualitätsindex</small></p>')+(D?lsrc(D):'')+'</div>'}};
+
+// Strommix bundesweit
+let stromP=null; const getStrom=()=>stromP||(stromP=fetch('api/live/strom').then(r=>r.ok?r.json():null).then(j=>j&&j.traeger?j:null).catch(()=>null));
+const SCOL={'Wind an Land':'#58c7ff','Wind auf See':'#2f8fd6','Photovoltaik':'#ffd166','Biomasse':'#7fc97f','Wasserkraft':'#3fb6a8','Sonstige Erneuerbare':'#9ad1b0','Braunkohle':'#8a6a4f','Steinkohle':'#5d5f6b','Erdgas':'#c98a5a','Pumpspeicher':'#7d86b8','Sonstige Konventionelle':'#8b8f9c'};
+async function loadStrom(){const el=document.getElementById('strom');if(!el)return;const D=await getStrom(),e2=document.getElementById('strom');if(!e2)return;if(!D){e2.innerHTML='';return}
+  const gw=v=>f1.format(v/1000)+' GW', T=D.traeger.filter(t=>t.mw>0);
+  e2.innerHTML='<h3>Strom jetzt · '+esc(zeit(D.zeit))+'</h3><p class="plain" style="font-size:13.5px">'+f1.format(D.anteil_erneuerbar_prozent)+' % der Erzeugung kommen aus erneuerbaren Quellen. Erzeugt werden '+gw(D.erzeugung_mw)+', verbraucht '+gw(D.netzlast_mw)+'.</p>'+
+    '<div style="display:flex;height:14px;border-radius:7px;overflow:hidden;margin:8px 0" role="img" aria-label="Anteile der Energieträger">'+T.map(t=>'<i title="'+esc(t.name)+' '+gw(t.mw)+'" style="flex:'+t.mw+';background:'+(SCOL[t.name]||'#888')+'"></i>').join('')+'</div>'+
+    '<ul class="read" style="margin-top:6px">'+T.slice(0,6).map(t=>'<li><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:'+(SCOL[t.name]||'#888')+';vertical-align:-1px"></i> '+esc(t.name)+': '+gw(t.mw)+' ('+fmt(t.mw/D.erzeugung_mw*100)+' %)</li>').join('')+'</ul>'+
+    '<p class="src" style="margin-top:8px">Quelle: '+esc(D.quelle)+', '+esc(D.lizenz)+'. '+esc(D.hinweis)+'</p>'}
+
 // Live-Daten alle sechs Minuten erneuern, solange die Seite sichtbar ist
 const LIVE_MS=6*60*1000; let lastLive=Date.now();
-async function refreshLive(){if(document.hidden)return;lastLive=Date.now();pegelP=null;warnP=null;drawWarn();const list=await getPegel(),src=map&&ready&&map.getSource('pegel');if(src&&list&&list.length)src.setData(pegelFC(list));loadLive(true)}
+async function refreshLive(){if(document.hidden)return;lastLive=Date.now();pegelP=null;warnP=null;luftP=null;stromP=null;loadStrom();drawWarn().then(()=>{if(S.live){const id=S.live;LIVE[id].get().then(d=>{liveData[id]=d;if(S.live===id){paint();render()}})}});const list=await getPegel(),src=map&&ready&&map.getSource('pegel');if(src&&list&&list.length)src.setData(pegelFC(list));loadLive(true)}
 setInterval(refreshLive,LIVE_MS);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastLive>LIVE_MS)refreshLive()});
 
 // Farbskala
 let scale,cur=[];
 function rescale(){
+  if(S.live){const X=LIVE[S.live],D=liveData[S.live];cur=K.map(k=>D?X.val(D,k):null);scale=X.color;H=cur.map(v=>v==null?600:Math.max(600,X.height(v)*62000));return}
   const f=val[S.metric]; cur=K.map(k=>S.metric==='hz'&&small(k,S.layer)?null:f(k,S.layer)); const ok=cur.filter(v=>v!=null);
   if(S.metric==='trend') scale=d3.scaleThreshold([-30,-15,-5,5,15,30],DIV);
   else scale=d3.scaleQuantile(ok,S.metric==='aq'?AQ:SEQ);
@@ -324,6 +375,7 @@ function rescale(){
 }
 function paint(){
   rescale(); draw3d(); setTimeout(warnLegend,0);
+  if(S.live){const X=LIVE[S.live];if(X.draw&&liveData[S.live])X.draw(liveData[S.live]);$('#legend').innerHTML=X.legend(liveData[S.live]);return}
   const l=byId[S.layer], cols=scale.range(), th=S.metric==='trend'?scale.domain():scale.quantiles();
   const lab=cols.map((c,i)=>i===0?'< '+show[S.metric](th[0]).replace(' %',''):(S.metric==='trend'&&i===3?'±5':show[S.metric](th[i-1]).replace(' %','')));
   $('#legend').innerHTML='<strong>'+esc(l.name)+' '+l.jahr+': '+mlab(l)+(S.metric!=='hz'?' in %':'')+'</strong><div class="sw">'+cols.map((c,i)=>'<div><i style="background:'+c+'"></i><span>'+lab[i]+'</span></div>').join('')+'</div>'+
@@ -331,13 +383,18 @@ function paint(){
 }
 
 // Ebenen- und Kennzahlwahl
-function drawLayers(){const g=byId[S.layer].gruppe;lastOf[g]=S.layer;
-  $('#layers').innerHTML='<span class="tabs">'+GR.map(x=>'<button class="tab" data-g="'+esc(x)+'" aria-pressed="'+(x===g)+'">'+esc(x)+'</button>').join('')+'</span>'+L.filter(l=>l.gruppe===g).map(l=>'<button class="chip" data-l="'+l.id+'" title="'+esc(l.text)+'" aria-pressed="'+(l.id===S.layer)+'">'+esc(l.name)+'</button>').join('')}
-function setLayer(id){S.layer=id; if((S.metric==='trend'&&!byId[id].trend)||(S.metric==='aq'&&!byId[id].aq))S.metric='hz'; sync()}
-$('#layers').onclick=e=>{const t=e.target.closest('.tab');if(t){setLayer(lastOf[t.dataset.g]||L.find(l=>l.gruppe===t.dataset.g).id);$('#layers').scrollLeft=0;return}const b=e.target.closest('.chip');if(b){setLayer(b.dataset.l);const n=document.querySelector('.chip[aria-pressed=true]');if(n)n.scrollIntoView({block:'nearest',inline:'nearest'})}};
+function drawLayers(){const g=S.live?'Jetzt':byId[S.layer].gruppe;if(!S.live)lastOf[g]=S.layer;
+  $('#layers').innerHTML='<span class="tabs">'+['Jetzt'].concat(GR).map(x=>'<button class="tab" data-g="'+esc(x)+'" aria-pressed="'+(x===g)+'">'+esc(x)+'</button>').join('')+'</span>'+
+    (()=>{const items=S.live?Object.keys(LIVE).map(id=>({v:'live:'+id,n:LIVE[id].name,t:LIVE[id].text,on:id===S.live})):L.filter(l=>l.gruppe===g).map(l=>({v:l.id,n:l.name,t:l.text,on:l.id===S.layer}));
+      return items.map(x=>'<button class="chip" data-v="'+x.v+'" title="'+esc(x.t)+'" aria-pressed="'+x.on+'">'+esc(x.n)+'</button>').join('')+'<select class="lsel" aria-label="Ebene wählen">'+items.map(x=>'<option value="'+x.v+'"'+(x.on?' selected':'')+'>'+esc(x.n)+'</option>').join('')+'</select>'})()}
+function setLayer(id){S.live=null;S.layer=id; if((S.metric==='trend'&&!byId[id].trend)||(S.metric==='aq'&&!byId[id].aq))S.metric='hz'; sync()}
+function setLive(id){S.live=id;lastOf.Jetzt=id;S.metric='hz';sync();LIVE[id].get().then(d=>{liveData[id]=d;if(S.live===id){paint();render()}})}
+$('#layers').onclick=e=>{const t=e.target.closest('.tab');if(t){if(t.dataset.g==='Jetzt')setLive(lastOf.Jetzt||Object.keys(LIVE)[0]);else setLayer(lastOf[t.dataset.g]||L.find(l=>l.gruppe===t.dataset.g).id);return}const b=e.target.closest('.chip');if(b)pickL(b.dataset.v)};
+const pickL=v=>v.startsWith('live:')?setLive(v.slice(5)):setLayer(v);
+$('#layers').onchange=e=>{if(e.target.classList.contains("lsel"))pickL(e.target.value)};
 document.querySelectorAll('.metric button').forEach(b=>b.onclick=()=>{S.metric=b.dataset.m;sync()});
 function sync(){
-  drawLayers(); $('.metric').hidden=!(byId[S.layer].trend||byId[S.layer].aq);
+  drawLayers(); $('.metric').hidden=!!S.live||!(byId[S.layer].trend||byId[S.layer].aq);
   document.querySelectorAll('.metric button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.m===S.metric);if(b.dataset.m==='trend'){b.disabled=!byId[S.layer].trend;b.title=b.disabled?byId[S.layer].hinweis:''}if(b.dataset.m==='aq')b.disabled=!byId[S.layer].aq});
   paint(); render();
 }
@@ -364,15 +421,16 @@ function rowsHtml(k,isBund){
       (isBund?'<span></span>':sm?'<span style="color:var(--dim);font-size:11px">unter '+MIN+' Fälle</span>':'<span class="track" title="'+f1.format(r)+'-facher Bundeswert"><i style="left:'+pos+'%"></i></span>')+'<span class="t">'+trendHtml(t,!isBund&&est(k,l.id))+'</span></button></li>'}).join('')+'</ul>';
 }
 const READ='<h3>So liest man die Karte</h3><ul class="read"><li>Gezählt wird, was die Polizei erfasst hat. Taten, die niemand anzeigt, fehlen.</li><li>Verkehrsunfälle stammen aus dem Unfallatlas 2024 und zählen nur Unfälle mit Verletzten oder Getöteten.</li><li>Miete, Leerstand, Heizung und Alter stammen aus dem Zensus vom Mai 2022. Mieten sind Bestandsmieten, keine Angebotspreise von heute.</li><li>Fälle zählen am Tatort, Einwohner am Wohnort. Städte mit vielen Pendlern, Touristen, Bahnhöfen oder Flughäfen liegen deshalb höher.</li><li>Ein Wert gilt für den ganzen Kreis. Über eine einzelne Straße oder ein Viertel sagt er nichts.</li><li>Der Trend vergleicht Fälle je Einwohner 2019 und 2025 auf gleicher Bevölkerungsbasis. Bei weniger als '+MIN+' Fällen im Ausgangsjahr wird kein Trend gezeigt.</li><li>Kreise mit weniger als '+MIN+' Fällen im Berichtsjahr sind auf der Karte grau und haben keinen Rang.</li><li>In '+EST.size+' Kreisen ist der Wert für 2019 wegen Gebietsänderungen geschätzt. Ihr Trend trägt einen Stern, auf der Trendkarte sind sie gestrichelt umrandet.</li></ul>'+
-  '<p class="src">Quelle: Polizeiliche Kriminalstatistik, Bundeskriminalamt, Kreistabellen 2019 und 2025, aufbereitet mit pksR-data 2026.2 (Ö. F. Çoban). Bevölkerung: INKAR, BBSR Bonn 2026. Lizenz dl-de/by-2-0. Keine amtlichen Zahlen des BKA; die Summe der Kreise liegt leicht unter der Bundeszahl. Verkehrsunfälle: Unfallatlas, Statistische Ämter des Bundes und der Länder, 2024, dl-de/by-2-0, Kreissummen aus dem Projekt germany-accident-blackspots (R. Rana); bezogen auf dieselbe Einwohnerzahl wie die Kriminalitätswerte. Wohnen: Zensus 2022, Statistische Ämter des Bundes und der Länder, dl-de/by-2-0, aus dem 1-km-Gitter (z22data, J. Lieth) auf Kreise hochgerechnet; unterdrückte Zellen fehlen, daher leichte Abweichungen von amtlichen Kreiswerten möglich. Kreisgrenzen: © GeoBasis-DE / BKG (VG250). Straßenkarte und Gebäude: OpenFreeMap, © OpenMapTiles, Daten von OpenStreetMap-Mitwirkenden. Strom- und Datenleitungen: Open Infrastructure Map auf Basis von OpenStreetMap; erfasst ist nur, was Freiwillige kartiert haben. Gebäude in Hamburg: Freie und Hansestadt Hamburg, Landesbetrieb Geoinformation und Vermessung, 3D-Gebäudemodell LoD2-DE, dl-de/by-2-0. Bahnnetz Hamburg: © OpenStreetMap-Mitwirkende (ODbL) und hvv Fahrplandaten (dl-de/by-2-0), aufbereitet im Projekt HamburgUnderground3D. Wetter: Deutscher Wetterdienst über Bright Sky. Wetterwarnungen: Deutscher Wetterdienst über Bright Sky, CC BY 4.0. Wasserstände: Pegelonline der Wasserstraßen- und Schifffahrtsverwaltung des Bundes. Wetter, Warnungen und Wasserstände erneuern sich alle sechs Minuten von selbst. Die Adresssuche schickt die Eingabe an den Dienst Photon von komoot.<br>Schnittstelle: <code>/api/v1/punkt?lat=53.55&amp;lon=9.99</code> · <code>/api/v1/kreis/02000</code> · <code>/api/live/wetter?lat=&amp;lon=</code> · <code>/api/live/pegel</code> · <code>/api/live/warnungen</code></p>';
+  '<p class="src">Quelle: Polizeiliche Kriminalstatistik, Bundeskriminalamt, Kreistabellen 2019 und 2025, aufbereitet mit pksR-data 2026.2 (Ö. F. Çoban). Bevölkerung: INKAR, BBSR Bonn 2026. Lizenz dl-de/by-2-0. Keine amtlichen Zahlen des BKA; die Summe der Kreise liegt leicht unter der Bundeszahl. Verkehrsunfälle: Unfallatlas, Statistische Ämter des Bundes und der Länder, 2024, dl-de/by-2-0, Kreissummen aus dem Projekt germany-accident-blackspots (R. Rana); bezogen auf dieselbe Einwohnerzahl wie die Kriminalitätswerte. Wohnen: Zensus 2022, Statistische Ämter des Bundes und der Länder, dl-de/by-2-0, aus dem 1-km-Gitter (z22data, J. Lieth) auf Kreise hochgerechnet; unterdrückte Zellen fehlen, daher leichte Abweichungen von amtlichen Kreiswerten möglich. Kreisgrenzen: © GeoBasis-DE / BKG (VG250). Straßenkarte und Gebäude: OpenFreeMap, © OpenMapTiles, Daten von OpenStreetMap-Mitwirkenden. Strom- und Datenleitungen: Open Infrastructure Map auf Basis von OpenStreetMap; erfasst ist nur, was Freiwillige kartiert haben. Gebäude in Hamburg: Freie und Hansestadt Hamburg, Landesbetrieb Geoinformation und Vermessung, 3D-Gebäudemodell LoD2-DE, dl-de/by-2-0. Bahnnetz Hamburg: © OpenStreetMap-Mitwirkende (ODbL) und hvv Fahrplandaten (dl-de/by-2-0), aufbereitet im Projekt HamburgUnderground3D. Wetter: Deutscher Wetterdienst über Bright Sky. Wetterwarnungen: Deutscher Wetterdienst über Bright Sky, CC BY 4.0. Luftqualität: Umweltbundesamt mit Daten der Messnetze der Länder und des Bundes, dl-de/by-2-0, durch diese Seite auf Kreise zugeordnet. Strom: Bundesnetzagentur | SMARD.de, CC BY 4.0. Wasserstände: Pegelonline der Wasserstraßen- und Schifffahrtsverwaltung des Bundes. Wetter, Warnungen und Wasserstände erneuern sich alle sechs Minuten von selbst. Die Adresssuche schickt die Eingabe an den Dienst Photon von komoot.<br>Schnittstelle: <code>/api/v1/punkt?lat=53.55&amp;lon=9.99</code> · <code>/api/v1/kreis/02000</code> · <code>/api/live/wetter?lat=&amp;lon=</code> · <code>/api/live/pegel</code> · <code>/api/live/warnungen</code> · <code>/api/live/luft</code> · <code>/api/live/strom</code></p>';
 function render(){
   const l=byId[S.layer], i=S.sel;
+  if(S.live){file.innerHTML=LIVE[S.live].panel(liveData[S.live],i)+(i==null?READ:'<div id="live"></div><h3>Alle Ebenen in diesem Kreis</h3>'+rowsHtml(K[i],false)+'<button class="share" id="share">Link zu diesem Kreis kopieren</button>'+READ);loadLive();loadStrom();return}
   if(i==null){
     const order=d3.range(K.length).filter(j=>cur[j]!=null).sort((a,b)=>cur[b]-cur[a]), b=bund.v[l.id];
     const list=a=>'<ol class="rank">'+a.map(j=>'<li><button data-k="'+j+'"><span>'+esc(K[j].name)+(K[j].bez.includes('Stadt')?'':' <span style="color:var(--dim)">'+esc(K[j].bez)+'</span>')+'</span><span>'+show[S.metric](cur[j])+'</span></button></li>').join('')+'</ol>';
     file.innerHTML='<p class="eyebrow">Bundesweit · 400 Kreise und kreisfreie Städte</p><h2>Deutschland</h2>'+
       '<div class="hero"><div class="what"><span>'+esc(l.name)+'</span>'+keyTag(l)+'</div><p class="big num">'+fv(l,bundHz(l))+'<small>'+unitLine(l)+'</small></p>'+
-      '<p class="plain">'+esc(l.text)+'. '+(isW(l)?'':fmt(b[0])+' '+l.wort+' in den Kreistabellen'+(l.aq?', '+fmt(b[1]/b[0]*100)+' % davon aufgeklärt':'')+'. ')+'Adresse oben eingeben oder einen Kreis antippen.</p>'+(l.hinweis?'<p class="note">'+esc(l.hinweis)+'</p>':'')+hist(null)+'</div><div id="live"></div>'+
+      '<p class="plain">'+esc(l.text)+'. '+(isW(l)?'':fmt(b[0])+' '+l.wort+' in den Kreistabellen'+(l.aq?', '+fmt(b[1]/b[0]*100)+' % davon aufgeklärt':'')+'. ')+'Adresse oben eingeben oder einen Kreis antippen.</p>'+(l.hinweis?'<p class="note">'+esc(l.hinweis)+'</p>':'')+hist(null)+'</div><div id="live"></div><div id="strom"></div>'+
       '<h3>Höchste Werte · '+mlab(l)+'</h3>'+list(order.slice(0,6))+'<h3>Niedrigste Werte</h3>'+list(order.slice(-6).reverse())+
       '<h3>Alle Ebenen bundesweit</h3>'+rowsHtml({pop:bund.pop,v:bund.v},true)+READ;
   }else{
@@ -387,7 +445,7 @@ function render(){
       (l.aq?'<p class="plain" style="font-size:13.5px;color:var(--mute)">Aufgeklärt: '+(aq==null?'bei so wenigen Fällen nicht aussagekräftig':fmt(aq)+' % der Fälle')+'.</p>':'')+(l.hinweis?'<p class="note">'+esc(l.hinweis)+'</p>':'')+hist(i)+'</div>'+
       '<div id="live"></div><h3>Alle Ebenen in diesem Kreis</h3>'+rowsHtml(k,false)+'<button class="share" id="share">Link zu diesem Kreis kopieren</button>'+READ;
   }
-  loadLive();
+  loadLive();loadStrom();
 }
 file.onclick=e=>{
   const r=e.target.closest('.row'); if(r)return setLayer(r.dataset.l);
@@ -431,7 +489,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.search')){hits.inne
 
 // Start
 function fromHash(){const m=/^#k-(\d{5})$/.exec(location.hash);if(m&&byAgs[m[1]]!=null){select(byAgs[m[1]],null,true);return true}return false}
-sync(); if(fromHash())stopOrbit(); addEventListener('hashchange',fromHash);
+setLive('warn'); if(fromHash())stopOrbit(); addEventListener('hashchange',fromHash);
 })();
 </script>
 </body>

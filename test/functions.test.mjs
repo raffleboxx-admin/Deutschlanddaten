@@ -53,3 +53,33 @@ r = await warnungen.onRequestGet(); j = await r.json();
 assert.equal(j.anzahl_kreise, 2); assert.equal(j.kreise['07338'].stufe, 3); assert.equal(j.kreise['07338'].warnungen.length, 2); assert.equal(j.kreise['02000'].warnungen[0].ereignis, 'GLATTEIS'); assert.ok(!j.kreise['11000']);
 globalThis.fetch = realFetch;
 console.log('warnungen ok (mit Platzhalter)');
+
+// Strommix (mit Platzhalter für SMARD): jüngste vollständige Viertelstunde, MWh je Viertelstunde mal vier
+const strom = await import('../functions/api/live/strom.js');
+assert.equal(strom.juengste([new Map([[1, 5], [2, 6], [3, null]]), new Map([[1, 1], [2, null], [3, null]]), null]), 1);
+globalThis.fetch = async (u) => {
+  u = String(u);
+  if (u.includes('index_quarterhour')) return new Response(JSON.stringify({ timestamps: [100, 200] }));
+  if (u.includes('_200.json')) return new Response(JSON.stringify({ series: [[201, null], [202, null]] }));
+  if (u.includes('/1227/')) return new Response('', { status: 404 });
+  const wert = u.includes('/410/') ? 13000 : u.includes('/4067/') ? 5000 : 500;
+  return new Response(JSON.stringify({ series: [[101, wert], [102, u.includes('/410/') ? null : wert], [103, null]] }));
+};
+r = await strom.onRequestGet(); j = await r.json();
+assert.equal(r.status, 200); assert.equal(j.zeit, new Date(101).toISOString()); assert.equal(j.netzlast_mw, 52000); assert.equal(j.traeger[0].name, 'Wind an Land'); assert.equal(j.traeger[0].mw, 20000);
+assert.equal(j.traeger.length, 10); assert.deepEqual(j.fehlend, ['Sonstige Konventionelle']); assert.equal(j.erzeugung_mw, 20000 + 9 * 2000);
+globalThis.fetch = realFetch;
+console.log('strom ok (mit Platzhalter)');
+
+// Luftqualität (mit Platzhalter für das Umweltbundesamt)
+const luft = await import('../functions/api/live/luft.js');
+assert.equal(luft.fenster(Date.UTC(2026, 11, 9, 5, 41)), 'date_from=2026-12-09&time_from=3&date_to=2026-12-09&time_to=6');
+assert.equal(luft.fenster(Date.UTC(2026, 11, 8, 23, 10)), 'date_from=2026-12-08&time_from=21&date_to=2026-12-08&time_to=24');
+assert.equal(luft.fenster(Date.UTC(2026, 11, 9, 0, 10)), 'date_from=2026-12-08&time_from=22&date_to=2026-12-09&time_to=1');
+globalThis.fetch = async (u) => String(u).includes('/stations/')
+  ? new Response(JSON.stringify({ data: { 784: ['784', 'DEHH008', 'Hamburg Sternschanze', 'Hamburg', '', '1984-03-01', null, '9.9679', '53.5641', '6', '1', '1', 'HH', 'Hamburg', 'städtisches Gebiet', 'städtisch', 'Hintergrund', 'Dänenweg', '', '20357'] } }))
+  : new Response(JSON.stringify({ data: { 784: { '2026-12-09 03:00:00': ['2026-12-09 04:00:00', 0, 0, [5, 9, 0, '0.9']], '2026-12-09 04:00:00': ['2026-12-09 05:00:00', 1, 0, [9, 2, 0, '0.4'], [5, 28, 1, '1.895']] }, 999: { '2026-12-09 04:00:00': ['2026-12-09 05:00:00', 2, 1, [1, 30, 2, '2.1']] } } }));
+r = await luft.onRequestGet(); j = await r.json();
+assert.equal(j.anzahl, 1); assert.equal(j.stationen[0].id, 'DEHH008'); assert.equal(j.stationen[0].index, 1); assert.equal(j.stationen[0].klasse, 'gut'); assert.equal(j.stationen[0].werte.no2, 28); assert.equal(j.stationen[0].stunde_ab, '2026-12-09T03:00:00.000Z'); assert.equal(j.stationen[0].lon, 9.9679);
+globalThis.fetch = realFetch;
+console.log('luft ok (mit Platzhalter)');

@@ -12,12 +12,14 @@ Wetter, rund 150 offenen Quellen). Erste Stadt: Hamburg. Zielgruppe: alle Nutzer
 ## Was es gibt
 
 - `public/index.html`: die ganze Anwendung in einer Datei (MapLibre GL 4.7.1, d3, topojson). Die Kreisgrenzen
-  sind eingebettet, die Kreisdaten lädt die Seite aus `public/data/`. Themen-Reiter Wohnen, Verkehr, Kriminalität; Live-Daten erneuern sich alle sechs Minuten. Deutschland als Kreissäulen, beim Hineinzoomen Straßenkarte (OpenFreeMap, Stil dark),
+  sind eingebettet, die Kreisdaten lädt die Seite aus `public/data/`. Themen-Reiter Jetzt, Wohnen, Verkehr, Kriminalität. Live-Ebenen des Reiters „Jetzt“ stehen im Register `LIVE` in `index.html`
+  (je Ebene: Abruf, Wert je Kreis, Farbe, Legende, Seitenbereich); eine neue Live-Ebene ist ein weiterer Eintrag dort. Live-Daten erneuern sich alle sechs Minuten. Deutschland als Kreissäulen, beim Hineinzoomen Straßenkarte (OpenFreeMap, Stil dark),
   Gebäude in 3D, Leitungen (Open Infrastructure Map), Adresssuche (Photon), Sonnenregler, Live-Abschnitt.
 - `public/tiles/hh/`: Hamburger LoD2-Gebäude als Vektorkacheln (z13/z14, Ebene `b`, Felder `h` mittlere
   Dachhöhe und `r` Firsthöhe). `public/hh/netz.json`: Gleise, Tunnel-Ebenen, Stationen.
 - `public/data/`: `ebenen.json` (23 Ebenen mit Metadaten), `kreise.json` (Werte je Kreis), `kreise_geo.json`.
-- `functions/api/`: `v1/punkt`, `v1/kreis/[ags]`, `live/wetter`, `live/pegel`, `live/warnungen` (DWD-Warnungen je Kreis). Helfer in `lib/core.js`.
+- `functions/api/`: `v1/punkt`, `v1/kreis/[ags]`, `live/wetter`, `live/pegel`, `live/warnungen` (DWD-Warnungen je Kreis),
+  `live/luft` (UBA-Stationen), `live/strom` (SMARD). Helfer in `lib/core.js`.
 - `test/functions.test.mjs`: `npm test`, läuft ohne Cloudflare.
 - `tools/pipeline/`: die Skripte, mit denen Daten und Seite erzeugt wurden. Sie enthalten feste Pfade der
   Chat-Umgebung (`/home/claude/...`) und sind als Vorlage gedacht, nicht als lauffähige Pipeline.
@@ -35,7 +37,10 @@ Offen:
    (Produktion: `main`, Adresse `lagebild-dah.pages.dev`; jeder andere Branch bekommt eine öffentliche
    Vorschau-Adresse). `wrangler pages deploy` geht aus Cloud-Sitzungen nicht, weil der Proxy den Upload blockiert.
 2. Adresssuche (Photon) im Browser prüfen; aus der Cloud-Sitzung nicht erreichbar.
-3. Open Infrastructure Map kennzeichnet `map.json` als "DEPRECATED". Nachfolger suchen oder Ebene absichern.
+3. Open Infrastructure Map: umgestellt auf die aktuellen Kacheln `map/power` und `map/telecoms`. Der Dienst ist das
+   Projekt einer Einzelperson ohne zugesagte Verfügbarkeit; dauerhaft wären eigene Kacheln aus OSM.
+4. UBA-Luftdaten: v3 wird am 1. Februar 2027 abgeschaltet, die Seite nutzt v4. Ob die Zeiten im Sommer MEZ oder MESZ
+   sind, ist offen (Code rechnet durchgehend mit MEZ).
 
 ## Bekannte Mängel in den Daten
 

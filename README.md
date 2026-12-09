@@ -26,12 +26,14 @@ Lokal testen: `npm run dev` (Seite und Schnittstelle), `npm test` (nur die Schni
 | `GET /api/live/wetter?lat=&lon=` | Aktuelles Wetter der nächsten DWD-Station, 10 Minuten zwischengespeichert |
 | `GET /api/live/pegel` | Aktuelle Wasserstände aller Pegel des Bundes, 5 Minuten zwischengespeichert |
 | `GET /api/live/warnungen` | Amtliche Wetterwarnungen des DWD je Kreis mit Stufe 1 bis 4, 5 Minuten zwischengespeichert |
+| `GET /api/live/luft` | Luftqualitätsindex und Messwerte der jüngsten Stunde je Messstation (rund 420 Stationen) |
+| `GET /api/live/strom` | Stromerzeugung nach Energieträgern und Netzlast, jüngste vollständige Viertelstunde |
 
 Jedes Modul nennt Wert, Einheit, Bezugsjahr, Bundeswert, Lizenz und Hinweise. Adressen werden nirgends gespeichert.
 
 ## Wie sich die Seite aktuell hält
 
-- Wetter, Wetterwarnungen und Wasserstände holt die Seite über `functions/api/live/` und erneuert sie alle
+- Wetter, Wetterwarnungen, Luftqualität, Strommix und Wasserstände holt die Seite über `functions/api/live/` und erneuert sie alle
   sechs Minuten, solange sie sichtbar ist.
 - Die Kreisdaten lädt die Seite beim Öffnen aus `public/data/ebenen.json` und `public/data/kreise.json`.
   Wer diese Dateien auf `main` ersetzt, aktualisiert Seite und Schnittstelle zugleich; `index.html` enthält
@@ -46,8 +48,8 @@ Geprüft am 8. Dezember 2026 mit `wrangler pages dev` und einem echten Browser (
 - Schnittstelle: `npm test` läuft. `/api/live/wetter` (Bright Sky) und `/api/live/pegel` (Pegelonline, 692 Pegel)
   liefern gegen die echten Dienste Werte; die Feldnamen stimmen.
 - Seite: Straßenkarte (OpenFreeMap), Hamburger Gebäudekacheln, Bahnnetz, Pegel und Leitungen erscheinen.
-  Die sechs Ebenennamen von Open Infrastructure Map stimmen. Der Dienst nennt die Quelle
-  `https://openinframap.org/map.json` allerdings "DEPRECATED"; sie kann also wegfallen.
+  Die Leitungen kommen aus den aktuellen Kachelquellen von Open Infrastructure Map (`map/power`, `map/telecoms`).
+- Reiter „Jetzt“: Wetterwarnungen, Luftqualität und Strommix sind am 9. Dezember 2026 gegen die echten Dienste geprüft.
 - Deploy: Cloudflare Pages baut aus diesem Repo (Produktion `main`, https://lagebild-dah.pages.dev). Die
   Schnittstelle und die Gebäudekacheln antworten dort mit echten Daten.
 - Nicht geprüft: die Adresssuche (Photon war aus der Prüfumgebung nicht erreichbar).
@@ -72,8 +74,10 @@ Geprüft am 8. Dezember 2026 mit `wrangler pages dev` und einem echten Browser (
 | Gebäude Hamburg | Freie und Hansestadt Hamburg, Landesbetrieb Geoinformation und Vermessung: 3D-Gebäudemodell LoD2-DE; Kacheln aus HamburgUnderground3D (vulevu228) | dl-de/by-2-0 |
 | Bahnnetz Hamburg | © OpenStreetMap-Mitwirkende; hvv Fahrplandaten (GTFS), Transparenzportal Hamburg | ODbL; dl-de/by-2-0 |
 | Straßenkarte, Gebäude sonst | OpenFreeMap, © OpenMapTiles, © OpenStreetMap-Mitwirkende | ODbL |
-| Leitungen | Open Infrastructure Map auf Basis von OpenStreetMap; Bereitstellung nach bestem Bemühen | ODbL |
+| Leitungen | Open Infrastructure Map auf Basis von OpenStreetMap (Kacheln `map/power` und `map/telecoms`); Bereitstellung nach bestem Bemühen, keine zugesagte Verfügbarkeit | ODbL |
 | Adresssuche | Photon (komoot) auf Basis von OpenStreetMap | ODbL |
 | Wetter | Deutscher Wetterdienst über Bright Sky | CC BY 4.0 (laut dwd.de, Rechtliche Hinweise) |
 | Wetterwarnungen | Deutscher Wetterdienst über Bright Sky | CC BY 4.0 |
+| Luftqualität | Umweltbundesamt mit Daten der Messnetze der Länder und des Bundes (API v4); Zuordnung zu Kreisen durch dieses Projekt | dl-de/by-2-0 |
+| Strommix | Bundesnetzagentur \| SMARD.de | CC BY 4.0 |
 | Wasserstände | Pegelonline, Wasserstraßen- und Schifffahrtsverwaltung des Bundes | dl-de/zero-2-0 (laut pegelonline.wsv.de, Nutzungsbedingungen) |

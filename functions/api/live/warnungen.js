@@ -13,6 +13,8 @@ export const kreisVonZelle = (id) => {
   return ALT[ags] || ags;
 };
 
+const vorab = (w) => (/^VORABINFORMATION/.test(w.ereignis || '') ? 1 : 0);
+
 export async function onRequestGet() {
   try {
     const res = await fetch('https://api.brightsky.dev/alerts', { cf: { cacheTtl: 300, cacheEverything: true } });
@@ -29,7 +31,7 @@ export async function onRequestGet() {
         if (!k.warnungen.some((x) => x.ereignis === w.ereignis && x.stufe === w.stufe && x.von === w.von && x.bis === w.bis)) k.warnungen.push(w);
       }
     }
-    for (const k of Object.values(kreise)) k.warnungen.sort((a, b) => b.stufe - a.stufe);
+    for (const k of Object.values(kreise)) k.warnungen.sort((a, b) => b.stufe - a.stufe || vorab(a) - vorab(b));
     return json({
       quelle: 'Deutscher Wetterdienst über Bright Sky', lizenz: 'CC BY 4.0', abgerufen: new Date().toISOString(),
       stufen: { 1: 'Wetterwarnung', 2: 'Warnung vor markantem Wetter', 3: 'Unwetterwarnung', 4: 'Warnung vor extremem Unwetter' },
