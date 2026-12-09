@@ -266,7 +266,7 @@ console.log('ort ok');
   const { readFileSync, existsSync } = await import('node:fs');
   for (const s of ['quellen', 'impressum', 'datenschutz', 'ueber']) assert.ok(existsSync(new URL(`../public/${s}.html`, import.meta.url)), s + '.html fehlt');
   const idx = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8'); assert.ok(!/fonts\.googleapis|unpkg\.com|cdnjs\.cloudflare/.test(idx), 'keine Schriften oder Bibliotheken von Dritten');
-  const q = readFileSync(new URL('../public/quellen.html', import.meta.url), 'utf8'); for (const a of ['vergabe', 'bauwetter', 'haltestellen', 'unfaelle', 'baugrund', 'hochwassergefahr', 'baugenehmigungen']) assert.ok(q.includes(`id="${a}"`), 'Anker ' + a);
+  const q = readFileSync(new URL('../public/quellen.html', import.meta.url), 'utf8'); for (const a of ['vergabe', 'bauwetter', 'haltestellen', 'unfaelle', 'baugrund', 'hochwassergefahr', 'baugenehmigungen', 'energieanlagen', 'leitungen']) assert.ok(q.includes(`id="${a}"`), 'Anker ' + a);
   console.log('gewerke/feed/seiten ok:', alle.ausschreibungen.anzahl, 'offen,', el.ausschreibungen.anzahl, 'Elektro,', alle.vorinformationen.anzahl, 'angekündigt'); }
 
 
@@ -280,3 +280,15 @@ console.log('ort ok');
   for (const r of Object.values(B.kreise)) assert.equal(r.length, B.jahre.length);
   assert.deepEqual(B.kreise['02000'][B.jahre.indexOf(2023)], [831, 4721]);
   console.log('standort ok:', B.jahre[0], 'bis', B.jahre[B.jahre.length - 1]); }
+
+// Energieanlagen aus dem Marktstammdatenregister: Umkreisabfrage und Zählung je Kreis
+{ const en = await import('../functions/api/v1/energie.js'); const { readFileSync } = await import('node:fs');
+  const meta = JSON.parse(readFileSync(new URL('../public/data/energie/meta.json', import.meta.url), 'utf8'));
+  assert.ok(meta.anzahl > 100000 && meta.lizenz === 'dl-de/by-2-0' && meta.quelle && meta.stand); assert.equal(Object.keys(meta.solar_je_kreis).length, 400);
+  assert.ok(Object.values(meta.solar_je_kreis).every((v) => v[0] > 0 && v[1] <= v[0]), 'jeder Kreis hat Solaranlagen');
+  let r = await en.onRequestGet(ctx('/api/v1/energie?lat=53.55&lon=9.99&umkreis=10')), j = await r.json();
+  assert.equal(r.status, 200); assert.ok(j.anzahl > 10 && j.solar_im_kreis.ags === '02000' && j.solar_im_kreis.solaranlagen_in_betrieb > 20000);
+  assert.ok(j.anlagen.every((a, i, l) => a.entfernung_km <= 10 && a.leistung_kw >= 100 && a.status === 'in Betrieb' && (!i || l[i - 1].entfernung_km <= a.entfernung_km)));
+  assert.ok(j.geplant.every((a) => a.status === 'in Planung')); assert.equal(j.in_planung, Object.values(j.je_energietraeger).reduce((s, e) => s + e.in_planung, 0));
+  assert.equal((await en.onRequestGet(ctx('/api/v1/energie?lat=53.55&lon=9.99&umkreis=90'))).status, 400);
+  console.log('energie ok:', meta.anzahl, 'Punkte,', j.anzahl, 'im Umkreis von 10 km um Hamburg,', j.in_planung, 'in Planung'); }

@@ -32,6 +32,7 @@ jobs:
           python3 tools/vorhaben/build.py
           python3 tools/haltestellen/build.py
           python3 tools/baugenehmigungen/build.py
+          python3 tools/energieanlagen/build.py
       - name: Prüfen
         run: npm test
       - name: Zurückschreiben, wenn sich etwas geändert hat
