@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Impressum · Deutschland Digital Twin</title><meta name="robots" content="noindex"><link rel="stylesheet" href="seite.css"></head><body>
+<header><a class="brand" href="./">Deutschland <span>Digital Twin</span></a><nav><a href="./">Karte</a><a href="quellen.html">Quellen</a><a href="ueber.html">Über</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav></header>
+<main>
+<h1>Impressum</h1>
+<h2>Anbieter</h2>
+<p><b data-b="name" data-leer="Name des Betreibers fehlt noch."></b><br><span data-b="anschrift" data-leer="Ladungsfähige Anschrift fehlt noch."></span></p>
+<h2>Kontakt</h2>
+<p>E-Mail: <span data-b="email" data-leer="E-Mail-Adresse fehlt noch."></span><span data-wenn hidden><br>Telefon: <span data-b="telefon"></span></span></p>
+<p data-wenn hidden>Umsatzsteuer-Identifikationsnummer: <span data-b="ust_id"></span></p>
+<p data-wenn hidden>Inhaltlich verantwortlich: <span data-b="inhaltlich_verantwortlich"></span></p>
+<h2>Haftung für Inhalte</h2>
+<p>Die Seite zeigt Daten aus offenen amtlichen und gemeinschaftlichen Quellen und rechnet daraus Auskünfte je Ort. Die Daten können unvollständig, veraltet oder falsch sein; Grenzen stehen bei jeder Quelle auf der Seite <a href="quellen.html">Quellen</a>. Die Auskünfte ersetzen keine Prüfung vor Ort, keine Leitungsauskunft, kein Gutachten und keine Rechtsberatung. Bei Ausschreibungen gelten allein die Bekanntmachung und die Vergabeunterlagen des Auftraggebers.</p>
+<h2>Links</h2>
+<p>Die Seite verlinkt auf Angebote Dritter, etwa auf Bekanntmachungen und Vergabeplattformen. Für deren Inhalte sind die jeweiligen Anbieter verantwortlich.</p>
+<h2>Rechte an den Daten</h2>
+<p>Die Daten gehören ihren Herausgebern und stehen unter den dort genannten Lizenzen, siehe <a href="quellen.html">Quellen</a>. Der Quelltext dieser Seite liegt offen auf GitHub.</p>
+</main>
+<script>fetch("data/betreiber.json").then(r=>r.json()).then(b=>{const e=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));document.querySelectorAll("[data-b]").forEach(n=>{const v=b[n.dataset.b];if(v){n.innerHTML=e(v).replace(/\n/g,"<br>");n.closest("[data-wenn]")&&(n.closest("[data-wenn]").hidden=false)}else if(n.dataset.leer){n.innerHTML="<span class=\"warn\" style=\"display:inline-block\">"+e(n.dataset.leer)+"</span>"}})}).catch(()=>{})</script>
+</body></html>

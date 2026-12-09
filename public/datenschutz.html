@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Datenschutz · Deutschland Digital Twin</title><meta name="robots" content="noindex"><link rel="stylesheet" href="seite.css"></head><body>
+<header><a class="brand" href="./">Deutschland <span>Digital Twin</span></a><nav><a href="./">Karte</a><a href="quellen.html">Quellen</a><a href="ueber.html">Über</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav></header>
+<main>
+<h1>Datenschutz</h1>
+<p class="lead">Kurz: kein Konto, keine Cookies, keine Werbung, keine Besuchsstatistik. Adressen und Standorte werden nicht gespeichert.</p>
+<h2>Verantwortlich</h2>
+<p><b data-b="name" data-leer="Name des Betreibers fehlt noch."></b><br><span data-b="anschrift" data-leer="Anschrift fehlt noch."></span><br>E-Mail: <span data-b="email" data-leer="E-Mail-Adresse fehlt noch."></span></p>
+<h2>Was beim Aufruf passiert</h2>
+<p>Die Seite liegt bei Cloudflare (Cloudflare, Inc., USA; Cloudflare Pages). Beim Aufruf verarbeitet Cloudflare technisch nötige Verbindungsdaten wie IP-Adresse, Zeitpunkt, aufgerufene Adresse und Browserkennung, um die Seite auszuliefern und Angriffe abzuwehren. Rechtsgrundlage ist das berechtigte Interesse an einem sicheren Betrieb (Art. 6 Abs. 1 Buchst. f DSGVO). Wir selbst führen keine Protokolle über Besucher und werten nichts aus.</p>
+<h2>Adresse und Standort</h2>
+<ul>
+<li><b>Adresssuche.</b> Was du in das Suchfeld tippst, geht aus deinem Browser an den Suchdienst Photon (komoot GmbH, Potsdam), der Vorschläge aus OpenStreetMap liefert. Der Dienst erhält dabei deine IP-Adresse und den Suchtext.</li>
+<li><b>Standort.</b> Der Knopf „Meinen Standort verwenden“ fragt den Standort nur nach deiner Zustimmung im Browser ab.</li>
+<li><b>Ortsauskunft.</b> Die Koordinate des gewählten Orts wird an die Schnittstelle dieser Seite geschickt, damit sie die Auskunft berechnen kann. Sie wird dort nicht gespeichert. Für Wetter und Regenradar wird sie gerundet (Wetter auf rund einen Kilometer, Regenradar auf rund hundert Meter) an den Dienst Bright Sky weitergegeben, ohne deine IP-Adresse.</li>
+<li><b>Link zum Ort.</b> Die Koordinate steht hinter dem Zeichen # in der Adresszeile, damit du den Ort teilen kannst. Dieser Teil wird vom Browser nicht an den Server übertragen.</li>
+</ul>
+<h2>Karten und Dienste Dritter</h2>
+<p>Damit die Karte erscheint, lädt dein Browser Kartenkacheln direkt bei diesen Diensten; sie erfahren dabei deine IP-Adresse und den Kartenausschnitt:</p>
+<ul>
+<li>OpenFreeMap (tiles.openfreemap.org): Straßenkarte und Gebäude</li>
+<li>Open Infrastructure Map (openinframap.org): Leitungen, nur wenn die Ebene eingeschaltet ist</li>
+<li>Bundesamt für Kartographie und Geodäsie (sgx.geodatenzentrum.de): Starkregenkarte, nur wenn die Ebene eingeschaltet ist</li>
+</ul>
+<p>Schriften und Programmbibliotheken liefert die Seite selbst aus; es werden keine Schriften von Google geladen. Rechtsgrundlage für die Einbindung der Kartendienste ist das berechtigte Interesse an einer funktionierenden Karte (Art. 6 Abs. 1 Buchst. f DSGVO).</p>
+<h2>Speicher im Browser</h2>
+<p>Die Seite setzt keine Cookies. Im lokalen Speicher deines Browsers merkt sie sich zwei Einstellungen, damit du sie nicht jedes Mal neu wählen musst: den Umkreis und das Gewerk für die Ausschreibungen (<code>bauUm</code>, <code>bauGw</code>). Diese Angaben verlassen dein Gerät nur als Teil der Abfrage und lassen sich über die Browsereinstellungen löschen.</p>
+<h2>Feed und Kalender</h2>
+<p>Der Feed für Ausschreibungen und der Kalender für das Bauwetter funktionieren ohne Anmeldung. Die Adresse des Abos enthält die gerundete Koordinate und deine Auswahl; gespeichert wird bei uns nichts. Eine Benachrichtigung per E-Mail gibt es noch nicht. Sobald sie kommt, steht hier, welche Daten dafür gespeichert werden.</p>
+<h2>Daten über Unternehmen und Personen in den Auskünften</h2>
+<p>Die Vergabedaten nennen Auftraggeber und Auftragnehmer so, wie die öffentlichen Auftraggeber sie im Bekanntmachungsservice des Bundes veröffentlicht haben. Die Seite bildet keine Bewertung und kein Profil einzelner Personen und macht keine Aussage über Bewohner einer Adresse.</p>
+<h2>Deine Rechte</h2>
+<p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Widerspruch sowie das Recht, dich bei einer Datenschutzaufsichtsbehörde zu beschweren. Da wir keine Daten über Besucher speichern, können wir zu einer Person in der Regel nichts herausgeben oder löschen.</p>
+<p class="klein">Stand: 9. Dezember 2026. Dieser Text beschreibt, was die Seite technisch tut. Er ist nicht anwaltlich geprüft.</p>
+</main>
+<script>fetch("data/betreiber.json").then(r=>r.json()).then(b=>{const e=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));document.querySelectorAll("[data-b]").forEach(n=>{const v=b[n.dataset.b];if(v){n.innerHTML=e(v).replace(/\n/g,"<br>");n.closest("[data-wenn]")&&(n.closest("[data-wenn]").hidden=false)}else if(n.dataset.leer){n.innerHTML="<span class=\"warn\" style=\"display:inline-block\">"+e(n.dataset.leer)+"</span>"}})}).catch(()=>{})</script>
+</body></html>

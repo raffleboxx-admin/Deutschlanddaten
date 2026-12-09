@@ -18,7 +18,7 @@ export async function onRequestGet(ctx) {
   try {
     if (punkt) {
       const c = coords(url); if (c.error) return json({ error: c.error }, 400, 0);
-      const res = await fetch(`https://api.brightsky.dev/radar?tz=UTC&format=compressed&distance=0&lat=${c.lat}&lon=${c.lon}`, { cf: { cacheTtl: 300, cacheEverything: true } });
+      const res = await fetch(`https://api.brightsky.dev/radar?tz=UTC&format=compressed&distance=0&lat=${c.lat.toFixed(3)}&lon=${c.lon.toFixed(3)}`, { cf: { cacheTtl: 300, cacheEverything: true } });
       if (!res.ok) return json({ error: 'Der Radardienst antwortet gerade nicht.', status: res.status }, 502, 60);
       const d = await res.json();
       const reihe = [];
