@@ -13,6 +13,7 @@ pre{overflow:auto;max-height:340px;padding:10px 12px;border-radius:8px;backgroun
 button.go{font:inherit;padding:7px 12px;border-radius:8px;border:1px solid currentColor;background:none;color:inherit;cursor:pointer;min-height:40px}
 button.go:focus-visible,.ep summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .klein{font-size:.88em;opacity:.8}
+table.st{border-collapse:collapse;width:100%;font-size:.92em}table.st td,table.st th{text-align:left;padding:5px 10px 5px 0;border-bottom:1px solid rgba(128,128,128,.25);vertical-align:top}
 </style></head><body>
 <header><a class="brand" href="./">Deutschland <span>Digital Twin</span></a><nav><a href="./">Karte</a><a href="bau.html">Für den Bau</a><a href="quellen.html">Quellen</a><a href="doku.html" aria-current="page">API</a><a href="ueber.html">Über</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav></header>
 <main><h1>API</h1><p class="lead">Alles, was die Karte zeigt, gibt es auch als JSON: eine Adresse hinein, Antworten mit Quelle, Stand und Lizenz heraus. Ohne Anmeldung, ohne Schlüssel.</p>
@@ -40,6 +41,23 @@ for a in v["ausschreibungen"]["liste"]:
 <p>Antippen zeigt Parameter, wichtige Felder und eine echte Antwort. Maschinenlesbar: <a href="api/openapi.json">OpenAPI 3.1</a> und die <a href="api">Übersicht als JSON</a>.</p>
 <div id="eps"><p class="klein">Die Liste wird geladen. Ohne JavaScript steht sie unter <a href="api">/api</a>.</p></div>
 
+<h2 id="formate">CSV und GeoJSON</h2>
+<p>Die Listen-Schnittstellen (<code>vergabe</code>, <code>energie</code>, <code>unfaelle</code>, <code>haltestellen</code>, <code>bauprojekte</code>) liefern mit <code>format=csv</code> eine Tabelle für Excel (Semikolon, UTF-8, Quelle und Lizenz in Kommentarzeilen mit <code>#</code>) und mit <code>format=geojson</code> Punkte oder Linien für QGIS und Webkarten. Beide enthalten die ganze Liste, nicht nur die ersten Einträge.</p>
+<pre>curl "https://lagebild-dah.pages.dev/api/v1/vergabe?lat=53.553&amp;lon=9.9925&amp;umkreis=100&amp;format=csv" -o ausschreibungen.csv</pre>
+
+<h2 id="einbetten">Bericht und Einbetten</h2>
+<p>Zu jeder Koordinate gibt es einen druckbaren Standortbericht: <code>/bericht.html?lat=53.553&amp;lon=9.9925&amp;ort=Jungfernstieg</code>. Die Karte lässt sich mit dem Zusatz <code>?einbetten</code> ohne Kopfzeile in eine andere Seite setzen:</p>
+<pre>&lt;iframe src="https://lagebild-dah.pages.dev/?einbetten#o-53.55300,9.99250"
+        width="100%" height="560" style="border:0" loading="lazy"
+        title="Ortsauskunft Deutschland Digital Twin"&gt;&lt;/iframe&gt;</pre>
+
+<h2 id="status">Stand der Daten</h2>
+<p>Wann jede Datei zuletzt erneuert wurde, maschinenlesbar unter <a href="api/status">/api/status</a>.</p>
+<table id="stt" class="st"></table>
+
+<h2 id="aenderungen">Änderungen</h2>
+<dl class="q" id="aen"></dl>
+
 <h2 id="dateien">Rohdateien</h2>
 <p>Für Massenabrufe: dieselben Dateien, aus denen die Schnittstellen lesen. Sie werden zweimal täglich oder wöchentlich erneuert; der Stand steht in jeder Datei.</p>
 <ul id="dat"></ul>
@@ -47,7 +65,7 @@ for a in v["ausschreibungen"]["liste"]:
 <h2 id="grenzen">Was die API nicht kann</h2>
 <ul>
 <li>Keine Adresssuche und keine Speicherung: Suchprofile und Benachrichtigungen gibt es nur als Feed und Kalender, bei denen die Auswahl in der Adresse steckt.</li>
-<li>Ausschreibungen sind auf den Kreis genau verortet; Vergaben unterhalb der EU-Schwellen sind unvollständig.</li>
+<li>Ausschreibungen sind auf den Kreis genau verortet. Fast alle Einträge sind EU-weite Verfahren; nationale Vergaben unterhalb der Schwellenwerte fehlen weitgehend (Zahlen im Feld <code>abdeckung</code>).</li>
 <li>Keine Gesamtnote je Adresse und keine Aussage über Bewohner.</li>
 <li>Leitungen, Gebäude und Straßen im Bau kommen als Kartenkacheln von OpenStreetMap-Diensten und sind nicht Teil dieser API.</li>
 <li>Fehlt für einen Ort eine Quelle, bleibt das Feld leer oder nennt den Grund. Geschätzt wird nichts.</li>
@@ -60,6 +78,8 @@ const dauer=s=>s>=86400?(s/86400)+' Tag'+(s>86400?'e':''):s>=3600?(s/3600)+' Stu
 Promise.all([fetch('api').then(r=>r.json()),fetch('api/openapi.json').then(r=>r.json())]).then(([u,o])=>{
   document.getElementById('rg').innerHTML=Object.entries(u.regeln).map(([k,v])=>'<dt>'+e(RN[k]||k)+'</dt><dd>'+e(v)+'</dd>').join('');
   document.getElementById('dat').innerHTML=u.dateien.map(d=>{const p=new URL(d.pfad).pathname;return '<li><a href="'+e(p.slice(1))+'"><code>'+e(p)+'</code></a> '+e(d.kurz)+(d.quelle?' · <a href="quellen.html#'+e(d.quelle)+'">Quelle</a>':'')+'</li>'}).join('');
+  document.getElementById('aen').innerHTML=u.aenderungen.map(a=>'<dt>'+e(a.version)+'<br><span class="klein">'+e(a.datum.split('-').reverse().join('.'))+'</span></dt><dd>'+e(a.text)+'</dd>').join('');
+  fetch('api/status').then(r=>r.json()).then(s=>{document.getElementById('stt').innerHTML='<tr><th>Datensatz</th><th>Stand</th><th>Abgerufen</th><th>Takt</th></tr>'+s.datensaetze.map(d=>'<tr><td>'+e(d.name)+'</td><td>'+e(d.stand||d.fehler||'')+'</td><td>'+(d.abgerufen?e(d.abgerufen.split('-').reverse().join('.'))+(d.ueberfaellig?' · überfällig':''):'–')+'</td><td>'+e(d.takt||'')+'</td></tr>').join('')}).catch(()=>{});
   let h='';
   for(const t of o.tags){h+='<h3>'+e(t.name)+'</h3>';
     for(const [p,x] of Object.entries(o.paths)){const g=x.get;if(g.tags[0]!==t.name)continue;const bsp=new URL(g['x-beispiel']),rel=(bsp.pathname+bsp.search).slice(1);

@@ -29,7 +29,8 @@ select{padding:7px 10px;border:1px solid var(--line);border-radius:8px;backgroun
   <h2 style="margin-top:28px">Bauwetter</h2><div id="bw"></div>
   <h2>Aufträge und Vorhaben</h2><div id="li"></div>
   <h2>Abonnieren</h2><p>Beides funktioniert ohne Anmeldung; gespeichert wird bei uns nichts. Benachrichtigung per E-Mail folgt mit eigener Domain.</p><div class="zeile" id="abo"></div>
-  <p class="klein" style="margin-top:28px">Ausschreibungen: Bekanntmachungsservice des Bundes, CC0; Lage nur auf den Kreis genau, Vergaben unterhalb der EU-Schwellen unvollständig. Geplante Anlagen: Marktstammdatenregister, Bundesnetzagentur, dl-de/by-2-0; Angaben der Betreiber, ab 100 kW, höchstens 25 km Umkreis. Bauwetter: Deutscher Wetterdienst über Bright Sky, CC BY 4.0. <a href="quellen.html#vergabe">Alle Quellen mit Stand und Grenzen</a></p>
+  <p class="klein" id="abd" style="margin-top:28px" hidden></p>
+  <p class="klein">Ausschreibungen: Bekanntmachungsservice des Bundes, CC0; Lage nur auf den Kreis genau, Vergaben unterhalb der EU-Schwellen unvollständig. Geplante Anlagen: Marktstammdatenregister, Bundesnetzagentur, dl-de/by-2-0; Angaben der Betreiber, ab 100 kW, höchstens 25 km Umkreis. Bauwetter: Deutscher Wetterdienst über Bright Sky, CC BY 4.0. <a href="quellen.html#vergabe">Alle Quellen mit Stand und Grenzen</a></p>
 </div>
 </main>
 <script>
@@ -50,6 +51,7 @@ async function lade(){if(!O)return;const my=++seq,k='lat='+O.lat+'&lon='+O.lon;$
   else $('#bw').innerHTML='<p class="leer">Das Bauwetter ist gerade nicht abrufbar.</p>';
   zeige()}
 function zeige(){const v=V,e=E,G=v?v.gewerke:{};
+  if(v&&v.abdeckung){const a=v.abdeckung,n=$('#abd');n.hidden=false;n.textContent='Zur Einordnung: Von '+fmt(a.offen_bundesweit)+' offenen Bekanntmachungen bundesweit sind '+fmt(a.eu_weit)+' EU-weite Verfahren und nur '+fmt(a.national)+' nationale unterhalb der Schwellenwerte. Kleine Aufträge schreiben Städte und Gemeinden meist nur auf ihren eigenen Vergabeportalen aus; die fehlen hier.'}
   $('#gw').innerHTML=v?'<button class="knopf" data-gw="" aria-pressed="'+(!S.gw)+'">Alle Gewerke</button>'+Object.keys(G).map(g=>'<button class="knopf" data-gw="'+g+'" aria-pressed="'+(S.gw===g)+'">'+esc(G[g].name)+' ('+G[g].offen+')</button>').join(''):'';
   const A=v?v.ausschreibungen:null,VI=v?v.vorinformationen:null,gp=e?e.geplant:[];
   $('#ka').innerHTML=[[A?fmt(A.anzahl):'–','Ausschreibungen offen'],[A?fmt(A.neu_seit_7_tagen):'–','neu seit 7 Tagen'],[VI?fmt(VI.anzahl):'–','Vergaben angekündigt'],[e?fmt(e.in_planung):'–','Energieanlagen in Planung']].map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');

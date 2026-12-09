@@ -10,8 +10,8 @@
    "herausgeber": "Bekanntmachungsservice des Bundes (Datenservice Öffentlicher Einkauf, Beschaffungsamt des BMI)",
    "lizenz": "CC0",
    "stand": "Zweimal täglich; die letzten 60 Veröffentlichungstage",
-   "verarbeitung": "Aus den Tagesexporten bleiben nur Bekanntmachungen der Art Bauleistung. Die Angebotsfrist stammt aus dem eForms-XML, die Lage aus dem NUTS-3-Code des Erfüllungsorts (Punkte: Eurostat/GISCO, © EuroGeographics). Gewerke ordnet die Seite nach CPV-Code zu, bei allgemeinem Code nach Stichwort im Titel.",
-   "grenzen": "Lage nur auf den Kreis genau. Aufträge unterhalb der EU-Schwellen sind enthalten, aber unvollständig, weil dort keine Meldepflicht an den Dienst besteht. Fehlt die Frist, gilt eine Ausschreibung 21 Tage als offen. Die Marktübersicht zählt nur gemeldete Zuschläge und sagt nichts über Marktanteile. Maßgeblich ist immer die Bekanntmachung beim Auftraggeber."
+   "verarbeitung": "Aus den Tagesexporten bleiben Bekanntmachungen der Art Bauleistung und Planungsleistungen für Architektur- und Ingenieurbüros (Dienstleistungen mit CPV 71). Ob ein Verfahren EU-weit oder national ist, stammt aus der Rechtsgrundlage im eForms-XML. Die Angebotsfrist stammt aus dem eForms-XML, die Lage aus dem NUTS-3-Code des Erfüllungsorts (Punkte: Eurostat/GISCO, © EuroGeographics). Gewerke ordnet die Seite nach CPV-Code zu, bei allgemeinem Code nach Stichwort im Titel.",
+   "grenzen": "Lage nur auf den Kreis genau. Aufträge unterhalb der EU-Schwellen sind enthalten, aber sehr unvollständig, weil dort keine einheitliche Meldepflicht an den Dienst besteht: Am 9. Dezember 2026 waren von 3.165 offenen Bekanntmachungen 3.011 EU-weit und 144 national. Die aktuellen Zahlen je Land stehen im Feld abdeckung der Schnittstelle. Fehlt die Frist, gilt eine Ausschreibung 21 Tage als offen. Die Marktübersicht zählt nur gemeldete Zuschläge und sagt nichts über Marktanteile. Maßgeblich ist immer die Bekanntmachung beim Auftraggeber."
   },
   {
    "id": "bauwetter",
