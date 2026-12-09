@@ -29,6 +29,7 @@ Lokal testen: `npm run dev` (Seite und Schnittstelle), `npm test` (nur die Schni
 | `GET /api/live/warnungen` | Amtliche Wetterwarnungen des DWD je Kreis mit Stufe 1 bis 4, 5 Minuten zwischengespeichert |
 | `GET /api/live/luft` | Luftqualitätsindex und Messwerte der jüngsten Stunde je Messstation (rund 420 Stationen) |
 | `GET /api/live/hochwasser` | Hochwasserklasse an rund 1.300 Pegeln der Länder |
+| `GET /api/live/radar` | Jüngstes gemessenes Radarbild des DWD (1-km-Raster, gepackt); mit `?lat=&lon=` der Verlauf am Ort samt Kurzfristvorhersage bis zwei Stunden |
 | `GET /api/live/strom` | Stromerzeugung nach Energieträgern und Netzlast, jüngste vollständige Viertelstunde |
 
 Jedes Modul nennt Wert, Einheit, Bezugsjahr, Bundeswert, Lizenz und Hinweise. Adressen werden nirgends gespeichert.
@@ -82,6 +83,8 @@ Geprüft am 8. Dezember 2026 mit `wrangler pages dev` und einem echten Browser (
 | Wetterwarnungen | Deutscher Wetterdienst über Bright Sky | CC BY 4.0 |
 | Luftqualität | Umweltbundesamt mit Daten der Messnetze der Länder und des Bundes (API v4); Zuordnung zu Kreisen durch dieses Projekt | dl-de/by-2-0 |
 | Hochwasserlage | Länderübergreifendes Hochwasserportal (LHP), Hochwasserzentralen der Länder; Beta-Schnittstelle | CC BY 4.0 |
+| Regenradar | Deutscher Wetterdienst, Radarkomposit RV, über Bright Sky | CC BY 4.0 |
+| Starkregen-Hinweiskarte | Bundesamt für Kartographie und Geodäsie (BKG), als Kartendienst (WMS) eingebunden; 14 Länder, ohne Bayern und Baden-Württemberg | dl-de/by-2-0 |
 | Strommix | Bundesnetzagentur \| SMARD.de | CC BY 4.0 |
 | Wasserstände | Pegelonline, Wasserstraßen- und Schifffahrtsverwaltung des Bundes | dl-de/zero-2-0 (laut pegelonline.wsv.de, Nutzungsbedingungen) |
 
@@ -95,3 +98,11 @@ Die Farbklassen sind nach Einwohnern gewichtet. Zellen ohne veröffentlichten We
 (in den Originaldateien „KLAMMERN“) sind in der Schnittstelle mit `eingeschraenkt` und auf der Seite mit Stern gekennzeichnet.
 Die Umrechnung der Koordinaten (ETRS89-LAEA, EPSG:3035) ist gegen das Rechenbeispiel der EPSG getestet.
 Das 100-m-Gitter ist noch nicht eingebaut; dafür wären Kacheln (PMTiles auf R2) nötig. Die Kreiswerte der Wohn-Ebenen stammen weiter aus der Aufbereitung Dritter.
+
+## Starkregen und Regenradar
+
+Die Starkregen-Hinweiskarte kommt als Bilder direkt vom Kartendienst des BKG (`sgx.geodatenzentrum.de/wms_starkregen`, Ebenen `tiefe_agw` und `tiefe_extrem`),
+sichtbar ab Zoom 12 über den Knopf ≋. Eine Punktabfrage in der Schnittstelle gibt es noch nicht: Die Antworten des Dienstes auf Punktabfragen
+(mehrere Werte je Punkt, darunter negative) sind noch nicht verstanden und werden deshalb nicht als Zahl ausgegeben.
+Das Regenradar rechnet das Raster des DWD (polarstereografisch, 1 km) im Browser in ein Kartenbild um; die Projektion ist gegen die Eckpunkte geprüft, die Bright Sky nennt.
+`docs/recherche/bedarf.md` beschreibt, was Privatleute und Firmen von so einem Angebot brauchen, samt rechtlichen Grenzen.

@@ -107,3 +107,16 @@ r = await gitter.onRequestGet(ctx('/api/v1/gitter?lat=54.2&lon=7.6')); j = await
 r = await gitter.onRequestGet(ctx('/api/v1/gitter?lat=1&lon=1')); assert.equal(r.status, 400);
 r = await punkt.onRequestGet(ctx('/api/v1/punkt?lat=52.5219&lon=13.4132')); j = await r.json(); assert.equal(j.gitter_1km.zelle.id, berlin.zelle.id);
 console.log('gitter ok:', berlin.zelle.id, 'Einwohner', berlin.werte.einwohner.wert, 'Miete', berlin.werte.miete.wert);
+
+// Regenradar (mit Platzhalter für Bright Sky)
+const radar = await import('../functions/api/live/radar.js');
+const rz = (t, s, v) => ({ timestamp: t, source: 'RADARCOMP::RV::' + s, precipitation_5: v });
+const { deflateSync } = await import('node:zlib'); const z16 = (v) => deflateSync(Buffer.from(new Uint16Array([v]).buffer)).toString('base64');
+globalThis.fetch = async (u) => new Response(JSON.stringify({ radar: String(u).includes('distance=0')
+  ? [rz('2026-12-09T07:20:00+00:00', '2026-12-09T07:20:00+00:00', z16(25)), rz('2026-12-09T07:25:00+00:00', '2026-12-09T07:20:00+00:00', z16(0))]
+  : [rz('2026-12-09T07:15:00+00:00', '2026-12-09T07:15:00+00:00', 'ALT'), rz('2026-12-09T07:20:00+00:00', '2026-12-09T07:20:00+00:00', 'NEU'), rz('2026-12-09T07:25:00+00:00', '2026-12-09T07:20:00+00:00', 'PROGNOSE')] }));
+r = await radar.onRequestGet(ctx('/api/live/radar')); j = await r.json(); assert.equal(j.daten, 'NEU'); assert.equal(j.zeit, '2026-12-09T07:20:00+00:00'); assert.equal(j.lizenz, 'CC BY 4.0');
+r = await radar.onRequestGet(ctx('/api/live/radar?lat=52.52&lon=13.41')); j = await r.json(); assert.equal(j.reihe[0].mm_je_stunde, 3); assert.equal(j.reihe[0].art, 'Messung'); assert.equal(j.reihe[1].art, 'Vorhersage');
+r = await radar.onRequestGet(ctx('/api/live/radar?lat=1&lon=1')); assert.equal(r.status, 400);
+globalThis.fetch = realFetch;
+console.log('radar ok (mit Platzhalter)');
