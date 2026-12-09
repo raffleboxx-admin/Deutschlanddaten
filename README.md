@@ -125,6 +125,8 @@ Das Regenradar rechnet das Raster des DWD (polarstereografisch, 1 km) im Browser
 
 ## Ortsauskunft
 
+Die Seite beginnt mit einer einzigen Frage, „Was ist an deiner Adresse los?“, und einem Suchfeld (dazu Standort-Knopf und Beispielorte). Die Antwort steht oben als „Auf einen Blick“: Wetterwarnung, Regen, Hochwasser, Luft, Umfeld (Zensus, 1 km) und Baustellen im Umkreis, je mit Kurzquelle; Einzelheiten, alle Quellen und die Kreiswerte sind darunter aufklappbar. `v1/ort` liefert dafür den Block `baustellen` (Meldungen des Landes im Umkreis von 1 km für Hamburg, Baden-Württemberg, Berlin; Autobahn-Arbeitsstellen im Umkreis von 3 km bundesweit; für andere Länder steht dort, dass offene Daten fehlen). Die Kartenschalter (Wetterwarnungen, Starkregen, Baustellen, Leitungen, Drehen) liegen im Menü ☰; der Sonnenregler erscheint erst in der Stadtansicht.
+
 Die Seite ist auf eine Frage zugespitzt: Was gilt an dieser Adresse? Eine Adresssuche oder ein Klick in der Stadtansicht öffnet die Ortsauskunft
 (Schnittstelle `v1/ort`); der Link `#o-<Breite>,<Länge>` führt wieder dorthin. Grundsätze: nur Sachangaben zum Ort, keine Gesamtnote je Adresse,
 keine Aussage über Bewohner, keine Auskunft zur Versicherbarkeit (siehe rechtliche Grenzen in `docs/recherche/bedarf.md`). Koordinaten werden nicht gespeichert;

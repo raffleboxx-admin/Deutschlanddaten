@@ -21,6 +21,7 @@ Wetter, rund 150 offenen Quellen). Erste Stadt: Hamburg. Zielgruppe: alle Nutzer
 - `public/data/gitter/`: Zensus-2022-Gitter 1 km (Einwohner, Miete, Leerstand, Eigentümerquote, Alter), erzeugt mit
   `python3 tools/gitter/build.py` direkt aus den Dateien von destatis.de (lauffähig, lädt selbst). Karte: Rasterbild ab Zoom 9,2
   für Miete, Leerstand, Alter; Klick zeigt die Zelle. Rechenkern in `lib/gitter.js`.
+- Bedienung seit 9. Dezember 2026 („einfach wie eine Suchmaschine“, Wunsch des Nutzers): Startansicht `#hero` mit großer Suche, Standort-Knopf und Beispielorten; Antwort oben als Kurzliste `.sum` in `loadOrt()`, alles Weitere in aufklappbaren `details.fold`; Kartenschalter im Menü `#ebm` (Knopf ☰). Neue Funktionen zuerst aus Nutzersicht prüfen: Was will jemand an seiner Adresse wissen, und steht die Antwort ohne Scrollen da?
 - Ausrichtung seit 9. Dezember 2026: Ortsauskunft („Was gilt an dieser Adresse?“). Adresssuche oder Klick in der Stadtansicht öffnet `ortPanel()` in `index.html`,
   gespeist aus `v1/ort`; Link `#o-lat,lon`. Keine Gesamtnote je Adresse, keine Aussage über Bewohner. Eigene Domain ist angekündigt; Impressum und Datenschutzhinweis fehlen.
 - `functions/api/`: `v1/ort` (bündelt alles je Koordinate), `v1/punkt` (mit `gitter_1km`), `v1/gitter`, `v1/kreis/[ags]`, `live/wetter`, `live/pegel`, `live/warnungen` (DWD-Warnungen je Kreis),

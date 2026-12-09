@@ -42,7 +42,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 </style>
 <div class="app">
 <header class="top">
-  <h1 class="brand">Deutschland <span>Digital Twin</span> <small>Adresse eingeben und sehen, was an diesem Ort gilt</small></h1>
+  <h1 class="brand">Deutschland <span>Digital Twin</span> <small>Was ist an deiner Adresse los?</small></h1>
   <div class="search" role="combobox" aria-expanded="false" aria-owns="hits" aria-haspopup="listbox">
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#98a1bd" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
     <input id="q" type="search" autocomplete="off" spellcheck="false" aria-label="Adresse, Postleitzahl oder Ort suchen" aria-controls="hits" placeholder="Adresse, PLZ oder Ort, z. B. Marienplatz 1 München">
@@ -52,6 +52,28 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 
 <style>
 .stage{position:relative;display:flex;flex-direction:column;min-height:0;min-width:0}
+#hero{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px 20px;background:radial-gradient(ellipse at center,#0b1020f2 0%,#0b1020d9 55%,#0b1020a6 100%);backdrop-filter:blur(3px);text-align:center}
+#hero[hidden]{display:none}
+#hero h2{margin:0;font:700 clamp(28px,5vw,46px)/1.05 var(--disp);letter-spacing:.03em;text-transform:uppercase}
+#hero p{margin:0;max-width:560px;color:var(--mute);font-size:15px;line-height:1.5}
+#hero .search{width:min(620px,100%);max-width:none;margin:6px 0 0;flex:none}
+#hero .search input{font-size:17px;padding-top:15px;padding-bottom:15px}
+#hero .row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:620px}
+#hero .chip{font-size:13px}#hero #hgeo{color:var(--ink);border-color:#3a4470;background:#28315a}
+#hero #hgo{border:0;background:none;color:var(--mute);font-size:13.5px;text-decoration:underline;margin-top:6px}
+#hero small{color:var(--mute);font-size:12px;max-width:520px}
+.sum{display:grid;gap:8px;margin:14px 0 4px}
+.sum>div{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14.5px;line-height:1.4}
+.sum i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:5px}
+.sum span{flex:1}.sum b{font-weight:600;color:var(--ink)}.sum small{flex:none;color:var(--mute);font-size:11px;margin-top:3px}
+details.fold{margin-top:14px;border-top:1px solid var(--line)}
+details.fold>summary{cursor:pointer;padding:12px 0;font-weight:600;font-size:14px;color:var(--ink);list-style:none}
+details.fold>summary::before{content:'▸ ';color:var(--mute)}details.fold[open]>summary::before{content:'▾ '}
+#ebm{position:absolute;right:46px;top:160px;display:flex;flex-direction:column;gap:6px;padding:8px;background:#0b1020f2;border:1px solid var(--line);border-radius:10px;white-space:nowrap}
+#ebm[hidden]{display:none}
+.zoom{z-index:6}
+.zoom #ebm button{width:auto;display:flex;align-items:center;gap:8px;padding:0 12px 0 10px;font-size:15px}
+.zoom #ebm button::after{content:attr(data-l);font:500 13px var(--body);color:var(--ink)}
 .layers{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 20px;border-bottom:1px solid var(--line)}
 .lsel{display:none;flex:1 1 100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#0f1630;color:var(--ink);font:500 15px var(--body)}
 .chip{flex:none;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--mute);font-size:13.5px;white-space:nowrap;transition:background .2s,color .2s}
@@ -92,6 +114,14 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 @media (max-width:900px){.sunbar{left:12px;right:auto;bottom:auto;top:54px;padding:6px 9px}.sunbar input{width:90px}.sunbar span{display:none}}
 </style>
 <section class="stage" aria-label="Karte">
+  <div id="hero" hidden>
+    <h2>Was ist an deiner Adresse los?</h2>
+    <p>Wetterwarnung, Regen, Hochwasser, Luft, Mieten im Umfeld und Baustellen: eine Adresse eingeben, eine Antwort bekommen. Aus offenen amtlichen Daten.</p>
+    <div id="hsearch" style="display:contents"></div>
+    <div class="row"><button class="chip" id="hgeo">📍 Meinen Standort verwenden</button><button class="chip" data-ex="9.9925,53.5530,Hamburg · Jungfernstieg">Hamburg, Jungfernstieg</button><button class="chip" data-ex="13.4132,52.5219,Berlin · Alexanderplatz">Berlin, Alexanderplatz</button><button class="chip" data-ex="6.9583,50.9413,Köln · Dom">Köln, Dom</button><button class="chip" data-ex="9.1800,48.7785,Stuttgart · Schlossplatz">Stuttgart, Schlossplatz</button></div>
+    <small id="hmsg">Adresse und Standort werden nur für diese Abfrage verwendet und nicht gespeichert.</small>
+    <button id="hgo">Ohne Adresse die Karte erkunden →</button>
+  </div>
   <div class="layers" id="layers" role="group" aria-label="Thema und Ebene wählen"></div>
   <div class="mapwrap">
     <div id="map" role="application" aria-label="Deutschlandkarte in 3D: Kreise als Säulen, Höhe und Farbe zeigen den gewählten Wert"></div>
@@ -100,7 +130,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
       <button data-m="trend" aria-pressed="false">Trend seit 2019</button>
       <button data-m="aq" aria-pressed="false">Aufklärung</button>
     </div>
-    <div class="zoom"><button id="zin" aria-label="Hineinzoomen">+</button><button id="zout" aria-label="Herauszoomen">−</button><button id="zre" aria-label="Ganz Deutschland zeigen" title="Ganz Deutschland">⌂</button><button id="z3d" class="t" aria-pressed="true" title="Zwischen 3D und flacher Karte wechseln">3D</button><button id="zrot" aria-pressed="true" aria-label="Karte langsam drehen" title="Langsam drehen">⟳</button><button id="zwarn" aria-pressed="true" aria-label="Amtliche Wetterwarnungen zeigen" title="Amtliche Wetterwarnungen des DWD ein- oder ausblenden">⚠</button><button id="zsr" aria-pressed="false" aria-label="Starkregen-Hinweiskarte zeigen" title="Hinweiskarte Starkregengefahren des BKG ein- oder ausblenden (ab Stadtteilansicht)">≋</button><button id="zbau" aria-pressed="false" aria-label="Straßen im Bau zeigen" title="Straßen im Bau (OpenStreetMap) ein- oder ausblenden">🚧</button><button id="zinf" aria-pressed="true" aria-label="Strom- und Datenleitungen zeigen" title="Strom- und Datenleitungen ein- oder ausblenden">⚡</button></div>
+    <div class="zoom"><button id="zin" aria-label="Hineinzoomen">+</button><button id="zout" aria-label="Herauszoomen">−</button><button id="zre" aria-label="Ganz Deutschland zeigen" title="Ganz Deutschland">⌂</button><button id="z3d" class="t" aria-pressed="true" title="Zwischen 3D und flacher Karte wechseln">3D</button><button id="zeb" aria-expanded="false" aria-label="Ebenen ein- und ausblenden" title="Ebenen ein- und ausblenden">☰</button><div id="ebm" hidden><button id="zrot" data-l="Langsam drehen" aria-pressed="true" aria-label="Karte langsam drehen" title="Langsam drehen">⟳</button><button id="zwarn" data-l="Wetterwarnungen" aria-pressed="true" aria-label="Amtliche Wetterwarnungen zeigen" title="Amtliche Wetterwarnungen des DWD ein- oder ausblenden">⚠</button><button id="zsr" data-l="Starkregen-Karte" aria-pressed="false" aria-label="Starkregen-Hinweiskarte zeigen" title="Hinweiskarte Starkregengefahren des BKG ein- oder ausblenden (ab Stadtteilansicht)">≋</button><button id="zbau" data-l="Baustellen und Bauprojekte" aria-pressed="false" aria-label="Straßen im Bau zeigen" title="Straßen im Bau (OpenStreetMap) ein- oder ausblenden">🚧</button><button id="zinf" data-l="Strom- und Datenleitungen" aria-pressed="true" aria-label="Strom- und Datenleitungen zeigen" title="Strom- und Datenleitungen ein- oder ausblenden">⚡</button></div></div>
     <div class="legend" id="legend"></div>
     <div class="legend" id="baubox" hidden style="left:auto;right:64px;top:calc(14px + var(--bo,0px));bottom:auto;max-width:min(300px,calc(100% - 90px))"></div>
     <div class="legend" id="srbox" hidden style="left:auto;right:64px;top:14px;bottom:auto;max-width:min(300px,calc(100% - 90px))"></div>
@@ -547,9 +577,9 @@ async function loadZelle(){const el=$('#zelle'),my=++zseq;if(!el||S.sel==null||!
 // Ortsauskunft: alles, was an einer Adresse oder einem angetippten Punkt gilt, aus /api/v1/ort
 let oseq=0;
 function ortPanel(){const k=K[S.sel];
-  file.innerHTML='<button class="back" id="back">← Deutschland</button><p class="eyebrow">Ortsauskunft · '+esc(k.name)+' · '+esc(k.land)+'</p><h2>'+esc(S.pin?S.pin.label:'Gewählter Punkt')+'</h2>'+
+  file.innerHTML='<button class="back" id="back">← Deutschland</button><p class="eyebrow">Ortsauskunft · '+esc(k.name)+' · '+esc(k.land)+'</p><h2>'+esc(S.pin&&S.pin.label?S.pin.label:'Ort in '+k.name)+'</h2>'+
     '<div id="ortb"><p class="plain" style="margin-top:16px">Die Angaben zu diesem Ort werden geladen.</p></div><div id="live"></div>'+
-    '<h3>Werte für den ganzen Kreis '+esc(k.name)+'</h3>'+rowsHtml(k,false)+'<button class="share" id="share">Link zu diesem Ort kopieren</button>'+READ;
+    '<button class="share" id="share">Link zu diesem Ort kopieren</button><details class="fold"><summary>Werte für den ganzen Kreis '+esc(k.name)+'</summary>'+rowsHtml(k,false)+'</details><details class="fold"><summary>So liest man diese Seite</summary>'+READ+'</details>';
   loadOrt();loadLive();loadStrom()}
 async function loadOrt(){const my=++oseq,pt=S.pt;let o=null;try{const r=await fetch('api/v1/ort?lat='+pt.lat.toFixed(4)+'&lon='+pt.lon.toFixed(4));if(r.ok)o=await r.json()}catch(e){}
   if(my!==oseq||!$('#ortb'))return;if(!o){$('#ortb').innerHTML='<p class="note">Die Ortsauskunft ist gerade nicht erreichbar. Die Werte für den Kreis stehen unten.</p>';drawCell(null);return}
@@ -557,14 +587,27 @@ async function loadOrt(){const my=++oseq,pt=S.pt;let o=null;try{const r=await fe
   const wa=J.warnungen,ni=J.niederschlag,lu=J.luft,hw=J.hochwasser,G=o.nachbarschaft_1km;
   const bars=R=>{const mx=Math.max(.5,...R.map(x=>x.mm_je_stunde)),cl=v=>{let q=-1;RTH.forEach((t,i)=>{if(v>=t)q=i});return q<0?'#3a4470':RCOL[q]};return '<div style="display:flex;align-items:flex-end;gap:2px;height:40px;margin:8px 0 4px">'+R.map(x=>'<i title="'+esc(zeit(x.zeit))+': '+f1.format(x.mm_je_stunde)+' mm je Stunde ('+x.art+')" style="flex:1;height:'+Math.max(6,Math.round(x.mm_je_stunde/mx*100))+'%;background:'+cl(x.mm_je_stunde)+';opacity:'+(x.art==='Messung'?1:.6)+'"></i>').join('')+'</div><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mute)"><span>'+esc(zeit(R[0].zeit))+'</span><span>blasser: Vorhersage</span><span>'+esc(zeit(R[R.length-1].zeit))+'</span></div>'};
   const one=q=>{const w=G.werte[q];return '<div class="tile" title="'+esc(G.erklaerung[q])+'"><b>'+(w.wert==null?'–':(q==='einwohner'?fmt(w.wert):f1.format(w.wert))+(w.eingeschraenkt?'*':''))+'</b><span>'+esc(w.name)+', '+esc(w.einheit)+(w.wert==null?': kein Wert veröffentlicht':'')+'</span></div>'};
-  $('#ortb').innerHTML=
+  const OK='#4ade80',NEU='#7aa2ff',GR='#5b668c',row=(c,html,q)=>'<div><i style="background:'+c+'"></i><span>'+html+'</span><small>'+q+'</small></div>',B=o.baustellen||{},bl=B.land||{},ba=B.autobahn||{},bm=(bl.meldungen||[]),am=(ba.meldungen||[]),bn=bm.filter(x=>!x.geplant).length,an=am.filter(x=>!x.geplant).length;
+  const dz=t=>t?t.split('-').reverse().join('.'):'';
+  const sum='<div class="sum">'+
+    (wa.fehler?row(GR,'Wetterwarnungen: gerade nicht abrufbar','DWD'):wa.stufe?row(WCOL[wa.stufe],(wa.warnungen[0]?'<b>'+esc(wa.warnungen[0].ueberschrift.replace(/^Amtliche /,''))+'</b>'+(wa.warnungen[0].bis?', bis '+esc(zeit(wa.warnungen[0].bis)):''):'<b>'+WNAME[wa.stufe]+'</b> im Kreis')+(wa.warnungen.length>1?' und '+(wa.warnungen.length-1)+' weitere':''),'DWD'):row(OK,'<b>Keine Wetterwarnung</b> im Kreis','DWD'))+
+    (ni.fehler?row(GR,'Regen: gerade nicht abrufbar','DWD'):row(ni.jetzt_mm_je_stunde>=.1||(ni.vorhersage_hoechstwert_mm_je_stunde||0)>=.1?'#5aa9ff':OK,(ni.jetzt_mm_je_stunde>=.1?'<b>Es regnet</b> ('+f1.format(ni.jetzt_mm_je_stunde)+' mm je Stunde)':'<b>Trocken</b>')+(ni.vorhersage_bis?(ni.vorhersage_hoechstwert_mm_je_stunde>=.1?'; bis '+esc(zeit(ni.vorhersage_bis))+' bis zu '+f1.format(ni.vorhersage_hoechstwert_mm_je_stunde)+' mm je Stunde':'; bis '+esc(zeit(ni.vorhersage_bis))+' kein Regen erwartet'):''),'DWD-Radar'))+
+    (hw.fehler?row(GR,'Hochwasser: gerade nicht abrufbar','LHP'):row(HCOL[hw.klasse]||OK,'<b>'+esc(hw.klassenname.replace(/^./,c=>c.toUpperCase()))+'</b> am nächsten Pegel ('+esc(hw.pegel)+', '+f1.format(hw.entfernung_km)+' km)','LHP'))+
+    (lu.fehler?row(GR,'Luft: gerade nicht abrufbar','UBA'):row(LCOL[lu.index]||GR,'Luft: <b>'+esc(lu.klasse)+'</b> an der nächsten Station ('+f1.format(lu.entfernung_km)+' km)','UBA'))+
+    (G.fehler?'':(()=>{const w=G.werte,t=[];if(w.miete&&w.miete.wert!=null)t.push('Miete <b>'+f1.format(w.miete.wert)+' € je m²</b>');if(w.leerstand&&w.leerstand.wert!=null)t.push('Leerstand '+f1.format(w.leerstand.wert)+' %');if(w.einwohner&&w.einwohner.wert!=null)t.push(fmt(w.einwohner.wert)+' Einwohner');return t.length?row(NEU,'Im Umfeld (1 km): '+t.join(' · '),'Zensus 2022'):''})())+
+    (!o.baustellen?'':row(bn+an?'#e6ff3d':bl.abgedeckt&&!bl.fehler?OK:GR,(bl.fehler?'Baustellen des Landes gerade nicht abrufbar':bl.abgedeckt?(bn?'<b>'+bn+' Baustelle'+(bn>1?'n':'')+'</b> im Umkreis von 1 km'+(bm.length>bn?', '+(bm.length-bn)+' geplant':''):'<b>Keine gemeldete Baustelle</b> im Umkreis von 1 km'+(bm.length?' ('+bm.length+' geplant)':'')):'Baustellen: für '+esc(o.kreis.land)+' gibt es keine offenen Daten')+(an?'; <b>'+an+' Arbeitsstelle'+(an>1?'n':'')+' auf der Autobahn</b> in 3 km':''),bl.abgedeckt?'Land, BASt':'BASt'))+
+    '</div><p class="src">Einzelheiten und alle Quellen stehen darunter.</p>';
+  const bauSec='<h3>Baustellen im Umkreis</h3>'+(bl.fehler?'<p class="src">'+esc(bl.fehler)+'</p>':!bl.abgedeckt?'<p class="plain">'+esc(bl.hinweis||'')+'</p>':bm.length?'<ul class="read">'+bm.map(x=>'<li><b>'+esc(x.titel||'Baustelle')+'</b>'+(x.geplant?' (geplant)':'')+(x.sperrung?' · '+esc(x.sperrung):'')+' · '+f1.format(x.entfernung_km)+' km'+(x.von||x.bis?' · '+(x.von?dz(x.von):'')+(x.bis?' bis '+dz(x.bis):''):'')+'</li>').join('')+'</ul><p class="src" style="margin-top:6px">Gilt für: Umkreis 1 km. Quelle: '+esc(bl.quelle)+', '+esc(bl.lizenz)+'.</p>':'<p class="plain">Keine gemeldete Baustelle im Umkreis von 1 km.</p><p class="src" style="margin-top:6px">Quelle: '+esc(bl.quelle)+', '+esc(bl.lizenz)+'.</p>')+
+    (ba.fehler?'<p class="src">'+esc(ba.fehler)+'</p>':am.length?'<ul class="read">'+am.map(x=>'<li><b>'+esc(x.name||'Arbeitsstelle')+'</b>'+(x.geplant?' (geplant)':'')+' · Autobahn '+esc(x.strasse||'')+' · '+f1.format(x.entfernung_km)+' km'+(x.von?' · '+dz(x.von)+(x.bis?' bis '+dz(x.bis):''):'')+'</li>').join('')+'</ul><p class="src" style="margin-top:6px">Gilt für: Umkreis 3 km, Lage auf Anschlussstellen genau. Quelle: BASt (Verkehrsanalysesystem), '+esc(ba.lizenz)+'.</p>':'<p class="src" style="margin-top:6px">Keine Arbeitsstelle auf Autobahnen im Umkreis von 3 km (BASt, '+esc(ba.lizenz||'')+').</p>')+
+    '<button class="share" id="ortbau" style="margin-top:8px">Baustellen in der Karte zeigen</button>';
+  $('#ortb').innerHTML=sum+'<details class="fold"'+(matchMedia('(max-width:900px)').matches?'':' open')+'><summary>Einzelheiten und Quellen</summary>'+
     sec('Amtliche Wetterwarnungen',wa,wa.fehler?'':(wa.stufe?'<p class="plain"><b style="color:'+WCOL[wa.stufe]+'">'+WNAME[wa.stufe]+'</b> im Kreis.</p><ul class="read">'+wa.warnungen.slice(0,5).map(w=>'<li><span style="color:'+WCOL[w.stufe]+'">'+esc(w.ueberschrift)+'</span>'+(w.bis?', bis '+esc(zeit(w.bis)):'')+'</li>').join('')+'</ul>':'<p class="plain">Zurzeit keine amtliche Wetterwarnung im Kreis.</p>'))+
     sec('Niederschlag jetzt',ni,ni.fehler?'':'<p class="plain">'+(ni.jetzt_mm_je_stunde>=.1?'<b>'+f1.format(ni.jetzt_mm_je_stunde)+' mm je Stunde</b> um '+esc(zeit(ni.zeit))+'.':'<b>Trocken</b> um '+esc(zeit(ni.zeit))+'.')+(ni.vorhersage_bis?' Kurzfristvorhersage bis '+esc(zeit(ni.vorhersage_bis))+': höchstens '+f1.format(ni.vorhersage_hoechstwert_mm_je_stunde)+' mm je Stunde.':'')+'</p>'+bars(ni.reihe))+
     sec('Luft',lu,lu.fehler?'':'<p class="plain"><b style="color:'+LCOL[lu.index]+'">'+esc(lu.klasse)+'</b> an der Station '+esc(lu.station)+', '+f1.format(lu.entfernung_km)+' km entfernt.'+(lu.entfernung_km>15?' Bei dieser Entfernung sagt der Wert wenig über diesen Ort.':'')+'</p>')+
     sec('Hochwasserlage',hw,hw.fehler?'':'<p class="plain"><b style="color:'+HCOL[hw.klasse]+'">'+esc(hw.klassenname.replace(/^./,c=>c.toUpperCase()))+'</b> am Pegel '+esc(hw.pegel)+(hw.gewaesser?' ('+esc(hw.gewaesser)+')':'')+', '+f1.format(hw.entfernung_km)+' km entfernt. Der nächste Pegel muss nicht an dem Gewässer liegen, das diesen Ort betrifft.</p>')+
     '<h3>Starkregen</h3><p class="plain">Die Hinweiskarte des BKG zeigt, wie tief Wasser bei Starkregen rechnerisch stehen könnte. Es ist eine Simulation ohne Kanalnetz, kein Urteil über ein einzelnes Haus; für Bayern und Baden-Württemberg liegt nichts vor.</p><button class="share" id="ortsr" style="margin-top:8px">Starkregenkarte an diesem Ort zeigen</button><p class="src" style="margin-top:6px">Quelle: '+esc(o.starkregen.quelle)+', '+esc(o.starkregen.lizenz)+'.</p>'+
-    (G.fehler?aus('Nachbarschaft · Gitterzelle 1 km',G):'<h3>Nachbarschaft · Gitterzelle 1 km</h3><div class="tiles">'+Object.keys(G.werte).map(one).join('')+'</div>'+(Object.values(G.werte).some(w=>w.eingeschraenkt)?'<p class="src">* Aussagewert eingeschränkt, da der Zahlenwert statistisch relativ unsicher ist.</p>':'')+'<p class="src" style="margin-top:6px">Gilt für: die weiß umrandete Zelle. Quelle: '+esc(G.quelle)+', '+esc(G.stand)+', '+esc(G.lizenz)+'.</p>')+
-    '<p class="note">'+esc(o.hinweis)+' Dieselbe Auskunft als Daten: <code>/api/v1/ort?lat='+pt.lat.toFixed(4)+'&amp;lon='+pt.lon.toFixed(4)+'</code></p>';
+    (G.fehler?aus('Nachbarschaft · Gitterzelle 1 km',G):'<h3>Nachbarschaft · Gitterzelle 1 km</h3><div class="tiles">'+Object.keys(G.werte).map(one).join('')+'</div>'+(Object.values(G.werte).some(w=>w.eingeschraenkt)?'<p class="src">* Aussagewert eingeschränkt, da der Zahlenwert statistisch relativ unsicher ist.</p>':'')+'<p class="src" style="margin-top:6px">Gilt für: die weiß umrandete Zelle. Quelle: '+esc(G.quelle)+', '+esc(G.stand)+', '+esc(G.lizenz)+'.</p>')+(o.baustellen?bauSec:'')+
+    '<p class="note">'+esc(o.hinweis)+' Dieselbe Auskunft als Daten: <code>/api/v1/ort?lat='+pt.lat.toFixed(4)+'&amp;lon='+pt.lon.toFixed(4)+'</code></p></details>';
   drawCell(G.fehler?null:G)}
 
 // Farbskala
@@ -656,10 +699,12 @@ file.onclick=e=>{
   const r=e.target.closest('.row'); if(r)return setLayer(r.dataset.l);
   const b=e.target.closest('[data-k]'); if(b)return select(+b.dataset.k,null,true);
   if(e.target.id==='back')return select(null);
+  if(e.target.id==='ortbau'){if(!bauOn)$('#zbau').click();if(matchMedia('(max-width:900px)').matches)$('#map').scrollIntoView({behavior:'smooth',block:'start'});return}
   if(e.target.id==='ortsr'){if(!srOn)$('#zsr').click();go({longitude:S.pt.lon,latitude:S.pt.lat,zoom:Math.max(map?map.getZoom():0,15.5),pitch:0},1200);if(matchMedia('(max-width:900px)').matches)$('#map').scrollIntoView({behavior:'smooth',block:'start'});return}
   if(e.target.id==='share'){const u=location.href.split('#')[0]+(S.pt?'#o-'+S.pt.lat.toFixed(4)+','+S.pt.lon.toFixed(4):'#k-'+K[S.sel].ags);(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>e.target.textContent='Link kopiert',()=>e.target.textContent=u)}
 };
 function select(i,pin,fly){
+  if(i!=null&&typeof heroZu==='function')heroZu();
   S.sel=i; S.pin=pin||null; S.pt=i==null?null:pin?{lon:pin.lon,lat:pin.lat}:ptNext; ptNext=null;
   const f=i==null?null:featOf[i];
   if(fly||pin)stopOrbit();
@@ -694,9 +739,20 @@ hits.onmousedown=e=>{const li=e.target.closest('[data-j]');if(li){e.preventDefau
 document.addEventListener('click',e=>{if(!e.target.closest('.search')){hits.innerHTML='';res=[]}});
 
 // Start
-function fromHash(){const o=/^#o-(-?\d+\.\d+),(-?\d+\.\d+)$/.exec(location.hash);if(o){const lat=+o[1],lon=+o[2],i=kreisAt(lon,lat);if(i!=null){if(S.pt&&S.pt.lat.toFixed(4)===lat.toFixed(4)&&S.pt.lon.toFixed(4)===lon.toFixed(4))return true;select(i,{lon:lon,lat:lat,label:'Geteilter Ort',z:14.5},true);return true}}
+function fromHash(){const o=/^#o-(-?\d+\.\d+),(-?\d+\.\d+)$/.exec(location.hash);if(o){const lat=+o[1],lon=+o[2],i=kreisAt(lon,lat);if(i!=null){if(S.pt&&S.pt.lat.toFixed(4)===lat.toFixed(4)&&S.pt.lon.toFixed(4)===lon.toFixed(4))return true;select(i,{lon:lon,lat:lat,label:'',z:14.5},true);return true}}
   const m=/^#k-(\d{5})$/.exec(location.hash);if(m&&byAgs[m[1]]!=null){select(byAgs[m[1]],null,true);return true}return false}
-setLive('warn'); if(fromHash())stopOrbit(); addEventListener('hashchange',fromHash);
+const hero=$('#hero'),sbox=document.querySelector('.search'),shome=sbox.parentNode;
+function heroZu(){if(hero.hidden)return;hero.hidden=true;shome.appendChild(sbox)}
+function heroAuf(){hero.hidden=false;$('#hsearch').appendChild(sbox)}
+function zumOrt(lon,lat,label){const i=kreisAt(lon,lat);if(i==null){$('#hmsg').textContent='Dieser Ort liegt außerhalb Deutschlands.';return}select(i,{lon:lon,lat:lat,label:label,z:15},true)}
+hero.onclick=e=>{const b=e.target.closest('[data-ex]');if(b){const a=b.dataset.ex.split(',');zumOrt(+a[0],+a[1],a[2]);return}
+  if(e.target.id==='hgo'){heroZu();return}
+  if(e.target.id==='hgeo'){if(!navigator.geolocation){$('#hmsg').textContent='Dieser Browser gibt keinen Standort heraus. Bitte eine Adresse eingeben.';return}$('#hmsg').textContent='Standort wird ermittelt …';
+    navigator.geolocation.getCurrentPosition(p=>zumOrt(p.coords.longitude,p.coords.latitude,'Mein Standort'),()=>{$('#hmsg').textContent='Der Standort wurde nicht freigegeben. Bitte eine Adresse eingeben.'},{timeout:10000,maximumAge:60000})}};
+$('#zeb').onclick=()=>{const m=$('#ebm');m.hidden=!m.hidden;$('#zeb').setAttribute('aria-expanded',!m.hidden)};
+document.addEventListener('click',e=>{if(!e.target.closest('#ebm')&&e.target.id!=='zeb'&&!$('#ebm').hidden){$('#ebm').hidden=true;$('#zeb').setAttribute('aria-expanded',false)}});
+setInterval(()=>{const sb=document.querySelector('.sunbar');if(sb)sb.style.display=ready&&map.getZoom()>=12?'':'none'},800);document.querySelector('.sunbar').style.display='none';
+setLive('warn'); if(fromHash())stopOrbit();else heroAuf(); addEventListener('hashchange',fromHash);
 })();
 </script>
 </body>
