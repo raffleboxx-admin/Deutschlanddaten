@@ -25,6 +25,7 @@ Lokal testen: `npm run dev` (Seite und Schnittstelle), `npm test` (nur die Schni
 | `GET /api/v1/kreis/02000` | Dasselbe für einen Kreisschlüssel |
 | `GET /api/v1/vergabe?lat=&lon=&umkreis=50` | Offene Bauausschreibungen und vergebene Bauaufträge öffentlicher Auftraggeber im Umkreis (10 bis 200 km), mit Frist, Auftraggeber, Link zur Bekanntmachung und zu den Unterlagen, Auftragnehmer und Auftragswert |
 | `GET /api/v1/feed/vergabe?lat=&lon=&umkreis=&gewerk=` | Dieselbe Auswahl offener Bauausschreibungen als Atom-Feed zum Abonnieren |
+| `GET /api/v1/standort?lat=&lon=` | Standort-Check für die Baustelle: geologische Einheit, Boden und oberer Grundwasserleiter aus den Übersichtskarten der BGR, Lage in einer Hochwassergefahrenfläche (BfG), Baugenehmigungen im Kreis über zehn Jahre |
 | `GET /api/live/bauwetter-kalender?lat=&lon=` | Bauwetter als Kalender (iCalendar): Tage mit Frost, viel Regen oder starken Böen als ganztägige Termine |
 | `GET /api/live/bauwetter?lat=&lon=` | Vorhersage für sieben Tage, ausgewertet für die Arbeitszeit 6 bis 18 Uhr: Temperatur, Niederschlag, Böen und feste Merkmale (Frost, unter 5 °C, viel Regen, starke Böen) |
 | `GET /api/v1/haltestellen?lat=&lon=&radius=500` | Haltestellen im Umkreis (50 bis 2000 m) mit Verkehrsmitteln, Linien und Abfahrten an einem Werktag, Samstag und Sonntag laut Soll-Fahrplan |
@@ -116,6 +117,7 @@ Erste Zielgruppe mit eigenem Block in der Ortsauskunft (direkt unter der Kurzlis
 - Schon vorhanden und für die Baustelle nützlich: Sperrungen und Baustellen im Umfeld, Arbeitsstellen auf Autobahnen, Starkregen-Hinweiskarte, Leitungen in der Karte.
 
 `v1/vergabe` nimmt `gewerk=` (rohbau, tiefbau, erdbau, gleis, dach, elektro, hls, ausbau, sonstiges; Zuordnung nach CPV-Code, bei allgemeinem Code nach Stichwort im Titel) und liefert außerdem Vorinformationen (angekündigte Vorhaben) und eine Marktübersicht (Auftragnehmer mit den meisten gemeldeten Zuschlägen, Auftraggeber mit den meisten Bekanntmachungen im Umkreis). Abonnieren ohne Anmeldung: Feed und Kalender, siehe Tabelle oben; gespeichert wird nichts.
+- **Standort-Check.** `v1/standort` fragt am Punkt die Kartendienste der BGR (GÜK250, HÜK250, BÜK200) und der BfG (Hochwassergefahrenflächen, INSPIRE NZ) per WMS GetFeatureInfo ab, beide unter der GeoNutzV. Es sind Übersichtskarten 1:200.000 bis 1:250.000: kein Grundwasserstand, kein Ersatz für ein Baugrundgutachten. Schnee-, Wind- und Erdbebenzonen fehlen, weil DIBt-Tabellen und DIN-Zonenkarte nicht frei verwendbar sind. `python3 tools/baugenehmigungen/build.py` holt die Tabelle 31111-01-02-4 der Regionalstatistik (dl-de/by-2-0) und schreibt `public/data/baugenehmigungen.json` (400 Kreise, 2014 bis 2023, neue Wohngebäude und Wohnungen darin).
 
 Seiten neben der Karte: `quellen.html` (alle Quellen mit Herausgeber, Lizenz, Stand, Verarbeitung und Grenzen), `ueber.html`, `impressum.html`, `datenschutz.html`. Die Angaben des Betreibers stehen in `public/data/betreiber.json`. Schriften und Programmbibliotheken liefert die Seite selbst aus (`public/vendor/`).
 

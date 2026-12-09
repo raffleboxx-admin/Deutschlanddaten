@@ -266,6 +266,17 @@ console.log('ort ok');
   const { readFileSync, existsSync } = await import('node:fs');
   for (const s of ['quellen', 'impressum', 'datenschutz', 'ueber']) assert.ok(existsSync(new URL(`../public/${s}.html`, import.meta.url)), s + '.html fehlt');
   const idx = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8'); assert.ok(!/fonts\.googleapis|unpkg\.com|cdnjs\.cloudflare/.test(idx), 'keine Schriften oder Bibliotheken von Dritten');
-  const q = readFileSync(new URL('../public/quellen.html', import.meta.url), 'utf8'); for (const a of ['vergabe', 'bauwetter', 'haltestellen', 'unfaelle']) assert.ok(q.includes(`id="${a}"`), 'Anker ' + a);
+  const q = readFileSync(new URL('../public/quellen.html', import.meta.url), 'utf8'); for (const a of ['vergabe', 'bauwetter', 'haltestellen', 'unfaelle', 'baugrund', 'hochwassergefahr', 'baugenehmigungen']) assert.ok(q.includes(`id="${a}"`), 'Anker ' + a);
   console.log('gewerke/feed/seiten ok:', alle.ausschreibungen.anzahl, 'offen,', el.ausschreibungen.anzahl, 'Elektro,', alle.vorinformationen.anzahl, 'angekündigt'); }
 
+
+// Standort-Check: Auswertung der Hochwassergefahrenflächen und Reihe der Baugenehmigungen
+{ const st = await import('../functions/api/v1/standort.js'), { readFileSync } = await import('node:fs');
+  const x = st.hochwasserAusXml('<FeatureInfoResponse><FIELDS LikelihoodOfOccurrence="low/extrem" SpecificHazardType="seaWater"/><FIELDS LikelihoodOfOccurrence="medium" SpecificHazardType="fluvial"/><FIELDS LikelihoodOfOccurrence="medium" SpecificHazardType="fluvial"/></FeatureInfoResponse>');
+  assert.equal(x.in_gefahrenflaeche, true); assert.equal(x.szenarien.length, 2); assert.equal(x.szenarien[0].kennung, 'medium'); assert.equal(x.szenarien[1].art, 'Küste und Sturmflut');
+  assert.equal(st.hochwasserAusXml('<FeatureInfoResponse></FeatureInfoResponse>').in_gefahrenflaeche, false);
+  const B = JSON.parse(readFileSync(new URL('../public/data/baugenehmigungen.json', import.meta.url), 'utf8'));
+  assert.equal(Object.keys(B.kreise).length, 400); assert.ok(B.lizenz && B.quelle && B.stand);
+  for (const r of Object.values(B.kreise)) assert.equal(r.length, B.jahre.length);
+  assert.deepEqual(B.kreise['02000'][B.jahre.indexOf(2023)], [831, 4721]);
+  console.log('standort ok:', B.jahre[0], 'bis', B.jahre[B.jahre.length - 1]); }

@@ -3,7 +3,7 @@ name: Daten erneuern
 on:
   schedule:
     - cron: '17 5,17 * * *'   # zweimal täglich (UTC): Arbeitsstellen der BASt und öffentliche Bauaufträge
-    - cron: '43 3 * * 1'      # montags zusätzlich Bahnstrecken im Bau, Vorhaben des Bundes und Haltestellen mit Abfahrten
+    - cron: '43 3 * * 1'      # montags zusätzlich Bahnstrecken im Bau, Vorhaben des Bundes, Haltestellen mit Abfahrten und Baugenehmigungen
   workflow_dispatch:
 permissions:
   contents: write
@@ -31,6 +31,7 @@ jobs:
           python3 tools/bahnbau/build.py
           python3 tools/vorhaben/build.py
           python3 tools/haltestellen/build.py
+          python3 tools/baugenehmigungen/build.py
       - name: Prüfen
         run: npm test
       - name: Zurückschreiben, wenn sich etwas geändert hat
