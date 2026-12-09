@@ -54,6 +54,8 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .stage{position:relative;display:flex;flex-direction:column;min-height:0;min-width:0}
 #hero{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px 20px;background:radial-gradient(ellipse at center,#0b1020f2 0%,#0b1020d9 55%,#0b1020a6 100%);backdrop-filter:blur(3px);text-align:center}
 #hero[hidden]{display:none}
+.app.start .stage{grid-column:1/-1}.app.start .file{display:none}@media (max-width:900px){.app.start .stage{min-height:calc(100svh - 56px)}}@media (min-width:901px){#hero .meta{display:none!important}}#hero h2,#hero p{text-wrap:balance}#hero .fuer{display:flex;gap:8px 18px;flex-wrap:wrap;justify-content:center;font-size:13px;color:var(--mute);max-width:620px;margin-top:2px}#hero .fuer b{color:var(--ink);font-weight:600}
+.bwt,.tiles,.sum,.read{font-variant-numeric:tabular-nums}#vgf{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);padding-right:36px}#vgf::-webkit-scrollbar{display:none}
 #hero h2{margin:0;font:700 clamp(28px,5vw,46px)/1.05 var(--disp);letter-spacing:.03em;text-transform:uppercase}
 #hero p{margin:0;max-width:560px;color:var(--mute);font-size:15px;line-height:1.5}
 #hero .search{width:min(620px,100%);max-width:none;margin:6px 0 0;flex:none}
@@ -121,9 +123,10 @@ details.fold>summary::before{content:'▸ ';color:var(--mute)}details.fold[open]
 <section class="stage" aria-label="Karte">
   <div id="hero" hidden>
     <h2>Was ist an deiner Adresse los?</h2>
-    <p>Wetterwarnung, Regen, Hochwasser, Luft, Mieten im Umfeld und Baustellen: eine Adresse eingeben, eine Antwort bekommen. Für Bauunternehmen: Bauwetter für sieben Tage und öffentliche Bauaufträge im Umkreis. Aus offenen amtlichen Daten.</p>
+    <p>Adresse eingeben, Antwort bekommen. Aus offenen amtlichen Daten, ohne Anmeldung.</p>
     <div id="hsearch" style="display:contents"></div>
     <div class="row"><button class="chip" id="hgeo">📍 Meinen Standort verwenden</button><button class="chip" data-ex="9.9925,53.5530,Hamburg · Jungfernstieg">Hamburg, Jungfernstieg</button><button class="chip" data-ex="13.4132,52.5219,Berlin · Alexanderplatz">Berlin, Alexanderplatz</button><button class="chip" data-ex="6.9583,50.9413,Köln · Dom">Köln, Dom</button><button class="chip" data-ex="9.1800,48.7785,Stuttgart · Schlossplatz">Stuttgart, Schlossplatz</button></div>
+    <div class="fuer"><span><b>Vor Ort:</b> Warnungen, Regen, Hochwasser, Luft, Mieten</span><span><b>Für den Bau:</b> Bauwetter, Ausschreibungen, Untergrund, geplante Anlagen</span></div>
     <small id="hmsg">Adresse und Standort werden nur für diese Abfrage verwendet und nicht gespeichert.</small>
     <button id="hgo">Ohne Adresse die Karte erkunden →</button>
     <nav class="meta"><a href="quellen.html">Quellen</a><a href="ueber.html">Über</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
@@ -431,7 +434,7 @@ function initExtras(){
     add({id:'pg',type:'circle',source:'pegel',minzoom:8,paint:{'circle-radius':4.5,'circle-color':'#4dd6ff','circle-stroke-color':'#0b1020','circle-stroke-width':1.5}});
     if(font)add({id:'pgt',type:'symbol',source:'pegel',minzoom:10.5,layout:{'text-field':['get','t'],'text-font':font,'text-size':11,'text-offset':[0,.8],'text-anchor':'top'},paint:{'text-color':'#bfefff','text-halo-color':'#0b1020','text-halo-width':1.4}})});
   drawWarn();
-  map.on('moveend',()=>{swapBuildings();setSun();drawEn()});drawEn();swapBuildings();
+  setTimeout(()=>{const a=document.querySelector('.maplibregl-ctrl-attrib');if(a){a.classList.remove('maplibregl-compact-show');a.removeAttribute('open')}},5000);map.on('moveend',()=>{swapBuildings();setSun();drawEn()});drawEn();swapBuildings();
 }
 let liveSeq=0;
 async function loadLive(quiet){const el=document.getElementById('live');if(!el)return;
@@ -842,8 +845,9 @@ document.addEventListener('click',e=>{if(!e.target.closest('.search')){hits.inne
 function fromHash(){const o=/^#o-(-?\d+\.\d+),(-?\d+\.\d+)$/.exec(location.hash);if(o){const lat=+o[1],lon=+o[2],i=kreisAt(lon,lat);if(i!=null){if(S.pt&&S.pt.lat.toFixed(4)===lat.toFixed(4)&&S.pt.lon.toFixed(4)===lon.toFixed(4))return true;select(i,{lon:lon,lat:lat,label:'',z:14.5},true);return true}}
   const m=/^#k-(\d{5})$/.exec(location.hash);if(m&&byAgs[m[1]]!=null){select(byAgs[m[1]],null,true);return true}return false}
 const hero=$('#hero'),sbox=document.querySelector('.search'),shome=sbox.parentNode;
-function heroZu(){if(hero.hidden)return;hero.hidden=true;shome.appendChild(sbox)}
-function heroAuf(){hero.hidden=false;$('#hsearch').appendChild(sbox)}
+const appEl=document.querySelector('.app'),groesse=()=>{try{if(map)map.resize()}catch(e){}};
+function heroZu(){if(hero.hidden)return;hero.hidden=true;appEl.classList.remove('start');shome.appendChild(sbox);groesse()}
+function heroAuf(){hero.hidden=false;appEl.classList.add('start');$('#hsearch').appendChild(sbox);groesse()}
 function zumOrt(lon,lat,label){const i=kreisAt(lon,lat);if(i==null){$('#hmsg').textContent='Dieser Ort liegt außerhalb Deutschlands.';return}select(i,{lon:lon,lat:lat,label:label,z:15},true)}
 hero.onclick=e=>{const b=e.target.closest('[data-ex]');if(b){const a=b.dataset.ex.split(',');zumOrt(+a[0],+a[1],a[2]);return}
   if(e.target.id==='hgo'){heroZu();return}
