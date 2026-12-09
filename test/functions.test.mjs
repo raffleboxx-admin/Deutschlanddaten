@@ -31,3 +31,12 @@ globalThis.fetch = async () => { throw new Error('offline'); };
 r = await wetter.onRequestGet(ctx('/api/live/wetter?lat=53.55&lon=9.99')); assert.equal(r.status, 502);
 globalThis.fetch = realFetch;
 console.log('live ok (mit Platzhaltern)');
+
+// Kleine Fallzahlen und geschätzte Vergleichswerte sind gekennzeichnet
+r = await kreis.onRequestGet(ctx('/api/v1/kreis/16061', { ags: '16061' })); j = await r.json();
+const mitTrend = j.module.filter((m) => m.veraenderung_seit_2019_prozent != null);
+assert.ok(mitTrend.length > 0 && mitTrend.every((m) => m.vergleich_2019_geschaetzt === true && m.hinweis_trend));
+assert.ok(j.module.filter((m) => m.faelle != null).every((m) => (m.faelle < 20) === (m.kleine_fallzahl === true)));
+r = await kreis.onRequestGet(ctx('/api/v1/kreis/02000', { ags: '02000' })); j = await r.json();
+assert.ok(j.module.every((m) => !m.vergleich_2019_geschaetzt && !m.kleine_fallzahl));
+console.log('kennzeichnung ok');

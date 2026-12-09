@@ -45,9 +45,11 @@ Offen:
 - Unfälle 2024: 268.519 in den Daten gegen 290.701 amtlich (Destatis), rund 92 %. Ob die Lücke über die
   Länder gleich verteilt ist, ist offen (Thüringen 260 je 100.000, Schleswig-Holstein 396).
 - Kleine Fallzahlen: Raub auf der Straße hat in 236 von 400 Kreisen unter 20 Fälle, Autodiebstahl in 136,
-  Taschendiebstahl in 123, Wohnungseinbruch in 43. Die Karte färbt sie trotzdem; nur der Trend ist geschützt.
-- Trend seit 2019: In 9 Kreisen sind die 2019er Werte wegen Gebietsänderungen geschätzt (09472, 12065,
-  14511, 14522, 14523, 14524, 16061, 16063, 16064). Nicht gekennzeichnet.
+  Taschendiebstahl in 123, Wohnungseinbruch in 43. Diese Kreise sind auf der Häufigkeitskarte grau, ohne Rang
+  und in der Schnittstelle mit `kleine_fallzahl` gekennzeichnet (Schwelle `min_faelle` in `ebenen.json`).
+- Trend seit 2019: In 9 Kreisen sind die 2019er Werte wegen Gebietsänderungen geschätzt (Liste
+  `geschaetzt_2019` in `ebenen.json`). Gekennzeichnet: Stern am Trend, gestrichelter Rand auf der Trendkarte,
+  `vergleich_2019_geschaetzt` in der Schnittstelle.
 - Zensus: aus dem 1-km-Gitter hochgerechnet, unterdrückte Zellen fehlen. Leerstand bundesweit 4,5 % statt
   amtlich 4,3 %. Mieten stimmen für Berlin, Potsdam, München mit den amtlichen Werten überein.
 - Hamburg: Gebäude nur als Block auf mittlerer Dachhöhe, Tunneltiefen geschätzt (7 m je Ebene).
@@ -55,7 +57,7 @@ Offen:
 ## Reihenfolge, die sich anbietet
 
 1. Deployen und die Liste "Nie geprüft" abarbeiten.
-2. Kleine Fallzahlen ausgrauen, geschätzte Kreise kennzeichnen, Unfall-Ebene mit Vollständigkeitshinweis.
+2. Unfall-Ebene mit Vollständigkeitshinweis. (Kleine Fallzahlen und geschätzte Kreise sind erledigt.)
 3. Zensus als 100-m- oder 1-km-Gitter für echte Nachbarschaftswerte (Quelle: zensus2022.de, Gitterdaten;
    oder das Projekt JsLth/z22data). Als Vektorkacheln (PMTiles auf R2) statt als JSON.
 4. Daten aus Originalquellen: BKA (PKS-Kreistabellen), unfallatlas.statistikportal.de (Punktdaten mit
