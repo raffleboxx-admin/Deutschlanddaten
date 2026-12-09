@@ -14,7 +14,7 @@ export async function onRequestGet() {
       if (!m || s.latitude == null || s.longitude == null) continue;
       pegel.push({ name: s.longname || s.shortname, gewaesser: (s.water && s.water.longname) || null, lat: s.latitude, lon: s.longitude, wert: m.value, einheit: w.unit, zeit: m.timestamp, lage: m.stateMnwMhw || null });
     }
-    return json({ quelle: 'Pegelonline, Wasserstraßen- und Schifffahrtsverwaltung des Bundes', anzahl: pegel.length, pegel }, 200, 300);
+    return json({ quelle: 'Pegelonline, Wasserstraßen- und Schifffahrtsverwaltung des Bundes', lizenz: 'dl-de/zero-2-0', abgerufen: new Date().toISOString(), anzahl: pegel.length, pegel }, 200, 300);
   } catch (e) {
     return json({ error: 'Pegelonline ist nicht erreichbar.' }, 502, 30);
   }

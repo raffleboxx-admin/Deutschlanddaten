@@ -292,3 +292,40 @@ console.log('ort ok');
   assert.ok(j.geplant.every((a) => a.status === 'in Planung')); assert.equal(j.in_planung, Object.values(j.je_energietraeger).reduce((s, e) => s + e.in_planung, 0));
   assert.equal((await en.onRequestGet(ctx('/api/v1/energie?lat=53.55&lon=9.99&umkreis=90'))).status, 400);
   console.log('energie ok:', meta.anzahl, 'Punkte,', j.anzahl, 'im Umkreis von 10 km um Hamburg,', j.in_planung, 'in Planung'); }
+
+// Schnittstellenverzeichnis: jede Datei unter functions/api steht in lib/openapi.js und umgekehrt; die Beispiele antworten
+{
+  const { readdirSync, readFileSync, existsSync } = await import('node:fs');
+  const { ENDPUNKTE, DATEIEN, beispiel, openapi, uebersicht } = await import('../lib/openapi.js');
+  const wurzel = new URL('../functions/api/', import.meta.url), dateien = [];
+  const lauf = (d, pre) => { for (const f of readdirSync(new URL(d, wurzel), { withFileTypes: true })) f.isDirectory() ? lauf(d + f.name + '/', pre + f.name + '/') : dateien.push(pre + f.name); };
+  lauf('', '');
+  const pfadVon = (f) => { const p = f.replace(/\.js$/, '').replace(/\[(\w+)\]/g, '{$1}'); return p === 'index' ? '/api' : '/api/' + p; };
+  const ausDateien = dateien.map(pfadVon).sort(), ausListe = ENDPUNKTE.map((e) => e.pfad).sort();
+  assert.deepEqual(ausListe, ausDateien, 'lib/openapi.js und functions/api stimmen nicht überein');
+  const qj = JSON.parse(readFileSync(new URL('../public/data/quellen.json', import.meta.url), 'utf8')), ids = new Set(qj.quellen.map((q) => q.id));
+  const qh = readFileSync(new URL('../public/quellen.html', import.meta.url), 'utf8');
+  assert.equal(qj.anzahl, (qh.match(/class="karte"/g) || []).length, 'quellen.json ist älter als quellen.html: python3 tools/quellen/build.py');
+  for (const q of qj.quellen) { assert.ok(qh.includes(`id="${q.id}"`)); assert.ok(q.herausgeber && q.lizenz, 'Quelle ohne Herausgeber oder Lizenz: ' + q.id); }
+  for (const e of ENDPUNKTE) for (const q of e.quellen) assert.ok(ids.has(q), `${e.pfad}: unbekannte Quelle ${q}`);
+  for (const d of DATEIEN) { assert.ok(existsSync(new URL('../public' + d.pfad, import.meta.url)), 'Rohdatei fehlt: ' + d.pfad); if (d.quelle) assert.ok(ids.has(d.quelle), d.pfad); }
+  const o = openapi('https://example.test'); assert.equal(o.openapi, '3.1.0'); assert.equal(Object.keys(o.paths).length, ENDPUNKTE.length);
+  assert.equal(new Set(Object.values(o.paths).map((p) => p.get.operationId)).size, ENDPUNKTE.length, 'operationId doppelt');
+  assert.equal(uebersicht('https://example.test').schnittstellen.length, ENDPUNKTE.length);
+  // Felder aus dem Verzeichnis müssen in der Antwort vorkommen (nur Schnittstellen, die ohne fremde Dienste antworten)
+  const hat = (obj, pfad) => { let c = [obj]; for (const t of pfad.split('.')) { const arr = t.endsWith('[]'), k = t.replace('[]', ''); c = c.flatMap((x) => { if (x == null || x === 'leer') return x === 'leer' ? ['leer'] : []; const v = x[k]; return v === undefined ? [] : arr ? (Array.isArray(v) ? (v.length ? [v[0]] : ['leer']) : []) : [v]; }); if (!c.length) return false; } return true; };
+  const lokal = ['/api/v1/vergabe', '/api/v1/energie', '/api/v1/haltestellen', '/api/v1/unfaelle', '/api/v1/gitter', '/api/v1/punkt', '/api/v1/kreis/{ags}', '/api/v1/quellen', '/api', '/api/openapi.json', '/api/v1/feed/vergabe'];
+  for (const p of lokal) { const e = ENDPUNKTE.find((x) => x.pfad === p), f = dateien.find((d) => pfadVon(d) === p), mod = await import('../functions/api/' + f);
+    const res = await mod.onRequestGet(ctx(beispiel(e), p.includes('{ags}') ? { ags: '02000' } : {})); assert.equal(res.status, 200, p);
+    assert.equal(res.headers.get('access-control-allow-origin'), '*', p + ' ohne CORS');
+    if (!e.format) { const a = await res.json(); for (const feld of e.felder) assert.ok(hat(a, feld), `${p}: Feld ${feld} fehlt in der Antwort`); } }
+  // Sammel-Schnittstelle: Vergabe und Energie aus Dateien, Bauwetter fällt ohne Netz aus und meldet das im Block
+  const bau = await import('../functions/api/v1/bau.js');
+  let rb = await bau.onRequestGet(ctx('/api/v1/bau?lat=53.553&lon=9.9925&umkreis=50&gewerk=tiefbau')), jb = await rb.json();
+  assert.equal(rb.status, 200); assert.ok(jb.vergabe.ausschreibungen && jb.vergabe.lizenz); assert.ok(jb.energie.anzahl > 0 && jb.energie.umkreis_km === 25); assert.ok(jb.bauwetter.fehler || jb.bauwetter.tage);
+  rb = await bau.onRequestGet(ctx('/api/v1/bau?lat=53.553&lon=9.9925&umkreis=5')); assert.equal(rb.status, 400);
+  rb = await bau.onRequestGet(ctx('/api/v1/bau')); assert.equal(rb.status, 400);
+  const api = readFileSync(new URL('../public/doku.html', import.meta.url), 'utf8'); assert.ok(api.includes('api/openapi.json') && api.includes('id="eps"'));
+  for (const s of ['index', 'bau', 'quellen', 'ueber', 'impressum', 'datenschutz']) assert.ok(readFileSync(new URL(`../public/${s}.html`, import.meta.url), 'utf8').includes('href="doku.html"'), s + ' ohne Verweis auf die API');
+  console.log('api ok:', ENDPUNKTE.length, 'Schnittstellen,', qj.anzahl, 'Quellen,', DATEIEN.length, 'Rohdateien; bau:', jb.vergabe.ausschreibungen.anzahl, 'Ausschreibungen,', jb.energie.in_planung, 'Anlagen in Planung');
+}
