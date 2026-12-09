@@ -22,7 +22,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 <body>
 
 <style>
-.app{display:grid;grid-template-columns:minmax(0,1fr) 420px;grid-template-rows:auto minmax(0,1fr);height:100%}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 420px;grid-template-rows:auto minmax(0,1fr);height:100%}.app.emb .top{display:none}.app.emb{grid-template-rows:minmax(0,1fr)}#embl{display:none}.app.emb~#embl,.emb #embl{display:block;position:fixed;left:8px;bottom:8px;z-index:30;padding:5px 9px;border-radius:8px;background:rgba(11,16,32,.88);color:#fff;font:600 12px var(--body);text-decoration:none}
 .top{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;padding:14px 20px;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:baseline;gap:10px;margin:0;font:700 34px/1 var(--disp);letter-spacing:.04em;text-transform:uppercase}
 .brand span{color:var(--glow)}
@@ -40,6 +40,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 @media (max-width:900px){.app{display:block;height:auto}.brand small{display:none}.top{padding:12px 16px}}
 </style>
 <div class="app">
+<a id="embl" href="./" target="_blank" rel="noopener">Deutschland Digital Twin ↗</a>
 <header class="top">
   <h1 class="brand">Deutschland <span>Digital Twin</span> <small>Was ist an deiner Adresse los?</small></h1>
   <div class="search" role="combobox" aria-expanded="false" aria-owns="hits" aria-haspopup="listbox">
@@ -651,7 +652,7 @@ function aboForm(){const pt=bauPt,a=$('#abo');if(!pt||!a)return;const q='lat='+p
   a.innerHTML='<h3>Auf dem Laufenden bleiben</h3><p class="plain">Ohne Anmeldung, es wird nichts gespeichert:</p><ul class="vgl"><li><a class="u" href="'+esc(f)+'" target="_blank" rel="noopener">Neue Ausschreibungen als Feed ↗</a><br>für diesen Ort, Umkreis und das gewählte Gewerk; Adresse in einen Feedreader oder in Outlook (RSS-Feeds) einfügen.</li><li><a class="u" href="webcal://'+esc(k)+'">Bauwetter in den Kalender ↗</a><br>Tage mit Frost, viel Regen oder starken Böen erscheinen als Termin und erneuern sich von selbst.</li></ul><p class="src">Benachrichtigung per E-Mail folgt, sobald die Seite unter eigener Domain läuft.</p>'}
 async function loadVg(){const my=++bauSeq,pt=bauPt;if(!pt||!$('#vgb'))return;const q='?lat='+pt.lat.toFixed(4)+'&lon='+pt.lon.toFixed(4)+'&umkreis='+BG.um+(BG.gw?'&gewerk='+BG.gw:'');let V=null;try{const r=await fetch('api/v1/vergabe'+q);if(r.ok)V=await r.json()}catch(e){}
   if(my!==bauSeq||!$('#vgb'))return;if(!V||!V.ausschreibungen){if($('#rvg'))$('#rvg').innerHTML=brow('#5b668c','Bauausschreibungen: gerade nicht abrufbar','Bund');$('#vgb').innerHTML='<p class="src">Die Vergabedaten sind gerade nicht abrufbar.</p>';return}
-  const A=V.ausschreibungen,Z=V.zuschlaege,P=V.vorinformationen,M=V.markt,alle=Object.values(V.gewerke).reduce((s,g)=>s+g.offen,0),gn=BG.gw&&V.gewerke[BG.gw]?V.gewerke[BG.gw].name:'';
+  const A=V.ausschreibungen,Z=V.zuschlaege,P=V.vorinformationen,M=V.markt,alle=Object.entries(V.gewerke).reduce((s,[k,g])=>s+(k==='planung'?0:g.offen),0),gn=BG.gw&&V.gewerke[BG.gw]?V.gewerke[BG.gw].name:'';
   const la=x=>'<li><a href="'+url(x.link)+'" target="_blank" rel="noopener"><b>'+esc(x.titel)+'</b></a><br>'+esc(x.auftraggeber||'')+' · '+esc(x.kreis)+' ('+x.entfernung_km+' km)'+(x.frist?' · <span style="color:var(--ink)">Frist '+tgk(x.frist)+(x.frist.length>10?' '+x.frist.slice(11)+' Uhr':'')+'</span>':' · veröffentlicht '+tgk(x.veroeffentlicht))+(x.wert_geschaetzt_eur?' · geschätzt '+eur(x.wert_geschaetzt_eur):'')+(url(x.unterlagen)?' · <a class="u" href="'+url(x.unterlagen)+'" target="_blank" rel="noopener">Unterlagen ↗</a>':'')+'</li>';
   const lz=x=>'<li><a href="'+url(x.link)+'" target="_blank" rel="noopener"><b>'+esc(x.titel)+'</b></a><br>'+(x.auftragnehmer.length?'an <span style="color:var(--ink)">'+x.auftragnehmer.map(esc).join(', ')+'</span>':'Auftragnehmer nicht genannt')+(x.wert_eur?' · '+eur(x.wert_eur):'')+' · '+esc(x.auftraggeber||'')+' · '+esc(x.kreis)+'</li>';
   const lp=x=>'<li><a href="'+url(x.link)+'" target="_blank" rel="noopener"><b>'+esc(x.titel)+'</b></a><br>'+esc(x.auftraggeber||'')+' · '+esc(x.kreis)+' ('+x.entfernung_km+' km) · angekündigt '+tgk(x.veroeffentlicht)+(x.wert_geschaetzt_eur?' · geschätzt '+eur(x.wert_geschaetzt_eur):'')+'</li>';
@@ -707,7 +708,7 @@ async function loadOrt(){const my=++oseq,pt=S.pt;let o=null;try{const r=await fe
     (!HS||HS.fehler?'':row(NEU,h0?'Nächste Haltestelle: <b>'+esc(h0.name)+'</b> ('+fmt(h0.entfernung_m)+' m) · '+esc(h0.verkehrsmittel.join(', '))+' · '+fmt(h0.abfahrten.werktag)+' Abfahrten am Werktag'+(hmehr.length?'; in 1 km auch '+esc(hmehr.join(', ')):''):'<b>Keine Haltestelle</b> mit Fahrplan im Umkreis von 1 km','DELFI'))+
     (!o.baustellen?'':row(bn+an?'#e6ff3d':bl.abgedeckt&&!bl.fehler?OK:GR,(bl.fehler?'Baustellen des Landes gerade nicht abrufbar':bl.abgedeckt?(bn?'<b>'+bn+' Baustelle'+(bn>1?'n':'')+'</b> im Umkreis von 1 km'+(bm.length>bn?', '+(bm.length-bn)+' geplant':''):'<b>Keine gemeldete Baustelle</b> im Umkreis von 1 km'+(bm.length?' ('+bm.length+' geplant)':'')):'Baustellen: für '+esc(o.kreis.land)+' gibt es keine offenen Daten')+(an?'; <b>'+an+' Arbeitsstelle'+(an>1?'n':'')+' auf der Autobahn</b> in 3 km':''),bl.abgedeckt?'Land, BASt':'BASt'))+
     (!U||U.fehler?'':row(NEU,U.anzahl?'<b>'+fmt(U.anzahl)+' '+(U.anzahl===1?'Unfall':'Unfälle')+' mit Verletzten</b> im Umkreis von '+U.radius_m+' m ('+U.jahre[0]+' bis '+U.jahre[U.jahre.length-1]+')'+(us?', davon '+us+' mit Schwerverletzten oder Getöteten':'')+(U.beteiligung.Fahrrad||U.beteiligung['zu Fuß']?'; '+[U.beteiligung.Fahrrad?U.beteiligung.Fahrrad+' mit Fahrrad':'',U.beteiligung['zu Fuß']?U.beteiligung['zu Fuß']+' mit Fußgängern':''].filter(Boolean).join(', '):''):'<b>Kein Unfall mit Verletzten</b> im Umkreis von '+U.radius_m+' m erfasst ('+U.jahre[0]+' bis '+U.jahre[U.jahre.length-1]+')','Unfallatlas'))+
-    '</div><p class="src">Einzelheiten stehen darunter, alle Quellen mit Stand, Lizenz und Grenzen auf der Seite <a href="quellen.html" style="color:var(--glow)">Quellen</a>.</p>';
+    '</div><p class="src">Einzelheiten stehen darunter, alle Quellen mit Stand, Lizenz und Grenzen auf der Seite <a href="quellen.html" style="color:var(--glow)">Quellen</a>. <a id="berl" href="bericht.html?lat='+pt.lat.toFixed(5)+'&lon='+pt.lon.toFixed(5)+(pt.label?'&ort='+encodeURIComponent(pt.label):'')+'" style="color:var(--glow)">Bericht drucken oder als PDF</a></p>';
   const unfSec=!U?'':U.fehler?aus('Unfälle im Umkreis',U):'<h3>Unfälle im Umkreis</h3><p class="plain">'+(U.anzahl?'<b>'+fmt(U.anzahl)+'</b> Unfälle mit Personenschaden im Umkreis von '+U.radius_m+' m: '+U.jahre.map(j=>j+': '+U.je_jahr[j]).join(', ')+'.':'Im Umkreis von '+U.radius_m+' m ist für '+U.jahre[0]+' bis '+U.jahre[U.jahre.length-1]+' kein Unfall mit Personenschaden erfasst.')+'</p>'+
     (U.anzahl?'<ul class="read">'+[1,2,3].map(k=>'<li><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:'+UCOL[k]+';margin-right:6px"></i>'+esc(U.kategorien[k])+': '+U.je_kategorie[k]+'</li>').join('')+'<li>Beteiligt (ein Unfall kann mehrfach zählen): '+Object.keys(U.beteiligung).filter(b=>U.beteiligung[b]).map(b=>esc(b)+' '+U.beteiligung[b]).join(', ')+'</li></ul><p class="src">Die Punkte stehen in der Karte, der gestrichelte Kreis zeigt den Umkreis.</p>':'')+
     '<p class="src" style="margin-top:6px">Nur Unfälle mit Personenschaden; die Zahl sagt nichts über Ursache oder Verkehrsmenge. Quelle: Unfallatlas der Statistischen Ämter, '+esc(U.lizenz)+'. <a href="quellen.html#unfaelle" style="color:var(--glow)">Stand und Grenzen</a></p>';
@@ -872,7 +873,8 @@ hero.onclick=e=>{const b=e.target.closest('[data-ex]');if(b){const a=b.dataset.e
 $('#zeb').onclick=()=>{const m=$('#ebm');m.hidden=!m.hidden;$('#zeb').setAttribute('aria-expanded',!m.hidden)};
 document.addEventListener('click',e=>{if(!e.target.closest('#ebm')&&e.target.id!=='zeb'&&!$('#ebm').hidden){$('#ebm').hidden=true;$('#zeb').setAttribute('aria-expanded',false)}});
 setInterval(()=>{const sb=document.querySelector('.sunbar');if(sb)sb.style.display=ready&&map.getZoom()>=12?'':'none'},800);document.querySelector('.sunbar').style.display='none';
-setLive('warn'); if(fromHash())stopOrbit();else heroAuf(); addEventListener('hashchange',fromHash);
+const EMB=new URLSearchParams(location.search).has('einbetten');if(EMB){appEl.classList.add('emb');const l=document.getElementById('embl');l.href=location.pathname+location.hash;addEventListener('hashchange',()=>{l.href=location.pathname+location.hash})}
+setLive('warn'); if(fromHash())stopOrbit();else if(EMB)heroZu();else heroAuf(); addEventListener('hashchange',fromHash);
 })();
 </script>
 </body>

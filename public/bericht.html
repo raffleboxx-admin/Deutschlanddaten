@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Standortbericht · Deutschland Digital Twin</title><meta name="description" content="Standortbericht zu einer Adresse zum Drucken oder als PDF: Untergrund, Hochwassergefahr, Umfeld, Verkehr und Bauprojekte aus offenen amtlichen Quellen, mit Quelle und Stand je Angabe."><meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef0f3;color:#15202b;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.blatt{max-width:820px;margin:0 auto;background:#fff;padding:28px 34px 40px;min-height:100vh}
+.leiste{max-width:820px;margin:0 auto;padding:10px 34px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.leiste a{color:#15202b}button{font:inherit;padding:9px 16px;border-radius:8px;border:1px solid #15202b;background:#15202b;color:#fff;cursor:pointer;min-height:42px}
+button:focus-visible,a:focus-visible{outline:2px solid #0a6;outline-offset:2px}
+h1{font-size:25px;line-height:1.2;margin:0 0 4px}h2{font-size:17px;margin:26px 0 8px;padding-bottom:4px;border-bottom:2px solid #15202b;break-after:avoid}
+.unter{color:#51606e;margin:0 0 6px}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{text-align:left;padding:5px 10px 5px 0;border-bottom:1px solid #dde2e7;vertical-align:top}th{font-weight:600;width:38%}
+.klein{font-size:12.5px;color:#51606e;margin:6px 0 0}.fehlt{color:#8a5a00}section{break-inside:avoid}
+ol.q{font-size:12.5px;color:#34414d;padding-left:20px}ol.q li{margin:3px 0}sup{font-size:10px;color:#51606e}
+@media print{body{background:#fff}.leiste{display:none}.blatt{padding:0;max-width:none}@page{margin:16mm 14mm}a{color:inherit;text-decoration:none}}
+@media(max-width:560px){.blatt,.leiste{padding-left:16px;padding-right:16px}th{width:44%}}
+</style></head><body>
+<div class="leiste"><button id="dr">Drucken oder als PDF speichern</button><a id="zk" href="./">Zur Karte</a><a href="doku.html">Dieselben Daten als API</a></div>
+<main class="blatt" id="b"><h1>Standortbericht</h1><p class="unter" id="lade">Der Bericht wird zusammengestellt …</p></main>
+<script>
+const P=new URLSearchParams(location.search),lat=+P.get('lat'),lon=+P.get('lon'),ort=(P.get('ort')||'').slice(0,120);
+const e=s=>String(s??'').replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c])),n0=new Intl.NumberFormat('de-DE'),n1=new Intl.NumberFormat('de-DE',{maximumFractionDigits:1});
+const Q=[],q=b=>{if(!b||!b.quelle)return'';const t=b.quelle+(b.lizenz?', '+b.lizenz:'')+(b.stand?', Stand: '+b.stand:b.abgerufen?', abgerufen '+new Date(b.abgerufen).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'}):'');let i=Q.indexOf(t);if(i<0){Q.push(t);i=Q.length-1}return'<sup>['+(i+1)+']</sup>'};
+const Z=(k,v,b)=>v==null||v===''?'':'<tr><th>'+e(k)+'</th><td>'+v+(b?q(b):'')+'</td></tr>',T=r=>r?'<table>'+r+'</table>':'',F=t=>'<p class="klein fehlt">'+e(t)+'</p>',K=t=>t?'<p class="klein">'+e(t)+'</p>':'';
+const hole=u=>fetch(u).then(r=>r.ok?r.json():r.json().then(j=>({fehler:j.error||'Nicht verfügbar.'}),()=>({fehler:'Nicht verfügbar.'}))).catch(()=>({fehler:'Nicht verfügbar.'}));
+document.getElementById('dr').onclick=()=>print();
+(async()=>{const B=document.getElementById('b');
+  if(!P.get('lat')||!P.get('lon')||!isFinite(lat)||!isFinite(lon)){B.innerHTML='<h1>Standortbericht</h1><p>Es fehlt der Ort. Den Bericht öffnest du aus der Ortsauskunft der <a href="./">Karte</a>: Adresse suchen, dann „Bericht drucken“.</p>';return}
+  document.getElementById('zk').href='./#o-'+lat.toFixed(5)+','+lon.toFixed(5);
+  const k='lat='+lat+'&lon='+lon,[O,S,BP,EN]=await Promise.all([hole('api/v1/ort?'+k),hole('api/v1/standort?'+k),hole('api/v1/bauprojekte?'+k+'&umkreis=10'),hole('api/v1/energie?'+k+'&umkreis=5')]);
+  if(O.fehler&&S.fehler){B.innerHTML='<h1>Standortbericht</h1><p>'+e(O.fehler)+'</p>';return}
+  const heute=new Date().toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'});
+  let h='<h1>Standortbericht'+(ort?': '+e(ort):'')+'</h1><p class="unter">'+(O.kreis?e(O.kreis.name)+', '+e(O.kreis.land)+' · ':'')+'Koordinate '+lat.toFixed(5)+', '+lon.toFixed(5)+' · erstellt am '+heute+'</p><p class="klein">Sachangaben aus offenen amtlichen Quellen. Keine Gesamtbewertung, keine Aussage über Bewohner, kein Ersatz für Gutachten oder Auskünfte der Behörden.</p>';
+  // Untergrund und Hochwasser
+  h+='<section><h2>Untergrund und Hochwassergefahr</h2>';
+  if(S.fehler)h+=F(S.fehler);else{const g=S.geologie||{},bo=S.boden||{},gw=S.grundwasserleiter||{},hw=S.hochwassergefahr||{};
+    h+=T((g.fehler?'':Z('Geologische Einheit',e(g.einheit),g)+Z('Gestein',e(g.gestein))+Z('Entstehung',e(g.entstehung)))+(bo.fehler?'':Z('Boden',e(bo.bodeneinheit),bo))+(gw.fehler?'':Z('Oberer Grundwasserleiter',e([gw.lithologie,gw.verfestigung,gw.leitercharakter].filter(Boolean).join(', ')),gw)+Z('Durchlässigkeit',e(gw.durchlaessigkeit)))+(hw.fehler?'':Z('Hochwassergefahrenfläche',hw.in_gefahrenflaeche?'ja: '+e((hw.szenarien||[]).map(s=>s.szenario+(s.art?' ('+s.art+')':'')).join('; ')):'in keiner gemeldeten Fläche',hw)));
+    for(const [n,x] of [['Geologie',g],['Boden',bo],['Grundwasserleiter',gw],['Hochwassergefahr',hw]])if(x.fehler)h+=F(n+': '+x.fehler);
+    h+=K((S.gilt_fuer?'Gilt für: '+S.gilt_fuer+'. ':'')+(S.hinweis||'')+' '+(hw.hinweis||''))+K(S.nicht_enthalten?'Nicht enthalten: '+S.nicht_enthalten:'')}
+  h+='</section>';
+  if(!O.fehler){const J=O.jetzt||{},N=O.nachbarschaft_1km,H=O.haltestellen,U=O.unfaelle,BS=O.baustellen;
+    // Jetzt
+    h+='<section><h2>Lage heute</h2>';const w=J.warnungen||{},ww=J.wetter||{},lu=J.luft||{},ho=J.hochwasser||{};
+    h+=T((w.fehler?'':Z('Wetterwarnungen im Kreis',(w.warnungen||[]).length?e([...new Set(w.warnungen.map(x=>x.ueberschrift||x.ereignis))].join('; ')):'keine',w))+(ww.fehler?'':Z('Wetter',ww.temperatur==null?null:n1.format(ww.temperatur)+' °C, '+e(ww.zustand||'')+', Wind '+n0.format(ww.wind||0)+' km/h (Station '+e(ww.station)+')',ww))+(lu.fehler?'':Z('Luftqualität',lu.klasse?e(lu.klasse)+' (Station '+e(lu.station)+', '+e(lu.entfernung_km)+' km)':null,lu))+(ho.fehler?'':Z('Nächster Hochwasserpegel',ho.pegel?e(ho.pegel)+', '+e(ho.gewaesser)+': '+e(ho.klassenname):null,ho)));
+    h+='</section>';
+    // Umfeld
+    h+='<section><h2>Umfeld</h2>';
+    if(N&&!N.fehler&&N.werte){h+=T(Object.values(N.werte).map(v=>Z(v.name,v.wert==null?'keine Angabe (Zelle unterdrückt)':n1.format(v.wert)+' '+e(v.einheit),N)).join(''))+K('Gilt für die Gitterzelle von 1 km Seitenlänge, in der der Punkt liegt, nicht für das einzelne Haus.')}else h+=F('Zensus-Gitter: '+((N&&N.fehler)||'für diese Zelle keine Werte'));
+    h+='</section><section><h2>Verkehr</h2>';
+    if(H&&!H.fehler)h+=T(Z('Haltestellen',n0.format(H.anzahl)+' im '+e(H.gilt_fuer)+(H.haltestellen&&H.haltestellen[0]?'; nächste: '+e(H.haltestellen[0].name)+' ('+n0.format(H.haltestellen[0].entfernung_m)+' m)':''),H)+Z('Abfahrten je Tag',H.abfahrten?'werktags '+n0.format(H.abfahrten.werktag)+', samstags '+n0.format(H.abfahrten.samstag)+', sonntags '+n0.format(H.abfahrten.sonntag):null)+Z('Verkehrsmittel',e((H.verkehrsmittel||[]).join(', '))))+K('Soll-Fahrplan, keine Echtzeit.');else h+=F('Haltestellen: '+((H&&H.fehler)||'keine Daten'));
+    if(U&&!U.fehler)h+=T(Z('Unfälle mit Personenschaden',n0.format(U.anzahl)+' ('+e(U.gilt_fuer)+')',U)+Z('Je Jahr',e(Object.entries(U.je_jahr||{}).map(([j,n])=>j+': '+n).join(', ')))+Z('Schwere',e(Object.entries(U.je_kategorie||{}).filter(([,n])=>n).map(([c,n])=>n+' × '+((U.kategorien||{})[c]||c)).join('; '))))+K('Die Zahl sagt nichts über Ursache oder Verkehrsmenge.');else h+=F('Unfälle: '+((U&&U.fehler)||'keine Daten'));
+    h+='</section>';
+    // Baustellen und Vorhaben
+    h+='<section><h2>Baustellen und Vorhaben</h2>';let r='';
+    if(BS&&BS.land){const L=BS.land;r+=L.abgedeckt===false?Z('Gemeldete Baustellen','Für dieses Land gibt es keine offenen Daten.'):Z('Gemeldete Baustellen ('+e(BS.gilt_fuer)+')',(L.meldungen||[]).length?e(L.meldungen.slice(0,6).map(m=>m.titel+(m.bis?' (bis '+m.bis.split('-').reverse().join('.')+')':'')).join('; ')):'keine',L)}
+    if(!BP.fehler){const A=BP.arbeitsstellen||{},Bn=BP.bahnbau||{},V=BP.vorhaben||{};
+      if(!A.fehler)r+=Z('Autobahn-Arbeitsstellen im Umkreis von 10 km',A.anzahl?e(A.liste.slice(0,5).map(x=>x.strasse+': '+(x.arten||[]).join(', ')+' (bis '+String(x.bis||'').split('-').reverse().join('.')+', '+n1.format(x.entfernung_km)+' km)').join('; ')):'keine',A);
+      if(!Bn.fehler)r+=Z('Bahnstrecken im Bau',Bn.anzahl?e(Bn.liste.slice(0,5).map(x=>x.name+' ('+n1.format(x.entfernung_km)+' km)').join('; ')):'keine',Bn);
+      if(!V.fehler)r+=Z('Vorhaben des Bundesverkehrswegeplans 2030',V.anzahl?e(V.liste.slice(0,6).map(x=>(x.strasse||x.name||x.nr)+(x.von?' '+x.von+(x.nach?' – '+x.nach:''):'')+' ('+n1.format(x.entfernung_km)+' km)').join('; ')):'keine',V)}
+    if(!EN.fehler)r+=Z('Energieanlagen ab 100 kW im Umkreis von 5 km',n0.format(EN.anzahl-EN.in_planung)+' in Betrieb, '+n0.format(EN.in_planung)+' in Planung'+(EN.geplant&&EN.geplant.length?': '+e(EN.geplant.slice(0,5).map(x=>x.energietraeger+' '+n0.format(x.leistung_kw)+' kW'+(x.gemeinde?', '+x.gemeinde:'')).join('; ')):''),EN);
+    h+=T(r)+K('Vorhaben des Bundesverkehrswegeplans zeigen den Planungsstand 2016 ohne Baufortschritt. Geplante Energieanlagen sind Angaben der Betreiber.')+(BP.fehler?F('Bauprojekte: '+BP.fehler):'')+(EN.fehler?F('Energieanlagen: '+EN.fehler):'')+'</section>';
+  }else h+=F('Ortsauskunft: '+O.fehler);
+  h+='<section><h2>Quellen</h2><ol class="q">'+Q.map(t=>'<li>'+e(t)+'</li>').join('')+'</ol><p class="klein">Herausgeber, Lizenz und Grenzen jeder Quelle: '+e(location.origin)+'/quellen.html. Dieser Bericht: '+e(location.href)+'</p></section>';
+  B.innerHTML=h;document.title='Standortbericht'+(ort?' '+ort:'')+' · Deutschland Digital Twin';
+})();
+</script></body></html>

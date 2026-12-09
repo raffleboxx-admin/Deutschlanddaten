@@ -1,0 +1,32 @@
+// GET /api/status  ->  Stand jeder Datendatei: Zeitraum der Daten, Tag des letzten Abrufs, erwarteter Takt und ob der Abruf überfällig ist
+import { json, asset } from '../../lib/core.js';
+
+// takt_tage: wie oft der Abruf läuft (.github/workflows/daten.yml); null = wird nicht automatisch erneuert, weil die Quelle selten erscheint
+export const DATENSAETZE = [
+  { id: 'vergabe', name: 'Öffentliche Bau- und Planungsaufträge', datei: '/data/vergabe.json', takt_tage: 0.5, quelle: 'vergabe' },
+  { id: 'arbeitsstellen', name: 'Arbeitsstellen auf Autobahnen', datei: '/data/arbeitsstellen.json', takt_tage: 0.5, quelle: 'arbeitsstellen' },
+  { id: 'energieanlagen', name: 'Energieanlagen ab 100 kW', datei: '/data/energie/meta.json', takt_tage: 7, quelle: 'energieanlagen' },
+  { id: 'haltestellen', name: 'Haltestellen und Abfahrten', datei: '/data/haltestellen/meta.json', takt_tage: 7, quelle: 'haltestellen' },
+  { id: 'bahnbau', name: 'Bahnstrecken im Bau', datei: '/data/bahnbau.json', takt_tage: 7, quelle: 'bahnbau' },
+  { id: 'vorhaben', name: 'Vorhaben des Bundesverkehrswegeplans 2030', datei: '/data/vorhaben.json', takt_tage: 7, quelle: 'vorhaben' },
+  { id: 'baugenehmigungen', name: 'Baugenehmigungen je Kreis', datei: '/data/baugenehmigungen.json', takt_tage: 7, quelle: 'baugenehmigungen' },
+  { id: 'unfaelle', name: 'Unfälle mit Personenschaden', datei: '/data/unfaelle/meta.json', takt_tage: null, quelle: 'unfaelle' },
+  { id: 'gitter', name: 'Zensus 2022 im 1-km-Gitter', datei: '/data/gitter/meta.json', takt_tage: null, quelle: 'gitter' },
+  { id: 'kreiswerte', name: 'Kriminalität, Unfälle und Wohnen je Kreis', datei: '/data/ebenen.json', takt_tage: null, quelle: 'kriminalitaet' },
+];
+
+export async function onRequestGet(ctx) {
+  const jetzt = Date.now();
+  const datensaetze = await Promise.all(DATENSAETZE.map(async (d) => {
+    try {
+      const j = await asset(ctx, d.datei), m = j.meta || j, abruf = m.abruf || null, alter = abruf ? Math.floor((jetzt - Date.parse(abruf + 'T00:00:00Z')) / 864e5) : null;
+      // überfällig: mehr als das Doppelte des Takts plus ein Tag seit dem letzten Abruf
+      const ueberfaellig = d.takt_tage != null && alter != null ? alter > d.takt_tage * 2 + 1 : false;
+      return { id: d.id, name: d.name, stand: m.stand || null, abgerufen: abruf, tage_seit_abruf: alter, takt: d.takt_tage == null ? 'kein automatischer Abruf, die Quelle erscheint selten' : d.takt_tage < 1 ? 'zweimal täglich' : 'wöchentlich', ueberfaellig, lizenz: m.lizenz || null, quelle: d.quelle, datei: d.datei };
+    } catch (e) { return { id: d.id, name: d.name, fehler: 'Die Datei ist gerade nicht lesbar.', ueberfaellig: true, quelle: d.quelle, datei: d.datei }; }
+  }));
+  const offen = datensaetze.filter((d) => d.ueberfaellig).map((d) => d.id);
+  return json({ zeit: new Date(jetzt).toISOString(), in_ordnung: offen.length === 0, ueberfaellig: offen,
+    hinweis: 'Geprüft wird nur das Alter der eigenen Datendateien. Die Live-Schnittstellen unter /api/live rufen die Behördendienste bei jeder Anfrage ab und melden deren Ausfall selbst mit Status 502.',
+    datensaetze }, 200, 600);
+}

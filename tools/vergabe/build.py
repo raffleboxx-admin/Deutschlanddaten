@@ -8,7 +8,9 @@ Lage: NUTS-3-Code des Erfüllungsorts (Kreis), als Punkt der Kreis-Beschriftung 
 
 Aufruf: python3 tools/vergabe/build.py   -> public/data/vergabe.json
 Es bleiben die letzten TAGE Veröffentlichungstage; schon enthaltene Tage werden nicht erneut geladen.
-Aufgenommen werden nur Bekanntmachungen der Art Bauleistung (mainProcurementCategory works).
+Aufgenommen werden Bekanntmachungen der Art Bauleistung (mainProcurementCategory works) und Planungsleistungen
+(Dienstleistungen mit CPV 71: Architektur- und Ingenieurbüros), Feld art = bau oder planung.
+Feld schwelle: eu (Rechtsgrundlage ist eine EU-Richtlinie), national (VOB/A, UVgO und andere) oder leer (im Export nicht angegeben).
 """
 import datetime, io, json, pathlib, re, sys, urllib.error, urllib.request, zipfile
 
@@ -17,6 +19,20 @@ NUTS = 'https://gisco-services.ec.europa.eu/distribution/v2/nuts/geojson/NUTS_LB
 ZIEL = pathlib.Path(__file__).resolve().parents[2] / 'public' / 'data' / 'vergabe.json'
 TAGE = 60
 FRIST = re.compile(rb'<cac:TenderSubmissionDeadlinePeriod>\s*<cbc:EndDate>([^<]+)</cbc:EndDate>(?:\s*<cbc:EndTime>([^<]+)</cbc:EndTime>)?')
+RECHT = re.compile(rb'<cbc:RegulatoryDomain>([^<]+)')
+SUBTYP = re.compile(rb'<cbc:SubTypeCode[^>]*>([^<]+)')
+
+
+def schwelle_aus(x):
+    m, s = RECHT.search(x), SUBTYP.search(x)
+    r, t = (m.group(1).decode().strip().lower() if m else ''), (s.group(1).decode().strip() if s else '')
+    if r[:1] == '3' or t.isdigit():
+        return 'eu'
+    if r or t[:1] == 'E':
+        return 'national'
+    return None
+
+
 VERFAHREN = {'open': 'Offenes Verfahren', 'selective': 'Nicht offenes Verfahren', 'limited': 'Verhandlungsverfahren', 'direct': 'Direktvergabe'}
 
 
@@ -48,12 +64,14 @@ def tag_laden(tag, punkte):
         z = zipfile.ZipFile(io.BytesIO(roh))
     except zipfile.BadZipFile:
         return None
-    fristen = {}
+    fristen, schwellen = {}, {}
     xml = hole(API.format(tag, 'eforms.zip'))
     if xml:
         zx = zipfile.ZipFile(io.BytesIO(xml))
         for n in zx.namelist():
-            m = FRIST.findall(zx.read(n))
+            x = zx.read(n)
+            schwellen[n.rsplit('.', 1)[0]] = schwelle_aus(x)
+            m = FRIST.findall(x)
             if m:
                 d, t = min(m)
                 fristen[n.rsplit('.', 1)[0]] = d.decode()[:10] + ('T' + t.decode()[:5] if t else '')
@@ -63,14 +81,21 @@ def tag_laden(tag, punkte):
         for r in d.get('releases', []):
             t = r.get('tender') or {}
             art = r.get('tag') or []
-            if t.get('mainProcurementCategory') != 'works' or not ({'tender', 'award', 'planning'} & set(art)):
+            if not ({'tender', 'award', 'planning'} & set(art)):
+                continue
+            cpvs = [(i.get('classification') or {}).get('id') or '' for i in t.get('items', []) if (i.get('classification') or {}).get('scheme') == 'CPV']
+            if t.get('mainProcurementCategory') == 'works':
+                was = 'bau'
+            elif t.get('mainProcurementCategory') == 'services' and cpvs and cpvs[0].startswith('71'):
+                was = 'planung'
+            else:
                 continue
             regionen = [((i.get('deliveryAddress') or {}).get('region'), (i.get('deliveryAddress') or {}).get('locality')) for i in t.get('items', [])]
             nuts = next((a for a, _ in regionen if a and a in punkte), None)
             ort = next((o for _, o in regionen if o), None)
             cpv = next(((i.get('classification') or {}).get('id') for i in t.get('items', []) if (i.get('classification') or {}).get('scheme') == 'CPV'), None)
             kopf = {'id': r['id'], 'verfahren_id': t.get('id'), 'tag': tag, 'titel': kurz(t.get('title'), 160), 'auftraggeber': kurz((r.get('buyer') or {}).get('name') or (t.get('procuringEntity') or {}).get('name'), 90),
-                    'nuts': nuts, 'ort': kurz(ort, 50) if ort else None, 'cpv': cpv}
+                    'nuts': nuts, 'ort': kurz(ort, 50) if ort else None, 'cpv': cpv, 'art': was, 'schwelle': schwellen.get(n.rsplit('.', 1)[0])}
             if 'planning' in art and 'tender' not in art and 'award' not in art:
                 wert = (t.get('value') or {}).get('amount')
                 vor.append({**kopf, 'wert_geschaetzt': wert if wert and wert > 1 else None})
@@ -94,7 +119,7 @@ def main():
               for f in json.loads(hole(NUTS))['features'] if f['properties']['CNTR_CODE'] == 'DE'}
     alt = json.loads(ZIEL.read_text(encoding='utf-8')) if ZIEL.exists() and '--neu' not in sys.argv else {}
     fenster = [(heute - datetime.timedelta(days=i)).isoformat() for i in range(1, TAGE + 1)]
-    da = set(alt.get('tage', [])) & set(fenster)
+    da = set(alt.get('tage', [])) & set(fenster) if alt.get('fassung') == 2 else set()
     aus = [x for x in alt.get('ausschreibungen', []) if x['tag'] in da]
     zu = [x for x in alt.get('zuschlaege', []) if x['tag'] in da]
     vor = [x for x in alt.get('vorinformationen', []) if x['tag'] in da]
@@ -118,8 +143,8 @@ def main():
         'quelle': 'Bekanntmachungsservice des Bundes (Datenservice Öffentlicher Einkauf), oeffentlichevergabe.de',
         'quelle_url': 'https://oeffentlichevergabe.de', 'lizenz': 'CC0', 'lizenz_url': 'https://opendefinition.org/licenses/cc-zero/',
         'stand': 'Veröffentlichungen vom ' + '.'.join(reversed(min(da).split('-'))) + ' bis ' + '.'.join(reversed(max(da).split('-'))) if da else None,
-        'abruf': heute.isoformat(),
-        'hinweis': 'Nur Bekanntmachungen der Art Bauleistung, die öffentliche Auftraggeber an den Bekanntmachungsservice gemeldet haben; das sind vor allem '
+        'abruf': heute.isoformat(), 'fassung': 2,
+        'hinweis': 'Nur Bekanntmachungen über Bauleistungen und Planungsleistungen (Architektur- und Ingenieurbüros), die öffentliche Auftraggeber an den Bekanntmachungsservice gemeldet haben; das sind vor allem '
                    'EU-weite Verfahren, kleinere Aufträge fehlen oft. Die Lage ist der Kreis des Erfüllungsorts, nicht die Baustelle. '
                    'Maßgeblich sind allein die Bekanntmachung und die Vergabeunterlagen beim Auftraggeber; Fristen dort prüfen.',
         'lage': 'Punkt der Kreis-Beschriftung (NUTS 3, Eurostat/GISCO, © EuroGeographics)',
