@@ -212,3 +212,18 @@ console.log('ort ok');
   const o = await (await (await import('../functions/api/v1/ort.js')).onRequestGet(ctx('/api/v1/ort?lat=52.5219&lon=13.4132'))).json();
   assert.equal(o.unfaelle.anzahl, j.anzahl); assert.ok(!('punkte' in o.unfaelle));
   console.log('unfaelle ok:', j.anzahl, 'in 300 m,', gross.anzahl, 'in 1000 m'); }
+
+// Haltestellen im Umkreis (DELFI über gtfs.de): sortiert nach Entfernung, Summen stimmen, Quelle und Lizenz genannt
+{ const hs = await import('../functions/api/v1/haltestellen.js'); const { readFileSync } = await import('node:fs');
+  const meta = JSON.parse(readFileSync(new URL('../public/data/haltestellen/meta.json', import.meta.url), 'utf8'));
+  assert.equal(meta.lizenz, 'CC BY 4.0'); assert.ok(meta.anzahl > 200000); assert.ok(meta.stichtage.werktag && /DELFI/.test(meta.quelle));
+  let r = await hs.onRequestGet(ctx('/api/v1/haltestellen?lat=48.1372&lon=11.5755')), j = await r.json();
+  assert.equal(r.status, 200); assert.equal(j.radius_m, 500); assert.ok(j.anzahl >= 3); assert.equal(j.haltestellen[0].name, 'Marienplatz');
+  assert.ok(j.haltestellen[0].verkehrsmittel.includes('U-Bahn') && j.haltestellen[0].linien.includes('U6') && j.haltestellen[0].abfahrten.werktag > 500);
+  assert.ok(j.haltestellen.every((h, i, a) => h.entfernung_m <= 500 && (!i || a[i - 1].entfernung_m <= h.entfernung_m) && h.linien.length <= meta.linien_max && h.linien_anzahl >= h.linien.length));
+  assert.equal(j.abfahrten.werktag, j.haltestellen.reduce((s, h) => s + h.abfahrten.werktag, 0)); assert.ok(j.quelle && j.lizenz === 'CC BY 4.0' && j.hinweis && j.stand);
+  assert.equal((await hs.onRequestGet(ctx('/api/v1/haltestellen?lat=48.1372&lon=11.5755&radius=9000'))).status, 400);
+  const leer = await (await hs.onRequestGet(ctx('/api/v1/haltestellen?lat=54.2&lon=7.5&radius=500'))).json(); assert.equal(leer.anzahl, 0);
+  const o = await (await (await import('../functions/api/v1/ort.js')).onRequestGet(ctx('/api/v1/ort?lat=48.1372&lon=11.5755'))).json();
+  assert.equal(o.haltestellen.radius_m, 1000); assert.ok(o.haltestellen.haltestellen.length <= 8 && o.haltestellen.haltestellen[0].name === 'Marienplatz');
+  console.log('haltestellen ok:', j.anzahl, 'in 500 m, nächste', j.haltestellen[0].name, j.haltestellen[0].entfernung_m, 'm'); }
