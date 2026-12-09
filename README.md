@@ -31,6 +31,8 @@ API first: Alles, was die Seite zeigt, gibt es als JSON, ohne Schlüssel und mit
 | `GET /api/v1/energie?lat=&lon=&umkreis=5` | Stromerzeugungsanlagen und Speicher ab 100 kW im Umkreis (1 bis 25 km), in Betrieb und in Planung, und Zahl der Solaranlagen im Kreis (Marktstammdatenregister) |
 | `GET /api/live/bauwetter-kalender?lat=&lon=` | Bauwetter als Kalender (iCalendar): Tage mit Frost, viel Regen oder starken Böen als ganztägige Termine |
 | `GET /api/live/bauwetter?lat=&lon=` | Vorhersage für sieben Tage, ausgewertet für die Arbeitszeit 6 bis 18 Uhr: Temperatur, Niederschlag, Böen und feste Merkmale (Frost, unter 5 °C, viel Regen, starke Böen) |
+| `GET /api/v1/bodenrichtwert?lat=&lon=` | Bodenrichtwerte der Zone am Punkt aus dem offenen Dienst des Landes (Berlin, Brandenburg, Hessen, Mecklenburg-Vorpommern, Niedersachsen, Nordrhein-Westfalen, Sachsen, Thüringen); für die übrigen Länder `abgedeckt: false` mit Grund |
+| `GET /api/v1/laerm?lat=&lon=` | Schienenlärm am Punkt: Pegelklasse über 24 Stunden und nachts aus der Umgebungslärmkartierung des Eisenbahn-Bundesamts (berechnet, Runde 4); Straßenlärm fehlt mangels Lizenz |
 | `GET /api/v1/haltestellen?lat=&lon=&radius=500` | Haltestellen im Umkreis (50 bis 2000 m) mit Verkehrsmitteln, Linien und Abfahrten an einem Werktag, Samstag und Sonntag laut Soll-Fahrplan |
 | `GET /api/v1/unfaelle?lat=&lon=&radius=300` | Unfälle mit Personenschaden im Umkreis (50 bis 1000 m) aus dem Unfallatlas, mit Summen je Jahr, Kategorie und Beteiligung und den einzelnen Punkten |
 | `GET /api/live/baustellen` | Gemeldete Baustellen und Sperrungen aus Hamburg, Baden-Württemberg und Berlin mit Zeitraum und Geometrie |

@@ -25,7 +25,7 @@ document.getElementById('dr').onclick=()=>print();
 (async()=>{const B=document.getElementById('b');
   if(!P.get('lat')||!P.get('lon')||!isFinite(lat)||!isFinite(lon)){B.innerHTML='<h1>Standortbericht</h1><p>Es fehlt der Ort. Den Bericht öffnest du aus der Ortsauskunft der <a href="./">Karte</a>: Adresse suchen, dann „Bericht drucken“.</p>';return}
   document.getElementById('zk').href='./#o-'+lat.toFixed(5)+','+lon.toFixed(5);
-  const k='lat='+lat+'&lon='+lon,[O,S,BP,EN]=await Promise.all([hole('api/v1/ort?'+k),hole('api/v1/standort?'+k),hole('api/v1/bauprojekte?'+k+'&umkreis=10'),hole('api/v1/energie?'+k+'&umkreis=5')]);
+  const k='lat='+lat+'&lon='+lon,[O,S,BP,EN,BR,LA]=await Promise.all([hole('api/v1/ort?'+k),hole('api/v1/standort?'+k),hole('api/v1/bauprojekte?'+k+'&umkreis=10'),hole('api/v1/energie?'+k+'&umkreis=5'),hole('api/v1/bodenrichtwert?'+k),hole('api/v1/laerm?'+k)]);
   if(O.fehler&&S.fehler){B.innerHTML='<h1>Standortbericht</h1><p>'+e(O.fehler)+'</p>';return}
   const heute=new Date().toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'});
   let h='<h1>Standortbericht'+(ort?': '+e(ort):'')+'</h1><p class="unter">'+(O.kreis?e(O.kreis.name)+', '+e(O.kreis.land)+' · ':'')+'Koordinate '+lat.toFixed(5)+', '+lon.toFixed(5)+' · erstellt am '+heute+'</p><p class="klein">Sachangaben aus offenen amtlichen Quellen. Keine Gesamtbewertung, keine Aussage über Bewohner, kein Ersatz für Gutachten oder Auskünfte der Behörden.</p>';
@@ -35,6 +35,10 @@ document.getElementById('dr').onclick=()=>print();
     h+=T((g.fehler?'':Z('Geologische Einheit',e(g.einheit),g)+Z('Gestein',e(g.gestein))+Z('Entstehung',e(g.entstehung)))+(bo.fehler?'':Z('Boden',e(bo.bodeneinheit),bo))+(gw.fehler?'':Z('Oberer Grundwasserleiter',e([gw.lithologie,gw.verfestigung,gw.leitercharakter].filter(Boolean).join(', ')),gw)+Z('Durchlässigkeit',e(gw.durchlaessigkeit)))+(hw.fehler?'':Z('Hochwassergefahrenfläche',hw.in_gefahrenflaeche?'ja: '+e((hw.szenarien||[]).map(s=>s.szenario+(s.art?' ('+s.art+')':'')).join('; ')):'in keiner gemeldeten Fläche',hw)));
     for(const [n,x] of [['Geologie',g],['Boden',bo],['Grundwasserleiter',gw],['Hochwassergefahr',hw]])if(x.fehler)h+=F(n+': '+x.fehler);
     h+=K((S.gilt_fuer?'Gilt für: '+S.gilt_fuer+'. ':'')+(S.hinweis||'')+' '+(hw.hinweis||''))+K(S.nicht_enthalten?'Nicht enthalten: '+S.nicht_enthalten:'')}
+  h+='</section><section><h2>Bodenrichtwert und Lärm</h2>';
+  {let r='';if(BR.fehler)h+=F('Bodenrichtwert: '+BR.fehler);else if(!BR.abgedeckt)r+=Z('Bodenrichtwert','Für '+e(BR.land||'dieses Land')+' zeigt die Seite keinen Bodenrichtwert. '+e(BR.grund));else r+=Z('Bodenrichtwert (Stichtag '+e((BR.stichtag||'').split('-').reverse().join('.'))+')',BR.werte.length?BR.werte.slice(0,4).map(w=>n0.format(w.wert_eur_je_m2)+' € je m²'+(w.nutzung?' ('+e(w.nutzung)+')':'')).join('; '):'Für diesen Punkt nennt der Dienst keinen Wert.',BR);
+    const s=LA.schiene;if(LA.fehler||!s||s.fehler)h+=F('Schienenlärm: '+(LA.fehler||(s&&s.fehler)||'nicht verfügbar'));else r+=Z('Schienenlärm',s.im_laermband?[s.lden?'über 24 Stunden '+e(s.lden.text):null,s.lnight?'nachts '+e(s.lnight.text):null].filter(Boolean).join(', '):'in keinem kartierten Lärmband der Schienenwege des Bundes',s);
+    h+=T(r)+K('Bodenrichtwert: durchschnittlicher Lagewert des Bodens in der Zone, kein Wert des einzelnen Grundstücks. Schienenlärm: berechnete Werte der Umgebungslärmkartierung, keine Messung; Straßen- und Fluglärm fehlen.')}
   h+='</section>';
   if(!O.fehler){const J=O.jetzt||{},N=O.nachbarschaft_1km,H=O.haltestellen,U=O.unfaelle,BS=O.baustellen;
     // Jetzt

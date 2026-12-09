@@ -346,5 +346,20 @@ console.log('ort ok');
   const ber = readFileSync(new URL('../public/bericht.html', import.meta.url), 'utf8'); for (const a of ['api/v1/ort', 'api/v1/standort', 'api/v1/bauprojekte', 'api/v1/energie']) assert.ok(ber.includes(a), 'Bericht ohne ' + a);
   assert.ok(readFileSync(new URL('../public/index.html', import.meta.url), 'utf8').includes('bericht.html?lat='), 'Ortsauskunft ohne Verweis auf den Bericht');
   for (const s of ['index', 'bau', 'quellen', 'ueber', 'impressum', 'datenschutz']) assert.ok(readFileSync(new URL(`../public/${s}.html`, import.meta.url), 'utf8').includes('href="doku.html"'), s + ' ohne Verweis auf die API');
+  // Bodenrichtwert und Schienenlärm: Auswertung ohne Netz mit nachgestellten Antworten der Dienste
+  const { bodenrichtwertAm, utm32, LAENDER: BL, OHNE } = await import('../lib/bodenrichtwert.js'), { laermAusGml, schienenlaermAm, KLASSEN } = await import('../lib/laerm.js');
+  const [ue, un] = utm32(9, 50); assert.ok(Math.abs(ue - 500000) < 1 && Math.abs(un - 5538630) < 50, 'UTM 32: Mittelmeridian');
+  const antw = (t, ok = true) => async () => ({ ok, status: ok ? 200 : 503, text: async () => t });
+  const be = JSON.stringify({ features: [{ properties: { brw: 9500, stichtag: '2026-01-01', nutzung: 'M2 - Mischgebiet', gfz: 4.5, brwid: '1001' } }, { properties: { brw: 9000, stichtag: '2025-01-01', nutzung: 'M2 - Mischgebiet', brwid: '1001' } }, { properties: { brw: 0.01, stichtag: '2026-01-01', brwid: '9' } }] });
+  let bw = await bodenrichtwertAm(13.405, 52.52, '11000', antw(be)); assert.ok(bw.abgedeckt && bw.land === 'Berlin' && bw.stichtag === '2026-01-01' && bw.werte.length === 1 && bw.werte[0].wert_eur_je_m2 === 9500 && bw.lizenz && bw.quelle, 'Bodenrichtwert: jüngster Stichtag, ohne Platzhalter');
+  for (const a of ['09162', '02000', '15003']) { bw = await bodenrichtwertAm(11.5, 48.1, a, async () => { throw new Error('darf nicht abrufen'); }); assert.ok(bw.abgedeckt === false && bw.land && bw.grund.length > 20 && bw.laender_mit_daten.length === Object.keys(BL).length, 'Bodenrichtwert: Land ohne Dienst ' + a); }
+  assert.equal(Object.keys(BL).length + Object.keys(OHNE).length, 16, 'Bodenrichtwert: jedes Land ist entweder abgedeckt oder begründet nicht');
+  await assert.rejects(bodenrichtwertAm(13.4, 52.5, '11000', antw('', false))); await assert.rejects(bodenrichtwertAm(13.4, 52.5, '12054', antw('<ServiceExceptionReport/>')));
+  const band = (a, k) => `<app:Isophonenbaender_EK gml:id="x"><app:isophonenart_id>${a}</app:isophonenart_id><app:isophonenklasse_id>${k}</app:isophonenklasse_id></app:Isophonenbaender_EK>`;
+  assert.deepEqual(laermAusGml('<wfs:FeatureCollection>' + band(1, 5) + band(1, 7) + band(2, 5) + band(2, 3) + band(4, 6) + '</wfs:FeatureCollection>'), { lden: 7, lnight: 6 }); assert.deepEqual(KLASSEN[7], [70, 74]);
+  let sl = await schienenlaermAm(10, 53.55, antw('<wfs:FeatureCollection>' + band(1, 7) + band(2, 5) + '</wfs:FeatureCollection>')); assert.ok(sl.im_laermband && sl.lden.von_db === 70 && sl.lnight.von_db === 65 && sl.lizenz === 'dl-de/by-2-0');
+  sl = await schienenlaermAm(10, 53.55, antw('<wfs:FeatureCollection/>')); assert.ok(sl.im_laermband === false && sl.lden === null); await assert.rejects(schienenlaermAm(10, 53.55, antw('<html>Wartung</html>')));
+  for (const [d, a] of [['index', 'api/v1/bodenrichtwert'], ['index', 'api/v1/laerm'], ['bericht', 'api/v1/bodenrichtwert'], ['bericht', 'api/v1/laerm'], ['quellen', 'id="bodenrichtwerte"'], ['quellen', 'id="schienenlaerm"'], ['datenschutz', 'Eisenbahn-Bundesamt']]) assert.ok(readFileSync(new URL(`../public/${d}.html`, import.meta.url), 'utf8').includes(a), d + ' ohne ' + a);
+  console.log('bodenrichtwert/laerm ok:', Object.keys(BL).length, 'Länder mit Dienst');
   console.log('api ok:', ENDPUNKTE.length, 'Schnittstellen,', qj.anzahl, 'Quellen,', DATEIEN.length, 'Rohdateien; bau:', jb.vergabe.ausschreibungen.anzahl, 'Ausschreibungen,', jb.energie.in_planung, 'Anlagen in Planung');
 }

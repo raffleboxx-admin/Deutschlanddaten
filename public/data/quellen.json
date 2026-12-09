@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle.",
- "anzahl": 30,
+ "anzahl": 32,
  "quellen": [
   {
    "id": "vergabe",
@@ -204,6 +204,28 @@
    "stand": "Stichtag 15. Mai 2022",
    "verarbeitung": "Einwohner, Miete, Leerstand, Eigentümerquote und Alter je Gitterzelle, direkt aus den Dateien der Statistischen Ämter.",
    "grenzen": "Zellen mit wenigen Fällen sind aus Gründen der Geheimhaltung leer oder als unsicher gekennzeichnet. Mieten sind Bestandsmieten von 2022, keine Angebotsmieten."
+  },
+  {
+   "id": "bodenrichtwerte",
+   "titel": "Bodenrichtwerte",
+   "gruppe": "An der Adresse",
+   "url": "https://www.bodenrichtwerte-boris.de",
+   "herausgeber": "Gutachterausschüsse für Grundstückswerte, über die Geodatendienste der Länder Berlin, Brandenburg (GeoBasis-DE/LGB), Hessen (HVBG), Mecklenburg-Vorpommern (© GeoBasis-DE/M-V), Niedersachsen (© GDI-NI), Nordrhein-Westfalen (BORIS-NRW), Sachsen (GeoSN) und Thüringen (© GDI-Th)",
+   "lizenz": "Berlin und Nordrhein-Westfalen dl-de/zero-2-0; Brandenburg, Niedersachsen und Sachsen dl-de/by-2-0; Mecklenburg-Vorpommern und Thüringen CC BY 4.0; Hessen: Nutzung laut Dienst ohne Einschränkung erlaubt",
+   "stand": "Stichtag 1. Januar 2026, Hessen 1. Januar 2024; Abruf bei jeder Anfrage",
+   "verarbeitung": "Abgefragt wird die Zone, in der der Punkt liegt. Gezeigt wird je Nutzung nur der jüngste Stichtag; Platzhalterwerte von 0,01 € bleiben weg.",
+   "grenzen": "Durchschnittlicher Lagewert des Bodens, kein Wert des einzelnen Grundstücks, kein Gebäudewert, keine amtliche Auskunft. Für Baden-Württemberg, Bayern, Bremen, Hamburg, Rheinland-Pfalz, das Saarland, Sachsen-Anhalt und Schleswig-Holstein gibt es keinen nutzbaren offenen Dienst oder die Bedingungen sind ungeklärt; dort bleibt die Angabe leer."
+  },
+  {
+   "id": "schienenlaerm",
+   "titel": "Schienenlärm",
+   "gruppe": "An der Adresse",
+   "url": "https://www.eba.bund.de",
+   "herausgeber": "© Eisenbahn-Bundesamt, Umgebungslärmkartierung an Schienenwegen des Bundes",
+   "lizenz": "dl-de/by-2-0",
+   "stand": "Runde 4, Verkehr des Jahres 2021; Abruf bei jeder Anfrage",
+   "verarbeitung": "Abgefragt wird das Lärmband am Punkt; gezeigt wird die höchste Pegelklasse über 24 Stunden (LDEN) und nachts (LNight).",
+   "grenzen": "Berechnet in 4 m Höhe, keine Messung am Haus. Nur Schienenwege des Bundes; Straßenbahnen und U-Bahnen fehlen. Straßen-, Flug- und Industrielärm fehlen, weil der Kartendienst des Umweltbundesamts keine Lizenz nennt."
   },
   {
    "id": "haltestellen",
