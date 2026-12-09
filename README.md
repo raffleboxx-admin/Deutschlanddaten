@@ -100,9 +100,14 @@ Die Farbklassen sind nach Einwohnern gewichtet. Zellen ohne veröffentlichten We
 Die Umrechnung der Koordinaten (ETRS89-LAEA, EPSG:3035) ist gegen das Rechenbeispiel der EPSG getestet.
 Das 100-m-Gitter ist noch nicht eingebaut; dafür wären Kacheln (PMTiles auf R2) nötig. Die Kreiswerte der Wohn-Ebenen stammen weiter aus der Aufbereitung Dritter.
 
-## Straßen im Bau
+## Bauprojekte im Verkehr
 
-Der Knopf 🚧 hebt Straßen hervor, die in OpenStreetMap als im Bau erfasst sind (`highway=construction`; in den Kacheln von OpenFreeMap die Klassen `motorway_construction` bis `minor_construction` der Ebene `transportation`). Das ist der Stand der Kartendaten, von Freiwilligen gepflegt: keine amtliche Auskunft, keine Fertigstellungstermine, nicht jede Tagesbaustelle. Gleise im Bau und geplante Trassen enthalten diese Kacheln nicht. Lizenz: © OpenStreetMap-Mitwirkende, ODbL. Welche amtlichen Quellen es für Bauprojekte gibt, steht in `docs/recherche/bauprojekte.md`.
+Der Knopf 🚧 zeigt zwei Dinge, einzeln schaltbar:
+
+- **Straßen im Bau**: Straßen, die in OpenStreetMap als im Bau erfasst sind (`highway=construction`; in den Kacheln von OpenFreeMap die Klassen `motorway_construction` bis `minor_construction` der Ebene `transportation`). Das ist der Stand der Kartendaten, von Freiwilligen gepflegt: keine amtliche Auskunft, keine Fertigstellungstermine, nicht jede Tagesbaustelle. Gleise im Bau enthalten diese Kacheln nicht. Lizenz: © OpenStreetMap-Mitwirkende, ODbL.
+- **Vorhaben des Bundes**: die Linien der Straßen- und Schienenprojekte des Bundesverkehrswegeplans 2030 aus dem Projektinformationssystem PRINS des Bundesministeriums für Verkehr (WFS `map.bvwp-projekte.de`, CC BY 4.0). `python3 tools/vorhaben/build.py` lädt sie und schreibt `public/data/vorhaben.json` (1.545 Straßen- und 96 Schienenvorhaben, Abruf 9. Dezember 2026). Planungsstand 2016, sehr frühe Planungsphase: Der Verlauf kann sich geändert haben, die Schienenlinien sind teils schematisch, und der Dienst sagt nicht, ob ein Vorhaben inzwischen im Bau oder fertig ist. Ein Klick auf eine Linie nennt Projekt, Bauziel, Dringlichkeit und verlinkt das Dossier des Ministeriums.
+
+Was es sonst an amtlichen Quellen gibt (Bahn, Autobahn-Baustellen, Länder) und warum manches fehlt, steht in `docs/recherche/bauprojekte.md`.
 
 ## Starkregen und Regenradar
 
