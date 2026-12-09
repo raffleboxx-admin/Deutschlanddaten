@@ -341,7 +341,7 @@ console.log('ort ok');
   gj = await (await bpm.onRequestGet(ctx('/api/v1/bauprojekte?lat=53.553&lon=9.9925&umkreis=30&format=geojson'))).json(); assert.ok(gj.features.length > 5 && gj.features.every((f) => f.geometry && f.properties.lizenz && !('_g' in f.properties)));
   const bp = await (await bpm.onRequestGet(ctx('/api/v1/bauprojekte?lat=53.553&lon=9.9925&umkreis=30'))).json(); assert.ok(bp.arbeitsstellen.liste.every((x) => x.entfernung_km <= 30 && !('_g' in x)) && bp.vorhaben.lizenz && bp.bahnbau.stand);
   assert.equal((await bpm.onRequestGet(ctx('/api/v1/bauprojekte?lat=53.553&lon=9.9925&umkreis=500'))).status, 400);
-  const st = await (await (await import('../functions/api/status.js')).onRequestGet(ctx('/api/status'))).json(); assert.equal(st.datensaetze.length, 10); assert.ok(st.datensaetze.every((d) => !d.fehler && d.stand), 'Status: jede Datei lesbar und mit Stand');
+  const st = await (await (await import('../functions/api/status.js')).onRequestGet(ctx('/api/status'))).json(); assert.equal(st.datensaetze.length, 11); assert.ok(st.datensaetze.every((d) => !d.fehler && d.stand), 'Status: jede Datei lesbar und mit Stand');
   const api = readFileSync(new URL('../public/doku.html', import.meta.url), 'utf8'); assert.ok(api.includes('api/openapi.json') && api.includes('id="eps"'));
   const ber = readFileSync(new URL('../public/bericht.html', import.meta.url), 'utf8'); for (const a of ['api/v1/ort', 'api/v1/standort', 'api/v1/bauprojekte', 'api/v1/energie']) assert.ok(ber.includes(a), 'Bericht ohne ' + a);
   assert.ok(readFileSync(new URL('../public/index.html', import.meta.url), 'utf8').includes('bericht.html?lat='), 'Ortsauskunft ohne Verweis auf den Bericht');
@@ -352,6 +352,7 @@ console.log('ort ok');
   const antw = (t, ok = true) => async () => ({ ok, status: ok ? 200 : 503, text: async () => t });
   const be = JSON.stringify({ features: [{ properties: { brw: 9500, stichtag: '2026-01-01', nutzung: 'M2 - Mischgebiet', gfz: 4.5, brwid: '1001' } }, { properties: { brw: 9000, stichtag: '2025-01-01', nutzung: 'M2 - Mischgebiet', brwid: '1001' } }, { properties: { brw: 0.01, stichtag: '2026-01-01', brwid: '9' } }] });
   let bw = await bodenrichtwertAm(13.405, 52.52, '11000', antw(be)); assert.ok(bw.abgedeckt && bw.land === 'Berlin' && bw.stichtag === '2026-01-01' && bw.werte.length === 1 && bw.werte[0].wert_eur_je_m2 === 9500 && bw.lizenz && bw.quelle, 'Bodenrichtwert: jüngster Stichtag, ohne Platzhalter');
+  { let nr = 0; bw = await bodenrichtwertAm(13.405, 52.52, '11000', async () => (nr++ ? { ok: true, text: async () => be } : { ok: false, status: 503 })); assert.ok(nr === 2 && bw.werte.length === 1, 'Bodenrichtwert: zweiter Versuch nach 503'); }
   for (const a of ['09162', '02000', '15003']) { bw = await bodenrichtwertAm(11.5, 48.1, a, async () => { throw new Error('darf nicht abrufen'); }); assert.ok(bw.abgedeckt === false && bw.land && bw.grund.length > 20 && bw.laender_mit_daten.length === Object.keys(BL).length, 'Bodenrichtwert: Land ohne Dienst ' + a); }
   assert.equal(Object.keys(BL).length + Object.keys(OHNE).length, 16, 'Bodenrichtwert: jedes Land ist entweder abgedeckt oder begründet nicht');
   await assert.rejects(bodenrichtwertAm(13.4, 52.5, '11000', antw('', false))); await assert.rejects(bodenrichtwertAm(13.4, 52.5, '12054', antw('<ServiceExceptionReport/>')));
@@ -360,6 +361,18 @@ console.log('ort ok');
   let sl = await schienenlaermAm(10, 53.55, antw('<wfs:FeatureCollection>' + band(1, 7) + band(2, 5) + '</wfs:FeatureCollection>')); assert.ok(sl.im_laermband && sl.lden.von_db === 70 && sl.lnight.von_db === 65 && sl.lizenz === 'dl-de/by-2-0');
   sl = await schienenlaermAm(10, 53.55, antw('<wfs:FeatureCollection/>')); assert.ok(sl.im_laermband === false && sl.lden === null); await assert.rejects(schienenlaermAm(10, 53.55, antw('<html>Wartung</html>')));
   for (const [d, a] of [['index', 'api/v1/bodenrichtwert'], ['index', 'api/v1/laerm'], ['bericht', 'api/v1/bodenrichtwert'], ['bericht', 'api/v1/laerm'], ['quellen', 'id="bodenrichtwerte"'], ['quellen', 'id="schienenlaerm"'], ['datenschutz', 'Eisenbahn-Bundesamt']]) assert.ok(readFileSync(new URL(`../public/${d}.html`, import.meta.url), 'utf8').includes(a), d + ' ohne ' + a);
+  // Breitband: Zellen aus der Originaldatei (Kennung und Werte am 9. Dezember 2026 abgelesen)
+  const bbm = await import('../functions/api/v1/breitband.js'), bbw = async (lon, lat) => (await bbm.onRequestGet(ctx(`/api/v1/breitband?lat=${lat}&lon=${lon}`))).json();
+  const { breitbandZelle } = await import('../lib/breitband.js'), bmeta = JSON.parse(readFileSync(new URL('../public/data/breitband/meta.json', import.meta.url), 'utf8')), blade = async (p) => { try { const b = readFileSync(new URL('../public' + p, import.meta.url)); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength); } catch (e) { return null; } };
+  for (const [id, soll] of [['100mN59346E5670', [100, 100, 100, 100, 100, 33]], ['100mN53415E6872', [100, 100, 100, 0, 100, 0]], ['100mN56360E3615', [100, 100, 21, 0, 33, 0]], ['100mN56469E9054', [100, 100, 0, 0, null, null]]]) {
+    const [, ny, ex] = /N(\d+)E(\d+)/.exec(id).map(Number), R = bmeta.raster, buf = await blade(`/data/breitband/b/${Math.floor(ex / R.block)}_${Math.floor(ny / R.block)}.bin`), k = bmeta.felder.length, n = buf.byteLength / (2 + k), dv = new DataView(buf);
+    let pos = -1; for (let i = 0; i < n; i++) if (dv.getUint16(2 * i, true) === (ny % R.block) * R.block + (ex % R.block)) pos = i;
+    assert.deepEqual(soll.map((_, i) => { const v = dv.getUint8(2 * n + pos * k + i); return v === 255 ? null : v; }), soll, 'Breitband: Zelle ' + id);
+  }
+  let bz = await bbw(9.9925, 53.553); assert.ok(bz.in_den_daten && bz.zelle.id === '100mN59342E5657' && bz.werte.hh_100.wert >= 0 && bz.lizenz === 'dl-de/by-2-0' && bz.stand === '2026-06-30' && bz.quelle.includes('Breitbandatlas'), 'Breitband: Hamburg');
+  bz = await breitbandZelle(bmeta, 8.0, 54.5, blade); assert.ok(!bz.in_den_daten && bz.hinweis_zelle, 'Breitband: Nordsee ohne Angabe');
+  assert.ok(bmeta.zellen > 3.5e6 && bmeta.felder.length === 6);
+  console.log('breitband ok:', bmeta.zellen, 'Zellen, Jungfernstieg', JSON.stringify(Object.fromEntries(Object.entries((await bbw(9.9925, 53.553)).werte).map(([a, b]) => [a, b.wert]))));
   console.log('bodenrichtwert/laerm ok:', Object.keys(BL).length, 'Länder mit Dienst');
   console.log('api ok:', ENDPUNKTE.length, 'Schnittstellen,', qj.anzahl, 'Quellen,', DATEIEN.length, 'Rohdateien; bau:', jb.vergabe.ausschreibungen.anzahl, 'Ausschreibungen,', jb.energie.in_planung, 'Anlagen in Planung');
 }

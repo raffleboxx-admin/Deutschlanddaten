@@ -1,0 +1,60 @@
+{
+ "quelle": "Breitbandatlas | Gigabit-Grundbuch (https://gigabitgrundbuch.bund.de), Bundesnetzagentur",
+ "quelle_url": "https://gigabitgrundbuch.bund.de/GIGA/DE/Breitbandatlas/Downloads/start.html",
+ "lizenz": "dl-de/by-2-0",
+ "stand": "2026-06-30",
+ "abruf": "2026-12-09",
+ "hinweis": "Anteil der Haushalte oder Gewerbestandorte in der 100-m-Zelle, für die nach Meldung der Netzbetreiber ein Festnetzanschluss mit mindestens dieser Geschwindigkeit im Download verfügbar ist. Angabe der Anbieter, keine Messung; verfügbar heißt nicht gebucht. Für eine einzelne Adresse gilt die Auskunft des Anbieters. Zellen ohne Haushalte und Gewerbe fehlen.",
+ "raster": {
+  "epsg": 25832,
+  "zelle_m": 100,
+  "block": 200,
+  "gitter": "Geographisches Gitter für Deutschland in UTM-Projektion, © GeoBasis-DE / BKG"
+ },
+ "felder": [
+  {
+   "id": "hh_50",
+   "name": "Haushalte mit mindestens 50 Mbit/s",
+   "einheit": "%",
+   "zellen_mit_angabe": 3413201,
+   "davon_voll_versorgt": 2995351
+  },
+  {
+   "id": "hh_100",
+   "name": "Haushalte mit mindestens 100 Mbit/s",
+   "einheit": "%",
+   "zellen_mit_angabe": 3413201,
+   "davon_voll_versorgt": 2767461
+  },
+  {
+   "id": "hh_1000",
+   "name": "Haushalte mit mindestens 1.000 Mbit/s",
+   "einheit": "%",
+   "zellen_mit_angabe": 3413201,
+   "davon_voll_versorgt": 1969761
+  },
+  {
+   "id": "hh_glasfaser_1000",
+   "name": "Haushalte mit Glasfaser bis ins Haus oder in die Wohnung (FTTB/H), mindestens 1.000 Mbit/s",
+   "einheit": "%",
+   "zellen_mit_angabe": 3413201,
+   "davon_voll_versorgt": 1461896
+  },
+  {
+   "id": "gew_1000",
+   "name": "Gewerbestandorte mit mindestens 1.000 Mbit/s",
+   "einheit": "%",
+   "zellen_mit_angabe": 1610294,
+   "davon_voll_versorgt": 1077245
+  },
+  {
+   "id": "gew_glasfaser_1000",
+   "name": "Gewerbestandorte mit Glasfaser (FTTB/H), mindestens 1.000 Mbit/s",
+   "einheit": "%",
+   "zellen_mit_angabe": 1610294,
+   "davon_voll_versorgt": 756344
+  }
+ ],
+ "zellen": 3620274,
+ "bloecke": 1010
+}

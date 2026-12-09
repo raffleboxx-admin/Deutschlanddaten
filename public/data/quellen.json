@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle.",
- "anzahl": 32,
+ "anzahl": 33,
  "quellen": [
   {
    "id": "vergabe",
@@ -204,6 +204,17 @@
    "stand": "Stichtag 15. Mai 2022",
    "verarbeitung": "Einwohner, Miete, Leerstand, Eigentümerquote und Alter je Gitterzelle, direkt aus den Dateien der Statistischen Ämter.",
    "grenzen": "Zellen mit wenigen Fällen sind aus Gründen der Geheimhaltung leer oder als unsicher gekennzeichnet. Mieten sind Bestandsmieten von 2022, keine Angebotsmieten."
+  },
+  {
+   "id": "breitband",
+   "titel": "Festnetz-Internet",
+   "gruppe": "An der Adresse",
+   "url": "https://gigabitgrundbuch.bund.de",
+   "herausgeber": "Breitbandatlas | Gigabit-Grundbuch, Bundesnetzagentur · gigabitgrundbuch.bund.de; Gitter: © GeoBasis-DE / BKG",
+   "lizenz": "dl-de/by-2-0",
+   "stand": "30. Juni 2026; die Bundesnetzagentur veröffentlicht halbjährlich",
+   "verarbeitung": "Aus der Datei mit 3,6 Millionen Gitterzellen von 100 m übernimmt die Seite sechs Werte je Zelle: Anteil der Haushalte mit mindestens 50, 100 und 1.000 Mbit/s, Anteil mit Glasfaser bis ins Haus oder in die Wohnung, und dieselben zwei Gigabit-Werte für Gewerbestandorte. Anteile sind auf ganze Prozent gerundet.",
+   "grenzen": "Die Werte beruhen auf Meldungen der Netzbetreiber, nicht auf Messungen. Verfügbar heißt, dass ein Anschluss bestellt werden könnte, nicht, dass er gelegt ist. Der Wert gilt für die Zelle, nicht für ein einzelnes Haus; verbindlich ist die Auskunft des Anbieters. Mobilfunk fehlt."
   },
   {
    "id": "bodenrichtwerte",
