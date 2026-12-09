@@ -10,6 +10,7 @@ import * as luft from '../live/luft.js';
 import * as hochwasser from '../live/hochwasser.js';
 import * as baustellen from '../live/baustellen.js';
 import { unfaelleAusAssets } from '../../../lib/unfaelle.js';
+import { haltestellenAusAssets } from '../../../lib/haltestellen.js';
 
 const km = (lat1, lon1, lat2, lon2) => { const r = Math.PI / 180, x = (lon2 - lon1) * r * Math.cos(((lat1 + lat2) / 2) * r), y = (lat2 - lat1) * r; return Math.round(Math.sqrt(x * x + y * y) * 6371 * 10) / 10; };
 const naechste = (liste, c) => liste.map((s) => ({ ...s, entfernung_km: km(c.lat, c.lon, s.lat, s.lon) })).sort((a, b) => a.entfernung_km - b.entfernung_km)[0];
@@ -35,7 +36,7 @@ export async function onRequestGet(ctx) {
   if (!ags) return json({ error: 'Für diese Koordinate wurde kein Kreis gefunden.' }, 404, 3600);
   const ruf = async (mod, pfad) => { try { const r = await mod.onRequestGet({ ...ctx, request: new Request(new URL(pfad, url)) }); const j = await r.json(); return r.ok ? j : { fehler: j.error || 'Dienst nicht erreichbar.' }; } catch (e) { return { fehler: 'Dienst nicht erreichbar.' }; } };
   const q = `?lat=${c.lat}&lon=${c.lon}`;
-  const [W, WA, R, L, H, B, AS, U, G] = await Promise.all([ruf(wetter, '/api/live/wetter' + q), ruf(warnungen, '/api/live/warnungen'), ruf(radar, '/api/live/radar' + q), ruf(luft, '/api/live/luft'), ruf(hochwasser, '/api/live/hochwasser'), ruf(baustellen, '/api/live/baustellen'), asset(ctx, '/data/arbeitsstellen.json').catch(() => null), unfaelleAusAssets(ctx, c.lon, c.lat, undefined, false).catch(() => ({ fehler: 'Unfalldaten nicht erreichbar.' })),
+  const [W, WA, R, L, H, B, AS, U, HS, G] = await Promise.all([ruf(wetter, '/api/live/wetter' + q), ruf(warnungen, '/api/live/warnungen'), ruf(radar, '/api/live/radar' + q), ruf(luft, '/api/live/luft'), ruf(hochwasser, '/api/live/hochwasser'), ruf(baustellen, '/api/live/baustellen'), asset(ctx, '/data/arbeitsstellen.json').catch(() => null), unfaelleAusAssets(ctx, c.lon, c.lat, undefined, false).catch(() => ({ fehler: 'Unfalldaten nicht erreichbar.' })), haltestellenAusAssets(ctx, c.lon, c.lat, 1000, 8).catch(() => ({ fehler: 'Haltestellendaten nicht erreichbar.' })),
     zelleAusAssets(ctx, c.lon, c.lat).catch(() => ({ fehler: 'Gitterdaten nicht erreichbar.' }))]);
   const p = profile(meta, kreise, ags);
 
@@ -69,6 +70,7 @@ export async function onRequestGet(ctx) {
     nachbarschaft_1km: G,
     baustellen: bau,
     unfaelle: U,
+    haltestellen: HS,
     starkregen: { art: 'Kartendienst, keine Zahl je Punkt', dienst: 'https://sgx.geodatenzentrum.de/wms_starkregen', ebenen: { aussergewoehnlich: 'tiefe_agw', extrem: 'tiefe_extrem' }, abdeckung: 'ohne Bayern und Baden-Württemberg',
       hinweis: 'Simulation möglicher Überflutungstiefen bei Starkregen, ohne Kanalnetz und Versickerung. Hinweiskarte, ersetzt keine Prüfung vor Ort.', quelle: 'Hinweiskarte Starkregengefahren, © BKG', lizenz: 'dl-de/by-2-0' },
     kreiswerte: { gilt_fuer: 'ganzer Kreis', module: p.module },

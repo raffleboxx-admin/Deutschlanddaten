@@ -23,6 +23,7 @@ Lokal testen: `npm run dev` (Seite und Schnittstelle), `npm test` (nur die Schni
 |---|---|
 | `GET /api/v1/punkt?lat=53.55&lon=9.99` | Kreis zur Koordinate und alle 23 Ebenen im einheitlichen Format |
 | `GET /api/v1/kreis/02000` | Dasselbe für einen Kreisschlüssel |
+| `GET /api/v1/haltestellen?lat=&lon=&radius=500` | Haltestellen im Umkreis (50 bis 2000 m) mit Verkehrsmitteln, Linien und Abfahrten an einem Werktag, Samstag und Sonntag laut Soll-Fahrplan |
 | `GET /api/v1/unfaelle?lat=&lon=&radius=300` | Unfälle mit Personenschaden im Umkreis (50 bis 1000 m) aus dem Unfallatlas, mit Summen je Jahr, Kategorie und Beteiligung und den einzelnen Punkten |
 | `GET /api/live/baustellen` | Gemeldete Baustellen und Sperrungen aus Hamburg, Baden-Württemberg und Berlin mit Zeitraum und Geometrie |
 | `GET /api/v1/ort?lat=&lon=` | Ortsauskunft: alles, was an einer Koordinate gilt, in einer Antwort (Wetter, Warnungen im Kreis, Niederschlag aus dem Radar, nächste Luftmessstation, nächster Pegel der Länder, Zensus-Zelle 1 km, Verweis auf die Starkregenkarte, Kreiswerte). Jeder Block mit Quelle, Lizenz und der Angabe, wofür er gilt; fällt ein Dienst aus, steht dort `fehler` |
@@ -101,6 +102,10 @@ Die Farbklassen sind nach Einwohnern gewichtet. Zellen ohne veröffentlichten We
 (in den Originaldateien „KLAMMERN“) sind in der Schnittstelle mit `eingeschraenkt` und auf der Seite mit Stern gekennzeichnet.
 Die Umrechnung der Koordinaten (ETRS89-LAEA, EPSG:3035) ist gegen das Rechenbeispiel der EPSG getestet.
 Das 100-m-Gitter ist noch nicht eingebaut; dafür wären Kacheln (PMTiles auf R2) nötig. Die Kreiswerte der Wohn-Ebenen stammen weiter aus der Aufbereitung Dritter.
+
+## Haltestellen an der Adresse
+
+`python3 tools/haltestellen/build.py` lädt den deutschlandweiten Soll-Fahrplan (DELFI e. V., als GTFS aufbereitet von gtfs.de, CC BY 4.0; rund 370 MB) und zählt je Haltestelle die Abfahrten an drei Stichtagen: dem ersten Dienstag der Daten außerhalb der Weihnachtsferien und dem Samstag und Sonntag danach. Ergebnis sind Kacheldateien in `public/data/haltestellen/` (0,2 Grad Kantenlänge, derzeit 248.592 Haltestellen; Format im Skript). `v1/haltestellen` liefert die Haltestellen im Umkreis, `v1/ort` die acht nächsten in 1 km, die Seite nennt die nächste Haltestelle in der Kurzliste und zeigt sie als grüne Ringe in der Karte. Grenzen: Es ist der Soll-Fahrplan, keine Echtzeit; alle Steige und Richtungen einer Haltestelle zählen zusammen; gleichnamige Haltestellen an einem Knoten (etwa Bahnhof und Straßenbahnhalt davor) stehen in den Daten getrennt; Baufahrpläne an den Stichtagen gehen in die Zahl ein; die Entfernung ist Luftlinie. Schienenverkehr hat in den Daten nur die Art „Bahn“ (S-Bahn, Regional- und Fernverkehr zusammen).
 
 ## Unfälle an der Adresse
 
