@@ -145,3 +145,13 @@ console.log('ort ok');
   for (const f of v.features) { assert.ok(f.properties.nr && ['strasse', 'schiene'].includes(f.properties.art)); assert.equal(f.geometry.type, 'MultiLineString');
     for (const l of f.geometry.coordinates) for (const c of l) assert.ok(c[0] > 5 && c[0] < 16 && c[1] > 46 && c[1] < 56, 'Koordinate in Deutschland: ' + f.properties.nr); }
   console.log('vorhaben ok:', v.features.length); }
+
+// Bahnstrecken im Bau (DB InfraGO): Quelle, Stand, Lizenz; Koordinaten nach der Umrechnung aus UTM 32 in Deutschland
+{ const { readFileSync } = await import('node:fs');
+  const v = JSON.parse(readFileSync(new URL('../public/data/bahnbau.json', import.meta.url), 'utf8'));
+  assert.equal(v.meta.lizenz, 'CC BY 4.0'); assert.ok(v.meta.quelle && v.meta.stand && v.meta.abruf && v.meta.hinweis); assert.equal(v.features.length, v.meta.anzahl);
+  for (const f of v.features) { assert.ok(f.properties.nr && f.properties.name);
+    for (const l of f.geometry.coordinates) for (const c of l) assert.ok(c[0] > 5 && c[0] < 16 && c[1] > 46 && c[1] < 56, 'Koordinate in Deutschland: ' + f.properties.nr); }
+  const ulm = v.features.filter(f => f.properties.nr === 4813).flatMap(f => f.geometry.coordinates.flat());
+  assert.ok(ulm.some(c => Math.abs(c[0] - 9.983) < .01 && Math.abs(c[1] - 48.399) < .01), 'Strecke 4813 endet am Ulmer Hauptbahnhof');
+  console.log('bahnbau ok:', v.features.length); }
