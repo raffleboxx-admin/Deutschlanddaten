@@ -83,7 +83,9 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .sunbar b{font:700 22px/1 var(--disp);color:var(--ink);font-variant-numeric:tabular-nums;min-width:48px}
 .sunbar input{width:150px;accent-color:var(--glow)}.sunbar button{padding:4px 9px;border:1px solid var(--line);border-radius:999px;background:none;font-size:12px}
 .legend{max-width:min(450px,calc(100% - 40px));bottom:34px}
-#srbox .kurz{display:none}
+#srbox .kurz,#baubox .kurz{display:none}
+#baubox i{display:inline-block;width:26px;height:0;border-top:4px dashed;vertical-align:middle;margin-right:6px}
+@media (max-width:900px){#baubox{left:12px!important;right:60px!important;top:calc(112px + var(--bo,0px))!important;max-width:none!important;padding:8px 10px}#baubox .lang{display:none}#baubox .kurz{display:block}}
 @media (max-width:900px){#srbox{left:12px!important;right:60px!important;top:112px!important;max-width:none!important;padding:8px 10px}#srbox .lang{display:none}#srbox .kurz{display:block}}
 .maplibregl-ctrl-attrib,.maplibregl-ctrl-attrib-inner{color:#98a1bd!important}
 @media (max-width:900px){.sunbar{left:12px;right:auto;bottom:auto;top:54px;padding:6px 9px}.sunbar input{width:90px}.sunbar span{display:none}}
@@ -97,8 +99,9 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
       <button data-m="trend" aria-pressed="false">Trend seit 2019</button>
       <button data-m="aq" aria-pressed="false">Aufklärung</button>
     </div>
-    <div class="zoom"><button id="zin" aria-label="Hineinzoomen">+</button><button id="zout" aria-label="Herauszoomen">−</button><button id="zre" aria-label="Ganz Deutschland zeigen" title="Ganz Deutschland">⌂</button><button id="z3d" class="t" aria-pressed="true" title="Zwischen 3D und flacher Karte wechseln">3D</button><button id="zrot" aria-pressed="true" aria-label="Karte langsam drehen" title="Langsam drehen">⟳</button><button id="zwarn" aria-pressed="true" aria-label="Amtliche Wetterwarnungen zeigen" title="Amtliche Wetterwarnungen des DWD ein- oder ausblenden">⚠</button><button id="zsr" aria-pressed="false" aria-label="Starkregen-Hinweiskarte zeigen" title="Hinweiskarte Starkregengefahren des BKG ein- oder ausblenden (ab Stadtteilansicht)">≋</button><button id="zinf" aria-pressed="true" aria-label="Strom- und Datenleitungen zeigen" title="Strom- und Datenleitungen ein- oder ausblenden">⚡</button></div>
+    <div class="zoom"><button id="zin" aria-label="Hineinzoomen">+</button><button id="zout" aria-label="Herauszoomen">−</button><button id="zre" aria-label="Ganz Deutschland zeigen" title="Ganz Deutschland">⌂</button><button id="z3d" class="t" aria-pressed="true" title="Zwischen 3D und flacher Karte wechseln">3D</button><button id="zrot" aria-pressed="true" aria-label="Karte langsam drehen" title="Langsam drehen">⟳</button><button id="zwarn" aria-pressed="true" aria-label="Amtliche Wetterwarnungen zeigen" title="Amtliche Wetterwarnungen des DWD ein- oder ausblenden">⚠</button><button id="zsr" aria-pressed="false" aria-label="Starkregen-Hinweiskarte zeigen" title="Hinweiskarte Starkregengefahren des BKG ein- oder ausblenden (ab Stadtteilansicht)">≋</button><button id="zbau" aria-pressed="false" aria-label="Straßen im Bau zeigen" title="Straßen im Bau (OpenStreetMap) ein- oder ausblenden">🚧</button><button id="zinf" aria-pressed="true" aria-label="Strom- und Datenleitungen zeigen" title="Strom- und Datenleitungen ein- oder ausblenden">⚡</button></div>
     <div class="legend" id="legend"></div>
+    <div class="legend" id="baubox" hidden style="left:auto;right:64px;top:calc(14px + var(--bo,0px));bottom:auto;max-width:min(300px,calc(100% - 90px))"></div>
     <div class="legend" id="srbox" hidden style="left:auto;right:64px;top:14px;bottom:auto;max-width:min(300px,calc(100% - 90px))"></div>
     <div class="sunbar" title="Sonnenstand für die Kartenmitte: bestimmt, von wo die Gebäude beleuchtet werden"><button id="snow">Jetzt</button><b id="sclock">--:--</b><input type="range" id="smin" min="0" max="1439" step="5" aria-label="Uhrzeit für den Sonnenstand"><span id="stext"></span></div>
   </div>
@@ -224,7 +227,7 @@ try{
     }catch(e){}
     ready=true;draw3d();setTimeout(()=>{risen=true;draw3d()},300);initExtras();drawGrid();
     const hit=e=>{const f=map.queryRenderedFeatures(e.point,{layers:['k3d','kfill'].filter(id=>map.getLayer(id))});return f.length?f[0].properties.i:null};
-    map.on('click',e=>{const i=hit(e);if(i!=null){stopOrbit();ptNext=map.getZoom()>=9.2?{lon:e.lngLat.lng,lat:e.lngLat.lat}:null;select(i,null,false)}});
+    map.on('click',e=>{if(bauKlick(e))return;const i=hit(e);if(i!=null){stopOrbit();ptNext=map.getZoom()>=9.2?{lon:e.lngLat.lng,lat:e.lngLat.lat}:null;select(i,null,false)}});
     const tip=$('#tip');
     map.on('mousemove',e=>{const i=map.getZoom()<11?hit(e):null;if(i==null){tip.style.opacity=0;map.getCanvas().style.cursor='';return}const v=cur[i];map.getCanvas().style.cursor='pointer';
       tip.innerHTML='<b>'+esc(K[i].name)+'</b>'+(S.live?LIVE[S.live].tip(v):v==null?(S.metric==='hz'&&small(K[i],S.layer)?'unter '+MIN+' Fälle, nicht eingefärbt':'zu wenige Fälle'):show[S.metric](v)+(S.metric==='hz'?suffix(byId[S.layer]):'')+(S.metric==='trend'&&est(K[i],S.layer)?'<br>2019 geschätzt':''));tip.style.opacity=1;
@@ -255,8 +258,42 @@ function drawSr(){const box=$('#srbox');box.hidden=!srOn;if(ready){if(map.getLay
     '<div class="sw">'+SRCOL.map((c,i)=>'<div><i style="background:'+c+'"></i><span>'+(i===5?'ab ':'')+SRLAB[i]+'</span></div>').join('')+'</div>'+
     (far?'<div style="margin-top:6px;color:var(--gold,#ffd166)">Bitte weiter hineinzoomen: Die Karte erscheint ab der Stadtteilansicht.</div>':'')+
     '<div class="kurz" style="margin-top:6px">Simulation ohne Kanalnetz, keine Vorhersage. Nicht für Bayern und Baden-Württemberg. © BKG '+new Date().getFullYear()+', dl-de/by-2-0.</div><div class="lang" style="margin-top:6px">Simulation, keine Messung und keine Vorhersage. Kanalnetz und Versickerung sind nicht berücksichtigt; die Karte ersetzt keine Prüfung vor Ort. Für Bayern und Baden-Württemberg liegt in diesem Dienst nichts vor. Quelle: Hinweiskarte Starkregengefahren, © BKG '+new Date().getFullYear()+', dl-de/by-2-0, abgerufen als Kartendienst.</div>'}
-$('#zsr').onclick=()=>{srOn=!srOn;$('#zsr').setAttribute('aria-pressed',srOn);drawSr()};
-$('#srbox').onclick=e=>{const b=e.target.closest('[data-sz]');if(b&&b.dataset.sz!==srSz){srSz=b.dataset.sz;drawSr()}};
+$('#zsr').onclick=()=>{srOn=!srOn;$('#zsr').setAttribute('aria-pressed',srOn);drawSr();drawBau()};
+// Bauprojekte. "Im Bau": Klassen "…_construction" in den OpenFreeMap-Kacheln (OpenStreetMap), nur Straßen.
+// "Vorhaben": Linien des Bundesverkehrswegeplans 2030 aus data/vorhaben.json (tools/vorhaben/build.py), Planungsstand 2016.
+let bauOn=false,bauOsm=true,bauPlan=true,bauZu=matchMedia('(max-width:900px)').matches,vorh=null,vorhP=null,bauPop=null;
+const BAU=[['#ff2e93',['motorway_construction','trunk_construction'],'Autobahn, Schnellstraße',4.2,0],['#ff8fc7',['primary_construction','secondary_construction','tertiary_construction'],'Bundes-, Landes-, Kreisstraße',3,0],['#ffd3ea',['minor_construction'],'Nebenstraße',2,12]];
+const VORH=[['strasse','#5fd0ff','Straße'],['schiene','#7dffb0','Schiene']],VLAY=['vorh_strasse','vorh_schiene'];
+const DRN={FD:'laufend und fest disponiert',VB:'vordringlicher Bedarf',WB:'weiterer Bedarf','WB*':'weiterer Bedarf mit Planungsrecht'};
+const drName=d=>{if(!d)return'';const e=/-E$/.test(d),k=d.replace(/-E$/,'');return DRN[k]?DRN[k]+(e?', Engpassbeseitigung':'')+' ('+d+')':'Kategorie '+d};
+const zielName=z=>{const m=/^([NE]) ?(\d+)$/.exec(z||'');return m?(m[1]==='N'?'Neubau, '+m[2]+' Fahrstreifen':'Erweiterung auf '+m[2]+' Fahrstreifen'):(z?'Bauziel '+z:'')};
+const hEsc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function getVorh(){return vorhP||(vorhP=fetch('data/vorhaben.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(d=>{vorh=d;return d}).catch(e=>{vorhP=null;vorh={fehler:true};return vorh}))}
+function drawBau(){const box=$('#baubox');box.hidden=!bauOn;if(ready){BAU.forEach((b,i)=>{['bau'+i,'bauc'+i].forEach(id=>{if(map.getLayer(id))map.removeLayer(id)})});VLAY.forEach(id=>{if(map.getLayer(id))map.removeLayer(id)});if(bauPop&&!(bauOn&&bauPlan)){bauPop.remove();bauPop=null}
+    const sym=map.getStyle().layers.find(l=>l.type==='symbol'),vor=sym&&sym.id;
+    if(bauOn&&bauPlan){if(!vorh)getVorh().then(()=>{if(bauOn&&bauPlan)drawBau()});else if(vorh.features){if(!map.getSource('vorhaben'))map.addSource('vorhaben',{type:'geojson',data:vorh,attribution:'Vorhaben: BMV, PRINS/BVWP 2030, CC BY 4.0'});
+        VORH.forEach(v=>{try{map.addLayer({id:'vorh_'+v[0],type:'line',source:'vorhaben',filter:['==',['get','art'],v[0]],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':v[1],'line-opacity':.85,'line-width':['interpolate',['linear'],['zoom'],5,1.2,10,2.6,15,5]}},vor)}catch(e){}})}}
+    if(bauOn&&bauOsm&&map.getSource('openmaptiles')){BAU.forEach((b,i)=>{const base={source:'openmaptiles','source-layer':'transportation',minzoom:b[4],filter:['in',['get','class'],['literal',b[1]]],layout:{'line-cap':'butt','line-join':'round'}},w=['interpolate',['linear'],['zoom'],5,b[3]*.6,10,b[3],15,b[3]*2.2];
+      try{map.addLayer(Object.assign({id:'bauc'+i,type:'line'},base,{paint:{'line-color':'#fff','line-width':['interpolate',['linear'],['zoom'],5,b[3]*.6+2,10,b[3]+2,15,b[3]*2.2+3],'line-opacity':.9}}),vor);
+        map.addLayer(Object.assign({id:'bau'+i,type:'line'},base,{paint:{'line-color':b[0],'line-width':w,'line-dasharray':[1.6,.8]}}),vor)}catch(e){}})}}
+  if(!bauOn)return;const sb=$('#srbox');box.style.setProperty('--bo',(srOn&&!sb.hidden?sb.offsetHeight+8:0)+'px');const m=vorh&&vorh.meta;
+  box.innerHTML='<strong>Bauprojekte im Verkehr</strong><div style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0">'+[['osm','Im Bau',bauOsm],['plan','Vorhaben des Bundes',bauPlan]].map(x=>'<button class="chip" data-bau="'+x[0]+'" aria-pressed="'+x[2]+'" style="font-size:11px;padding:4px 8px">'+x[1]+'</button>').join('')+'<button class="chip" data-bau="zu" aria-expanded="'+!bauZu+'" style="font-size:11px;padding:4px 8px;margin-left:auto">'+(bauZu?'Legende ▾':'Legende ▴')+'</button></div>'+(bauZu?'':
+    (ready&&map.getZoom()<9&&map.getPitch()>5?'<div style="margin-bottom:6px;color:var(--gold,#ffd166)">In der Deutschlandansicht verdecken die Kreissäulen die Linien: bitte hineinzoomen oder 3D ausschalten.</div>':'')+
+    (bauOsm?'<div style="margin:6px 0 2px;color:var(--ink)">Straßen im Bau</div>'+BAU.map(b=>'<div><i style="border-color:'+b[0]+'"></i>'+b[2]+'</div>').join('')+
+      '<div class="kurz" style="margin-top:4px">OpenStreetMap, nicht amtlich. © OpenStreetMap-Mitwirkende, ODbL.</div><div class="lang" style="margin-top:4px">Stand der Kartendaten von OpenStreetMap, von Freiwilligen gepflegt. Keine amtliche Auskunft, keine Fertigstellungstermine.<span> Erfasst sind Neubau und Vollsperrungen für Umbau, nicht jede Tagesbaustelle; Gleise im Bau fehlen.</span> © OpenStreetMap-Mitwirkende, ODbL; Kacheln: OpenFreeMap.</div>':'')+
+    (bauPlan?'<div style="margin:8px 0 2px;color:var(--ink)">Vorhaben im Bundesverkehrswegeplan 2030</div>'+VORH.map(v=>'<div><i style="border-color:'+v[1]+';border-top-style:solid"></i>'+v[2]+(m?' ('+m.anzahl[v[0]].toLocaleString('de-DE')+')':'')+'</div>').join('')+
+      (vorh&&vorh.fehler?'<div style="margin-top:4px;color:var(--gold,#ffd166)">Die Vorhaben konnten nicht geladen werden.</div>':!vorh?'<div style="margin-top:4px">Wird geladen …</div>':
+      '<div class="kurz" style="margin-top:4px">Planungsstand 2016, ohne Baufortschritt. Linie antippen. Quelle: BMV (PRINS), CC BY 4.0.</div><div class="lang" style="margin-top:4px">Planungsstand 2016, frühe Planungsphase: Der Verlauf kann sich geändert haben. Ob ein Vorhaben inzwischen im Bau oder fertig ist, steht nicht in den Daten.<span> Linie anklicken für Einzelheiten.</span> Quelle: Bundesministerium für Verkehr (PRINS), CC BY 4.0, abgerufen am '+m.abruf.split('-').reverse().join('.')+'.</div>'):''))}
+$('#zbau').onclick=()=>{bauOn=!bauOn;$('#zbau').setAttribute('aria-pressed',bauOn);drawBau()};
+$('#baubox').onclick=e=>{const b=e.target.closest('[data-bau]');if(!b)return;if(b.dataset.bau==='zu')bauZu=!bauZu;else if(b.dataset.bau==='osm')bauOsm=!bauOsm;else bauPlan=!bauPlan;drawBau()};
+function bauKlick(e){if(!bauOn||!bauPlan||!map.getLayer(VLAY[0]))return false;const q=3,f=map.queryRenderedFeatures([[e.point.x-q,e.point.y-q],[e.point.x+q,e.point.y+q]],{layers:VLAY.filter(id=>map.getLayer(id))});if(!f.length)return false;
+  const seen={},list=f.filter(x=>!seen[x.properties.nr]&&(seen[x.properties.nr]=1)).slice(0,4);
+  const html=list.map(x=>{const p=x.properties,t=p.art==='schiene'?p.titel:[p.strasse,[p.von,p.nach].filter(Boolean).join(' – ')].filter(Boolean).join(': ');
+    return'<div style="margin-bottom:8px"><strong>'+hEsc(t)+'</strong><br>'+(p.art==='schiene'?'Schiene':'Straße')+[zielName(p.ziel),drName(p.dr)].filter(Boolean).map(y=>' · '+hEsc(y)).join('')+'<br>Projekt '+hEsc(p.nr)+(/^https:\/\/(www\.)?bvwp-projekte\.de\//.test(p.dossier||'')?' · <a href="'+hEsc(p.dossier)+'" target="_blank" rel="noopener">Dossier des Ministeriums</a>':'')+'</div>'}).join('')+(f.length&&Object.keys(seen).length>4?'<div>und weitere an dieser Stelle</div>':'')+
+    '<div style="color:#667">Vorhaben im Bundesverkehrswegeplan 2030, Planungsstand 2016; kein Baufortschritt. Quelle: BMV (PRINS), CC BY 4.0.</div>';
+  if(bauPop)bauPop.remove();bauPop=new maplibregl.Popup({maxWidth:'320px'}).setLngLat(e.lngLat).setHTML('<div style="font:12.5px/1.45 system-ui,sans-serif;color:#111">'+html+'</div>').addTo(map);return true}
+let bauFar=null;setInterval(()=>{if(bauOn&&ready){const f=map.getZoom()<9&&map.getPitch()>5;if(f!==bauFar){bauFar=f;drawBau()}}},800);
+$('#srbox').onclick=e=>{const b=e.target.closest('[data-sz]');if(b&&b.dataset.sz!==srSz){srSz=b.dataset.sz;drawSr();drawBau()}};
 let srFar=null;setInterval(()=>{if(srOn&&ready){const f=map.getZoom()<12;if(f!==srFar){srFar=f;drawSr()}}},800);
 $('#zinf').onclick=()=>{infra=!infra;$('#zinf').setAttribute('aria-pressed',infra);if(ready)INF.forEach(id=>map.setLayoutProperty(id,'visibility',infra?'visible':'none'))};
 function flyTo(f,pin){if(pin)return go({longitude:pin.lon,latitude:pin.lat,zoom:pin.z||16.2,pitch:flat?0:60},2200);

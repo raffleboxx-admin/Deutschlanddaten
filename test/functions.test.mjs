@@ -136,3 +136,12 @@ assert.equal(j.jetzt.hochwasser.pegel, 'Nah'); assert.ok(j.jetzt.hochwasser.entf
 r = await ort.onRequestGet(ctx('/api/v1/ort?lat=1&lon=1')); assert.equal(r.status, 400);
 globalThis.fetch = realFetch;
 console.log('ort ok');
+
+// Vorhaben des Bundesverkehrswegeplans: Datei trägt Quelle, Stand und Lizenz, jede Linie eine Projektnummer
+{ const { readFileSync } = await import('node:fs');
+  const v = JSON.parse(readFileSync(new URL('../public/data/vorhaben.json', import.meta.url), 'utf8'));
+  assert.equal(v.meta.lizenz, 'CC BY 4.0'); assert.ok(v.meta.quelle && v.meta.stand && v.meta.abruf && v.meta.hinweis);
+  assert.equal(v.features.length, v.meta.anzahl.strasse + v.meta.anzahl.schiene); assert.ok(v.meta.anzahl.strasse > 1000 && v.meta.anzahl.schiene > 50);
+  for (const f of v.features) { assert.ok(f.properties.nr && ['strasse', 'schiene'].includes(f.properties.art)); assert.equal(f.geometry.type, 'MultiLineString');
+    for (const l of f.geometry.coordinates) for (const c of l) assert.ok(c[0] > 5 && c[0] < 16 && c[1] > 46 && c[1] < 56, 'Koordinate in Deutschland: ' + f.properties.nr); }
+  console.log('vorhaben ok:', v.features.length); }
