@@ -1,0 +1,68 @@
+{
+ "quelle": "Statistische Ämter des Bundes und der Länder, Zensus 2022, Gitterdaten 1 km",
+ "stand": "Stichtag 15. Mai 2022",
+ "lizenz": "Datenlizenz Deutschland – Namensnennung – Version 2.0 (dl-de/by-2-0)",
+ "herkunft": "https://www.destatis.de/static/DE/zensus/gitterdaten/",
+ "hinweis": "Werte je Gitterzelle von 1 km Seitenlänge (ETRS89-LAEA, EPSG:3035). Zellen ohne Einwohner oder Wohnungen fehlen, auch als Folge der Geheimhaltung; einzelne Werte sind durch das Geheimhaltungsverfahren leicht verändert. „eingeschränkt“: Aussagewert eingeschränkt, da der Zahlenwert statistisch relativ unsicher ist.",
+ "raster": {
+  "x0": 4031000,
+  "y0": 2689000,
+  "zelle_m": 1000,
+  "spalten": 672,
+  "zeilen": 864,
+  "block": 32
+ },
+ "bloecke": 413,
+ "felder": [
+  {
+   "id": "einwohner",
+   "name": "Einwohner",
+   "einheit": "je km²",
+   "text": "Einwohnerzahl der Gitterzelle von 1 km²",
+   "faktor": 1,
+   "zellen": 210556,
+   "eingeschraenkt": 0,
+   "datei": "Zensus2022_Bevoelkerungszahl.zip"
+  },
+  {
+   "id": "miete",
+   "name": "Miete",
+   "einheit": "€ je m²",
+   "text": "Durchschnittliche Nettokaltmiete je m² der vermieteten Wohnungen in Wohngebäuden (ohne Wohnheime)",
+   "faktor": 100,
+   "zellen": 136024,
+   "eingeschraenkt": 6689,
+   "datei": "Zensus2022_Durchschn_Nettokaltmiete.zip"
+  },
+  {
+   "id": "leerstand",
+   "name": "Leerstand",
+   "einheit": "%",
+   "text": "Anteil der leerstehenden Wohnungen an allen bewohnten und leerstehenden Wohnungen in Wohngebäuden (ohne Wohnheime)",
+   "faktor": 100,
+   "zellen": 196027,
+   "eingeschraenkt": 52388,
+   "datei": "Leerstandsquote_in_Gitterzellen.zip"
+  },
+  {
+   "id": "eigentum",
+   "name": "Eigentümerquote",
+   "einheit": "%",
+   "text": "Anteil der von Eigentümern bewohnten Wohnungen",
+   "faktor": 100,
+   "zellen": 194388,
+   "eingeschraenkt": 61478,
+   "datei": "Eigentuemerquote_in_Gitterzellen.zip"
+  },
+  {
+   "id": "alter",
+   "name": "Durchschnittsalter",
+   "einheit": "Jahre",
+   "text": "Durchschnittsalter der Einwohner",
+   "faktor": 100,
+   "zellen": 210556,
+   "eingeschraenkt": 0,
+   "datei": "Durchschnittsalter_in_Gitterzellen.zip"
+  }
+ ]
+}
