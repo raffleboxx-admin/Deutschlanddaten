@@ -23,6 +23,7 @@ Lokal testen: `npm run dev` (Seite und Schnittstelle), `npm test` (nur die Schni
 |---|---|
 | `GET /api/v1/punkt?lat=53.55&lon=9.99` | Kreis zur Koordinate und alle 23 Ebenen im einheitlichen Format |
 | `GET /api/v1/kreis/02000` | Dasselbe für einen Kreisschlüssel |
+| `GET /api/v1/unfaelle?lat=&lon=&radius=300` | Unfälle mit Personenschaden im Umkreis (50 bis 1000 m) aus dem Unfallatlas, mit Summen je Jahr, Kategorie und Beteiligung und den einzelnen Punkten |
 | `GET /api/live/baustellen` | Gemeldete Baustellen und Sperrungen aus Hamburg, Baden-Württemberg und Berlin mit Zeitraum und Geometrie |
 | `GET /api/v1/ort?lat=&lon=` | Ortsauskunft: alles, was an einer Koordinate gilt, in einer Antwort (Wetter, Warnungen im Kreis, Niederschlag aus dem Radar, nächste Luftmessstation, nächster Pegel der Länder, Zensus-Zelle 1 km, Verweis auf die Starkregenkarte, Kreiswerte). Jeder Block mit Quelle, Lizenz und der Angabe, wofür er gilt; fällt ein Dienst aus, steht dort `fehler` |
 | `GET /api/v1/gitter?lat=&lon=` | Zensus-2022-Werte der 1-km-Gitterzelle: Einwohner, Miete, Leerstand, Eigentümerquote, Durchschnittsalter. Dieselben Werte stehen in `v1/punkt` unter `gitter_1km` |
@@ -100,6 +101,12 @@ Die Farbklassen sind nach Einwohnern gewichtet. Zellen ohne veröffentlichten We
 (in den Originaldateien „KLAMMERN“) sind in der Schnittstelle mit `eingeschraenkt` und auf der Seite mit Stern gekennzeichnet.
 Die Umrechnung der Koordinaten (ETRS89-LAEA, EPSG:3035) ist gegen das Rechenbeispiel der EPSG getestet.
 Das 100-m-Gitter ist noch nicht eingebaut; dafür wären Kacheln (PMTiles auf R2) nötig. Die Kreiswerte der Wohn-Ebenen stammen weiter aus der Aufbereitung Dritter.
+
+## Unfälle an der Adresse
+
+`python3 tools/unfaelle/build.py` lädt die Unfallorte der letzten drei Jahre (derzeit 2023 bis 2025, 810.574 Unfälle) direkt aus dem Unfallatlas der Statistischen Ämter des Bundes und der Länder (opengeodata.nrw.de, dl-de/by-2-0) und schreibt sie als kleine Kacheldateien nach `public/data/unfaelle/` (0,2 Grad Kantenlänge, 6 Bytes je Unfall; Format im Skript). `v1/unfaelle` zählt im Umkreis einer Koordinate, `v1/ort` nennt die Summen im Umkreis von 300 m, die Karte zeigt die Punkte und den Umkreis. Enthalten sind nur Unfälle mit Personenschaden, die die Polizei mit Koordinate erfasst hat; der Unfallatlas deckt rund 92 % der amtlichen Zahl ab (2024: 268.519 gegen 290.701). Die Zahl sagt nichts über Ursache oder Verkehrsmenge; die Seite bewertet sie deshalb nicht farblich. Die Kreisebenen „Verkehrsunfälle“ beruhen auf derselben Quelle: Die Datei für 2024 hat genau die 268.519 Unfälle der Kreissummen.
+
+Flächige Überlagerungen (Regenradar, Starkregen, Zensus-Gitter) liegen in der Ebenenfolge über den 3D-Gebäuden (`ueberHaus()`), damit Häuser sie in der Stadtansicht nicht verdecken.
 
 ## Bauprojekte im Verkehr
 

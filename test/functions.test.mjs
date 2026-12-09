@@ -198,3 +198,17 @@ console.log('ort ok');
   r = await ort.onRequestGet(ctx('/api/v1/ort?lat=50.9413&lon=6.9583')); j = await r.json();
   assert.equal(j.baustellen.land.abgedeckt, false); assert.ok(/Nordrhein-Westfalen/.test(j.baustellen.land.hinweis));
   globalThis.fetch = realFetch; console.log('ort-baustellen ok'); }
+
+// Unfälle im Umkreis (Unfallatlas): Summen stimmen in sich, Radius begrenzt, Quelle und Lizenz genannt
+{ const un = await import('../functions/api/v1/unfaelle.js'); const { readFileSync } = await import('node:fs');
+  const meta = JSON.parse(readFileSync(new URL('../public/data/unfaelle/meta.json', import.meta.url), 'utf8'));
+  assert.equal(meta.lizenz, 'dl-de/by-2-0'); assert.equal(meta.je_jahr['2024'], 268519); assert.equal(meta.anzahl, Object.values(meta.je_jahr).reduce((a, b) => a + b, 0));
+  let r = await un.onRequestGet(ctx('/api/v1/unfaelle?lat=52.5219&lon=13.4132')), j = await r.json();
+  assert.equal(r.status, 200); assert.equal(j.radius_m, 300); assert.ok(j.anzahl > 0, 'am Alexanderplatz gibt es Unfälle'); assert.equal(j.punkte.length, j.anzahl);
+  assert.equal(j.anzahl, Object.values(j.je_jahr).reduce((a, b) => a + b, 0)); assert.equal(j.anzahl, Object.values(j.je_kategorie).reduce((a, b) => a + b, 0));
+  assert.ok(j.punkte.every(p => p.entfernung_m <= 300 && p.monat >= 1 && p.monat <= 12 && meta.jahre.includes(p.jahr))); assert.ok(j.quelle && j.lizenz === 'dl-de/by-2-0' && j.hinweis);
+  const gross = await (await un.onRequestGet(ctx('/api/v1/unfaelle?lat=52.5219&lon=13.4132&radius=1000'))).json(); assert.ok(gross.anzahl > j.anzahl);
+  assert.equal((await un.onRequestGet(ctx('/api/v1/unfaelle?lat=52.5219&lon=13.4132&radius=5000'))).status, 400);
+  const o = await (await (await import('../functions/api/v1/ort.js')).onRequestGet(ctx('/api/v1/ort?lat=52.5219&lon=13.4132'))).json();
+  assert.equal(o.unfaelle.anzahl, j.anzahl); assert.ok(!('punkte' in o.unfaelle));
+  console.log('unfaelle ok:', j.anzahl, 'in 300 m,', gross.anzahl, 'in 1000 m'); }
