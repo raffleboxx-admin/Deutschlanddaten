@@ -22,7 +22,9 @@ Wetter, rund 150 offenen Quellen). Erste Stadt: Hamburg. Zielgruppe: alle Nutzer
   `python3 tools/gitter/build.py` direkt aus den Dateien von destatis.de (lauffähig, lädt selbst). Karte: Rasterbild ab Zoom 9,2
   für Miete, Leerstand, Alter; Klick zeigt die Zelle. Rechenkern in `lib/gitter.js`.
 - `functions/api/`: `v1/punkt` (mit `gitter_1km`), `v1/gitter`, `v1/kreis/[ags]`, `live/wetter`, `live/pegel`, `live/warnungen` (DWD-Warnungen je Kreis),
-  `live/luft` (UBA-Stationen), `live/hochwasser` (LHP-Pegel), `live/strom` (SMARD).
+  `live/luft` (UBA-Stationen), `live/hochwasser` (LHP-Pegel), `live/radar` (DWD-Regenradar, Bild und Verlauf am Punkt), `live/strom` (SMARD).
+- Starkregen-Hinweiskarte des BKG als WMS-Überlagerung (Knopf ≋, ab Zoom 12, zwei Szenarien); keine Punktwerte, solange die Antwort des Dienstes nicht verstanden ist.
+- `docs/recherche/bedarf.md`: Bedarf von Privatleuten und Firmen, Ranglisten, rechtliche Grenzen (kein Adress-Score über Personen, § 37a BDSG).
 - `docs/recherche/`: Katalog weiterer Datenquellen mit Prüfstand und Rangliste, Vergleich mit bestehenden Angeboten. Helfer in `lib/core.js`.
 - `test/functions.test.mjs`: `npm test`, läuft ohne Cloudflare.
 - `tools/pipeline/`: die Skripte, mit denen Daten und Seite erzeugt wurden. Sie enthalten feste Pfade der
