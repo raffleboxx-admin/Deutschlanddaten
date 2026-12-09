@@ -15,7 +15,7 @@ export async function onRequestGet(ctx) {
       temperatur: w.temperature ?? null, wind: w.wind_speed_10 ?? null, boeen: w.wind_gust_speed_10 ?? null,
       niederschlag: w.precipitation_60 ?? null, bewoelkung: w.cloud_cover ?? null, zustand: ZUSTAND[w.condition] || null,
       zeit: w.timestamp || null, station: s.station_name || null, entfernung_m: s.distance ?? null,
-      quelle: 'Deutscher Wetterdienst über Bright Sky',
+      quelle: 'Deutscher Wetterdienst über Bright Sky', lizenz: 'CC BY 4.0', abgerufen: new Date().toISOString(),
     }, 200, 600);
   } catch (e) {
     return json({ error: 'Der Wetterdienst ist nicht erreichbar.' }, 502, 30);

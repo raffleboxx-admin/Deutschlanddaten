@@ -19,6 +19,8 @@ Lokal testen: `npm run dev` (Seite und Schnittstelle), `npm test` (nur die Schni
 
 ## Schnittstelle
 
+API first: Alles, was die Seite zeigt, gibt es als JSON, ohne Schlüssel und mit offenem CORS. Die Dokumentation mit Parametern, Feldern und Beispielen steht auf der Seite `doku.html` (Reiter „API“), maschinenlesbar unter `/api` (Übersicht) und `/api/openapi.json` (OpenAPI 3.1). Das Verzeichnis dazu ist `lib/openapi.js`; eine neue Schnittstelle wird dort eingetragen, `npm test` prüft, dass Verzeichnis, Dateien unter `functions/api` und Antwortfelder übereinstimmen. `/api/v1/bau` bündelt Ausschreibungen, geplante Energieanlagen und Bauwetter in einer Antwort, `/api/v1/quellen` liefert alle Quellen mit Lizenz (erzeugt aus `quellen.html` mit `python3 tools/quellen/build.py`). Unter `/api/v1` werden Felder nur ergänzt; `/api/live` folgt den Quellen.
+
 | Aufruf | Antwort |
 |---|---|
 | `GET /api/v1/punkt?lat=53.55&lon=9.99` | Kreis zur Koordinate und alle 23 Ebenen im einheitlichen Format |

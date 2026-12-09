@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>API · Deutschland Digital Twin</title><meta name="description" content="Offene Schnittstellen des Deutschland Digital Twin: Ortsauskunft, Bauausschreibungen, Energieanlagen, Bauwetter, Standort-Check und Live-Daten als JSON. Ohne Schlüssel, mit Quelle und Lizenz in jeder Antwort."><link rel="stylesheet" href="seite.css">
+<style>
+.ep{border:1px solid var(--line,#26323d);border-radius:10px;margin:10px 0;background:rgba(255,255,255,.02)}
+.ep summary{cursor:pointer;padding:11px 14px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;list-style:none}
+.ep summary::-webkit-details-marker{display:none}
+.ep summary code{font-size:.92em;white-space:nowrap}
+.ep summary span{opacity:.8;flex:1 1 240px}
+.ep .in{padding:0 14px 14px}
+.ep table{border-collapse:collapse;width:100%;font-size:.92em;margin:6px 0}
+.ep td,.ep th{text-align:left;padding:5px 8px 5px 0;border-bottom:1px solid rgba(128,128,128,.25);vertical-align:top}
+pre{overflow:auto;max-height:340px;padding:10px 12px;border-radius:8px;background:rgba(0,0,0,.35);font-size:.85em;line-height:1.45;white-space:pre}
+.get{font-size:.72em;font-weight:700;letter-spacing:.04em;padding:2px 6px;border-radius:4px;background:rgba(80,200,160,.18)}
+button.go{font:inherit;padding:7px 12px;border-radius:8px;border:1px solid currentColor;background:none;color:inherit;cursor:pointer;min-height:40px}
+button.go:focus-visible,.ep summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.klein{font-size:.88em;opacity:.8}
+</style></head><body>
+<header><a class="brand" href="./">Deutschland <span>Digital Twin</span></a><nav><a href="./">Karte</a><a href="bau.html">Für den Bau</a><a href="quellen.html">Quellen</a><a href="doku.html" aria-current="page">API</a><a href="ueber.html">Über</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav></header>
+<main><h1>API</h1><p class="lead">Alles, was die Karte zeigt, gibt es auch als JSON: eine Adresse hinein, Antworten mit Quelle, Stand und Lizenz heraus. Ohne Anmeldung, ohne Schlüssel.</p>
+
+<h2 id="start">In einer Minute</h2>
+<p>Eine Koordinate in Deutschland genügt. Dieser Aufruf liefert offene Bauausschreibungen, geplante Energieanlagen und das Bauwetter im Umkreis von 50 km um Hamburg:</p>
+<pre>curl "https://lagebild-dah.pages.dev/api/v1/bau?lat=53.553&amp;lon=9.9925&amp;umkreis=50"</pre>
+<p>Im Browser oder in Node:</p>
+<pre>const r = await fetch("https://lagebild-dah.pages.dev/api/v1/ort?lat=53.553&amp;lon=9.9925");
+const ort = await r.json();
+console.log(ort.kreis.name, ort.jetzt.warnungen);</pre>
+<p>In Python:</p>
+<pre>import requests
+v = requests.get("https://lagebild-dah.pages.dev/api/v1/vergabe",
+                 params={"lat": 53.553, "lon": 9.9925, "umkreis": 50, "gewerk": "tiefbau"}).json()
+for a in v["ausschreibungen"]["liste"]:
+    print(a["frist"], a["titel"], a["link"])</pre>
+<p class="klein">Aus einer Adresse wird eine Koordinate mit einem Geocoder eigener Wahl; die Seite selbst nutzt Photon. Diese API nimmt nur Koordinaten und speichert sie nicht.</p>
+
+<h2 id="regeln">Regeln</h2>
+<dl class="q" id="rg"></dl>
+<p class="warn">Die Seite wird ohne zugesagte Verfügbarkeit betrieben, die Adresse <code>lagebild-dah.pages.dev</code> ist vorläufig. Eine eigene Domain ist angekündigt; die Pfade bleiben gleich. Wer ein Produkt darauf baut, sollte die Antworten zwischenspeichern.</p>
+
+<h2 id="schnittstellen">Schnittstellen</h2>
+<p>Antippen zeigt Parameter, wichtige Felder und eine echte Antwort. Maschinenlesbar: <a href="api/openapi.json">OpenAPI 3.1</a> und die <a href="api">Übersicht als JSON</a>.</p>
+<div id="eps"><p class="klein">Die Liste wird geladen. Ohne JavaScript steht sie unter <a href="api">/api</a>.</p></div>
+
+<h2 id="dateien">Rohdateien</h2>
+<p>Für Massenabrufe: dieselben Dateien, aus denen die Schnittstellen lesen. Sie werden zweimal täglich oder wöchentlich erneuert; der Stand steht in jeder Datei.</p>
+<ul id="dat"></ul>
+
+<h2 id="grenzen">Was die API nicht kann</h2>
+<ul>
+<li>Keine Adresssuche und keine Speicherung: Suchprofile und Benachrichtigungen gibt es nur als Feed und Kalender, bei denen die Auswahl in der Adresse steckt.</li>
+<li>Ausschreibungen sind auf den Kreis genau verortet; Vergaben unterhalb der EU-Schwellen sind unvollständig.</li>
+<li>Keine Gesamtnote je Adresse und keine Aussage über Bewohner.</li>
+<li>Leitungen, Gebäude und Straßen im Bau kommen als Kartenkacheln von OpenStreetMap-Diensten und sind nicht Teil dieser API.</li>
+<li>Fehlt für einen Ort eine Quelle, bleibt das Feld leer oder nennt den Grund. Geschätzt wird nichts.</li>
+</ul>
+</main>
+<script>
+const e=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+const RN={zugang:'Zugang',format:'Format',fehler:'Fehler',quellenangabe:'Quellenangabe',zwischenspeicher:'Zwischenspeicher',nutzung:'Faire Nutzung',stabilitaet:'Stabilität',datenschutz:'Datenschutz'};
+const dauer=s=>s>=86400?(s/86400)+' Tag'+(s>86400?'e':''):s>=3600?(s/3600)+' Stunde'+(s>3600?'n':''):(s/60)+' Minuten';
+Promise.all([fetch('api').then(r=>r.json()),fetch('api/openapi.json').then(r=>r.json())]).then(([u,o])=>{
+  document.getElementById('rg').innerHTML=Object.entries(u.regeln).map(([k,v])=>'<dt>'+e(RN[k]||k)+'</dt><dd>'+e(v)+'</dd>').join('');
+  document.getElementById('dat').innerHTML=u.dateien.map(d=>{const p=new URL(d.pfad).pathname;return '<li><a href="'+e(p.slice(1))+'"><code>'+e(p)+'</code></a> '+e(d.kurz)+(d.quelle?' · <a href="quellen.html#'+e(d.quelle)+'">Quelle</a>':'')+'</li>'}).join('');
+  let h='';
+  for(const t of o.tags){h+='<h3>'+e(t.name)+'</h3>';
+    for(const [p,x] of Object.entries(o.paths)){const g=x.get;if(g.tags[0]!==t.name)continue;const bsp=new URL(g['x-beispiel']),rel=(bsp.pathname+bsp.search).slice(1);
+      h+='<details class="ep" id="'+e(g.operationId)+'"><summary><b class="get">GET</b><code>'+e(p)+'</code><span>'+e(g.summary)+'</span></summary><div class="in"><p>'+e(g.description)+'</p>'+
+        (g.parameters.length?'<table><tr><th>Parameter</th><th>Pflicht</th><th>Bedeutung</th></tr>'+g.parameters.map(q=>'<tr><td><code>'+e(q.name)+'</code></td><td>'+(q.required?'ja':'nein')+'</td><td>'+e(q.description)+'</td></tr>').join('')+'</table>':'<p class="klein">Keine Parameter.</p>')+
+        (g['x-felder'].length?'<p class="klein">Wichtige Felder: '+g['x-felder'].map(f=>'<code>'+e(f)+'</code>').join(', ')+'</p>':'')+
+        '<p class="klein">Zwischenspeicher: '+dauer(g['x-zwischenspeicher-sekunden'])+(g['x-quellen'].length?' · Quellen: '+g['x-quellen'].map(q=>'<a href="quellen.html#'+e(q)+'">'+e(q)+'</a>').join(', '):'')+'</p>'+
+        '<pre>curl "'+e(bsp.href)+'"</pre><p><button class="go" data-u="'+e(rel)+'">Antwort zeigen</button> <a href="'+e(rel)+'">In neuem Fenster öffnen</a></p><pre hidden aria-live="polite"></pre></div></details>'}}
+  document.getElementById('eps').innerHTML=h;
+  if(location.hash){const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}
+}).catch(()=>{document.getElementById('eps').innerHTML='<p class="warn">Die Liste konnte nicht geladen werden. Sie steht unter <a href="api">/api</a>.</p>'});
+document.addEventListener('click',async ev=>{const b=ev.target.closest('button.go');if(!b)return;const pre=b.closest('.in').querySelector('pre[hidden],pre:last-of-type');pre.hidden=false;pre.textContent='Lädt …';
+  try{const r=await fetch(b.dataset.u),ct=r.headers.get('content-type')||'';let t=ct.includes('json')?JSON.stringify(await r.json(),null,1):await r.text();if(t.length>6000)t=t.slice(0,6000)+'\n… gekürzt, die ganze Antwort über den Link daneben';pre.textContent='HTTP '+r.status+' · '+ct+'\n\n'+t}catch(x){pre.textContent='Der Abruf ist fehlgeschlagen.'}});
+</script>
+</body></html>
