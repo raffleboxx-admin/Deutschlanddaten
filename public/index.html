@@ -84,6 +84,8 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .sunbar input{width:150px;accent-color:var(--glow)}.sunbar button{padding:4px 9px;border:1px solid var(--line);border-radius:999px;background:none;font-size:12px}
 .legend{max-width:min(450px,calc(100% - 40px));bottom:34px}
 #srbox .kurz{display:none}
+#baubox i{display:inline-block;width:26px;height:0;border-top:4px dashed;vertical-align:middle;margin-right:6px}
+@media (max-width:900px){#baubox{left:12px!important;right:60px!important;top:calc(112px + var(--bo,0px))!important;max-width:none!important;padding:8px 10px}#baubox .lang{display:none}}
 @media (max-width:900px){#srbox{left:12px!important;right:60px!important;top:112px!important;max-width:none!important;padding:8px 10px}#srbox .lang{display:none}#srbox .kurz{display:block}}
 .maplibregl-ctrl-attrib,.maplibregl-ctrl-attrib-inner{color:#98a1bd!important}
 @media (max-width:900px){.sunbar{left:12px;right:auto;bottom:auto;top:54px;padding:6px 9px}.sunbar input{width:90px}.sunbar span{display:none}}
@@ -97,8 +99,9 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
       <button data-m="trend" aria-pressed="false">Trend seit 2019</button>
       <button data-m="aq" aria-pressed="false">Aufklärung</button>
     </div>
-    <div class="zoom"><button id="zin" aria-label="Hineinzoomen">+</button><button id="zout" aria-label="Herauszoomen">−</button><button id="zre" aria-label="Ganz Deutschland zeigen" title="Ganz Deutschland">⌂</button><button id="z3d" class="t" aria-pressed="true" title="Zwischen 3D und flacher Karte wechseln">3D</button><button id="zrot" aria-pressed="true" aria-label="Karte langsam drehen" title="Langsam drehen">⟳</button><button id="zwarn" aria-pressed="true" aria-label="Amtliche Wetterwarnungen zeigen" title="Amtliche Wetterwarnungen des DWD ein- oder ausblenden">⚠</button><button id="zsr" aria-pressed="false" aria-label="Starkregen-Hinweiskarte zeigen" title="Hinweiskarte Starkregengefahren des BKG ein- oder ausblenden (ab Stadtteilansicht)">≋</button><button id="zinf" aria-pressed="true" aria-label="Strom- und Datenleitungen zeigen" title="Strom- und Datenleitungen ein- oder ausblenden">⚡</button></div>
+    <div class="zoom"><button id="zin" aria-label="Hineinzoomen">+</button><button id="zout" aria-label="Herauszoomen">−</button><button id="zre" aria-label="Ganz Deutschland zeigen" title="Ganz Deutschland">⌂</button><button id="z3d" class="t" aria-pressed="true" title="Zwischen 3D und flacher Karte wechseln">3D</button><button id="zrot" aria-pressed="true" aria-label="Karte langsam drehen" title="Langsam drehen">⟳</button><button id="zwarn" aria-pressed="true" aria-label="Amtliche Wetterwarnungen zeigen" title="Amtliche Wetterwarnungen des DWD ein- oder ausblenden">⚠</button><button id="zsr" aria-pressed="false" aria-label="Starkregen-Hinweiskarte zeigen" title="Hinweiskarte Starkregengefahren des BKG ein- oder ausblenden (ab Stadtteilansicht)">≋</button><button id="zbau" aria-pressed="false" aria-label="Straßen im Bau zeigen" title="Straßen im Bau (OpenStreetMap) ein- oder ausblenden">🚧</button><button id="zinf" aria-pressed="true" aria-label="Strom- und Datenleitungen zeigen" title="Strom- und Datenleitungen ein- oder ausblenden">⚡</button></div>
     <div class="legend" id="legend"></div>
+    <div class="legend" id="baubox" hidden style="left:auto;right:64px;top:calc(14px + var(--bo,0px));bottom:auto;max-width:min(300px,calc(100% - 90px))"></div>
     <div class="legend" id="srbox" hidden style="left:auto;right:64px;top:14px;bottom:auto;max-width:min(300px,calc(100% - 90px))"></div>
     <div class="sunbar" title="Sonnenstand für die Kartenmitte: bestimmt, von wo die Gebäude beleuchtet werden"><button id="snow">Jetzt</button><b id="sclock">--:--</b><input type="range" id="smin" min="0" max="1439" step="5" aria-label="Uhrzeit für den Sonnenstand"><span id="stext"></span></div>
   </div>
@@ -255,8 +258,20 @@ function drawSr(){const box=$('#srbox');box.hidden=!srOn;if(ready){if(map.getLay
     '<div class="sw">'+SRCOL.map((c,i)=>'<div><i style="background:'+c+'"></i><span>'+(i===5?'ab ':'')+SRLAB[i]+'</span></div>').join('')+'</div>'+
     (far?'<div style="margin-top:6px;color:var(--gold,#ffd166)">Bitte weiter hineinzoomen: Die Karte erscheint ab der Stadtteilansicht.</div>':'')+
     '<div class="kurz" style="margin-top:6px">Simulation ohne Kanalnetz, keine Vorhersage. Nicht für Bayern und Baden-Württemberg. © BKG '+new Date().getFullYear()+', dl-de/by-2-0.</div><div class="lang" style="margin-top:6px">Simulation, keine Messung und keine Vorhersage. Kanalnetz und Versickerung sind nicht berücksichtigt; die Karte ersetzt keine Prüfung vor Ort. Für Bayern und Baden-Württemberg liegt in diesem Dienst nichts vor. Quelle: Hinweiskarte Starkregengefahren, © BKG '+new Date().getFullYear()+', dl-de/by-2-0, abgerufen als Kartendienst.</div>'}
-$('#zsr').onclick=()=>{srOn=!srOn;$('#zsr').setAttribute('aria-pressed',srOn);drawSr()};
-$('#srbox').onclick=e=>{const b=e.target.closest('[data-sz]');if(b&&b.dataset.sz!==srSz){srSz=b.dataset.sz;drawSr()}};
+$('#zsr').onclick=()=>{srOn=!srOn;$('#zsr').setAttribute('aria-pressed',srOn);drawSr();drawBau()};
+// Straßen im Bau: stehen als Klassen "…_construction" in den OpenFreeMap-Kacheln (OpenStreetMap). Gleise im Bau sind dort nicht enthalten.
+let bauOn=false;const BAU=[['#ff2e93',['motorway_construction','trunk_construction'],'Autobahn, Schnellstraße',4.2,0],['#ff8fc7',['primary_construction','secondary_construction','tertiary_construction'],'Bundes-, Landes-, Kreisstraße',3,0],['#ffd3ea',['minor_construction'],'Nebenstraße',2,12]];
+function drawBau(){const box=$('#baubox');box.hidden=!bauOn;if(ready){BAU.forEach((b,i)=>{['bau'+i,'bauc'+i].forEach(id=>{if(map.getLayer(id))map.removeLayer(id)})});
+    if(bauOn&&map.getSource('openmaptiles')){const sym=map.getStyle().layers.find(l=>l.type==='symbol'),vor=sym&&sym.id;BAU.forEach((b,i)=>{const base={source:'openmaptiles','source-layer':'transportation',minzoom:b[4],filter:['in',['get','class'],['literal',b[1]]],layout:{'line-cap':'butt','line-join':'round'}},w=['interpolate',['linear'],['zoom'],5,b[3]*.6,10,b[3],15,b[3]*2.2];
+      try{map.addLayer(Object.assign({id:'bauc'+i,type:'line'},base,{paint:{'line-color':'#fff','line-width':['interpolate',['linear'],['zoom'],5,b[3]*.6+2,10,b[3]+2,15,b[3]*2.2+3],'line-opacity':.9}}),vor);
+        map.addLayer(Object.assign({id:'bau'+i,type:'line'},base,{paint:{'line-color':b[0],'line-width':w,'line-dasharray':[1.6,.8]}}),vor)}catch(e){}})}}
+  if(!bauOn)return;const sb=$('#srbox');box.style.setProperty('--bo',(srOn&&!sb.hidden?sb.offsetHeight+8:0)+'px');
+  box.innerHTML='<strong>Straßen im Bau</strong><div style="margin:6px 0">'+BAU.map(b=>'<div><i style="border-color:'+b[0]+'"></i>'+b[2]+'</div>').join('')+'</div>'+
+    (ready&&map.getZoom()<9&&map.getPitch()>5?'<div style="margin-bottom:6px;color:var(--gold,#ffd166)">In der Deutschlandansicht verdecken die Kreissäulen die Straßen: bitte hineinzoomen oder 3D ausschalten.</div>':'')+
+    '<div>Stand der Kartendaten von OpenStreetMap, von Freiwilligen gepflegt. Keine amtliche Auskunft, keine Fertigstellungstermine.<span class="lang"> Erfasst sind Neubau und Vollsperrungen für Umbau, nicht jede Tagesbaustelle. Gleise im Bau und geplante Trassen sind in diesen Kartendaten nicht enthalten.</span> © OpenStreetMap-Mitwirkende, ODbL; Kacheln: OpenFreeMap.</div>'}
+$('#zbau').onclick=()=>{bauOn=!bauOn;$('#zbau').setAttribute('aria-pressed',bauOn);drawBau()};
+let bauFar=null;setInterval(()=>{if(bauOn&&ready){const f=map.getZoom()<9&&map.getPitch()>5;if(f!==bauFar){bauFar=f;drawBau()}}},800);
+$('#srbox').onclick=e=>{const b=e.target.closest('[data-sz]');if(b&&b.dataset.sz!==srSz){srSz=b.dataset.sz;drawSr();drawBau()}};
 let srFar=null;setInterval(()=>{if(srOn&&ready){const f=map.getZoom()<12;if(f!==srFar){srFar=f;drawSr()}}},800);
 $('#zinf').onclick=()=>{infra=!infra;$('#zinf').setAttribute('aria-pressed',infra);if(ready)INF.forEach(id=>map.setLayoutProperty(id,'visibility',infra?'visible':'none'))};
 function flyTo(f,pin){if(pin)return go({longitude:pin.lon,latitude:pin.lat,zoom:pin.z||16.2,pitch:flat?0:60},2200);

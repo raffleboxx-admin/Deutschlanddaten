@@ -100,6 +100,10 @@ Die Farbklassen sind nach Einwohnern gewichtet. Zellen ohne veröffentlichten We
 Die Umrechnung der Koordinaten (ETRS89-LAEA, EPSG:3035) ist gegen das Rechenbeispiel der EPSG getestet.
 Das 100-m-Gitter ist noch nicht eingebaut; dafür wären Kacheln (PMTiles auf R2) nötig. Die Kreiswerte der Wohn-Ebenen stammen weiter aus der Aufbereitung Dritter.
 
+## Straßen im Bau
+
+Der Knopf 🚧 hebt Straßen hervor, die in OpenStreetMap als im Bau erfasst sind (`highway=construction`; in den Kacheln von OpenFreeMap die Klassen `motorway_construction` bis `minor_construction` der Ebene `transportation`). Das ist der Stand der Kartendaten, von Freiwilligen gepflegt: keine amtliche Auskunft, keine Fertigstellungstermine, nicht jede Tagesbaustelle. Gleise im Bau und geplante Trassen enthalten diese Kacheln nicht. Lizenz: © OpenStreetMap-Mitwirkende, ODbL. Welche amtlichen Quellen es für Bauprojekte gibt, steht in `docs/recherche/bauprojekte.md`.
+
 ## Starkregen und Regenradar
 
 Die Starkregen-Hinweiskarte kommt als Bilder direkt vom Kartendienst des BKG (`sgx.geodatenzentrum.de/wms_starkregen`, Ebenen `tiefe_agw` und `tiefe_extrem`),
