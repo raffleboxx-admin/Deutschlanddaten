@@ -14,6 +14,7 @@ button.go{font:inherit;padding:7px 12px;border-radius:8px;border:1px solid curre
 button.go:focus-visible,.ep summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .klein{font-size:.88em;opacity:.8}
 table.st{border-collapse:collapse;width:100%;font-size:.92em}table.st td,table.st th{text-align:left;padding:5px 10px 5px 0;border-bottom:1px solid rgba(128,128,128,.25);vertical-align:top}
+#dat li,#aen li{overflow-wrap:anywhere}
 </style></head><body>
 <header><a class="brand" href="./">Deutschland <span>Digital Twin</span></a><nav><a href="./">Karte</a><a href="bau.html">Für den Bau</a><a href="quellen.html">Quellen</a><a href="doku.html" aria-current="page">API</a><a href="ueber.html">Über</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav></header>
 <main><h1>API</h1><p class="lead">Alles, was die Karte zeigt, gibt es auch als JSON: eine Adresse hinein, Antworten mit Quelle, Stand und Lizenz heraus. Ohne Anmeldung, ohne Schlüssel.</p>
@@ -53,7 +54,7 @@ for a in v["ausschreibungen"]["liste"]:
 
 <h2 id="status">Stand der Daten</h2>
 <p>Wann jede Datei zuletzt erneuert wurde, maschinenlesbar unter <a href="api/status">/api/status</a>.</p>
-<table id="stt" class="st"></table>
+<div style="overflow-x:auto"><table id="stt" class="st"></table></div>
 
 <h2 id="aenderungen">Änderungen</h2>
 <dl class="q" id="aen"></dl>
@@ -79,7 +80,7 @@ Promise.all([fetch('api').then(r=>r.json()),fetch('api/openapi.json').then(r=>r.
   document.getElementById('rg').innerHTML=Object.entries(u.regeln).map(([k,v])=>'<dt>'+e(RN[k]||k)+'</dt><dd>'+e(v)+'</dd>').join('');
   document.getElementById('dat').innerHTML=u.dateien.map(d=>{const p=new URL(d.pfad).pathname;return '<li><a href="'+e(p.slice(1))+'"><code>'+e(p)+'</code></a> '+e(d.kurz)+(d.quelle?' · <a href="quellen.html#'+e(d.quelle)+'">Quelle</a>':'')+'</li>'}).join('');
   document.getElementById('aen').innerHTML=u.aenderungen.map(a=>'<dt>'+e(a.version)+'<br><span class="klein">'+e(a.datum.split('-').reverse().join('.'))+'</span></dt><dd>'+e(a.text)+'</dd>').join('');
-  fetch('api/status').then(r=>r.json()).then(s=>{document.getElementById('stt').innerHTML='<tr><th>Datensatz</th><th>Stand</th><th>Abgerufen</th><th>Takt</th></tr>'+s.datensaetze.map(d=>'<tr><td>'+e(d.name)+'</td><td>'+e(d.stand||d.fehler||'')+'</td><td>'+(d.abgerufen?e(d.abgerufen.split('-').reverse().join('.'))+(d.ueberfaellig?' · überfällig':''):'–')+'</td><td>'+e(d.takt||'')+'</td></tr>').join('')}).catch(()=>{});
+  fetch('api/status').then(r=>r.json()).then(s=>{document.getElementById('stt').innerHTML='<tr><th>Datensatz</th><th>Stand</th><th>Abgerufen</th><th>Takt</th></tr>'+s.datensaetze.map(d=>'<tr><td>'+e(d.name)+'</td><td>'+e(/^\d{4}-\d\d-\d\d(T|$)/.test(d.stand||'')?d.stand.slice(0,10).split('-').reverse().join('.'):(d.stand||d.fehler||''))+'</td><td>'+(d.abgerufen?e(d.abgerufen.split('-').reverse().join('.'))+(d.ueberfaellig?' · überfällig':''):'–')+'</td><td>'+e(d.takt||'')+'</td></tr>').join('')}).catch(()=>{});
   let h='';
   for(const t of o.tags){h+='<h3>'+e(t.name)+'</h3>';
     for(const [p,x] of Object.entries(o.paths)){const g=x.get;if(g.tags[0]!==t.name)continue;const bsp=new URL(g['x-beispiel']),rel=(bsp.pathname+bsp.search).slice(1);
