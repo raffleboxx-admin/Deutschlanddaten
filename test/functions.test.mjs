@@ -155,3 +155,23 @@ console.log('ort ok');
   const ulm = v.features.filter(f => f.properties.nr === 4813).flatMap(f => f.geometry.coordinates.flat());
   assert.ok(ulm.some(c => Math.abs(c[0] - 9.983) < .01 && Math.abs(c[1] - 48.399) < .01), 'Strecke 4813 endet am Ulmer Hauptbahnhof');
   console.log('bahnbau ok:', v.features.length); }
+
+// Baustellen der Länder: drei Quellen, je mit Lizenz; ein ausgefallener Dienst wird genannt statt verschwiegen
+{ const bs = await import('../functions/api/live/baustellen.js'); const realFetch = globalThis.fetch;
+  const morgen = new Date(Date.now() + 864e5).toISOString().slice(0, 10), gestern = new Date(Date.now() - 864e5).toISOString().slice(0, 10), de = t => t.split('-').reverse().join('.');
+  globalThis.fetch = async (u) => { u = String(u);
+    if (u.includes('hamburg')) return new Response(JSON.stringify({ features: [
+      { geometry: { type: 'Point', coordinates: [9.99, 53.55] }, properties: { titel: 'Brücke', organisation: 'LSBG', anlass: 'Neubau', umfang: 'Sperrung', baubeginn: '01.01.2020', bauende: de(morgen) } },
+      { geometry: { type: 'Point', coordinates: [9.98, 53.54] }, properties: { titel: 'Alt', baubeginn: '01.01.2019', bauende: de(gestern) } }] }));
+    if (u.includes('mobidata')) return new Response(JSON.stringify({ features: [
+      { geometry: { type: 'LineString', coordinates: [[9.1, 48.7], [9.11, 48.71], [9.12, 48.72]] }, properties: { type: 'ROAD_CLOSED', street: 'B27', description: 'Deckenerneuerung', starttime: morgen + 'T00:00:00.000+01:00', endtime: '2099-01-01T00:00:00.000+01:00' } }] }));
+    throw new Error('offline'); };
+  let r = await bs.onRequestGet(), j = await r.json();
+  assert.equal(r.status, 200); assert.equal(j.anzahl, 2); assert.equal(j.quellen.length, 3);
+  assert.ok(j.quellen.every(q => q.lizenz === 'dl-de/by-2-0' && q.quelle)); assert.ok(j.quellen.find(q => q.kuerzel === 'BE').fehler);
+  const hh = j.baustellen.find(b => b.land === 'HH'), bw = j.baustellen.find(b => b.land === 'BW');
+  assert.equal(hh.titel, 'Brücke'); assert.equal(hh.von, '2020-01-01'); assert.equal(hh.geplant, false); assert.equal(hh.linie, null);
+  assert.equal(bw.sperrung, 'Straße gesperrt'); assert.equal(bw.geplant, true); assert.equal(bw.linie.length, 3); assert.deepEqual(bw.punkt, [9.11, 48.71]);
+  globalThis.fetch = async () => { throw new Error('offline'); };
+  r = await bs.onRequestGet(); assert.equal(r.status, 502);
+  globalThis.fetch = realFetch; console.log('baustellen ok'); }

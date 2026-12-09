@@ -23,6 +23,7 @@ Lokal testen: `npm run dev` (Seite und Schnittstelle), `npm test` (nur die Schni
 |---|---|
 | `GET /api/v1/punkt?lat=53.55&lon=9.99` | Kreis zur Koordinate und alle 23 Ebenen im einheitlichen Format |
 | `GET /api/v1/kreis/02000` | Dasselbe für einen Kreisschlüssel |
+| `GET /api/live/baustellen` | Gemeldete Baustellen und Sperrungen aus Hamburg, Baden-Württemberg und Berlin mit Zeitraum und Geometrie |
 | `GET /api/v1/ort?lat=&lon=` | Ortsauskunft: alles, was an einer Koordinate gilt, in einer Antwort (Wetter, Warnungen im Kreis, Niederschlag aus dem Radar, nächste Luftmessstation, nächster Pegel der Länder, Zensus-Zelle 1 km, Verweis auf die Starkregenkarte, Kreiswerte). Jeder Block mit Quelle, Lizenz und der Angabe, wofür er gilt; fällt ein Dienst aus, steht dort `fehler` |
 | `GET /api/v1/gitter?lat=&lon=` | Zensus-2022-Werte der 1-km-Gitterzelle: Einwohner, Miete, Leerstand, Eigentümerquote, Durchschnittsalter. Dieselben Werte stehen in `v1/punkt` unter `gitter_1km` |
 | `GET /api/live/wetter?lat=&lon=` | Aktuelles Wetter der nächsten DWD-Station, 10 Minuten zwischengespeichert |
@@ -102,8 +103,9 @@ Das 100-m-Gitter ist noch nicht eingebaut; dafür wären Kacheln (PMTiles auf R2
 
 ## Bauprojekte im Verkehr
 
-Der Knopf 🚧 zeigt zwei Dinge, einzeln schaltbar:
+Der Knopf 🚧 zeigt drei Gruppen, einzeln schaltbar:
 
+- **Baustellen**: gemeldete Baustellen und Sperrungen aus Hamburg (Baustellen-WFS der Behörde für Verkehr und Mobilitätswende), Baden-Württemberg (MobiData BW) und Berlin (Verkehrsinformationszentrale), alle dl-de/by-2-0, gebündelt in `GET /api/live/baustellen` (15 Minuten zwischengespeichert). Je Meldung Titel, Zeitraum, Text, Punkt und, wo geliefert, Linie; abgelaufene Meldungen fallen weg, künftige sind als geplant markiert. Andere Länder bieten ihre Baustellen nicht offen und ohne Anmeldung an; dort bleibt die Ebene leer. Fällt ein Dienst aus, nennt die Antwort das unter `quellen`.
 - **Straßen im Bau**: Straßen, die in OpenStreetMap als im Bau erfasst sind (`highway=construction`; in den Kacheln von OpenFreeMap die Klassen `motorway_construction` bis `minor_construction` der Ebene `transportation`). Das ist der Stand der Kartendaten, von Freiwilligen gepflegt: keine amtliche Auskunft, keine Fertigstellungstermine, nicht jede Tagesbaustelle. Lizenz: © OpenStreetMap-Mitwirkende, ODbL.
 - **Bahnstrecken im Bau** (mit „Im Bau“ geschaltet): Abschnitte, die DB InfraGO in ihren Infrastrukturdaten mit Bauzustand „im Bau“ führt (GeoPackage über die Mobilithek, CC BY 4.0, Datei vom 4. Dezember 2026). `python3 tools/bahnbau/build.py` lädt die Datei, rechnet von UTM 32 um und schreibt `public/data/bahnbau.json` (70 Abschnitte auf 21 Strecken; manche Abschnitte sind je Gleis einzeln geführt). Die Quelle erklärt nicht, ob auch Umbau im Bestand gemeint ist; Bauzeiten und geplante Strecken fehlen.
 - **Vorhaben des Bundes**: die Linien der Straßen- und Schienenprojekte des Bundesverkehrswegeplans 2030 aus dem Projektinformationssystem PRINS des Bundesministeriums für Verkehr (WFS `map.bvwp-projekte.de`, CC BY 4.0). `python3 tools/vorhaben/build.py` lädt sie und schreibt `public/data/vorhaben.json` (1.545 Straßen- und 96 Schienenvorhaben, Abruf 9. Dezember 2026). Planungsstand 2016, sehr frühe Planungsphase: Der Verlauf kann sich geändert haben, die Schienenlinien sind teils schematisch, und der Dienst sagt nicht, ob ein Vorhaben inzwischen im Bau oder fertig ist. Ein Klick auf eine Linie nennt Projekt, Bauziel, Dringlichkeit und verlinkt das Dossier des Ministeriums.
