@@ -1,0 +1,62 @@
+{
+ "quelle": "© Bundesnetzagentur, Mobilfunk-Monitoring im Gigabit-Grundbuch (https://gigabitgrundbuch.bund.de)",
+ "quelle_url": "https://gigabitgrundbuch.bund.de/GIGA/DE/MobilfunkMonitoring/Downloads/start.html",
+ "lizenz": "dl-de/by-2-0",
+ "stand": "2026-06-30",
+ "abruf": "2026-12-09",
+ "netzbetreiber": [
+  "Deutsche Telekom",
+  "Vodafone",
+  "Telefónica",
+  "1&1"
+ ],
+ "hinweis": "Zahl der Netzbetreiber, die in der 100-m-Zelle nach eigener Meldung im Freien versorgen. Berechnete Angabe der Betreiber, keine Messung; in Gebäuden, Kellern und Baugruben ist der Empfang schwächer. Welcher Betreiber versorgt, nennt der Datensatz nicht.",
+ "raster": {
+  "epsg": 25832,
+  "zelle_m": 100,
+  "block": 200,
+  "gitter": "Geographisches Gitter für Deutschland in UTM-Projektion, © GeoBasis-DE / BKG"
+ },
+ "felder": [
+  {
+   "id": "2g",
+   "bits": 0,
+   "name": "2G (GSM)"
+  },
+  {
+   "id": "4g",
+   "bits": 3,
+   "name": "4G (LTE)"
+  },
+  {
+   "id": "5g_sa",
+   "bits": 6,
+   "name": "5G eigenständig (5G SA)"
+  },
+  {
+   "id": "5g",
+   "bits": 9,
+   "name": "5G (jede Ausprägung)"
+  }
+ ],
+ "zellen": 35813757,
+ "bloecke": 1025,
+ "flaechenanteil_prozent": {
+  "2g": {
+   "mindestens_ein_netz": 99.8,
+   "mindestens_drei_netze": 96.6
+  },
+  "4g": {
+   "mindestens_ein_netz": 97.8,
+   "mindestens_drei_netze": 82.1
+  },
+  "5g_sa": {
+   "mindestens_ein_netz": 96.1,
+   "mindestens_drei_netze": 64.3
+  },
+  "5g": {
+   "mindestens_ein_netz": 96.2,
+   "mindestens_drei_netze": 64.7
+  }
+ }
+}

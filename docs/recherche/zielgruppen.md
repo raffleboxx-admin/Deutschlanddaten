@@ -115,14 +115,14 @@ Aus Abschnitt 3 ist umgesetzt:
 | OpenAPI, Sammelabfrage, Regeln zu Nutzung und Stabilität | `/api/openapi.json`, `v1/bau`, `v1/ort`, Regeln in `/api` |
 | Bodenrichtwerte | `v1/bodenrichtwert`, acht Länder mit offenem Dienst; die übrigen acht mit Begründung leer |
 | Lärm | `v1/laerm`, nur Schiene (Eisenbahn-Bundesamt). Straße, Flug und Industrie fehlen: Der Dienst des Umweltbundesamts nennt keine Lizenz. |
-| Breitband | `v1/breitband`, Festnetz im 100-m-Gitter. Mobilfunk fehlt. |
+| Breitband und Mobilfunk | `v1/breitband`: Festnetz im 100-m-Gitter, Block `mobilfunk` mit der Zahl der Netzbetreiber je Technik |
 | Kreiswerte als Tabelle | `v1/kreise?format=csv` |
 
 Weiter offen, weil es ohne den Betreiber nicht geht: Betreiberangaben in `betreiber.json`, eigene Domain, E-Mail-Benachrichtigung (braucht einen Versanddienst und die Entscheidung, Adressen zu speichern).
 
 Weiter offen, weil die Daten fehlen oder nicht frei sind: Unterschwellen-Vergaben, die nur auf Gemeindeseiten stehen; private Bauvorhaben; Wärmeplan-Gebiete bundesweit; Schnee-, Wind- und Erdbebenzonen; Straßenlärm (Lizenz); Bodenrichtwerte in acht Ländern.
 
-Noch nicht gebaut, aber machbar: Gemeindeebene und Zeitreihen aus der Regionalstatistik, Mobilfunk-Abdeckung.
+Noch nicht gebaut, aber machbar: Gemeindeebene und Zeitreihen aus der Regionalstatistik (der Dienst antwortete am Abend des 9. Dezember 2026 durchgehend mit 503).
 
 ## Nicht geprüft / offen
 
