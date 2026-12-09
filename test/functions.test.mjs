@@ -327,8 +327,11 @@ console.log('ort ok');
   rb = await bau.onRequestGet(ctx('/api/v1/bau')); assert.equal(rb.status, 400);
   // Planungsleistungen, Abdeckung, CSV und GeoJSON
   const vgm = await import('../functions/api/v1/vergabe.js'), bpm = await import('../functions/api/v1/bauprojekte.js'), enm = await import('../functions/api/v1/energie.js');
+  const alleVorab = await (await vgm.onRequestGet(ctx('/api/v1/vergabe?lat=53.553&lon=9.9925&umkreis=100'))).json();
   let pl = await (await vgm.onRequestGet(ctx('/api/v1/vergabe?lat=53.553&lon=9.9925&umkreis=100&gewerk=planung'))).json();
   assert.ok(pl.ausschreibungen.anzahl > 0 && pl.ausschreibungen.liste.every((x) => x.gewerk === 'planung' && /^71/.test(x.cpv)), 'Planungsleistungen');
+  const mitPlz = alleVorab.ausschreibungen.liste.filter((x) => x.lage_genau_auf === 'Postleitzahl'); assert.ok(mitPlz.length > 10 && mitPlz.every((x) => /^\d{5}$/.test(x.plz)), 'Lage über Postleitzahl');
+  assert.ok(alleVorab.abdeckung.national > 500, 'nationale Bekanntmachungen fehlen: Kurzformat wird nicht gelesen');
   const ab = pl.abdeckung; assert.equal(ab.eu_weit + ab.national + ab.ohne_angabe, ab.offen_bundesweit); assert.ok(Object.keys(ab.je_land).length >= 14 && ab.hinweis);
   let cs = await vgm.onRequestGet(ctx('/api/v1/vergabe?lat=53.553&lon=9.9925&umkreis=100&format=csv')), ct = await cs.text();
   assert.ok(cs.headers.get('content-type').startsWith('text/csv')); assert.ok(ct.includes('# lizenz: CC0') && /\r\ntitel;auftraggeber;/.test(ct)); const zeilenCsv = ct.trim().split('\r\n').filter((z) => !z.startsWith('#') && !z.startsWith('\ufeff#')).length - 1;

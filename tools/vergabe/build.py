@@ -4,7 +4,9 @@
 Quelle: Bekanntmachungsservice (Datenservice Öffentlicher Einkauf, Beschaffungsamt des BMI), https://oeffentlichevergabe.de,
 Tagesexporte https://oeffentlichevergabe.de/api/notice-exports?pubDay=JJJJ-MM-TT&format=ocds.zip (und eforms.zip für die Angebotsfrist).
 Lizenz laut Datensatz: CC0 (https://opendefinition.org/licenses/cc-zero/).
-Lage: NUTS-3-Code des Erfüllungsorts (Kreis), als Punkt der Kreis-Beschriftung von Eurostat/GISCO (© EuroGeographics).
+Lage: Postleitzahl des Erfüllungsorts (Mittelpunkt aus GeoNames, https://download.geonames.org/export/zip/, CC BY 4.0), sonst
+NUTS-3-Code (Kreis) als Punkt der Kreis-Beschriftung von Eurostat/GISCO (© EuroGeographics).
+Nationale Bekanntmachungen kommen in einem Kurzformat ohne Auftragsart und mit zweistelligem CPV-Code; sie werden nach CPV 45/71 zugeordnet.
 
 Aufruf: python3 tools/vergabe/build.py   -> public/data/vergabe.json
 Es bleiben die letzten TAGE Veröffentlichungstage; schon enthaltene Tage werden nicht erneut geladen.
@@ -18,17 +20,21 @@ API = 'https://oeffentlichevergabe.de/api/notice-exports?pubDay={}&format={}'
 NUTS = 'https://gisco-services.ec.europa.eu/distribution/v2/nuts/geojson/NUTS_LB_2021_4326_LEVL_3.geojson'
 ZIEL = pathlib.Path(__file__).resolve().parents[2] / 'public' / 'data' / 'vergabe.json'
 TAGE = 60
-FRIST = re.compile(rb'<cac:TenderSubmissionDeadlinePeriod>\s*<cbc:EndDate>([^<]+)</cbc:EndDate>(?:\s*<cbc:EndTime>([^<]+)</cbc:EndTime>)?')
-RECHT = re.compile(rb'<cbc:RegulatoryDomain>([^<]+)')
-SUBTYP = re.compile(rb'<cbc:SubTypeCode[^>]*>([^<]+)')
+# Die Exporte nutzen wechselnde Namensraum-Kürzel (cbc:, ns3: ...), deshalb ohne festes Kürzel suchen
+FRIST = re.compile(rb'<(?:\w+:)?TenderSubmissionDeadlinePeriod>\s*<(?:\w+:)?EndDate>([^<]+)</(?:\w+:)?EndDate>(?:\s*<(?:\w+:)?EndTime>([^<]+)</(?:\w+:)?EndTime>)?')
+PLZ_URL = 'https://download.geonames.org/export/zip/DE.zip'
+PLZ_RE = re.compile(r'\b(\d{5})\b')
+RECHT = re.compile(rb'<(?:\w+:)?RegulatoryDomain>([^<]+)')
+SUBTYP = re.compile(rb'<(?:\w+:)?SubTypeCode[^>]*>([^<]+)')
+VERFART = re.compile(rb'<(?:\w+:)?ProcedureCode[^>]*>([^<]+)')
 
 
 def schwelle_aus(x):
-    m, s = RECHT.search(x), SUBTYP.search(x)
-    r, t = (m.group(1).decode().strip().lower() if m else ''), (s.group(1).decode().strip() if s else '')
+    m, s, v = RECHT.search(x), SUBTYP.search(x), VERFART.search(x)
+    r, t, a = (m.group(1).decode().strip().lower() if m else ''), (s.group(1).decode().strip() if s else ''), (v.group(1).decode().strip().lower() if v else '')
     if r[:1] == '3' or t.isdigit():
         return 'eu'
-    if r or t[:1] == 'E':
+    if r or t[:1] == 'E' or a.startswith('de-'):
         return 'national'
     return None
 
@@ -56,7 +62,7 @@ def kurz(s, n):
     return s if len(s) <= n else s[:n - 1].rstrip() + '…'
 
 
-def tag_laden(tag, punkte):
+def tag_laden(tag, punkte, plz):
     roh = hole(API.format(tag, 'ocds.zip'))
     if not roh:
         return None
@@ -84,18 +90,24 @@ def tag_laden(tag, punkte):
             if not ({'tender', 'award', 'planning'} & set(art)):
                 continue
             cpvs = [(i.get('classification') or {}).get('id') or '' for i in t.get('items', []) if (i.get('classification') or {}).get('scheme') == 'CPV']
-            if t.get('mainProcurementCategory') == 'works':
+            kat = t.get('mainProcurementCategory')
+            # nationale Bekanntmachungen im Kurzformat nennen keine Auftragsart, nur die CPV-Abteilung (45 Bau, 71 Planung)
+            if kat == 'works' or (kat is None and cpvs and cpvs[0].startswith('45')):
                 was = 'bau'
-            elif t.get('mainProcurementCategory') == 'services' and cpvs and cpvs[0].startswith('71'):
+            elif kat in ('services', None) and cpvs and cpvs[0].startswith('71'):
                 was = 'planung'
             else:
                 continue
             regionen = [((i.get('deliveryAddress') or {}).get('region'), (i.get('deliveryAddress') or {}).get('locality')) for i in t.get('items', [])]
             nuts = next((a for a, _ in regionen if a and a in punkte), None)
             ort = next((o for _, o in regionen if o), None)
+            land = next((a[2] for a, _ in regionen if a and len(a) >= 3 and a.startswith('DE')), None)
+            pz = next((c for c in [((i.get('deliveryAddress') or {}).get('postalCode') or '') for i in t.get('items', [])] + [m.group(1) for _, o in regionen if o for m in [PLZ_RE.search(o)] if m] if c in plz), None)
+            if ort and pz:
+                ort = re.sub(r'^\s*' + pz + r'\s*', '', ort) or ort
             cpv = next(((i.get('classification') or {}).get('id') for i in t.get('items', []) if (i.get('classification') or {}).get('scheme') == 'CPV'), None)
             kopf = {'id': r['id'], 'verfahren_id': t.get('id'), 'tag': tag, 'titel': kurz(t.get('title'), 160), 'auftraggeber': kurz((r.get('buyer') or {}).get('name') or (t.get('procuringEntity') or {}).get('name'), 90),
-                    'nuts': nuts, 'ort': kurz(ort, 50) if ort else None, 'cpv': cpv, 'art': was, 'schwelle': schwellen.get(n.rsplit('.', 1)[0])}
+                    'nuts': nuts, 'ort': kurz(ort, 50) if ort else None, 'cpv': cpv, 'art': was, 'schwelle': schwellen.get(n.rsplit('.', 1)[0]), 'plz': pz, 'land': land}
             if 'planning' in art and 'tender' not in art and 'award' not in art:
                 wert = (t.get('value') or {}).get('amount')
                 vor.append({**kopf, 'wert_geschaetzt': wert if wert and wert > 1 else None})
@@ -117,16 +129,23 @@ def main():
     heute = datetime.date.today()
     punkte = {f['properties']['NUTS_ID']: [round(f['properties']['LON'], 4), round(f['properties']['LAT'], 4), f['properties']['NUTS_NAME']]
               for f in json.loads(hole(NUTS))['features'] if f['properties']['CNTR_CODE'] == 'DE'}
+    plz = {}
+    with zipfile.ZipFile(io.BytesIO(hole(PLZ_URL))) as zp:
+        for zeile in zp.read('DE.txt').decode('utf-8').splitlines():
+            f = zeile.split('\t')
+            e = plz.setdefault(f[1], [0.0, 0.0, 0, f[2], f[7] or f[3]])
+            e[0] += float(f[10]); e[1] += float(f[9]); e[2] += 1
+    plz = {k: [round(v[0] / v[2], 4), round(v[1] / v[2], 4), v[3], v[4]] for k, v in plz.items()}
     alt = json.loads(ZIEL.read_text(encoding='utf-8')) if ZIEL.exists() and '--neu' not in sys.argv else {}
     fenster = [(heute - datetime.timedelta(days=i)).isoformat() for i in range(1, TAGE + 1)]
-    da = set(alt.get('tage', [])) & set(fenster) if alt.get('fassung') == 2 else set()
+    da = set(alt.get('tage', [])) & set(fenster) if alt.get('fassung') == 3 else set()
     aus = [x for x in alt.get('ausschreibungen', []) if x['tag'] in da]
     zu = [x for x in alt.get('zuschlaege', []) if x['tag'] in da]
     vor = [x for x in alt.get('vorinformationen', []) if x['tag'] in da]
     for tag in fenster:
         if tag in da:
             continue
-        erg = tag_laden(tag, punkte)
+        erg = tag_laden(tag, punkte, plz)
         if erg is None:
             continue                      # Tag (noch) nicht veröffentlicht; beim nächsten Lauf erneut versuchen
         aus += erg[0]; zu += erg[1]; vor += erg[2]; da.add(tag)
@@ -138,22 +157,25 @@ def main():
     aus = sorted(juengste.values(), key=lambda x: (x['tag'], x['id']), reverse=True)
     zu = sorted({x['id']: x for x in zu}.values(), key=lambda x: (x['tag'], x['id']), reverse=True)
     vor = sorted({x['id']: x for x in vor}.values(), key=lambda x: (x['tag'], x['id']), reverse=True)
+    # leere Felder weglassen, die Datei wird bei jeder Anfrage gelesen
+    aus, zu, vor = ([{k: v for k, v in x.items() if v not in (None, [], '') or k in ('nuts', 'frist', 'schwelle')} for x in l] for l in (aus, zu, vor))
     benutzt = {x['nuts'] for x in aus + zu + vor if x['nuts']}
     out = {
         'quelle': 'Bekanntmachungsservice des Bundes (Datenservice Öffentlicher Einkauf), oeffentlichevergabe.de',
         'quelle_url': 'https://oeffentlichevergabe.de', 'lizenz': 'CC0', 'lizenz_url': 'https://opendefinition.org/licenses/cc-zero/',
         'stand': 'Veröffentlichungen vom ' + '.'.join(reversed(min(da).split('-'))) + ' bis ' + '.'.join(reversed(max(da).split('-'))) if da else None,
-        'abruf': heute.isoformat(), 'fassung': 2,
-        'hinweis': 'Nur Bekanntmachungen über Bauleistungen und Planungsleistungen (Architektur- und Ingenieurbüros), die öffentliche Auftraggeber an den Bekanntmachungsservice gemeldet haben; das sind vor allem '
-                   'EU-weite Verfahren, kleinere Aufträge fehlen oft. Die Lage ist der Kreis des Erfüllungsorts, nicht die Baustelle. '
+        'abruf': heute.isoformat(), 'fassung': 3,
+        'hinweis': 'Nur Bekanntmachungen über Bauleistungen und Planungsleistungen (Architektur- und Ingenieurbüros), die öffentliche Auftraggeber an den Bekanntmachungsservice gemeldet haben; EU-weite Verfahren '
+                   'vollständig, nationale Verfahren unterhalb der Schwellenwerte nur, soweit die Vergabeplattform des Auftraggebers dorthin meldet. Die Lage ist der Ort oder Kreis des Erfüllungsorts, nicht die Baustelle. '
                    'Maßgeblich sind allein die Bekanntmachung und die Vergabeunterlagen beim Auftraggeber; Fristen dort prüfen.',
-        'lage': 'Punkt der Kreis-Beschriftung (NUTS 3, Eurostat/GISCO, © EuroGeographics)',
+        'lage': 'Mittelpunkt des Postleitzahlgebiets des Erfüllungsorts (GeoNames, CC BY 4.0), sonst Punkt der Kreis-Beschriftung (NUTS 3, Eurostat/GISCO, © EuroGeographics)',
+        'orte': {k: plz[k] for k in sorted({x['plz'] for x in aus + zu + vor if x.get('plz')})},
         'tage': sorted(da), 'kreise': {k: v for k, v in punkte.items() if k in benutzt},
         'ausschreibungen': aus, 'zuschlaege': zu, 'vorinformationen': vor,
     }
     ZIEL.write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     print(len(aus), 'Ausschreibungen,', len(zu), 'Zuschläge,', len(vor), 'Vorinformationen,', len(da), 'Tage,', ZIEL.stat().st_size // 1024, 'KB;',
-          sum(1 for x in aus if x['frist']), 'mit Frist,', sum(1 for x in aus if not x['nuts']), 'ohne Kreis')
+          sum(1 for x in aus if x['frist']), 'mit Frist,', sum(1 for x in aus if not x['nuts'] and not x.get('plz')), 'ohne Lage,', sum(1 for x in aus if x.get('plz')), 'mit Postleitzahl,', sum(1 for x in aus if x['schwelle'] == 'national'), 'national')
 
 
 if __name__ == '__main__':
