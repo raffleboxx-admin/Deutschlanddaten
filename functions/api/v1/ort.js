@@ -8,9 +8,23 @@ import * as warnungen from '../live/warnungen.js';
 import * as radar from '../live/radar.js';
 import * as luft from '../live/luft.js';
 import * as hochwasser from '../live/hochwasser.js';
+import * as baustellen from '../live/baustellen.js';
 
 const km = (lat1, lon1, lat2, lon2) => { const r = Math.PI / 180, x = (lon2 - lon1) * r * Math.cos(((lat1 + lat2) / 2) * r), y = (lat2 - lat1) * r; return Math.round(Math.sqrt(x * x + y * y) * 6371 * 10) / 10; };
 const naechste = (liste, c) => liste.map((s) => ({ ...s, entfernung_km: km(c.lat, c.lon, s.lat, s.lon) })).sort((a, b) => a.entfernung_km - b.entfernung_km)[0];
+
+// Abstand in km vom Punkt c zur Linie (Liste von [lon, lat]), über die Strecken zwischen den Stützpunkten gerechnet
+function abstandLinie(c, linie) {
+  const r = Math.PI / 180, kx = 6371 * r * Math.cos(c.lat * r), ky = 6371 * r; let best = Infinity;
+  for (let i = 0; i < linie.length; i++) {
+    const ax = (linie[i][0] - c.lon) * kx, ay = (linie[i][1] - c.lat) * ky, b = linie[i + 1] || linie[i], bx = (b[0] - c.lon) * kx, by = (b[1] - c.lat) * ky;
+    const dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy, t = l2 ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / l2)) : 0;
+    best = Math.min(best, Math.hypot(ax + t * dx, ay + t * dy));
+  }
+  return Math.round(best * 10) / 10;
+}
+const LAENDER_MIT_BAUSTELLEN = { Hamburg: 'HH', 'Baden-Württemberg': 'BW', Berlin: 'BE' };
+export const UMKREIS_KM = 1, UMKREIS_AUTOBAHN_KM = 3;
 
 export async function onRequestGet(ctx) {
   const url = new URL(ctx.request.url), c = coords(url);
@@ -20,7 +34,7 @@ export async function onRequestGet(ctx) {
   if (!ags) return json({ error: 'Für diese Koordinate wurde kein Kreis gefunden.' }, 404, 3600);
   const ruf = async (mod, pfad) => { try { const r = await mod.onRequestGet({ ...ctx, request: new Request(new URL(pfad, url)) }); const j = await r.json(); return r.ok ? j : { fehler: j.error || 'Dienst nicht erreichbar.' }; } catch (e) { return { fehler: 'Dienst nicht erreichbar.' }; } };
   const q = `?lat=${c.lat}&lon=${c.lon}`;
-  const [W, WA, R, L, H, G] = await Promise.all([ruf(wetter, '/api/live/wetter' + q), ruf(warnungen, '/api/live/warnungen'), ruf(radar, '/api/live/radar' + q), ruf(luft, '/api/live/luft'), ruf(hochwasser, '/api/live/hochwasser'),
+  const [W, WA, R, L, H, B, AS, G] = await Promise.all([ruf(wetter, '/api/live/wetter' + q), ruf(warnungen, '/api/live/warnungen'), ruf(radar, '/api/live/radar' + q), ruf(luft, '/api/live/luft'), ruf(hochwasser, '/api/live/hochwasser'), ruf(baustellen, '/api/live/baustellen'), asset(ctx, '/data/arbeitsstellen.json').catch(() => null),
     zelleAusAssets(ctx, c.lon, c.lat).catch(() => ({ fehler: 'Gitterdaten nicht erreichbar.' }))]);
   const p = profile(meta, kreise, ags);
 
@@ -34,12 +48,25 @@ export async function onRequestGet(ctx) {
   if (L.fehler) jetzt.luft = L; else { const s = naechste(L.stationen, c); jetzt.luft = { gilt_fuer: 'nächste Messstation', station: s.name, ort: s.ort, art: s.art, entfernung_km: s.entfernung_km, index: s.index, klasse: s.klasse, werte: s.werte, stunde_ab: s.stunde_ab, einheit: L.einheit, hinweis: L.hinweis + ' Die Station steht nicht an der angefragten Koordinate; je weiter entfernt, desto weniger sagt ihr Wert über den Ort.', quelle: L.quelle, lizenz: L.lizenz }; }
   if (H.fehler) jetzt.hochwasser = H; else { const s = naechste(H.pegel, c); jetzt.hochwasser = { gilt_fuer: 'nächster Pegel der Länder', pegel: s.name, gewaesser: s.gewaesser, entfernung_km: s.entfernung_km, klasse: s.klasse, klassenname: s.klassenname, zeit_ortszeit: s.zeit_ortszeit, link: s.link, hinweis: H.hinweis + ' Der nächste Pegel muss nicht an dem Gewässer liegen, das den Ort betrifft.', quelle: H.quelle, lizenz: H.lizenz, stand: H.stand }; }
 
+  // Baustellen im Umkreis: Meldungen der Länder nur für Hamburg, Baden-Württemberg und Berlin; Autobahn-Arbeitsstellen bundesweit
+  const kz = LAENDER_MIT_BAUSTELLEN[p.land], bau = { gilt_fuer: `Umkreis ${UMKREIS_KM} km (Autobahn-Arbeitsstellen: ${UMKREIS_AUTOBAHN_KM} km)` };
+  if (!kz) bau.land = { abgedeckt: false, hinweis: `Für ${p.land} gibt es keine offen lizenzierten Baustellendaten ohne Anmeldung; hier stehen deshalb nur Arbeitsstellen auf Autobahnen.` };
+  else if (B.fehler || (B.quellen.find((x) => x.kuerzel === kz) || {}).fehler) bau.land = { abgedeckt: true, fehler: 'Der Baustellendienst des Landes antwortet gerade nicht.' };
+  else { const q = B.quellen.find((x) => x.kuerzel === kz);
+    bau.land = { abgedeckt: true, quelle: q.quelle, lizenz: q.lizenz, abgerufen: B.abgerufen,
+      meldungen: B.baustellen.filter((b) => b.land === kz).map((b) => ({ titel: b.titel, art: b.art, sperrung: b.sperrung, von: b.von, bis: b.bis, geplant: b.geplant, text: b.text, traeger: b.traeger, entfernung_km: b.linie ? abstandLinie(c, b.linie) : km(c.lat, c.lon, b.punkt[1], b.punkt[0]) }))
+        .filter((b) => b.entfernung_km <= UMKREIS_KM).sort((a, b) => a.geplant - b.geplant || a.entfernung_km - b.entfernung_km).slice(0, 12) }; }
+  bau.autobahn = !AS ? { fehler: 'Die Arbeitsstellen auf Autobahnen sind gerade nicht verfügbar.' } : { quelle: AS.meta.quelle, lizenz: AS.meta.lizenz, stand: AS.meta.stand, hinweis: AS.meta.hinweis,
+    meldungen: AS.features.map((f) => ({ name: f.properties.name, strasse: f.properties.strasse, arten: f.properties.arten, von: f.properties.von, bis: f.properties.bis || null, geplant: !!f.properties.geplant, entfernung_km: Math.min(...f.geometry.coordinates.map((l) => abstandLinie(c, l))) }))
+      .filter((b) => b.entfernung_km <= UMKREIS_AUTOBAHN_KM).sort((a, b) => a.geplant - b.geplant || a.entfernung_km - b.entfernung_km).slice(0, 8) };
+
   return json({
     anfrage: { lat: c.lat, lon: c.lon },
     hinweis: 'Sachangaben zum Ort aus offenen amtlichen Quellen. Keine Gesamtbewertung, keine Aussage über Bewohner, keine Auskunft zur Versicherbarkeit. Die Koordinate wird nicht gespeichert.',
     kreis: { ags: p.ags, name: p.name, typ: p.typ, land: p.land, einwohner: p.einwohner },
     jetzt,
     nachbarschaft_1km: G,
+    baustellen: bau,
     starkregen: { art: 'Kartendienst, keine Zahl je Punkt', dienst: 'https://sgx.geodatenzentrum.de/wms_starkregen', ebenen: { aussergewoehnlich: 'tiefe_agw', extrem: 'tiefe_extrem' }, abdeckung: 'ohne Bayern und Baden-Württemberg',
       hinweis: 'Simulation möglicher Überflutungstiefen bei Starkregen, ohne Kanalnetz und Versickerung. Hinweiskarte, ersetzt keine Prüfung vor Ort.', quelle: 'Hinweiskarte Starkregengefahren, © BKG', lizenz: 'dl-de/by-2-0' },
     kreiswerte: { gilt_fuer: 'ganzer Kreis', module: p.module },

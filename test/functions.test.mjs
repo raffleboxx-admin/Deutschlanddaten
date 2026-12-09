@@ -184,3 +184,17 @@ console.log('ort ok');
   for (const f of v.features) { assert.ok(f.properties.nr && f.properties.von && /^A\d/.test(f.properties.strasse), 'Autobahn: ' + f.properties.nr);
     for (const l of f.geometry.coordinates) { assert.ok(km(l) <= 45, 'Linie höchstens 45 km: ' + f.properties.nr); for (const c of l) assert.ok(c[0] > 5 && c[0] < 16 && c[1] > 47 && c[1] < 56); } }
   console.log('arbeitsstellen ok:', v.features.length); }
+
+// Ortsauskunft: Baustellen im Umkreis; Land ohne offene Daten wird benannt
+{ const ort = await import('../functions/api/v1/ort.js'); const realFetch = globalThis.fetch;
+  globalThis.fetch = async (u) => { u = String(u);
+    if (u.includes('hamburg')) return new Response(JSON.stringify({ features: [
+      { geometry: { type: 'Point', coordinates: [9.9930, 53.5505] }, properties: { titel: 'Nah', baubeginn: '01.01.2020', bauende: '31.12.2099' } },
+      { geometry: { type: 'Point', coordinates: [10.2, 53.6] }, properties: { titel: 'Fern', baubeginn: '01.01.2020', bauende: '31.12.2099' } }] }));
+    throw new Error('offline'); };
+  let r = await ort.onRequestGet(ctx('/api/v1/ort?lat=53.5503&lon=9.9925')), j = await r.json();
+  assert.equal(j.baustellen.land.abgedeckt, true); assert.deepEqual(j.baustellen.land.meldungen.map(m => m.titel), ['Nah']); assert.ok(j.baustellen.land.meldungen[0].entfernung_km <= 1); assert.equal(j.baustellen.land.lizenz, 'dl-de/by-2-0');
+  assert.equal(j.baustellen.autobahn.lizenz, 'CC BY 4.0'); assert.ok(Array.isArray(j.baustellen.autobahn.meldungen)); assert.ok(j.baustellen.autobahn.meldungen.every(m => m.entfernung_km <= ort.UMKREIS_AUTOBAHN_KM));
+  r = await ort.onRequestGet(ctx('/api/v1/ort?lat=50.9413&lon=6.9583')); j = await r.json();
+  assert.equal(j.baustellen.land.abgedeckt, false); assert.ok(/Nordrhein-Westfalen/.test(j.baustellen.land.hinweis));
+  globalThis.fetch = realFetch; console.log('ort-baustellen ok'); }
