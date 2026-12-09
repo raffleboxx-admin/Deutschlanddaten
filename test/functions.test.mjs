@@ -372,6 +372,7 @@ console.log('ort ok');
   let bz = await bbw(9.9925, 53.553); assert.ok(bz.in_den_daten && bz.zelle.id === '100mN59342E5657' && bz.werte.hh_100.wert >= 0 && bz.lizenz === 'dl-de/by-2-0' && bz.stand === '2026-06-30' && bz.quelle.includes('Breitbandatlas'), 'Breitband: Hamburg');
   bz = await breitbandZelle(bmeta, 8.0, 54.5, blade); assert.ok(!bz.in_den_daten && bz.hinweis_zelle, 'Breitband: Nordsee ohne Angabe');
   assert.ok(bmeta.zellen > 3.5e6 && bmeta.felder.length === 6);
+  { const oo = await (await ort.onRequestGet(ctx('/api/v1/ort?lat=53.553&lon=9.9925'))).json(); assert.ok(oo.breitband && oo.breitband.in_den_daten && oo.breitband.lizenz, 'v1/ort ohne Block breitband'); }
   console.log('breitband ok:', bmeta.zellen, 'Zellen, Jungfernstieg', JSON.stringify(Object.fromEntries(Object.entries((await bbw(9.9925, 53.553)).werte).map(([a, b]) => [a, b.wert]))));
   console.log('bodenrichtwert/laerm ok:', Object.keys(BL).length, 'Länder mit Dienst');
   console.log('api ok:', ENDPUNKTE.length, 'Schnittstellen,', qj.anzahl, 'Quellen,', DATEIEN.length, 'Rohdateien; bau:', jb.vergabe.ausschreibungen.anzahl, 'Ausschreibungen,', jb.energie.in_planung, 'Anlagen in Planung');
