@@ -102,6 +102,28 @@ Kennungen: **[A]** Seite heute gelesen, **[S]** nur Suchtreffer, **[D]** Drittqu
 - **Energieberater**: erst sinnvoll, wenn Wärmepläne bundesweit als Geodaten vorliegen.
 - **Kommunen als Kunden**: beschaffen nicht bei einer anonymen Einzelperson; als Leser willkommen.
 
+## Stand der Umsetzung (9. Dezember 2026, abends)
+
+Aus Abschnitt 3 ist umgesetzt:
+
+| Lücke | Stand |
+|---|---|
+| Statusseite, Änderungsprotokoll, Stand je Datensatz | `/api/status`, `AENDERUNGEN` in `/api`, beides auf `doku.html` |
+| Vergabe-Abdeckung in Zahlen | Block `abdeckung` in `v1/vergabe` (EU-weit, national, ohne Angabe, je Land). Dabei fiel auf, dass das Build-Skript nationale Kurzformat-Bekanntmachungen verworfen hatte; seit der Korrektur sind von rund 5.500 offenen Einträgen etwa 2.500 national. |
+| Planungsleistungen (CPV 71) | `gewerk=planung` |
+| Druckbericht, CSV, GeoJSON, einbettbare Karte | `bericht.html`, `format=csv|geojson`, `/?einbetten` |
+| OpenAPI, Sammelabfrage, Regeln zu Nutzung und Stabilität | `/api/openapi.json`, `v1/bau`, `v1/ort`, Regeln in `/api` |
+| Bodenrichtwerte | `v1/bodenrichtwert`, acht Länder mit offenem Dienst; die übrigen acht mit Begründung leer |
+| Lärm | `v1/laerm`, nur Schiene (Eisenbahn-Bundesamt). Straße, Flug und Industrie fehlen: Der Dienst des Umweltbundesamts nennt keine Lizenz. |
+| Breitband | `v1/breitband`, Festnetz im 100-m-Gitter. Mobilfunk fehlt. |
+| Kreiswerte als Tabelle | `v1/kreise?format=csv` |
+
+Weiter offen, weil es ohne den Betreiber nicht geht: Betreiberangaben in `betreiber.json`, eigene Domain, E-Mail-Benachrichtigung (braucht einen Versanddienst und die Entscheidung, Adressen zu speichern).
+
+Weiter offen, weil die Daten fehlen oder nicht frei sind: Unterschwellen-Vergaben, die nur auf Gemeindeseiten stehen; private Bauvorhaben; Wärmeplan-Gebiete bundesweit; Schnee-, Wind- und Erdbebenzonen; Straßenlärm (Lizenz); Bodenrichtwerte in acht Ländern.
+
+Noch nicht gebaut, aber machbar: Gemeindeebene und Zeitreihen aus der Regionalstatistik, Mobilfunk-Abdeckung.
+
 ## Nicht geprüft / offen
 
 - Preise von ibau, DTAD, bi-medien, dvlp.energy, Nefino, Wetterkontor, PriceHubble-API: nicht veröffentlicht oder nicht gefunden. Die Preise für Vergabe24 und subreport stammen von einem Wettbewerber (Jorpex); die Preisseite von Vergabe24 gab 404.
