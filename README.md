@@ -1,1 +1,67 @@
-# Deutschlanddaten
+# Lagebild Deutschland
+
+Eine Karte für alles: Deutschland nach Kreisen (Kriminalität, Verkehrsunfälle, Wohnen), darunter eine
+Straßenkarte mit Gebäuden in 3D, Strom- und Datenleitungen, Adresssuche, Sonnenstand und Live-Daten.
+Hamburg ist die erste Stadt mit dem amtlichen 3D-Gebäudemodell und dem Bahnnetz.
+
+Läuft vollständig auf Cloudflare Pages: `public/` sind die statischen Dateien, `functions/` die Schnittstelle.
+
+## Veröffentlichen
+
+```bash
+npm install
+npx wrangler login
+npx wrangler pages deploy public --project-name lagebild
+```
+
+Der Befehl muss in diesem Ordner laufen, damit `functions/` mit hochgeladen wird.
+Lokal testen: `npm run dev` (Seite und Schnittstelle), `npm test` (nur die Schnittstelle, ohne Cloudflare).
+
+## Schnittstelle
+
+| Aufruf | Antwort |
+|---|---|
+| `GET /api/v1/punkt?lat=53.55&lon=9.99` | Kreis zur Koordinate und alle 23 Ebenen im einheitlichen Format |
+| `GET /api/v1/kreis/02000` | Dasselbe für einen Kreisschlüssel |
+| `GET /api/live/wetter?lat=&lon=` | Aktuelles Wetter der nächsten DWD-Station, 10 Minuten zwischengespeichert |
+| `GET /api/live/pegel` | Aktuelle Wasserstände aller Pegel des Bundes, 5 Minuten zwischengespeichert |
+
+Jedes Modul nennt Wert, Einheit, Bezugsjahr, Bundeswert, Lizenz und Hinweise. Adressen werden nirgends gespeichert.
+
+## Stand der Prüfung
+
+Geprüft am 8. Dezember 2026 mit `wrangler pages dev` und einem echten Browser (Desktop und Handy-Format):
+
+- Schnittstelle: `npm test` läuft. `/api/live/wetter` (Bright Sky) und `/api/live/pegel` (Pegelonline, 692 Pegel)
+  liefern gegen die echten Dienste Werte; die Feldnamen stimmen.
+- Seite: Straßenkarte (OpenFreeMap), Hamburger Gebäudekacheln, Bahnnetz, Pegel und Leitungen erscheinen.
+  Die sechs Ebenennamen von Open Infrastructure Map stimmen. Der Dienst nennt die Quelle
+  `https://openinframap.org/map.json` allerdings "DEPRECATED"; sie kann also wegfallen.
+- Deploy: Cloudflare Pages baut aus diesem Repo (Produktion `main`, https://lagebild-dah.pages.dev). Die
+  Schnittstelle und die Gebäudekacheln antworten dort mit echten Daten.
+- Nicht geprüft: die Adresssuche (Photon war aus der Prüfumgebung nicht erreichbar).
+
+## Was fehlt
+
+- Bäume, Lärm, Hochwasser, Breitband: Daten noch nicht eingebunden.
+- Fahrende Bahnen: Laut dem Projekt HamburgUnderground3D erlaubt die Echtzeit-Schnittstelle des hvv
+  keine Weitergabe ohne schriftliche Zustimmung der Hochbahn. Vor einer Einbindung die Bedingungen selbst prüfen.
+- Echte Schatten und Dachformen: Die Gebäude werden nach Sonnenstand beleuchtet, werfen aber keinen Schatten.
+- 3D-Stadtmodelle weiterer Städte: bisher nur Hamburg, sonst Gebäude aus OpenStreetMap.
+
+## Daten und Lizenzen
+
+| Daten | Quelle | Lizenz |
+|---|---|---|
+| Kriminalität 2019 und 2025 | Polizeiliche Kriminalstatistik, BKA; Kreistabellen aufbereitet mit pksR-data 2026.2 (Ö. F. Çoban). Keine amtlichen Zahlen des BKA. | dl-de/by-2-0 |
+| Bevölkerung | INKAR, BBSR Bonn 2026 | dl-de/by-2-0 |
+| Verkehrsunfälle 2024 | Unfallatlas, Statistische Ämter des Bundes und der Länder; Kreissummen aus germany-accident-blackspots (R. Rana) | dl-de/by-2-0 |
+| Wohnen | Zensus 2022, Statistische Ämter; 1-km-Gitter über z22data (J. Lieth), auf Kreise hochgerechnet | dl-de/by-2-0 |
+| Kreisgrenzen | © GeoBasis-DE / BKG (VG250) | dl-de/by-2-0 |
+| Gebäude Hamburg | Freie und Hansestadt Hamburg, Landesbetrieb Geoinformation und Vermessung: 3D-Gebäudemodell LoD2-DE; Kacheln aus HamburgUnderground3D (vulevu228) | dl-de/by-2-0 |
+| Bahnnetz Hamburg | © OpenStreetMap-Mitwirkende; hvv Fahrplandaten (GTFS), Transparenzportal Hamburg | ODbL; dl-de/by-2-0 |
+| Straßenkarte, Gebäude sonst | OpenFreeMap, © OpenMapTiles, © OpenStreetMap-Mitwirkende | ODbL |
+| Leitungen | Open Infrastructure Map auf Basis von OpenStreetMap; Bereitstellung nach bestem Bemühen | ODbL |
+| Adresssuche | Photon (komoot) auf Basis von OpenStreetMap | ODbL |
+| Wetter | Deutscher Wetterdienst über Bright Sky | CC BY 4.0 (laut dwd.de, Rechtliche Hinweise) |
+| Wasserstände | Pegelonline, Wasserstraßen- und Schifffahrtsverwaltung des Bundes | dl-de/zero-2-0 (laut pegelonline.wsv.de, Nutzungsbedingungen) |
