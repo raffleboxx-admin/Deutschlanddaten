@@ -42,7 +42,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 </style>
 <div class="app">
 <header class="top">
-  <h1 class="brand">Lagebild <span>Deutschland</span> <small>Kriminalität, Verkehr und Wohnen in allen 400 Kreisen</small></h1>
+  <h1 class="brand">Lagebild <span>Deutschland</span> <small>Wohnen, Verkehr und Kriminalität in allen 400 Kreisen</small></h1>
   <div class="search" role="combobox" aria-expanded="false" aria-owns="hits" aria-haspopup="listbox">
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#98a1bd" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
     <input id="q" type="search" autocomplete="off" spellcheck="false" aria-label="Adresse, Postleitzahl oder Ort suchen" aria-controls="hits" placeholder="Adresse, PLZ oder Ort, z. B. Marienplatz 1 München">
@@ -54,6 +54,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .stage{position:relative;display:flex;flex-direction:column;min-height:0;min-width:0}
 .layers{display:flex;gap:8px;padding:12px 20px;overflow-x:auto;scrollbar-width:thin;border-bottom:1px solid var(--line)}
 .chip{flex:none;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--mute);font-size:13.5px;white-space:nowrap;transition:background .2s,color .2s}
+.tabs{display:flex;flex:none;padding:3px;margin-right:6px;border:1px solid var(--line);border-radius:999px}.tab{padding:5px 13px;border:0;border-radius:999px;background:none;color:var(--mute);font-size:13.5px;font-weight:600;white-space:nowrap}.tab:hover{color:var(--ink)}.tab[aria-pressed=true]{background:#28315a;color:var(--ink)}.metric[hidden]{display:none}
 .chip:hover{color:var(--ink);border-color:#3a4470}
 .chip[aria-pressed=true]{background:var(--glow);border-color:var(--glow);color:#1a1405;font-weight:600}
 .mapwrap{position:relative;flex:1;min-height:0;background:radial-gradient(60% 55% at 50% 45%,#141c38 0,var(--bg) 100%)}
@@ -84,7 +85,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 @media (max-width:900px){.sunbar{left:12px;right:auto;bottom:auto;top:54px;padding:6px 9px}.sunbar input{width:90px}.sunbar span{display:none}}
 </style>
 <section class="stage" aria-label="Karte">
-  <div class="layers" id="layers" role="group" aria-label="Delikt wählen"></div>
+  <div class="layers" id="layers" role="group" aria-label="Thema und Ebene wählen"></div>
   <div class="mapwrap">
     <div id="map" role="application" aria-label="Deutschlandkarte in 3D: Kreise als Säulen, Höhe und Farbe zeigen den gewählten Wert"></div>
     <div class="metric" role="group" aria-label="Kennzahl wählen">
@@ -159,7 +160,8 @@ let meta,K,topo,orte=null;
 const rd=id=>JSON.parse(document.getElementById(id).textContent);
 meta=rd('d-ebenen');K=rd('d-kreise');topo=rd('d-karte');
 const L=meta.ebenen, byId=Object.fromEntries(L.map(l=>[l.id,l])), byAgs=Object.fromEntries(K.map((k,i)=>[k.ags,i]));
-const S={layer:'gesamt',metric:'hz',sel:null,pin:null};
+const GR=['Wohnen','Verkehr','Kriminalität'].filter(g=>L.some(l=>l.gruppe===g)).concat([...new Set(L.map(l=>l.gruppe))].filter(g=>!['Wohnen','Verkehr','Kriminalität'].includes(g))), LO=GR.flatMap(g=>L.filter(l=>l.gruppe===g)), lastOf={};
+const S={layer:LO[0].id,metric:'hz',sel:null,pin:null};
 
 // Kennzahlen je Kreis und Ebene
 const val={hz:(k,l)=>{const v=k.v[l];return v[0]==null?null:(byId[l].art==='wert'?v[0]:v[0]/k.pop*1e5)},
@@ -306,12 +308,13 @@ function paint(){
 }
 
 // Ebenen- und Kennzahlwahl
-$('#layers').innerHTML=L.map((l,j)=>(j===0||L[j-1].gruppe!==l.gruppe?'<span class="grp">'+esc(l.gruppe)+'</span>':'')+'<button class="chip" data-l="'+l.id+'" title="'+esc(l.text)+'" aria-pressed="'+(l.id===S.layer)+'">'+esc(l.name)+'</button>').join('');
+function drawLayers(){const g=byId[S.layer].gruppe;lastOf[g]=S.layer;
+  $('#layers').innerHTML='<span class="tabs">'+GR.map(x=>'<button class="tab" data-g="'+esc(x)+'" aria-pressed="'+(x===g)+'">'+esc(x)+'</button>').join('')+'</span>'+L.filter(l=>l.gruppe===g).map(l=>'<button class="chip" data-l="'+l.id+'" title="'+esc(l.text)+'" aria-pressed="'+(l.id===S.layer)+'">'+esc(l.name)+'</button>').join('')}
 function setLayer(id){S.layer=id; if((S.metric==='trend'&&!byId[id].trend)||(S.metric==='aq'&&!byId[id].aq))S.metric='hz'; sync()}
-$('#layers').onclick=e=>{const b=e.target.closest('.chip');if(b){setLayer(b.dataset.l);b.scrollIntoView({block:'nearest',inline:'nearest'})}};
+$('#layers').onclick=e=>{const t=e.target.closest('.tab');if(t){setLayer(lastOf[t.dataset.g]||L.find(l=>l.gruppe===t.dataset.g).id);$('#layers').scrollLeft=0;return}const b=e.target.closest('.chip');if(b){setLayer(b.dataset.l);const n=document.querySelector('.chip[aria-pressed=true]');if(n)n.scrollIntoView({block:'nearest',inline:'nearest'})}};
 document.querySelectorAll('.metric button').forEach(b=>b.onclick=()=>{S.metric=b.dataset.m;sync()});
 function sync(){
-  document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===S.layer));
+  drawLayers(); $('.metric').hidden=!(byId[S.layer].trend||byId[S.layer].aq);
   document.querySelectorAll('.metric button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.m===S.metric);if(b.dataset.m==='trend'){b.disabled=!byId[S.layer].trend;b.title=b.disabled?byId[S.layer].hinweis:''}if(b.dataset.m==='aq')b.disabled=!byId[S.layer].aq});
   paint(); render();
 }
@@ -331,10 +334,10 @@ function hist(sel){
   return '<div class="dist">'+s+'</svg><p><span>'+show[S.metric](lo)+'</span><span>'+(sel!=null&&cur[sel]!=null?'weißer Strich: dieser Kreis unter '+vals.length+' Kreisen':'so verteilen sich '+(vals.length<K.length?vals.length+' Kreise mit genug Fällen':'die '+K.length+' Kreise'))+'</span><span>'+show[S.metric](hi)+(S.metric==='hz'?' +':'')+'</span></p></div>';
 }
 function rowsHtml(k,isBund){
-  return '<div class="rowhead"><span>Ebene</span><span>Wert</span><span>'+(isBund?'':'zum Bund')+'</span><span>seit 2019</span></div><ul class="rows">'+L.map(l=>{
+  return '<div class="rowhead"><span>Ebene</span><span>Wert</span><span>'+(isBund?'':'zum Bund')+'</span><span>seit 2019</span></div><ul class="rows">'+LO.map((l,j)=>{const head=j===0||LO[j-1].gruppe!==l.gruppe?'<li style="padding:10px 8px 4px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)">'+esc(l.gruppe)+'</li>':'';
     const b=bundHz(l), hz=isBund?b:val.hz(k,l.id), r=hz/b, pos=50+Math.max(-2,Math.min(2,Math.log2(r||.01)))*25;
     const t=isBund?(l.trend?((bund.v[l.id][0]/bund.pop)/(bund.v[l.id][2]/bund.pop19)-1)*100:null):val.trend(k,l.id), sm=!isBund&&small(k,l.id);
-    return '<li><button class="row" data-l="'+l.id+'" aria-current="'+(l.id===S.layer)+'" title="'+esc(l.text)+'"><span class="n">'+esc(l.name)+'</span><span class="v"'+(sm?' style="color:var(--dim)"':'')+'>'+fv(l,hz)+'</span>'+
+    return head+'<li><button class="row" data-l="'+l.id+'" aria-current="'+(l.id===S.layer)+'" title="'+esc(l.text)+'"><span class="n">'+esc(l.name)+'</span><span class="v"'+(sm?' style="color:var(--dim)"':'')+'>'+fv(l,hz)+'</span>'+
       (isBund?'<span></span>':sm?'<span style="color:var(--dim);font-size:11px">unter '+MIN+' Fälle</span>':'<span class="track" title="'+f1.format(r)+'-facher Bundeswert"><i style="left:'+pos+'%"></i></span>')+'<span class="t">'+trendHtml(t,!isBund&&est(k,l.id))+'</span></button></li>'}).join('')+'</ul>';
 }
 const READ='<h3>So liest man die Karte</h3><ul class="read"><li>Gezählt wird, was die Polizei erfasst hat. Taten, die niemand anzeigt, fehlen.</li><li>Verkehrsunfälle stammen aus dem Unfallatlas 2024 und zählen nur Unfälle mit Verletzten oder Getöteten.</li><li>Miete, Leerstand, Heizung und Alter stammen aus dem Zensus vom Mai 2022. Mieten sind Bestandsmieten, keine Angebotspreise von heute.</li><li>Fälle zählen am Tatort, Einwohner am Wohnort. Städte mit vielen Pendlern, Touristen, Bahnhöfen oder Flughäfen liegen deshalb höher.</li><li>Ein Wert gilt für den ganzen Kreis. Über eine einzelne Straße oder ein Viertel sagt er nichts.</li><li>Der Trend vergleicht Fälle je Einwohner 2019 und 2025 auf gleicher Bevölkerungsbasis. Bei weniger als '+MIN+' Fällen im Ausgangsjahr wird kein Trend gezeigt.</li><li>Kreise mit weniger als '+MIN+' Fällen im Berichtsjahr sind auf der Karte grau und haben keinen Rang.</li><li>In '+EST.size+' Kreisen ist der Wert für 2019 wegen Gebietsänderungen geschätzt. Ihr Trend trägt einen Stern, auf der Trendkarte sind sie gestrichelt umrandet.</li></ul>'+

@@ -1,6 +1,6 @@
 # Lagebild Deutschland
 
-Eine Karte für alles: Deutschland nach Kreisen (Kriminalität, Verkehrsunfälle, Wohnen), darunter eine
+Eine Karte für alles: Deutschland nach Kreisen (Wohnen, Verkehrsunfälle, Kriminalität), darunter eine
 Straßenkarte mit Gebäuden in 3D, Strom- und Datenleitungen, Adresssuche, Sonnenstand und Live-Daten.
 Hamburg ist die erste Stadt mit dem amtlichen 3D-Gebäudemodell und dem Bahnnetz.
 
