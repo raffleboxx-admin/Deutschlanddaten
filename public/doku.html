@@ -42,7 +42,7 @@ for a in v["ausschreibungen"]["liste"]:
 <div id="eps"><p class="klein">Die Liste wird geladen. Ohne JavaScript steht sie unter <a href="api">/api</a>.</p></div>
 
 <h2 id="formate">CSV und GeoJSON</h2>
-<p>Die Listen-Schnittstellen (<code>vergabe</code>, <code>energie</code>, <code>unfaelle</code>, <code>haltestellen</code>, <code>bauprojekte</code>) liefern mit <code>format=csv</code> eine Tabelle für Excel (Semikolon, UTF-8, Quelle und Lizenz in Kommentarzeilen mit <code>#</code>) und mit <code>format=geojson</code> Punkte oder Linien für QGIS und Webkarten. Beide enthalten die ganze Liste, nicht nur die ersten Einträge.</p>
+<p>Die Listen-Schnittstellen (<code>vergabe</code>, <code>energie</code>, <code>unfaelle</code>, <code>haltestellen</code>, <code>bauprojekte</code>) liefern mit <code>format=csv</code> eine Tabelle für Excel (Semikolon, Dezimalkomma, UTF-8, Quelle und Lizenz in Kommentarzeilen mit <code>#</code>; in pandas: <code>sep=";", decimal=",", comment="#"</code>) und mit <code>format=geojson</code> Punkte oder Linien für QGIS und Webkarten. Beide enthalten die ganze Liste, nicht nur die ersten Einträge.</p>
 <pre>curl "https://lagebild-dah.pages.dev/api/v1/vergabe?lat=53.553&amp;lon=9.9925&amp;umkreis=100&amp;format=csv" -o ausschreibungen.csv</pre>
 
 <h2 id="einbetten">Bericht und Einbetten</h2>
