@@ -14,7 +14,7 @@ Wetter, rund 150 offenen Quellen). Erste Stadt: Hamburg. Zielgruppe: alle Nutzer
 - `public/index.html`: die ganze Anwendung in einer Datei (MapLibre GL 4.7.1, d3, topojson). Die Kreisgrenzen
   sind eingebettet, die Kreisdaten lädt die Seite aus `public/data/`. Themen-Reiter Jetzt, Wohnen, Verkehr, Kriminalität. Live-Ebenen des Reiters „Jetzt“ stehen im Register `LIVE` in `index.html`
   (je Ebene: Abruf, Wert je Kreis, Farbe, Legende, Seitenbereich); eine neue Live-Ebene ist ein weiterer Eintrag dort. Live-Daten erneuern sich alle sechs Minuten. Deutschland als Kreissäulen, beim Hineinzoomen Straßenkarte (OpenFreeMap, Stil dark),
-  Gebäude in 3D, Leitungen (Open Infrastructure Map), Adresssuche (Photon), Sonnenregler, Live-Abschnitt.
+  Gebäude in 3D, Infrastruktur (Open Infrastructure Map, Knopf ⚡: Strom-, Gas-, Öl-, Wasser-, Fernwärme- und Datenleitungen, Kraftwerke, Solar- und Windanlagen; Antippen über `infKlick()`), Adresssuche (Photon), Sonnenregler, Live-Abschnitt.
 - `public/tiles/hh/`: Hamburger LoD2-Gebäude als Vektorkacheln (z13/z14, Ebene `b`, Felder `h` mittlere
   Dachhöhe und `r` Firsthöhe). `public/hh/netz.json`: Gleise, Tunnel-Ebenen, Stationen.
 - `public/data/`: `ebenen.json` (23 Ebenen mit Metadaten), `kreise.json` (Werte je Kreis), `kreise_geo.json`.
