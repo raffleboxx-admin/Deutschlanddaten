@@ -19,7 +19,8 @@ Wetter, rund 150 offenen Quellen). Erste Stadt: Hamburg. Zielgruppe: alle Nutzer
   Dachhöhe und `r` Firsthöhe). `public/hh/netz.json`: Gleise, Tunnel-Ebenen, Stationen.
 - `public/data/`: `ebenen.json` (23 Ebenen mit Metadaten), `kreise.json` (Werte je Kreis), `kreise_geo.json`.
 - `functions/api/`: `v1/punkt`, `v1/kreis/[ags]`, `live/wetter`, `live/pegel`, `live/warnungen` (DWD-Warnungen je Kreis),
-  `live/luft` (UBA-Stationen), `live/strom` (SMARD). Helfer in `lib/core.js`.
+  `live/luft` (UBA-Stationen), `live/hochwasser` (LHP-Pegel), `live/strom` (SMARD).
+- `docs/recherche/`: Katalog weiterer Datenquellen mit Prüfstand und Rangliste, Vergleich mit bestehenden Angeboten. Helfer in `lib/core.js`.
 - `test/functions.test.mjs`: `npm test`, läuft ohne Cloudflare.
 - `tools/pipeline/`: die Skripte, mit denen Daten und Seite erzeugt wurden. Sie enthalten feste Pfade der
   Chat-Umgebung (`/home/claude/...`) und sind als Vorlage gedacht, nicht als lauffähige Pipeline.

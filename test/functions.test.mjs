@@ -83,3 +83,14 @@ r = await luft.onRequestGet(); j = await r.json();
 assert.equal(j.anzahl, 1); assert.equal(j.stationen[0].id, 'DEHH008'); assert.equal(j.stationen[0].index, 1); assert.equal(j.stationen[0].klasse, 'gut'); assert.equal(j.stationen[0].werte.no2, 28); assert.equal(j.stationen[0].stunde_ab, '2026-12-09T03:00:00.000Z'); assert.equal(j.stationen[0].lon, 9.9679);
 globalThis.fetch = realFetch;
 console.log('luft ok (mit Platzhalter)');
+
+// Hochwasserlage (mit Platzhalter für das Hochwasserportal)
+const hochwasser = await import('../functions/api/live/hochwasser.js');
+globalThis.fetch = async () => new Response(JSON.stringify({ updated: '2026-12-09T06:52:47+01:00', features: [
+  { id: 'BB_503050', geometry: { type: 'Point', coordinates: [11.7594, 52.9855] }, properties: { name: 'Wittenberge', water: 'Elbe', timestamp: '2026-12-09 06:30:00', lhpClass: 2, stateId: 'DE-BB', stationLink: 'https://example.test/p' } },
+  { id: 'X_1', geometry: { type: 'Point', coordinates: [10, 50] }, properties: { name: 'Ohne Daten', lhpClass: -1 } },
+] }));
+r = await hochwasser.onRequestGet(); j = await r.json();
+assert.equal(j.anzahl, 1); assert.equal(j.ohne_daten, 1); assert.equal(j.pegel[0].klasse, 2); assert.equal(j.pegel[0].klassenname, 'mittleres Hochwasser'); assert.equal(j.pegel[0].land, 'BB'); assert.equal(j.pegel[0].lat, 52.9855);
+globalThis.fetch = realFetch;
+console.log('hochwasser ok (mit Platzhalter)');

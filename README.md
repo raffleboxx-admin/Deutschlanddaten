@@ -27,13 +27,14 @@ Lokal testen: `npm run dev` (Seite und Schnittstelle), `npm test` (nur die Schni
 | `GET /api/live/pegel` | Aktuelle Wasserstände aller Pegel des Bundes, 5 Minuten zwischengespeichert |
 | `GET /api/live/warnungen` | Amtliche Wetterwarnungen des DWD je Kreis mit Stufe 1 bis 4, 5 Minuten zwischengespeichert |
 | `GET /api/live/luft` | Luftqualitätsindex und Messwerte der jüngsten Stunde je Messstation (rund 420 Stationen) |
+| `GET /api/live/hochwasser` | Hochwasserklasse an rund 1.300 Pegeln der Länder |
 | `GET /api/live/strom` | Stromerzeugung nach Energieträgern und Netzlast, jüngste vollständige Viertelstunde |
 
 Jedes Modul nennt Wert, Einheit, Bezugsjahr, Bundeswert, Lizenz und Hinweise. Adressen werden nirgends gespeichert.
 
 ## Wie sich die Seite aktuell hält
 
-- Wetter, Wetterwarnungen, Luftqualität, Strommix und Wasserstände holt die Seite über `functions/api/live/` und erneuert sie alle
+- Wetter, Wetterwarnungen, Luftqualität, Hochwasserlage, Strommix und Wasserstände holt die Seite über `functions/api/live/` und erneuert sie alle
   sechs Minuten, solange sie sichtbar ist.
 - Die Kreisdaten lädt die Seite beim Öffnen aus `public/data/ebenen.json` und `public/data/kreise.json`.
   Wer diese Dateien auf `main` ersetzt, aktualisiert Seite und Schnittstelle zugleich; `index.html` enthält
@@ -79,5 +80,6 @@ Geprüft am 8. Dezember 2026 mit `wrangler pages dev` und einem echten Browser (
 | Wetter | Deutscher Wetterdienst über Bright Sky | CC BY 4.0 (laut dwd.de, Rechtliche Hinweise) |
 | Wetterwarnungen | Deutscher Wetterdienst über Bright Sky | CC BY 4.0 |
 | Luftqualität | Umweltbundesamt mit Daten der Messnetze der Länder und des Bundes (API v4); Zuordnung zu Kreisen durch dieses Projekt | dl-de/by-2-0 |
+| Hochwasserlage | Länderübergreifendes Hochwasserportal (LHP), Hochwasserzentralen der Länder; Beta-Schnittstelle | CC BY 4.0 |
 | Strommix | Bundesnetzagentur \| SMARD.de | CC BY 4.0 |
 | Wasserstände | Pegelonline, Wasserstraßen- und Schifffahrtsverwaltung des Bundes | dl-de/zero-2-0 (laut pegelonline.wsv.de, Nutzungsbedingungen) |
