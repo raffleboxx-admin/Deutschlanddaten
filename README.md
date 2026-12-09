@@ -23,6 +23,7 @@ Lokal testen: `npm run dev` (Seite und Schnittstelle), `npm test` (nur die Schni
 |---|---|
 | `GET /api/v1/punkt?lat=53.55&lon=9.99` | Kreis zur Koordinate und alle 23 Ebenen im einheitlichen Format |
 | `GET /api/v1/kreis/02000` | Dasselbe für einen Kreisschlüssel |
+| `GET /api/v1/ort?lat=&lon=` | Ortsauskunft: alles, was an einer Koordinate gilt, in einer Antwort (Wetter, Warnungen im Kreis, Niederschlag aus dem Radar, nächste Luftmessstation, nächster Pegel der Länder, Zensus-Zelle 1 km, Verweis auf die Starkregenkarte, Kreiswerte). Jeder Block mit Quelle, Lizenz und der Angabe, wofür er gilt; fällt ein Dienst aus, steht dort `fehler` |
 | `GET /api/v1/gitter?lat=&lon=` | Zensus-2022-Werte der 1-km-Gitterzelle: Einwohner, Miete, Leerstand, Eigentümerquote, Durchschnittsalter. Dieselben Werte stehen in `v1/punkt` unter `gitter_1km` |
 | `GET /api/live/wetter?lat=&lon=` | Aktuelles Wetter der nächsten DWD-Station, 10 Minuten zwischengespeichert |
 | `GET /api/live/pegel` | Aktuelle Wasserstände aller Pegel des Bundes, 5 Minuten zwischengespeichert |
@@ -106,3 +107,10 @@ sichtbar ab Zoom 12 über den Knopf ≋. Eine Punktabfrage in der Schnittstelle 
 (mehrere Werte je Punkt, darunter negative) sind noch nicht verstanden und werden deshalb nicht als Zahl ausgegeben.
 Das Regenradar rechnet das Raster des DWD (polarstereografisch, 1 km) im Browser in ein Kartenbild um; die Projektion ist gegen die Eckpunkte geprüft, die Bright Sky nennt.
 `docs/recherche/bedarf.md` beschreibt, was Privatleute und Firmen von so einem Angebot brauchen, samt rechtlichen Grenzen.
+
+## Ortsauskunft
+
+Die Seite ist auf eine Frage zugespitzt: Was gilt an dieser Adresse? Eine Adresssuche oder ein Klick in der Stadtansicht öffnet die Ortsauskunft
+(Schnittstelle `v1/ort`); der Link `#o-<Breite>,<Länge>` führt wieder dorthin. Grundsätze: nur Sachangaben zum Ort, keine Gesamtnote je Adresse,
+keine Aussage über Bewohner, keine Auskunft zur Versicherbarkeit (siehe rechtliche Grenzen in `docs/recherche/bedarf.md`). Koordinaten werden nicht gespeichert;
+sie stehen nur im Link, den der Nutzer selbst teilt. Impressum und Datenschutzhinweis fehlen noch und sind vor dem Betrieb unter eigener Domain nötig.

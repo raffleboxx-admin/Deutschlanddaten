@@ -120,3 +120,19 @@ r = await radar.onRequestGet(ctx('/api/live/radar?lat=52.52&lon=13.41')); j = aw
 r = await radar.onRequestGet(ctx('/api/live/radar?lat=1&lon=1')); assert.equal(r.status, 400);
 globalThis.fetch = realFetch;
 console.log('radar ok (mit Platzhalter)');
+
+// Ortsauskunft: bündelt die anderen Schnittstellen (Live-Dienste hier nicht erreichbar gestellt)
+const ort = await import('../functions/api/v1/ort.js');
+globalThis.fetch = async () => { throw new Error('offline'); };
+r = await ort.onRequestGet(ctx('/api/v1/ort?lat=52.5219&lon=13.4132')); j = await r.json();
+assert.equal(j.kreis.ags, '11000'); assert.equal(j.kreis.name, 'Berlin'); assert.ok(j.nachbarschaft_1km.werte.einwohner.wert > 3000); assert.ok(j.kreiswerte.module.length >= 20);
+for (const k of ['wetter', 'warnungen', 'niederschlag', 'luft', 'hochwasser']) assert.ok(j.jetzt[k].fehler, k + ' meldet Ausfall statt eines Werts');
+assert.equal(j.starkregen.lizenz, 'dl-de/by-2-0'); assert.ok(!('score' in j) && !('note' in j));
+globalThis.fetch = async (u) => { u = String(u);
+  if (u.includes('hochwasserzentralen')) return new Response(JSON.stringify({ updated: 'x', features: [{ id: 'A', geometry: { coordinates: [13.4, 52.5] }, properties: { name: 'Nah', water: 'Spree', lhpClass: 1, stateId: 'DE-BE' } }, { id: 'B', geometry: { coordinates: [9, 48] }, properties: { name: 'Fern', lhpClass: 0 } }] }));
+  throw new Error('offline'); };
+r = await ort.onRequestGet(ctx('/api/v1/ort?lat=52.5219&lon=13.4132')); j = await r.json();
+assert.equal(j.jetzt.hochwasser.pegel, 'Nah'); assert.ok(j.jetzt.hochwasser.entfernung_km < 5); assert.equal(j.jetzt.hochwasser.lizenz, 'CC BY 4.0');
+r = await ort.onRequestGet(ctx('/api/v1/ort?lat=1&lon=1')); assert.equal(r.status, 400);
+globalThis.fetch = realFetch;
+console.log('ort ok');
