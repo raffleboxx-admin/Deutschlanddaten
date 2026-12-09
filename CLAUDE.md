@@ -66,7 +66,7 @@ Offen:
 ## Reihenfolge, die sich anbietet
 
 1. Deployen und die Liste "Nie geprüft" abarbeiten.
-2. Unfall-Ebene mit Vollständigkeitshinweis. (Kleine Fallzahlen und geschätzte Kreise sind erledigt.)
+2. (Erledigt: Vollständigkeitshinweis an den Unfall-Ebenen, kleine Fallzahlen, geschätzte Kreise.)
 3. (1-km-Gitter ist erledigt, offen ist 100 m.) Zensus als 100-m- oder 1-km-Gitter für echte Nachbarschaftswerte (Quelle: zensus2022.de, Gitterdaten;
    oder das Projekt JsLth/z22data). Als Vektorkacheln (PMTiles auf R2) statt als JSON.
 4. Daten aus Originalquellen: BKA (PKS-Kreistabellen), unfallatlas.statistikportal.de (Punktdaten mit
