@@ -12,6 +12,7 @@ export const DATENSAETZE = [
   { id: 'baugenehmigungen', name: 'Baugenehmigungen je Kreis', datei: '/data/baugenehmigungen.json', takt_tage: 7, quelle: 'baugenehmigungen' },
   { id: 'unfaelle', name: 'Unfälle mit Personenschaden', datei: '/data/unfaelle/meta.json', takt_tage: null, quelle: 'unfaelle' },
   { id: 'breitband', name: 'Breitbandatlas im 100-m-Gitter', datei: '/data/breitband/meta.json', takt_tage: 200, quelle: 'breitband' },
+  { id: 'mobilfunk', name: 'Mobilfunk-Monitoring im 100-m-Gitter', datei: '/data/mobilfunk/meta.json', takt_tage: 120, quelle: 'mobilfunk' },
   { id: 'gitter', name: 'Zensus 2022 im 1-km-Gitter', datei: '/data/gitter/meta.json', takt_tage: null, quelle: 'gitter' },
   { id: 'kreiswerte', name: 'Kriminalität, Unfälle und Wohnen je Kreis', datei: '/data/ebenen.json', takt_tage: null, quelle: 'kriminalitaet' },
 ];

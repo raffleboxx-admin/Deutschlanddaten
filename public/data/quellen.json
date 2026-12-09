@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle.",
- "anzahl": 33,
+ "anzahl": 34,
  "quellen": [
   {
    "id": "vergabe",
@@ -214,7 +214,18 @@
    "lizenz": "dl-de/by-2-0",
    "stand": "30. Juni 2026; die Bundesnetzagentur veröffentlicht halbjährlich",
    "verarbeitung": "Aus der Datei mit 3,6 Millionen Gitterzellen von 100 m übernimmt die Seite sechs Werte je Zelle: Anteil der Haushalte mit mindestens 50, 100 und 1.000 Mbit/s, Anteil mit Glasfaser bis ins Haus oder in die Wohnung, und dieselben zwei Gigabit-Werte für Gewerbestandorte. Anteile sind auf ganze Prozent gerundet.",
-   "grenzen": "Die Werte beruhen auf Meldungen der Netzbetreiber, nicht auf Messungen. Verfügbar heißt, dass ein Anschluss bestellt werden könnte, nicht, dass er gelegt ist. Der Wert gilt für die Zelle, nicht für ein einzelnes Haus; verbindlich ist die Auskunft des Anbieters. Mobilfunk fehlt."
+   "grenzen": "Die Werte beruhen auf Meldungen der Netzbetreiber, nicht auf Messungen. Verfügbar heißt, dass ein Anschluss bestellt werden könnte, nicht, dass er gelegt ist. Der Wert gilt für die Zelle, nicht für ein einzelnes Haus; verbindlich ist die Auskunft des Anbieters."
+  },
+  {
+   "id": "mobilfunk",
+   "titel": "Mobilfunk",
+   "gruppe": "An der Adresse",
+   "url": "https://gigabitgrundbuch.bund.de",
+   "herausgeber": "© Bundesnetzagentur, Mobilfunk-Monitoring im Gigabit-Grundbuch · gigabitgrundbuch.bund.de; Gitter: © GeoBasis-DE / BKG",
+   "lizenz": "dl-de/by-2-0",
+   "stand": "Ende Juni 2026; die Bundesnetzagentur veröffentlicht vierteljährlich",
+   "verarbeitung": "Für jede der 35,8 Millionen Gitterzellen von 100 m übernimmt die Seite, wie viele der vier Netzbetreiber (Deutsche Telekom, Vodafone, Telefónica, 1&1) dort 2G, 4G, 5G und eigenständiges 5G melden.",
+   "grenzen": "Berechnete Angaben der Netzbetreiber für den Empfang im Freien, keine Messung. In Gebäuden, Kellern und Baugruben ist der Empfang schwächer. Welcher Betreiber eine Zelle versorgt, nennt der Datensatz nicht; das zeigt die Karte der Bundesnetzagentur."
   },
   {
    "id": "bodenrichtwerte",
