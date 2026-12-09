@@ -11,13 +11,16 @@ Wetter, rund 150 offenen Quellen). Erste Stadt: Hamburg. Zielgruppe: alle Nutzer
 
 ## Was es gibt
 
-- `public/index.html`: die ganze Anwendung in einer Datei (MapLibre GL 4.7.1, d3, topojson). Daten der Kreise
-  sind eingebettet. Deutschland als Kreissäulen, beim Hineinzoomen Straßenkarte (OpenFreeMap, Stil dark),
+- `public/index.html`: die ganze Anwendung in einer Datei (MapLibre GL 4.7.1, d3, topojson). Die Kreisgrenzen
+  sind eingebettet, die Kreisdaten lädt die Seite aus `public/data/`. Themen-Reiter Jetzt, Wohnen, Verkehr, Kriminalität. Live-Ebenen des Reiters „Jetzt“ stehen im Register `LIVE` in `index.html`
+  (je Ebene: Abruf, Wert je Kreis, Farbe, Legende, Seitenbereich); eine neue Live-Ebene ist ein weiterer Eintrag dort. Live-Daten erneuern sich alle sechs Minuten. Deutschland als Kreissäulen, beim Hineinzoomen Straßenkarte (OpenFreeMap, Stil dark),
   Gebäude in 3D, Leitungen (Open Infrastructure Map), Adresssuche (Photon), Sonnenregler, Live-Abschnitt.
 - `public/tiles/hh/`: Hamburger LoD2-Gebäude als Vektorkacheln (z13/z14, Ebene `b`, Felder `h` mittlere
   Dachhöhe und `r` Firsthöhe). `public/hh/netz.json`: Gleise, Tunnel-Ebenen, Stationen.
 - `public/data/`: `ebenen.json` (23 Ebenen mit Metadaten), `kreise.json` (Werte je Kreis), `kreise_geo.json`.
-- `functions/api/`: `v1/punkt`, `v1/kreis/[ags]`, `live/wetter`, `live/pegel`. Helfer in `lib/core.js`.
+- `functions/api/`: `v1/punkt`, `v1/kreis/[ags]`, `live/wetter`, `live/pegel`, `live/warnungen` (DWD-Warnungen je Kreis),
+  `live/luft` (UBA-Stationen), `live/hochwasser` (LHP-Pegel), `live/strom` (SMARD).
+- `docs/recherche/`: Katalog weiterer Datenquellen mit Prüfstand und Rangliste, Vergleich mit bestehenden Angeboten. Helfer in `lib/core.js`.
 - `test/functions.test.mjs`: `npm test`, läuft ohne Cloudflare.
 - `tools/pipeline/`: die Skripte, mit denen Daten und Seite erzeugt wurden. Sie enthalten feste Pfade der
   Chat-Umgebung (`/home/claude/...`) und sind als Vorlage gedacht, nicht als lauffähige Pipeline.
@@ -35,7 +38,10 @@ Offen:
    (Produktion: `main`, Adresse `lagebild-dah.pages.dev`; jeder andere Branch bekommt eine öffentliche
    Vorschau-Adresse). `wrangler pages deploy` geht aus Cloud-Sitzungen nicht, weil der Proxy den Upload blockiert.
 2. Adresssuche (Photon) im Browser prüfen; aus der Cloud-Sitzung nicht erreichbar.
-3. Open Infrastructure Map kennzeichnet `map.json` als "DEPRECATED". Nachfolger suchen oder Ebene absichern.
+3. Open Infrastructure Map: umgestellt auf die aktuellen Kacheln `map/power` und `map/telecoms`. Der Dienst ist das
+   Projekt einer Einzelperson ohne zugesagte Verfügbarkeit; dauerhaft wären eigene Kacheln aus OSM.
+4. UBA-Luftdaten: v3 wird am 1. Februar 2027 abgeschaltet, die Seite nutzt v4. Ob die Zeiten im Sommer MEZ oder MESZ
+   sind, ist offen (Code rechnet durchgehend mit MEZ).
 
 ## Bekannte Mängel in den Daten
 
@@ -45,9 +51,11 @@ Offen:
 - Unfälle 2024: 268.519 in den Daten gegen 290.701 amtlich (Destatis), rund 92 %. Ob die Lücke über die
   Länder gleich verteilt ist, ist offen (Thüringen 260 je 100.000, Schleswig-Holstein 396).
 - Kleine Fallzahlen: Raub auf der Straße hat in 236 von 400 Kreisen unter 20 Fälle, Autodiebstahl in 136,
-  Taschendiebstahl in 123, Wohnungseinbruch in 43. Die Karte färbt sie trotzdem; nur der Trend ist geschützt.
-- Trend seit 2019: In 9 Kreisen sind die 2019er Werte wegen Gebietsänderungen geschätzt (09472, 12065,
-  14511, 14522, 14523, 14524, 16061, 16063, 16064). Nicht gekennzeichnet.
+  Taschendiebstahl in 123, Wohnungseinbruch in 43. Diese Kreise sind auf der Häufigkeitskarte grau, ohne Rang
+  und in der Schnittstelle mit `kleine_fallzahl` gekennzeichnet (Schwelle `min_faelle` in `ebenen.json`).
+- Trend seit 2019: In 9 Kreisen sind die 2019er Werte wegen Gebietsänderungen geschätzt (Liste
+  `geschaetzt_2019` in `ebenen.json`). Gekennzeichnet: Stern am Trend, gestrichelter Rand auf der Trendkarte,
+  `vergleich_2019_geschaetzt` in der Schnittstelle.
 - Zensus: aus dem 1-km-Gitter hochgerechnet, unterdrückte Zellen fehlen. Leerstand bundesweit 4,5 % statt
   amtlich 4,3 %. Mieten stimmen für Berlin, Potsdam, München mit den amtlichen Werten überein.
 - Hamburg: Gebäude nur als Block auf mittlerer Dachhöhe, Tunneltiefen geschätzt (7 m je Ebene).
@@ -55,7 +63,7 @@ Offen:
 ## Reihenfolge, die sich anbietet
 
 1. Deployen und die Liste "Nie geprüft" abarbeiten.
-2. Kleine Fallzahlen ausgrauen, geschätzte Kreise kennzeichnen, Unfall-Ebene mit Vollständigkeitshinweis.
+2. Unfall-Ebene mit Vollständigkeitshinweis. (Kleine Fallzahlen und geschätzte Kreise sind erledigt.)
 3. Zensus als 100-m- oder 1-km-Gitter für echte Nachbarschaftswerte (Quelle: zensus2022.de, Gitterdaten;
    oder das Projekt JsLth/z22data). Als Vektorkacheln (PMTiles auf R2) statt als JSON.
 4. Daten aus Originalquellen: BKA (PKS-Kreistabellen), unfallatlas.statistikportal.de (Punktdaten mit
