@@ -19,6 +19,6 @@ export async function onRequestGet(ctx) {
   if (v.status === 400) return json(v.j, 400, 0);
   const ohne = ({ anfrage, ...rest }) => rest;
   return json({ anfrage: { lat: c.lat, lon: c.lon, umkreis_km: Number(um), gewerk: gw || null },
-    hinweis: 'Ausschreibungen sind auf den Kreis genau verortet, geplante Energieanlagen auf den Punkt und nur bis ' + ENERGIE_MAX + ' km. Geplante Anlagen sind private Vorhaben und keine Ausschreibungen.',
+    hinweis: 'Ausschreibungen sind auf das Postleitzahlgebiet oder den Kreis genau verortet, geplante Energieanlagen auf den Punkt und nur bis ' + ENERGIE_MAX + ' km. Geplante Anlagen sind private Vorhaben und keine Ausschreibungen.',
     vergabe: ohne(v.j), energie: ohne(e.j), bauwetter: ohne(w.j) }, 200, 1800);
 }
