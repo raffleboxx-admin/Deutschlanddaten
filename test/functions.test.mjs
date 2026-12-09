@@ -175,3 +175,12 @@ console.log('ort ok');
   globalThis.fetch = async () => { throw new Error('offline'); };
   r = await bs.onRequestGet(); assert.equal(r.status, 502);
   globalThis.fetch = realFetch; console.log('baustellen ok'); }
+
+// Arbeitsstellen auf Autobahnen (BASt): Quelle, Stand, Lizenz; keine überlangen Linien
+{ const { readFileSync } = await import('node:fs');
+  const v = JSON.parse(readFileSync(new URL('../public/data/arbeitsstellen.json', import.meta.url), 'utf8'));
+  assert.equal(v.meta.lizenz, 'CC BY 4.0'); assert.ok(v.meta.quelle && v.meta.stand && v.meta.abruf && v.meta.hinweis); assert.equal(v.features.length, v.meta.anzahl); assert.ok(v.meta.anzahl > 100);
+  const km = l => l.slice(1).reduce((s, c, i) => s + Math.hypot((c[0] - l[i][0]) * 70, (c[1] - l[i][1]) * 111), 0);
+  for (const f of v.features) { assert.ok(f.properties.nr && f.properties.von && /^A\d/.test(f.properties.strasse), 'Autobahn: ' + f.properties.nr);
+    for (const l of f.geometry.coordinates) { assert.ok(km(l) <= 45, 'Linie höchstens 45 km: ' + f.properties.nr); for (const c of l) assert.ok(c[0] > 5 && c[0] < 16 && c[1] > 47 && c[1] < 56); } }
+  console.log('arbeitsstellen ok:', v.features.length); }

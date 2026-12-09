@@ -1,4 +1,4 @@
-# Lagebild Deutschland
+# Deutschland Digital Twin
 
 Eine Karte für alles: Deutschland nach Kreisen (Wohnen, Verkehrsunfälle, Kriminalität), darunter eine
 Straßenkarte mit Gebäuden in 3D, Strom- und Datenleitungen, Adresssuche, Sonnenstand und Live-Daten.
@@ -107,8 +107,11 @@ Der Knopf 🚧 zeigt drei Gruppen, einzeln schaltbar:
 
 - **Baustellen**: gemeldete Baustellen und Sperrungen aus Hamburg (Baustellen-WFS der Behörde für Verkehr und Mobilitätswende), Baden-Württemberg (MobiData BW) und Berlin (Verkehrsinformationszentrale), alle dl-de/by-2-0, gebündelt in `GET /api/live/baustellen` (15 Minuten zwischengespeichert). Je Meldung Titel, Zeitraum, Text, Punkt und, wo geliefert, Linie; abgelaufene Meldungen fallen weg, künftige sind als geplant markiert. Andere Länder bieten ihre Baustellen nicht offen und ohne Anmeldung an; dort bleibt die Ebene leer. Fällt ein Dienst aus, nennt die Antwort das unter `quellen`.
 - **Straßen im Bau**: Straßen, die in OpenStreetMap als im Bau erfasst sind (`highway=construction`; in den Kacheln von OpenFreeMap die Klassen `motorway_construction` bis `minor_construction` der Ebene `transportation`). Das ist der Stand der Kartendaten, von Freiwilligen gepflegt: keine amtliche Auskunft, keine Fertigstellungstermine, nicht jede Tagesbaustelle. Lizenz: © OpenStreetMap-Mitwirkende, ODbL.
+- **Arbeitsstellen auf Autobahnen** (mit „Baustellen“ geschaltet): bundesweit die meldepflichtigen Arbeitsstellen ab vier Tagen Dauer aus dem Verkehrsanalysesystem der BASt (DATEX II über die Mobilithek, CC BY 4.0, Eingabe durch die Autobahn GmbH). Die Meldungen nennen keine Koordinaten, sondern Punkte der Location Code List der BASt (CC BY 4.0); `python3 tools/arbeitsstellen/build.py` verbindet diese Punkte zu Linien und schreibt `public/data/arbeitsstellen.json`. Die Lage ist deshalb auf Anschlussstellen genau, nicht auf den Meter; Meldungen ohne verwertbare Ortsangabe und Linien über 45 km (falsch zugeordnete Punkte) fallen weg, die Zahl steht in `meta.ohne_lage`. Tagesbaustellen fehlen.
 - **Bahnstrecken im Bau** (mit „Im Bau“ geschaltet): Abschnitte, die DB InfraGO in ihren Infrastrukturdaten mit Bauzustand „im Bau“ führt (GeoPackage über die Mobilithek, CC BY 4.0, Datei vom 4. Dezember 2026). `python3 tools/bahnbau/build.py` lädt die Datei, rechnet von UTM 32 um und schreibt `public/data/bahnbau.json` (70 Abschnitte auf 21 Strecken; manche Abschnitte sind je Gleis einzeln geführt). Die Quelle erklärt nicht, ob auch Umbau im Bestand gemeint ist; Bauzeiten und geplante Strecken fehlen.
 - **Vorhaben des Bundes**: die Linien der Straßen- und Schienenprojekte des Bundesverkehrswegeplans 2030 aus dem Projektinformationssystem PRINS des Bundesministeriums für Verkehr (WFS `map.bvwp-projekte.de`, CC BY 4.0). `python3 tools/vorhaben/build.py` lädt sie und schreibt `public/data/vorhaben.json` (1.545 Straßen- und 96 Schienenvorhaben, Abruf 9. Dezember 2026). Planungsstand 2016, sehr frühe Planungsphase: Der Verlauf kann sich geändert haben, die Schienenlinien sind teils schematisch, und der Dienst sagt nicht, ob ein Vorhaben inzwischen im Bau oder fertig ist. Ein Klick auf eine Linie nennt Projekt, Bauziel, Dringlichkeit und verlinkt das Dossier des Ministeriums.
+
+`.github/workflows/daten.yml` erneuert die Arbeitsstellen zweimal täglich und Bahnstrecken und Vorhaben wöchentlich, prüft mit `npm test` und schreibt geänderte Dateien nach `main`.
 
 Was es sonst an amtlichen Quellen gibt (Bahn, Autobahn-Baustellen, Länder) und warum manches fehlt, steht in `docs/recherche/bauprojekte.md`.
 
