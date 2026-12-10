@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle.",
- "anzahl": 42,
+ "anzahl": 43,
  "quellen": [
   {
    "id": "vergabe",
@@ -377,7 +377,18 @@
    "lizenz": "dl-de/by-2-0",
    "stand": "Stichtag 15. Mai 2022",
    "verarbeitung": "Nettokaltmiete und Leerstandsquote unverändert aus der Tabelle; die Anteile der Heizenergieträger aus den Wohnungszahlen der Tabelle berechnet (tools/zensus_kreise/build.py).",
-   "grenzen": "Die Werte gelten für den ganzen Kreis. Das Durchschnittsalter steht nicht in den Regionaltabellen; es ist aus dem 1-km-Gitter des Zensus auf Kreise hochgerechnet, unterdrückte Zellen fehlen dabei."
+   "grenzen": "Die Werte gelten für den ganzen Kreis. Das Durchschnittsalter steht nicht in den Regionaltabellen und kommt aus der Bevölkerungsfortschreibung."
+  },
+  {
+   "id": "alter",
+   "titel": "Durchschnittsalter je Kreis",
+   "gruppe": "Je Kreis",
+   "url": "https://www.regionalstatistik.de",
+   "herausgeber": "Statistische Ämter des Bundes und der Länder, Regionalstatistik, Tabelle 12411-07-01-4 (Fortschreibung des Bevölkerungsstandes)",
+   "lizenz": "dl-de/by-2-0",
+   "stand": "Stichtag 31. Dezember 2025, Tabelle vom 18. November 2026",
+   "verarbeitung": "Unverändert übernommen (tools/alter/build.py).",
+   "grenzen": "Der Wert gilt für den ganzen Kreis. Die Fortschreibung rechnet die Einwohnerzahlen des Zensus 2022 mit Geburten, Sterbefällen und Umzügen weiter; das Durchschnittsalter im 1-km-Gitter stammt dagegen vom Zensus-Stichtag 15. Mai 2022, beide Zahlen sind deshalb nicht unmittelbar vergleichbar."
   },
   {
    "id": "grenzen",
