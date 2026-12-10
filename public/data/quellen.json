@@ -308,7 +308,7 @@
    "titel": "Verkehrsunfälle je Kreis",
    "gruppe": "Je Kreis",
    "url": "https://unfallatlas.statistikportal.de",
-   "herausgeber": "Unfallatlas der Statistischen Ämter; Kreissummen aus germany-accident-blackspots (R. Rana)",
+   "herausgeber": "Unfallatlas der Statistischen Ämter des Bundes und der Länder; Kreissummen aus den Unfallorten 2024 gezählt (tools/unfaelle/build.py)",
    "lizenz": "dl-de/by-2-0",
    "stand": "2024",
    "grenzen": "268.519 Unfälle in den Daten gegen 290.701 in der amtlichen Statistik."
