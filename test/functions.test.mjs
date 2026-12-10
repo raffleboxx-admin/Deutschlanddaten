@@ -115,6 +115,19 @@ assert.match(j.zelle.id, /^CRS3035RES1000mN\d{7}E\d{7}$/); assert.ok(j.werte.ein
 const berlin = j;
 r = await gitter.onRequestGet(ctx('/api/v1/gitter?lat=54.2&lon=7.6')); j = await r.json(); assert.equal(j.werte.einwohner.wert, null); // Nordsee
 r = await gitter.onRequestGet(ctx('/api/v1/gitter?lat=1&lon=1')); assert.equal(r.status, 400);
+{ // 100-m-Gitter: Zelle liegt in der 1-km-Zelle, Werte gegen die Originaldatei geprüft (tools/gitter/build100.py)
+  const z = berlin.zelle_100m; assert.ok(z && !z.fehler, '100-m-Block fehlt'); assert.match(z.zelle.id, /^CRS3035RES100mN\d+E\d+$/); assert.ok(z.quelle && z.stand && z.lizenz);
+  const { zelle100 } = await import('../lib/gitter.js'), { readFileSync: lies, existsSync: da } = await import('node:fs');
+  const m100 = JSON.parse(lies(new URL('../public/data/gitter100/meta.json', import.meta.url)));
+  const lade = async (p) => { const u = new URL('../public' + p, import.meta.url); if (!da(u)) return null; const b = lies(u); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength); };
+  // Zelle CRS3035RES100mN2704400E4340800 der Originaldatei: Leerstand „–“ (genau null)
+  const inv = (x, y) => { let lo = [5, 47], hi = [16, 56]; const { laea: L } = { laea }; let lon = 10, lat = 51; for (let i = 0; i < 60; i++) { const [px, py] = L(lon, lat); lon += (x - px) / 70000; lat += (y - py) / 111000; } return [lon, lat]; };
+  const [lo1, la1] = inv(4340850, 2704450), a = await zelle100(m100, lo1, la1, lade);
+  assert.equal(a.zelle.id, 'CRS3035RES100mN2704400E4340800'); assert.equal(a.in_den_daten, true); assert.equal(a.werte.leerstand.wert, 0);
+  const nordsee = await zelle100(m100, 7.6, 54.2, lade); assert.equal(nordsee.in_den_daten, false); assert.ok(nordsee.hinweis_zelle);
+  assert.equal(m100.zellen, 3128834);
+  console.log('gitter100 ok:', z.zelle.id, z.in_den_daten ? 'Einwohner ' + z.werte.einwohner.wert : 'nichts veröffentlicht');
+}
 r = await punkt.onRequestGet(ctx('/api/v1/punkt?lat=52.5219&lon=13.4132')); j = await r.json(); assert.equal(j.gitter_1km.zelle.id, berlin.zelle.id);
 console.log('gitter ok:', berlin.zelle.id, 'Einwohner', berlin.werte.einwohner.wert, 'Miete', berlin.werte.miete.wert);
 
@@ -351,7 +364,7 @@ console.log('ort ok');
   gj = await (await bpm.onRequestGet(ctx('/api/v1/bauprojekte?lat=53.553&lon=9.9925&umkreis=30&format=geojson'))).json(); assert.ok(gj.features.length > 5 && gj.features.every((f) => f.geometry && f.properties.lizenz && !('_g' in f.properties)));
   const bp = await (await bpm.onRequestGet(ctx('/api/v1/bauprojekte?lat=53.553&lon=9.9925&umkreis=30'))).json(); assert.ok(bp.arbeitsstellen.liste.every((x) => x.entfernung_km <= 30 && !('_g' in x)) && bp.vorhaben.lizenz && bp.bahnbau.stand);
   assert.equal((await bpm.onRequestGet(ctx('/api/v1/bauprojekte?lat=53.553&lon=9.9925&umkreis=500'))).status, 400);
-  const st = await (await (await import('../functions/api/status.js')).onRequestGet(ctx('/api/status'))).json(); assert.equal(st.datensaetze.length, 13); assert.ok(st.datensaetze.every((d) => !d.fehler && d.stand), 'Status: jede Datei lesbar und mit Stand');
+  const st = await (await (await import('../functions/api/status.js')).onRequestGet(ctx('/api/status'))).json(); assert.equal(st.datensaetze.length, 14); assert.ok(st.datensaetze.every((d) => !d.fehler && d.stand), 'Status: jede Datei lesbar und mit Stand');
   const api = readFileSync(new URL('../public/doku.html', import.meta.url), 'utf8'); assert.ok(api.includes('api/openapi.json') && api.includes('id="eps"'));
   const ber = readFileSync(new URL('../public/bericht.html', import.meta.url), 'utf8'); for (const a of ['api/v1/ort', 'api/v1/standort', 'api/v1/bauprojekte', 'api/v1/energie']) assert.ok(ber.includes(a), 'Bericht ohne ' + a);
   assert.ok(readFileSync(new URL('../public/index.html', import.meta.url), 'utf8').includes('bericht.html?lat='), 'Ortsauskunft ohne Verweis auf den Bericht');

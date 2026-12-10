@@ -2,7 +2,7 @@
 // Bündelt die anderen Schnittstellen. Jeder Block trägt Quelle, Stand und Lizenz; fällt ein Dienst aus, steht dort "fehler" statt eines Werts.
 // Bewusst keine Gesamtnote und keine Aussage über Bewohner: nur Sachangaben zum Ort.
 import { json, coords, asset, kreisAt, profile } from '../../../lib/core.js';
-import { zelleAusAssets } from '../../../lib/gitter.js';
+import { zelleAusAssets, zelle100AusAssets } from '../../../lib/gitter.js';
 import { gemeindeAusAssets } from '../../../lib/gemeinde.js';
 import { breitbandAusAssets, mobilfunkAusAssets } from '../../../lib/breitband.js';
 import * as wetter from '../live/wetter.js';
@@ -74,6 +74,7 @@ export async function onRequestGet(ctx) {
     gemeinde: GM,
     jetzt,
     nachbarschaft_1km: G,
+    nachbarschaft_100m: await zelle100AusAssets(ctx, c.lon, c.lat).catch(() => ({ fehler: 'Gitterdaten nicht erreichbar.' })),
     breitband: BB,
     mobilfunk: MF,
     baustellen: bau,

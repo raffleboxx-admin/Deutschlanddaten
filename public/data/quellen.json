@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle.",
- "anzahl": 35,
+ "anzahl": 36,
  "quellen": [
   {
    "id": "vergabe",
@@ -204,6 +204,17 @@
    "stand": "Stichtag 15. Mai 2022",
    "verarbeitung": "Einwohner, Miete, Leerstand, Eigentümerquote und Alter je Gitterzelle, direkt aus den Dateien der Statistischen Ämter.",
    "grenzen": "Zellen mit wenigen Fällen sind aus Gründen der Geheimhaltung leer oder als unsicher gekennzeichnet. Mieten sind Bestandsmieten von 2022, keine Angebotsmieten."
+  },
+  {
+   "id": "gitter100",
+   "titel": "Nachbarschaft im 100-m-Gitter",
+   "gruppe": "An der Adresse",
+   "url": "https://www.zensus2022.de",
+   "herausgeber": "Statistische Ämter des Bundes und der Länder, Zensus 2022",
+   "lizenz": "dl-de/by-2-0",
+   "stand": "Stichtag 15. Mai 2022",
+   "verarbeitung": "Einwohner, Miete, Leerstand, Eigentümerquote und Alter je Gitterzelle von 100 Metern Seitenlänge, direkt aus den Dateien der Statistischen Ämter (3,1 Millionen Zellen).",
+   "grenzen": "In einer so kleinen Zelle stehen oft nur wenige Gebäude. Kleine Werte sind durch das Geheimhaltungsverfahren der Statistik verändert, viele Zellen fehlen ganz oder sind als unsicher gekennzeichnet (bei der Eigentümerquote mehr als zwei Drittel). Die Zahl beschreibt die Zelle, nicht ein einzelnes Haus und nicht seine Bewohner. Mieten sind Bestandsmieten von 2022."
   },
   {
    "id": "breitband",
