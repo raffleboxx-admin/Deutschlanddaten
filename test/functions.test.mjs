@@ -237,6 +237,19 @@ console.log('ort ok');
   console.log('unfaelle ok:', j.anzahl, 'in 300 m,', gross.anzahl, 'in 1000 m'); }
 
 // Haltestellen im Umkreis (DELFI über gtfs.de): sortiert nach Entfernung, Summen stimmen, Quelle und Lizenz genannt
+{ // Umfeld aus OpenStreetMap
+  const um = await import('../functions/api/v1/umfeld.js');
+  let r = await um.onRequestGet(ctx('/api/v1/umfeld?lat=48.1372&lon=11.5755&radius=1000')), j = await r.json();
+  assert.equal(r.status, 200); assert.equal(j.radius_m, 1000); assert.ok(j.lizenz.includes('ODbL') && j.quelle.includes('OpenStreetMap') && j.stand);
+  const A = Object.fromEntries(j.arten.map((a) => [a.id, a]));
+  assert.ok(A.apotheke.anzahl_im_umkreis >= 5 && A.apotheke.naechste.length === 3 && A.apotheke.naechste[0].name && A.apotheke.naechste[0].entfernung_m <= A.apotheke.naechste[1].entfernung_m);
+  assert.ok(A.arzt.anzahl_im_umkreis >= 5 && !('name' in A.arzt.naechste[0]), 'Praxen ohne Namen'); assert.ok(A.krankenhaus.gesucht_bis_m === 30000 && A.krankenhaus.naechste.length);
+  assert.ok(j.arten.every((a) => a.naechste.every((x) => x.entfernung_m <= a.gesucht_bis_m)));
+  r = await um.onRequestGet(ctx('/api/v1/umfeld?lat=54.2&lon=7.6')); j = await r.json(); assert.equal(r.status, 200); assert.ok(j.arten.every((a) => a.anzahl_im_umkreis === 0)); assert.ok(j.arten.find((a) => a.id === 'schule').hinweis);
+  r = await um.onRequestGet(ctx('/api/v1/umfeld?lat=48.1&lon=11.5&radius=9000')); assert.equal(r.status, 400);
+  r = await um.onRequestGet(ctx('/api/v1/umfeld?lat=48.1372&lon=11.5755&format=csv')); assert.ok((await r.text()).split('\r\n').some((z) => z.startsWith('art;art_name;name;entfernung_m')));
+  console.log('umfeld ok: München Marienplatz 1 km,', j.arten ? '' : '', A.apotheke.anzahl_im_umkreis, 'Apotheken,', A.supermarkt.anzahl_im_umkreis, 'Supermärkte,', A.schule.anzahl_im_umkreis, 'Schulen');
+}
 { const hs = await import('../functions/api/v1/haltestellen.js'); const { readFileSync } = await import('node:fs');
   const meta = JSON.parse(readFileSync(new URL('../public/data/haltestellen/meta.json', import.meta.url), 'utf8'));
   assert.equal(meta.lizenz, 'CC BY 4.0'); assert.ok(meta.anzahl > 200000); assert.ok(meta.stichtage.werktag && /DELFI/.test(meta.quelle));
@@ -364,7 +377,7 @@ console.log('ort ok');
   gj = await (await bpm.onRequestGet(ctx('/api/v1/bauprojekte?lat=53.553&lon=9.9925&umkreis=30&format=geojson'))).json(); assert.ok(gj.features.length > 5 && gj.features.every((f) => f.geometry && f.properties.lizenz && !('_g' in f.properties)));
   const bp = await (await bpm.onRequestGet(ctx('/api/v1/bauprojekte?lat=53.553&lon=9.9925&umkreis=30'))).json(); assert.ok(bp.arbeitsstellen.liste.every((x) => x.entfernung_km <= 30 && !('_g' in x)) && bp.vorhaben.lizenz && bp.bahnbau.stand);
   assert.equal((await bpm.onRequestGet(ctx('/api/v1/bauprojekte?lat=53.553&lon=9.9925&umkreis=500'))).status, 400);
-  const st = await (await (await import('../functions/api/status.js')).onRequestGet(ctx('/api/status'))).json(); assert.equal(st.datensaetze.length, 15); assert.ok(st.datensaetze.every((d) => !d.fehler && d.stand), 'Status: jede Datei lesbar und mit Stand');
+  const st = await (await (await import('../functions/api/status.js')).onRequestGet(ctx('/api/status'))).json(); assert.equal(st.datensaetze.length, 16); assert.ok(st.datensaetze.every((d) => !d.fehler && d.stand), 'Status: jede Datei lesbar und mit Stand');
   const api = readFileSync(new URL('../public/doku.html', import.meta.url), 'utf8'); assert.ok(api.includes('api/openapi.json') && api.includes('id="eps"'));
   const ber = readFileSync(new URL('../public/bericht.html', import.meta.url), 'utf8'); for (const a of ['api/v1/ort', 'api/v1/standort', 'api/v1/bauprojekte', 'api/v1/energie']) assert.ok(ber.includes(a), 'Bericht ohne ' + a);
   assert.ok(readFileSync(new URL('../public/app/app.js', import.meta.url), 'utf8').includes('bericht.html?lat='), 'Ortsauskunft ohne Verweis auf den Bericht');

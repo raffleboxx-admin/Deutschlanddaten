@@ -13,6 +13,7 @@ import * as hochwasser from '../live/hochwasser.js';
 import * as baustellen from '../live/baustellen.js';
 import { unfaelleAusAssets } from '../../../lib/unfaelle.js';
 import { haltestellenAusAssets } from '../../../lib/haltestellen.js';
+import { umfeldAusAssets } from '../../../lib/umfeld.js';
 
 const km = (lat1, lon1, lat2, lon2) => { const r = Math.PI / 180, x = (lon2 - lon1) * r * Math.cos(((lat1 + lat2) / 2) * r), y = (lat2 - lat1) * r; return Math.round(Math.sqrt(x * x + y * y) * 6371 * 10) / 10; };
 const naechste = (liste, c) => liste.map((s) => ({ ...s, entfernung_km: km(c.lat, c.lon, s.lat, s.lon) })).sort((a, b) => a.entfernung_km - b.entfernung_km)[0];
@@ -80,6 +81,7 @@ export async function onRequestGet(ctx) {
     baustellen: bau,
     unfaelle: U,
     haltestellen: HS,
+    umfeld: await umfeldAusAssets(ctx, c.lon, c.lat).catch(() => ({ fehler: 'Umfelddaten nicht erreichbar.' })),
     starkregen: { art: 'Kartendienst, keine Zahl je Punkt', dienst: 'https://sgx.geodatenzentrum.de/wms_starkregen', ebenen: { aussergewoehnlich: 'tiefe_agw', extrem: 'tiefe_extrem' }, abdeckung: 'ohne Bayern und Baden-Württemberg',
       hinweis: 'Simulation möglicher Überflutungstiefen bei Starkregen, ohne Kanalnetz und Versickerung. Hinweiskarte, ersetzt keine Prüfung vor Ort.', quelle: 'Hinweiskarte Starkregengefahren, © BKG', lizenz: 'dl-de/by-2-0' },
     kreiswerte: { gilt_fuer: 'ganzer Kreis', module: p.module },
