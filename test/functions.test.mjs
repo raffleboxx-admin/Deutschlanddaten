@@ -44,7 +44,7 @@ assert.ok(j.module.every((m) => !m.vergleich_2019_geschaetzt && !m.kleine_fallza
   assert.deepEqual(K('01001').v.gesamt, [8637, 5576, 8335]); assert.equal(K('01001').pop, 96326);
   assert.deepEqual(K('16063').v.gesamt, [7406, 4863, 7231], 'Wartburgkreis 2019 = Wartburgkreis + Eisenach'); assert.equal(K('16063').pop19, 165395);
   // Wohnen aus der Regionaltabelle des Zensus: Stichproben gegen das Original; Unfälle 2024 gegen die Zeilenzahl der Originaldatei
-  assert.equal(K('09162').v.miete[0], 12.89); assert.equal(K('11000').v.leerstand[0], 1.97); assert.equal(K('01001').v.fernwaerme[0], 92.982); assert.equal(mm.ebenen.find((e) => e.id === 'leerstand').bund, 4.33);
+  assert.equal(K('09162').v.miete[0], 12.89); assert.equal(K('08111').v.einkommen[0], 35035); assert.equal(mm.ebenen.find((e) => e.id === 'einkommen').bund, 30069); assert.equal(mm.ebenen.length, 24); assert.ok(mm.ebenen.find((e) => e.id === 'einkommen').lizenz.includes('Quellenangabe')); assert.equal(K('11000').v.leerstand[0], 1.97); assert.equal(K('01001').v.fernwaerme[0], 92.982); assert.equal(mm.ebenen.find((e) => e.id === 'leerstand').bund, 4.33);
   assert.equal(kk.reduce((s, k) => s + k.v.unfall[0], 0), 268519);
   assert.deepEqual(mm.geschaetzt_2019, ['16061', '16064']); assert.equal(mm.pks.berichtsjahr, 2025); assert.ok(/V1\.1/.test(mm.pks.version) && !/pksR|INKAR/.test(mm.quelle));
   assert.ok(kk.every((k) => k.pop > 30000 && k.pop19 > 30000 && k.v.gesamt.every(Number.isInteger) && k.v.gesamt[1] <= k.v.gesamt[0]));

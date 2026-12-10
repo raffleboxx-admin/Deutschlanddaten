@@ -23,7 +23,7 @@ API first: Alles, was die Seite zeigt, gibt es als JSON, ohne Schlüssel und mit
 
 | Aufruf | Antwort |
 |---|---|
-| `GET /api/v1/punkt?lat=53.55&lon=9.99` | Kreis zur Koordinate und alle 23 Ebenen im einheitlichen Format |
+| `GET /api/v1/punkt?lat=53.55&lon=9.99` | Kreis zur Koordinate und alle 24 Ebenen im einheitlichen Format |
 | `GET /api/v1/kreis/02000` | Dasselbe für einen Kreisschlüssel |
 | `GET /api/v1/vergabe?lat=&lon=&umkreis=50` | Offene Bauausschreibungen und vergebene Bauaufträge öffentlicher Auftraggeber im Umkreis (10 bis 200 km), mit Frist, Auftraggeber, Link zur Bekanntmachung und zu den Unterlagen, Auftragnehmer und Auftragswert |
 | `GET /api/v1/feed/vergabe?lat=&lon=&umkreis=&gewerk=` | Dieselbe Auswahl offener Bauausschreibungen als Atom-Feed zum Abonnieren |

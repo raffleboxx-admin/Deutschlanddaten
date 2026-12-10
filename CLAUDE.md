@@ -17,7 +17,7 @@ Wetter, rund 150 offenen Quellen). Erste Stadt: Hamburg. Zielgruppe: alle Nutzer
   Gebäude in 3D, Infrastruktur (Open Infrastructure Map, Knopf ⚡: Strom-, Gas-, Öl-, Wasser-, Fernwärme- und Datenleitungen, Kraftwerke, Solar- und Windanlagen; Antippen über `infKlick()`), Adresssuche (Photon), Sonnenregler, Live-Abschnitt.
 - `public/tiles/hh/`: Hamburger LoD2-Gebäude, seit 10. Dezember 2026 unmittelbar aus dem 3D-Gebäudemodell der Stadt (`python3 tools/hamburg/build.py <Ordner> --stand JJJJ-MM-TT`; Archiv 628 MB von daten-hamburg.de, Deflate64, mit `unzip` entpacken; braucht lxml, shapely, pyproj, mapbox-vector-tile; 2 Minuten). Vektorkacheln z13/z14, Ebene `b`, Felder `h` mittlere
   Dachhöhe, `r` Firsthöhe, `e` Traufhöhe (nur bei Gebäuden mit Dachflächen), `d` Dachform; `dach/x_y.bin` Dachflächen als Dreiecke je z14-Kachel (69 MB, Aufbau im Skript); `meta.json`. Die Karte zeichnet die Dächer mit `public/app/dach.js` (MapLibre-Custom-Layer `hhdach`, WebGL 2, Licht nach Sonnenregler), ab Zoom 14,6 (Handy 15,2); darunter und ohne WebGL 2 bleiben es Blöcke. Die Stadt gibt jährlich eine neue Ausgabe heraus, der Dateiname trägt das Datum; von Hand erneuern. `public/hh/netz.json`: Gleise, Tunnel-Ebenen, Stationen.
-- `public/data/`: `ebenen.json` (23 Ebenen mit Metadaten), `kreise.json` (Werte je Kreis), `kreise_geo.json`.
+- `public/data/`: `ebenen.json` (24 Ebenen mit Metadaten), `kreise.json` (Werte je Kreis), `kreise_geo.json`.
 - `public/data/gitter/`: Zensus-2022-Gitter 1 km (Einwohner, Miete, Leerstand, Eigentümerquote, Alter), erzeugt mit
   `python3 tools/gitter/build.py` direkt aus den Dateien von destatis.de (lauffähig, lädt selbst). Karte: Rasterbild ab Zoom 9,2
   für Miete, Leerstand, Alter; Klick zeigt die Zelle. Rechenkern in `lib/gitter.js`.
@@ -65,8 +65,9 @@ Offen:
 
 ## Bekannte Mängel in den Daten
 
-- Die 23 Ebenen gelten je Kreis (400 Einheiten). Feiner sind nur die fünf Zensus-Felder im 1-km- und im 100-m-Gitter.
+- Die 24 Ebenen gelten je Kreis (400 Einheiten). Feiner sind nur die fünf Zensus-Felder im 1-km- und im 100-m-Gitter.
 - Kriminalität kommt seit 10. Dezember 2026 direkt vom BKA (`tools/kriminalitaet/build.py`, Kreistabelle T01 der PKS 2025 und 2019 als Excel; bka.de bricht Downloads ab, das Skript setzt fort). Die frühere Aufbereitung Dritter stimmte für 2025 in allen 400 Kreisen und 15 Delikten mit dem Original überein, für 2019 in 397.
+- Einkommen je Kreis (seit 10. Dezember 2026): verfügbares Einkommen je Einwohner 2024 aus den Volkswirtschaftlichen Gesamtrechnungen der Länder (`tools/einkommen/build.py`, Arbeitsmappe vom Statistikportal, Adresse mit Monat und Berechnungsstand im Pfad, jährlich von Hand erneuern; Verbreitung mit Quellenangabe gestattet). Ebene `einkommen` in der Gruppe Wohnen, Feld `kuerzel` an der Ebene steuert das Quellenkürzel auf der Seite. Die Tabelle der Regionalstatistik (82411-01-03-4) endet 2021 und wird deshalb nicht genutzt.
 - Die Kreissummen der Unfälle zählt `tools/unfaelle/build.py` seit 10. Dezember 2026 selbst aus den Unfallorten 2024 (identisch mit den früheren Werten).
 - Wohnen je Kreis (Miete, Leerstand, Heizenergie) kommt seit 10. Dezember 2026 aus der amtlichen Regionaltabelle des Zensus (`tools/zensus_kreise/build.py`, Blatt „CSV-Wohnungen“, 21 MB von destatis.de; die Spalte für Fernwärme heißt dort versehentlich `NERGIETRAEGER__8`). Nur das Durchschnittsalter je Kreis ist noch aus dem 1-km-Gitter hochgerechnet.
 - Unfälle: `public/data/unfaelle/` kommt seit 9. Dezember 2026 direkt aus dem Unfallatlas (`tools/unfaelle/build.py`, 2023 bis 2025, je Unfall ein Punkt; `v1/unfaelle`, Block `unfaelle` in `v1/ort`). Die Originaldatei 2024 hat genau 268.519 Zeilen, die Kreissummen stimmen also mit dem Original überein.

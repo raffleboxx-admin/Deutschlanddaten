@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle.",
- "anzahl": 36,
+ "anzahl": 37,
  "quellen": [
   {
    "id": "vergabe",
@@ -323,6 +323,17 @@
    "lizenz": "dl-de/by-2-0",
    "stand": "2024",
    "grenzen": "268.519 Unfälle in den Daten gegen 290.701 in der amtlichen Statistik."
+  },
+  {
+   "id": "einkommen",
+   "titel": "Einkommen je Kreis",
+   "gruppe": "Je Kreis",
+   "url": "https://www.statistikportal.de/de/vgrdl",
+   "herausgeber": "Arbeitskreis „Volkswirtschaftliche Gesamtrechnungen der Länder“ im Auftrag der Statistischen Ämter des Bundes und der Länder, Reihe 2, Kreisergebnisse Band 3",
+   "lizenz": "Vervielfältigung und Verbreitung mit Quellenangabe gestattet",
+   "stand": "Jahr 2024, Berechnungsstand August 2025, erschienen im November 2026; erscheint jährlich",
+   "verarbeitung": "Tabelle 2.4 unverändert übernommen: verfügbares Einkommen der privaten Haushalte je Einwohner.",
+   "grenzen": "Ein Durchschnitt über alle Einwohner, kein Lohn und kein Haushaltseinkommen; wenige sehr hohe Einkommen heben den Wert eines Kreises deutlich. Die Werte des jüngsten Jahres sind vorläufig und werden bei Revisionen geändert. Nichts unterhalb des Kreises."
   },
   {
    "id": "wohnen",
