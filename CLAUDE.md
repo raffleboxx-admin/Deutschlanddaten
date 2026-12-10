@@ -101,6 +101,8 @@ Offen:
 
 ## Regeln für dieses Projekt
 
+- Abrufe bei fremden Diensten mit Tagescache immer als `cf: { cacheTtlByStatus: { '200-299': 86400, '300-599': 0 }, cacheEverything: true }`, nie mit `cacheTtl: 86400`: sonst bleibt eine einzelne Fehlantwort des Dienstes einen Tag lang für genau diesen Punkt hängen (so geschehen am 10. Dezember 2026 bei der Denkmalliste NRW).
+
 - Jede Zahl braucht Quelle, Stand und Lizenz in der Antwort der Schnittstelle. Auf der Seite steht an der Zahl nur ein Kürzel und ein Verweis; Herausgeber, Lizenz, Stand und Grenzen jeder Quelle stehen gesammelt in `public/quellen.html` (Wunsch des Nutzers, 9. Dezember 2026). Jede neue Quelle dort eintragen.
 - Nichts erfinden: Fehlt eine Quelle, bleibt die Ebene leer und sagt das.
 - hvv-Echtzeitdaten (Geofox) nicht öffentlich zeigen, solange die Bedingungen nicht selbst geprüft sind.

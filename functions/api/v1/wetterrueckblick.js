@@ -39,7 +39,7 @@ export async function onRequestGet(ctx) {
   if (z.error) return json({ error: z.error }, 400, 0);
   const lat = c.lat.toFixed(2), lon = c.lon.toFixed(2);
   try {
-    const res = await fetch(`https://api.brightsky.dev/weather?lat=${lat}&lon=${lon}&date=${z.von}&last_date=${plus(z.bis, 1)}&tz=Europe/Berlin`, { cf: { cacheTtl: 86400, cacheEverything: true } });
+    const res = await fetch(`https://api.brightsky.dev/weather?lat=${lat}&lon=${lon}&date=${z.von}&last_date=${plus(z.bis, 1)}&tz=Europe/Berlin`, { cf: { cacheTtlByStatus: { '200-299': 86400, '300-599': 0 }, cacheEverything: true } });
     if (!res.ok) return json({ error: 'Der Wetterdienst antwortet gerade nicht.', status: res.status }, 502, 30);
     const d = await res.json(), soll = ARBEIT_BIS - ARBEIT_VON;
     const tage = auswerten(d.weather || [], z.von, MAX_TAGE, z.bis).map((t) => ({ ...t, lueckenhaft: t.stunden_arbeitszeit < soll || t.temperatur_min == null || t.niederschlag_mm == null }));
