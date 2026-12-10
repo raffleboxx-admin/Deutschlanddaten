@@ -64,7 +64,8 @@ Offen:
 ## Bekannte Mängel in den Daten
 
 - Die 23 Ebenen gelten je Kreis (400 Einheiten). Feiner sind nur die fünf Zensus-Felder im 1-km-Gitter; das 100-m-Gitter fehlt noch.
-- Kriminalität, Unfälle, Zensus und Hamburger Gebäude kommen aus privaten GitHub-Projekten, nicht direkt
+- Kriminalität kommt seit 10. Dezember 2026 direkt vom BKA (`tools/kriminalitaet/build.py`, Kreistabelle T01 der PKS 2025 und 2019 als Excel; bka.de bricht Downloads ab, das Skript setzt fort). Die frühere Aufbereitung Dritter stimmte für 2025 in allen 400 Kreisen und 15 Delikten mit dem Original überein, für 2019 in 397.
+- Kreissummen der Unfälle, Zensus je Kreis und Hamburger Gebäude kommen aus privaten GitHub-Projekten, nicht direkt
   von den Behörden. Quellen stehen in der README. Für die Veröffentlichung aus den Originalen neu aufbauen.
 - Unfälle: `public/data/unfaelle/` kommt seit 9. Dezember 2026 direkt aus dem Unfallatlas (`tools/unfaelle/build.py`, 2023 bis 2025, je Unfall ein Punkt; `v1/unfaelle`, Block `unfaelle` in `v1/ort`). Die Originaldatei 2024 hat genau 268.519 Zeilen, die Kreissummen stimmen also mit dem Original überein.
 - Unfälle 2024: 268.519 in den Daten gegen 290.701 amtlich (Destatis), rund 92 %. Ob die Lücke über die
@@ -72,8 +73,8 @@ Offen:
 - Kleine Fallzahlen: Raub auf der Straße hat in 236 von 400 Kreisen unter 20 Fälle, Autodiebstahl in 136,
   Taschendiebstahl in 123, Wohnungseinbruch in 43. Diese Kreise sind auf der Häufigkeitskarte grau, ohne Rang
   und in der Schnittstelle mit `kleine_fallzahl` gekennzeichnet (Schwelle `min_faelle` in `ebenen.json`).
-- Trend seit 2019: In 9 Kreisen sind die 2019er Werte wegen Gebietsänderungen geschätzt (Liste
-  `geschaetzt_2019` in `ebenen.json`). Gekennzeichnet: Stern am Trend, gestrichelter Rand auf der Trendkarte,
+- Trend seit 2019: Eisenach ist für 2019 zum Wartburgkreis addiert; Eichsfeld und Unstrut-Hainich-Kreis haben Gemeinden getauscht, dort gilt der 2019er Wert für das alte Gebiet (Liste
+  `geschaetzt_2019` in `ebenen.json`, Feldname aus Verträglichkeit beibehalten). Das BKA rechnet 2019 mit Einwohnern nach Zensus 2011, 2025 nach Zensus 2022. Gekennzeichnet: Stern am Trend, gestrichelter Rand auf der Trendkarte,
   `vergleich_2019_geschaetzt` in der Schnittstelle.
 - Zensus: aus dem 1-km-Gitter hochgerechnet, unterdrückte Zellen fehlen. Leerstand bundesweit 4,5 % statt
   amtlich 4,3 %. Mieten stimmen für Berlin, Potsdam, München mit den amtlichen Werten überein.
