@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle.",
- "anzahl": 56,
+ "anzahl": 57,
  "quellen": [
   {
    "id": "vergabe",
@@ -67,6 +67,17 @@
    "stand": "Laufend gepflegte Dienste; abgefragt wird bei jeder Anfrage, die Antwort wird einen Tag zwischengespeichert",
    "verarbeitung": "Am Punkt wird die Denkmalkarte abgefragt: Baudenkmale, Ensembles und Gesamtanlagen, Gartendenkmale, in Berlin und Hessen auch Bodendenkmale, in Hamburg die Welterbe-Zonen. Übernommen werden Art, Name oder Nummer, Bauzeit und der Verweis auf den Eintrag der Behörde.",
    "grenzen": "Die Abfrage erfasst den Punkt und wenige Meter darum; ein Treffer kann auch das Nachbargebäude sein. Umgebungsschutz und noch nicht kartierte Denkmäler zeigt die Karte nicht. Hamburg ohne Bodendenkmäler; Berlin nennt nur Nummer und Art. Die übrigen 13 Länder fehlen: Bayern veröffentlicht unter CC BY-ND, Bremen und Sachsen-Anhalt unter „CC-BY“ ohne Version, in Niedersachsen widersprechen sich Datensatz und Dienst, Brandenburg führt Baudenkmale nur für einen Teil des Landes, Schleswig-Holstein ohne Koordinaten, für die anderen wurde kein offener Dienst gefunden. Verbindlich sind die Denkmalliste und die Auskunft der Denkmalschutzbehörde."
+  },
+  {
+   "id": "zaehlstellen",
+   "titel": "Verkehrsstärken an Fernstraßen (Dauerzählstellen)",
+   "gruppe": "Für Bauunternehmen",
+   "url": "https://www.bast.de/DE/Themen/Digitales/HF_1/Massnahmen/verkehrszaehlung/zaehl_node.html",
+   "herausgeber": "Bundesanstalt für Straßenwesen (BASt), Automatische Zählstellen auf Autobahnen und Bundesstraßen, Jahresauswertung",
+   "lizenz": "CC BY 4.0",
+   "stand": "Jahreswerte 2025; erscheint jährlich, wird von Hand erneuert",
+   "verarbeitung": "Aus der Jahresdatei werden je Zählstelle Lage, Straße, der durchschnittliche tägliche Verkehr aller Kraftfahrzeuge und des Schwerverkehrs (Montag bis Sonntag), der Werktagswert, die Spitzenstunde je Richtung, die Veränderung zum Vorjahr und die Anmerkungen der BASt unverändert übernommen. Die Entfernung zum Ort ist Luftlinie.",
+   "grenzen": "1.592 von 2.362 Zählstellen haben für 2025 einen Jahreswert; die übrigen fehlen. Gezählt wird nur an Autobahnen und Bundesstraßen, und der Wert gilt für den Querschnitt an der Zählstelle, nicht für die ganze Straße. Anmerkungen wie „Baustelle zeitweise“ oder „Datenprobleme“ stehen am Eintrag."
   },
   {
    "id": "georisiko",
