@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle.",
- "anzahl": 47,
+ "anzahl": 48,
  "quellen": [
   {
    "id": "vergabe",
@@ -56,6 +56,17 @@
    "stand": "Laufend gepflegter Dienst; die Länder melden mit unterschiedlichem Stand",
    "verarbeitung": "Bei jeder Anfrage fragt der Server dieser Seite den Kartendienst am Punkt ab: Naturschutzgebiete, Nationalparke, Nationale Naturmonumente, FFH- und Vogelschutzgebiete (Natura 2000), Biosphärenreservate, Landschaftsschutzgebiete und Naturparke. Art und Name des Gebiets werden übernommen; die Antwort wird einen Tag zwischengespeichert.",
    "grenzen": "Der Dienst nennt selbst die Einschränkung „Nicht für Planungszwecke geeignet“. Maßgeblich sind Verordnung und Karte der zuständigen Naturschutzbehörde. Nicht enthalten: gesetzlich geschützte Biotope, Denkmalschutz, Bodenschutz, Bebauungspläne."
+  },
+  {
+   "id": "bebauungsplan",
+   "titel": "Bebauungspläne",
+   "gruppe": "Für Bauunternehmen",
+   "url": "https://geodienste.hamburg.de/HH_WMS_Bebauungsplaene?SERVICE=WMS&amp;REQUEST=GetCapabilities",
+   "herausgeber": "Je Land ein Dienst: Hamburg (Behörde für Stadtentwicklung und Wohnen, geodienste.hamburg.de), Berlin (Geoportal Berlin), Nordrhein-Westfalen (Bauleitplanung NRW, ogc-api.nrw.de), Brandenburg (Gemeinsame Landesplanungsabteilung, PLIS), Baden-Württemberg (Geoportal Raumordnung), Thüringen (GDI-Th), Mecklenburg-Vorpommern (Bau- und Planungsportal M-V), Schleswig-Holstein (GDI-SH)",
+   "lizenz": "dl-de/by-2-0 (Hamburg, Nordrhein-Westfalen, Brandenburg, Baden-Württemberg, Mecklenburg-Vorpommern, Schleswig-Holstein), dl-de/zero-2-0 (Berlin), CC BY 4.0 (Thüringen)",
+   "stand": "Laufend gepflegte Dienste; abgefragt wird bei jeder Anfrage, die Antwort wird einen Tag zwischengespeichert",
+   "verarbeitung": "Am Punkt werden die Pläne gelesen, die laut Dienst in Kraft sind: Name, Art, Gemeinde, Datum und, wo vorhanden, der Verweis auf das Plandokument. Bei Thüringen, Mecklenburg-Vorpommern und Schleswig-Holstein prüft die Seite selbst, ob der Punkt in der Fläche des Plans liegt.",
+   "grenzen": "Nur Hamburg und Berlin führen ihre Pläne vollständig. Die Dienste der anderen sechs Länder sind Sammlungen, zu denen nicht alle Gemeinden beitragen (Schleswig-Holstein: nur 91 Gemeinden; Baden-Württemberg: ohne den Regierungsbezirk Stuttgart); eine leere Antwort heißt dort nicht, dass kein Plan gilt. Änderungen und Teilaufhebungen können fehlen. Nicht eingebunden: Bayern (Lizenz CC BY-ND), Sachsen und Sachsen-Anhalt (keine Lizenz genannt), Bremen (CC-BY ohne Version), Saarland (Rechte bei den Gemeinden), Hessen, Niedersachsen und Rheinland-Pfalz (kein landesweiter Dienst). Verbindlich sind allein die Planurkunde und die Auskunft der Gemeinde."
   },
   {
    "id": "wasserschutz",
