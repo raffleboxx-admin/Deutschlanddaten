@@ -244,7 +244,18 @@ console.log('ort ok');
   const laut = s.lden.text;
   s = await strassenlaermAusAssets(ctx('/api/v1/laerm'), 10.045, 53.625);         // Friedhof Ohlsdorf, abseits der Straßen
   assert.ok(s.abgedeckt && !s.ueber_kartierschwelle && s.lden === null && s.lnight === null);
-  s = await strassenlaermAusAssets(ctx('/api/v1/laerm'), 11.5755, 48.1372); assert.ok(s.abgedeckt === false && s.hinweis && !('lden' in s));
+  s = await strassenlaermAusAssets(ctx('/api/v1/laerm'), 11.5755, 48.1372); assert.ok(s.abgedeckt === false && s.hinweis && !('lden' in s) && s.gebiete.includes('Berlin'));
+  // Berlin: Antwort des Kartendienstes nachgestellt (zwei aneinandergehängte Dokumente, wie der Dienst sie bei zwei Ebenen liefert)
+  const { berlinKlasse, berlinAusAntwort } = await import('../lib/laerm.js');
+  assert.deepEqual(berlinKlasse('ab 64 - 69 dB(A)'), { von_db: 64, bis_db: 69, text: '64 bis 69 dB(A)', klasse_laut_dienst: 'ab 64 - 69 dB(A)' }); assert.equal(berlinKlasse('ab 75 dB(A)').bis_db, null); assert.equal(berlinKlasse(' bis 45 dB(A)'), null);
+  const be = (den, n) => '{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"Lärmindex L DEN (Tag/Abend/Nacht) in dB(A)"\n:\n"' + den + '"}}]},\n{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"Lärmindex L N (Nacht)"\n:\n"' + n + '"}}]}';
+  assert.equal(berlinAusAntwort(be('ab 64 - 69 dB(A)', 'ab 55 - 59 dB(A)')).lnight.von_db, 55);
+  let abruf = ''; const holen = (antwort) => async (u) => { abruf = u; return new Response(antwort); };
+  s = await strassenlaermAusAssets(ctx('/api/v1/laerm'), 13.454, 52.514, holen(be('ab 64 - 69 dB(A)', 'ab 55 - 59 dB(A)')));
+  assert.ok(s.abgedeckt && s.gebiet === 'Berlin' && s.lden.von_db === 64 && s.lnight.text === '55 bis 59 dB(A)' && s.lizenz === 'dl-de/zero-2-0' && abruf.includes('gdi.berlin.de') && abruf.includes('52.51'));
+  s = await strassenlaermAusAssets(ctx('/api/v1/laerm'), 13.65, 52.43, holen(be('bis 55 dB(A)', ' bis 45 dB(A)'))); assert.ok(s.abgedeckt && s.in_der_karte && !s.ueber_kartierschwelle && s.lden === null);
+  await assert.rejects(strassenlaermAusAssets(ctx('/api/v1/laerm'), 13.454, 52.514, holen('<html>Wartung</html>')));
+  abruf = ''; s = await strassenlaermAusAssets(ctx('/api/v1/laerm'), 13.06, 52.40, holen('')); assert.ok(s.abgedeckt === false && abruf === '', 'Potsdam: kein Abruf beim Berliner Dienst');
   console.log('strassenlaerm ok: Willy-Brandt-Straße', laut, '· Friedhof Ohlsdorf unter der Schwelle');
 }
 { // Bahnen Hamburg nach Soll-Fahrplan: Rechenkern der Karte
