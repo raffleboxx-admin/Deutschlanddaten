@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle.",
- "anzahl": 49,
+ "anzahl": 51,
  "quellen": [
   {
    "id": "vergabe",
@@ -161,8 +161,30 @@
    "herausgeber": "Bundesamt für Kartographie und Geodäsie (BKG)",
    "lizenz": "dl-de/by-2-0",
    "stand": "Kartendienst des BKG",
-   "verarbeitung": "Als Kartenebene eingebunden, zwei Szenarien.",
-   "grenzen": "Simulation ohne Kanalnetz und Versickerung, kein Urteil über ein einzelnes Haus. Für Bayern und Baden-Württemberg liegt nichts vor."
+   "verarbeitung": "Als Kartenebene eingebunden, zwei Szenarien. Im Standort-Check fragt der Server dieser Seite den Dienst außerdem am Punkt ab und nennt die rechnerische größte Wassertiefe und Fließgeschwindigkeit der Rasterzelle für beide Szenarien (außergewöhnlich: hundertjährlicher Regen von einer Stunde; extrem: 100 mm in einer Stunde, in Nordrhein-Westfalen 90 mm). Quellenvermerk: © BKG (Jahr des Abrufs) dl-de/by-2-0, Datenquellen.",
+   "grenzen": "Simulation ohne Kanalnetz und Versickerung, kein Urteil über ein einzelnes Haus; wenige Meter neben dem Punkt kann der Wert anders sein. Der Dienst nennt zu den Punktwerten keine Einheit; Zentimeter und Meter je Sekunde folgen aus seiner Legende. Für Bayern und Baden-Württemberg liegt nichts vor, für das Saarland nur ein Szenario; Rheinland-Pfalz und das Saarland liefern eigene Landeskarten mit abweichenden Annahmen."
+  },
+  {
+   "id": "gelaendehoehe",
+   "titel": "Geländehöhe",
+   "gruppe": "Für Bauunternehmen",
+   "url": "https://sgx.geodatenzentrum.de/wms_dgm200?SERVICE=WMS&amp;REQUEST=GetCapabilities",
+   "herausgeber": "Bundesamt für Kartographie und Geodäsie (BKG), Digitales Geländemodell Gitterweite 200 m (DGM200)",
+   "lizenz": "dl-de/by-2-0, Quellenvermerk: © Bundesamt für Kartographie und Geodäsie (Jahr des Abrufs)",
+   "stand": "Kartendienst des BKG",
+   "verarbeitung": "Der Server dieser Seite fragt die Höhe der Rasterzelle am Punkt ab und rundet auf ganze Meter (Höhenbezug DHHN, Meter über Normalhöhennull).",
+   "grenzen": "Gitterweite 200 m; laut Dokumentation des BKG je nach Gelände bis zu ± 40 m ungenau, im Gebirge deutlich zu niedrig auf Gipfeln. Kein Ersatz für eine Vermessung."
+  },
+  {
+   "id": "radon",
+   "titel": "Radon-Vorsorgegebiete",
+   "gruppe": "Für Bauunternehmen",
+   "url": "https://www.imis.bfs.de/ogc/opendata/ows?SERVICE=WMS&amp;REQUEST=GetCapabilities",
+   "herausgeber": "Bundesamt für Strahlenschutz (BfS), Karte der Radon-Vorsorgegebiete nach den Ausweisungen der Länder",
+   "lizenz": "dl-de/by-2-0; Basisdaten © GeoBasis-DE / BKG 2018",
+   "stand": "22. Juni 2021 (laut Dienst)",
+   "verarbeitung": "Der Server dieser Seite fragt am Punkt ab, ob die Gemeinde in der Karte als Vorsorgegebiet verzeichnet ist, und übernimmt den Namen der Gemeinde.",
+   "grenzen": "Die Karte hat laut BfS keine rechtliche Verbindlichkeit; maßgeblich sind die Festlegungen der Länder, spätere Änderungen fehlen. Sie sagt nichts über die Radonkonzentration auf einem einzelnen Grundstück. Die Karten des BfS zu Radon in der Bodenluft und in Wohnräumen werden nicht genutzt, weil der Dienst dafür weder Einheit noch Lizenz nennt."
   },
   {
    "id": "energieanlagen",
