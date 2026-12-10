@@ -1,0 +1,46 @@
+{
+ "quelle": "Freie und Hansestadt Hamburg, Landesbetrieb Geoinformation und Vermessung (LGV): 3D-Gebäudemodell LoD2-DE",
+ "stand": "2026-04-28",
+ "abruf": "2026-12-10",
+ "lizenz": "Datenlizenz Deutschland – Namensnennung – Version 2.0 (dl-de/by-2-0)",
+ "herkunft": "https://daten-hamburg.de/opendata/3d_stadtmodell_lod2/LoD2-DE_HH_2026-04-28.zip",
+ "hinweis": "Dachformen automatisch aus Laserscan und Luftbildern abgeleitet, Höhengenauigkeit laut Herausgeber etwa ± 1 m; Grundrisse aus dem Liegenschaftskataster. Höhen über dem Gelände am Gebäude.",
+ "gebaeude": 388729,
+ "mit_dachflaechen": 246901,
+ "ohne_geometrie": 0,
+ "dachformen": {
+  "1000": 170042,
+  "2100": 21244,
+  "3100": 162562,
+  "3200": 30059,
+  "3300": 1,
+  "3400": 2,
+  "3500": 4118,
+  "3700": 2,
+  "4000": 606,
+  "9999": 93
+ },
+ "kacheln": {
+  "zoom": [
+   13,
+   14
+  ],
+  "ebene": "b",
+  "felder": {
+   "h": "mittlere Dachhöhe in m",
+   "r": "Firsthöhe in m",
+   "e": "Traufhöhe in m (nur bei Gebäuden mit Dachflächen)",
+   "d": "Dachform, AdV-Schlüssel (nur Zoom 14)"
+  },
+  "bytes": 27006052
+ },
+ "dach": {
+  "zoom": 14,
+  "einheiten_je_kachel": 8192,
+  "hoehenschritt_m": 0.02,
+  "dateien": 391,
+  "punkte": 4920013,
+  "dreiecke": 6563291,
+  "bytes": 68904906
+ }
+}

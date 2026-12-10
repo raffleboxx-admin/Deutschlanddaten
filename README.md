@@ -91,7 +91,7 @@ Geprüft am 8. Dezember 2026 mit `wrangler pages dev` und einem echten Browser (
 | Verkehrsunfälle 2024 | Unfallatlas, Statistische Ämter des Bundes und der Länder; Kreissummen mit `tools/unfaelle/build.py` aus den Unfallorten gezählt | dl-de/by-2-0 |
 | Wohnen je Kreis | Zensus 2022, Regionaltabelle Gebäude und Wohnungen (`python3 tools/zensus_kreise/build.py`); Durchschnittsalter aus dem 1-km-Gitter | dl-de/by-2-0 |
 | Kreisgrenzen | © GeoBasis-DE / BKG (VG250) | dl-de/by-2-0 |
-| Gebäude Hamburg | Freie und Hansestadt Hamburg, Landesbetrieb Geoinformation und Vermessung: 3D-Gebäudemodell LoD2-DE; Kacheln aus HamburgUnderground3D (vulevu228) | dl-de/by-2-0 |
+| Gebäude Hamburg | Freie und Hansestadt Hamburg, Landesbetrieb Geoinformation und Vermessung: 3D-Gebäudemodell LoD2-DE, Ausgabe vom 28. April 2026, unmittelbar aus den Dateien der Stadt (`tools/hamburg/build.py`) | dl-de/by-2-0 |
 | Bahnnetz Hamburg | © OpenStreetMap-Mitwirkende; hvv Fahrplandaten (GTFS), Transparenzportal Hamburg | ODbL; dl-de/by-2-0 |
 | Straßenkarte, Gebäude sonst | OpenFreeMap, © OpenMapTiles, © OpenStreetMap-Mitwirkende | ODbL |
 | Leitungen | Open Infrastructure Map auf Basis von OpenStreetMap (Kacheln `map/power` und `map/telecoms`); Bereitstellung nach bestem Bemühen, keine zugesagte Verfügbarkeit | ODbL |
