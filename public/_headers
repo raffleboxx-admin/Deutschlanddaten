@@ -9,3 +9,7 @@
 /tiles/hh/dach/*
   Content-Type: application/x-protobuf
   Cache-Control: public, max-age=86400
+# Straßenbäume Hamburg
+/tiles/hhb/14/*
+  Content-Type: application/x-protobuf
+  Cache-Control: public, max-age=86400
