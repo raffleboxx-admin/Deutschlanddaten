@@ -41,6 +41,7 @@ API first: Alles, was die Seite zeigt, gibt es als JSON, ohne Schlüssel und mit
 | `GET /api/live/baustellen` | Gemeldete Baustellen und Sperrungen aus Hamburg, Baden-Württemberg und Berlin mit Zeitraum und Geometrie |
 | `GET /api/v1/ort?lat=&lon=` | Ortsauskunft: alles, was an einer Koordinate gilt, in einer Antwort (Wetter, Warnungen im Kreis, Niederschlag aus dem Radar, nächste Luftmessstation, nächster Pegel der Länder, Zensus-Zelle 1 km, Verweis auf die Starkregenkarte, Kreiswerte). Jeder Block mit Quelle, Lizenz und der Angabe, wofür er gilt; fällt ein Dienst aus, steht dort `fehler` |
 | `GET /api/v1/umfeld?lat=&lon=&radius=` | Schulen, Kitas, Praxen, Apotheken, Krankenhäuser, Supermärkte, Baumärkte, Wertstoffhöfe und Tankstellen im Umkreis: je Art die Zahl und die nächsten drei (OpenStreetMap, ODbL; `python3 tools/umfeld/build.py`). |
+| `GET /api/v1/baeume?lat=&lon=&radius=` | Straßenbäume im Umkreis mit Art, Pflanzjahr, Kronendurchmesser und Stammumfang (bisher nur Hamburg) |
 | `GET /api/v1/gitter?lat=&lon=` | Zensus-2022-Werte der 1-km-Gitterzelle: Einwohner, Miete, Leerstand, Eigentümerquote, Durchschnittsalter. Im Block `zelle_100m` dasselbe für die 100-m-Zelle (`python3 tools/gitter/build100.py`). Dieselben Werte stehen in `v1/punkt` unter `gitter_1km` |
 | `GET /api/live/wetter?lat=&lon=` | Aktuelles Wetter der nächsten DWD-Station, 10 Minuten zwischengespeichert |
 | `GET /api/live/pegel` | Aktuelle Wasserstände aller Pegel des Bundes, 5 Minuten zwischengespeichert |
@@ -93,6 +94,7 @@ Geprüft am 8. Dezember 2026 mit `wrangler pages dev` und einem echten Browser (
 | Wohnen je Kreis | Zensus 2022, Regionaltabelle Gebäude und Wohnungen (`python3 tools/zensus_kreise/build.py`); Durchschnittsalter aus dem 1-km-Gitter | dl-de/by-2-0 |
 | Kreisgrenzen | © GeoBasis-DE / BKG (VG250) | dl-de/by-2-0 |
 | Gebäude Hamburg | Freie und Hansestadt Hamburg, Landesbetrieb Geoinformation und Vermessung: 3D-Gebäudemodell LoD2-DE, Ausgabe vom 28. April 2026, unmittelbar aus den Dateien der Stadt (`tools/hamburg/build.py`) | dl-de/by-2-0 |
+| Straßenbäume Hamburg | Freie und Hansestadt Hamburg, Behörde für Umwelt, Klima, Energie und Agrarwirtschaft: Straßenbaumkataster, Abruf vom 10. Dezember 2026 (`tools/hamburg/baeume.py`) | dl-de/by-2-0 |
 | Bahnnetz Hamburg | © OpenStreetMap-Mitwirkende; hvv Fahrplandaten (GTFS), Transparenzportal Hamburg | ODbL; dl-de/by-2-0 |
 | Straßenkarte, Gebäude sonst | OpenFreeMap, © OpenMapTiles, © OpenStreetMap-Mitwirkende | ODbL |
 | Leitungen | Open Infrastructure Map auf Basis von OpenStreetMap (Kacheln `map/power` und `map/telecoms`); Bereitstellung nach bestem Bemühen, keine zugesagte Verfügbarkeit | ODbL |
