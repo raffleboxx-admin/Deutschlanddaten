@@ -91,7 +91,8 @@ Geprüft am 8. Dezember 2026 mit `wrangler pages dev` und einem echten Browser (
 | Kriminalität 2019 und 2025 | PKS Bundeskriminalamt, Tabelle 01 Kreise, direkt aus den Dateien von bka.de (`python3 tools/kriminalitaet/build.py`) | dl-de/by-2-0 |
 | Bevölkerung je Kreis | Einwohnerzahlen aus den PKS-Tabellen des BKA (aus Fällen und Häufigkeitszahl zurückgerechnet) | dl-de/by-2-0 |
 | Verkehrsunfälle 2024 | Unfallatlas, Statistische Ämter des Bundes und der Länder; Kreissummen mit `tools/unfaelle/build.py` aus den Unfallorten gezählt | dl-de/by-2-0 |
-| Wohnen je Kreis | Zensus 2022, Regionaltabelle Gebäude und Wohnungen (`python3 tools/zensus_kreise/build.py`); Durchschnittsalter aus dem 1-km-Gitter | dl-de/by-2-0 |
+| Wohnen je Kreis | Zensus 2022, Regionaltabelle Gebäude und Wohnungen (`python3 tools/zensus_kreise/build.py`) | dl-de/by-2-0 |
+| Durchschnittsalter je Kreis | Regionalstatistik, Tabelle 12411-07-01-4, Stichtag 31.12.2025 (`python3 tools/alter/build.py`) | dl-de/by-2-0 |
 | Kreisgrenzen | © GeoBasis-DE / BKG (VG250) | dl-de/by-2-0 |
 | Gebäude Hamburg | Freie und Hansestadt Hamburg, Landesbetrieb Geoinformation und Vermessung: 3D-Gebäudemodell LoD2-DE, Ausgabe vom 28. April 2026, unmittelbar aus den Dateien der Stadt (`tools/hamburg/build.py`) | dl-de/by-2-0 |
 | Straßenbäume Hamburg | Freie und Hansestadt Hamburg, Behörde für Umwelt, Klima, Energie und Agrarwirtschaft: Straßenbaumkataster, Abruf vom 10. Dezember 2026 (`tools/hamburg/baeume.py`) | dl-de/by-2-0 |

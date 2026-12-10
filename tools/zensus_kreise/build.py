@@ -12,7 +12,7 @@ Schreibt in public/data/kreise.json die Ebenen
   fernwaerme   Wohnungen mit Energieträger Fernwärme, Anteil
   waermepumpe  Wohnungen mit Energieträger Solar-/Geothermie, Wärmepumpen, Anteil
 und die Bundeswerte derselben Tabelle nach public/data/ebenen.json. Das Durchschnittsalter steht nicht in den
-Regionaltabellen und bleibt aus dem 1-km-Gitter hochgerechnet (tools/gitter).
+Regionaltabellen; es kommt aus der Regionalstatistik (tools/alter/build.py).
 """
 import json, pathlib, sys, tempfile, time, urllib.request, zipfile
 
