@@ -16,6 +16,7 @@ export const DATENSAETZE = [
   { id: 'gemeinden', name: 'Gemeinden: Grenzen und Kennzahlen', datei: '/data/gemeinden/meta.json', takt_tage: 400, quelle: 'gemeinden' },
   { id: 'gitter', name: 'Zensus 2022 im 1-km-Gitter', datei: '/data/gitter/meta.json', takt_tage: null, quelle: 'gitter' },
   { id: 'gitter100', name: 'Zensus 2022 im 100-m-Gitter', datei: '/data/gitter100/meta.json', takt_tage: null, quelle: 'gitter100' },
+  { id: 'hamburg', name: 'Gebäude Hamburg mit Dachformen', datei: '/tiles/hh/meta.json', takt_tage: 500, quelle: 'hamburg' },
   { id: 'kreiswerte', name: 'Kriminalität, Unfälle und Wohnen je Kreis', datei: '/data/ebenen.json', takt_tage: null, quelle: 'kriminalitaet' },
 ];
 
@@ -26,7 +27,7 @@ export async function onRequestGet(ctx) {
       const j = await asset(ctx, d.datei), m = j.meta || j, abruf = m.abruf || null, alter = abruf ? Math.floor((jetzt - Date.parse(abruf + 'T00:00:00Z')) / 864e5) : null;
       // überfällig: mehr als das Doppelte des Takts plus ein Tag seit dem letzten Abruf
       const ueberfaellig = d.takt_tage != null && alter != null ? alter > d.takt_tage * 2 + 1 : false;
-      return { id: d.id, name: d.name, stand: m.stand || null, abgerufen: abruf, tage_seit_abruf: alter, takt: d.takt_tage == null ? 'kein automatischer Abruf, die Quelle erscheint selten' : d.takt_tage < 1 ? 'zweimal täglich' : 'wöchentlich', ueberfaellig, lizenz: m.lizenz || null, quelle: d.quelle, datei: d.datei };
+      return { id: d.id, name: d.name, stand: m.stand || null, abgerufen: abruf, tage_seit_abruf: alter, takt: d.takt_tage == null ? 'kein automatischer Abruf, die Quelle erscheint selten' : d.takt_tage < 1 ? 'zweimal täglich' : d.takt_tage <= 7 ? 'wöchentlich' : 'von Hand, sobald die Quelle neu erscheint', ueberfaellig, lizenz: m.lizenz || null, quelle: d.quelle, datei: d.datei };
     } catch (e) { return { id: d.id, name: d.name, fehler: 'Die Datei ist gerade nicht lesbar.', ueberfaellig: true, quelle: d.quelle, datei: d.datei }; }
   }));
   const offen = datensaetze.filter((d) => d.ueberfaellig).map((d) => d.id);

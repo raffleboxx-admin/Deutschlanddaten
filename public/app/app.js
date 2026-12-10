@@ -1,5 +1,6 @@
 // Karte und Ortsauskunft: das Skript der Startseite (index.html). Aufbau und Register (LIVE, SCH) siehe CLAUDE.md.
 import { $, nf, f1, fmt, esc, SEQ, DIV, AQ } from './hilfen.js';
+import { dachEbene } from './dach.js';
 (async function(){
 const NODATA='#7d828f', MIN=20;
 const file=$('#file');
@@ -28,10 +29,10 @@ const show={hz:v=>fv(byId[S.layer],v),trend:v=>(v>0?'+':v<0?'−':'')+fmt(Math.a
 const fc=topojson.feature(topo,topo.objects.kreise);
 fc.features.forEach(f=>{f.i=byAgs[f.properties.ags];f.c=d3.geoCentroid(f);f.bb=d3.geoBounds(f)});
 const featOf=[];fc.features.forEach(f=>featOf[f.i]=f);
-const SCH=[['unf','Unfälle','▲',['unf','unfr']],['hs','Haltestellen','Ⓗ',['hs','hsl']],['en','Energieanlagen ab 100 kW','☀',['en','enp','eni']],['pegel','Pegel an Flüssen','≈',['pg','pgt']],['bahn','Bahnnetz Hamburg','Ⓤ',['hh-rail','hh-tunnel','hh-st','hh-stn']],['haus','Gebäude in 3D','▦',['b3d','hh3d']]];let AUSG=new Set(),AUSL=new Set(),_sp=null;const WUNSCH={};try{AUSG=new Set(JSON.parse(localStorage.getItem('ebAus')||'[]'))}catch(e){}function ausNeu(){AUSL=new Set(SCH.filter(x=>AUSG.has(x[0])).flatMap(x=>x[3]))}ausNeu();
+const SCH=[['unf','Unfälle','▲',['unf','unfr']],['hs','Haltestellen','Ⓗ',['hs','hsl']],['en','Energieanlagen ab 100 kW','☀',['en','enp','eni']],['pegel','Pegel an Flüssen','≈',['pg','pgt']],['bahn','Bahnnetz Hamburg','Ⓤ',['hh-rail','hh-tunnel','hh-st','hh-stn']],['haus','Gebäude in 3D','▦',['b3d','hh3d','hhdach']]];let AUSG=new Set(),AUSL=new Set(),_sp=null;const WUNSCH={};try{AUSG=new Set(JSON.parse(localStorage.getItem('ebAus')||'[]'))}catch(e){}function ausNeu(){AUSL=new Set(SCH.filter(x=>AUSG.has(x[0])).flatMap(x=>x[3]))}ausNeu();
 const SMALL=matchMedia('(max-width:900px)').matches;
 const HOME={longitude:10.4,latitude:SMALL?50.6:51.0,zoom:SMALL?4.5:5.25,pitch:48,bearing:-12};
-let map=null,ready=false,risen=false,flat=false,infra=true,marker=null,H=[],orbit=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+let DACH=null,map=null,ready=false,risen=false,flat=false,infra=true,marker=null,H=[],orbit=!matchMedia('(prefers-reduced-motion:reduce)').matches;
 const KL=['k3d','kfill','kline','ksel'], INF=[];
 const SUBN={gas:'Gas',natural_gas:'Gas',oil:'Öl',fuel:'Kraftstoff',hydrogen:'Wasserstoff',water:'Wasser',drinking_water:'Trinkwasser',hot_water:'Fernwärme',steam:'Fernwärme (Dampf)',heat:'Fernwärme',sewage:'Abwasser',wastewater:'Abwasser',rainwater:'Regenwasser',cooling_water:'Kühlwasser'},SRCN={solar:'Solar',wind:'Wind',gas:'Gas',coal:'Kohle',nuclear:'Kernkraft',hydro:'Wasserkraft',biomass:'Biomasse',biogas:'Biogas',oil:'Öl',waste:'Abfall',geothermal:'Erdwärme',battery:'Batteriespeicher',landfill_gas:'Deponiegas',sewage_gas:'Klärgas',diesel:'Diesel',lignite:'Braunkohle'};
 const SUBC=['match',['get','substance'],['gas','natural_gas'],'#d98cff','hydrogen','#7de3c3',['oil','fuel'],'#c9a27a',['hot_water','steam','heat'],'#ff7a59',['sewage','wastewater'],'#8d99ae',['water','drinking_water','rainwater','cooling_water'],'#5aa9ff','#b9c0d8'],SRCC=['match',['get','source'],'solar','#ffe14d','wind','#7de3c3','hydro','#5aa9ff',['biomass','biogas'],'#9bd65a','#ff9d6b'];
@@ -89,6 +90,8 @@ try{
       'fill-extrusion-height':['coalesce',['get','render_height'],6],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':.9}});
     try{map.addSource('hh',{type:'vector',tiles:[location.origin+location.pathname.replace(/[^/]*$/,'')+'tiles/hh/{z}/{x}/{y}.pbf'],minzoom:13,maxzoom:14,bounds:[9.7,53.38,10.33,53.75],attribution:'Gebäude Hamburg: LGV Hamburg, dl-de/by-2-0'});
       add({id:'hh3d',type:'fill-extrusion',source:'hh','source-layer':'b',minzoom:12.5,layout:{visibility:'none'},paint:{'fill-extrusion-color':['interpolate',['linear'],['get','h'],0,'#33406b',25,'#6475b8',70,'#b7a1c9',140,'#ffd166'],'fill-extrusion-height':['get','h'],'fill-extrusion-opacity':.94,'fill-extrusion-vertical-gradient':true}});
+      // Dachflächen als eigene 3D-Ebene; sobald sie läuft, enden die Blöcke ab Zoom 14,6 an der Traufe
+      const dz=SMALL?15.2:14.6;DACH=dachEbene('tiles/hh/dach/',dz,!SMALL,()=>setTimeout(()=>{try{map.setPaintProperty('hh3d','fill-extrusion-height',['step',['zoom'],['get','h'],dz,['case',['has','e'],['get','e'],['get','h']]]);map.setPaintProperty('hh3d','fill-extrusion-opacity',['step',['zoom'],.94,dz,1])}catch(e){}},0));DACH.layout={visibility:'none'};add(DACH);
     }catch(e){}
     try{const oa='© OpenStreetMap, Open Infrastructure Map';map.addSource('oimp',{type:'vector',tiles:['https://openinframap.org/map/power/{z}/{x}/{y}.pbf'],maxzoom:17,attribution:oa});map.addSource('oimt',{type:'vector',tiles:['https://openinframap.org/map/telecoms/{z}/{x}/{y}.pbf'],maxzoom:17,attribution:oa});map.addSource('oimg',{type:'vector',tiles:['https://openinframap.org/map/petroleum/{z}/{x}/{y}.pbf'],maxzoom:17,attribution:oa});map.addSource('oimw',{type:'vector',tiles:['https://openinframap.org/map/water/{z}/{x}/{y}.pbf'],maxzoom:17,attribution:oa});
       [{id:'i-sub',type:'fill','source-layer':'power_substation',minzoom:11,paint:{'fill-color':'#ffb347','fill-opacity':.35}},
@@ -126,7 +129,7 @@ $('#zout').onclick=()=>{stopOrbit();if(map)map.zoomOut()};
 $('#zre').onclick=()=>{stopOrbit();go(flat?{...HOME,pitch:0,bearing:0}:HOME,1400)};
 $('#z3d').onclick=()=>{flat=!flat;stopOrbit();$('#z3d').setAttribute('aria-pressed',!flat);if(!ready)return;
   map.setLayoutProperty('k3d','visibility',flat?'none':'visible');if(map.getLayer('b3d'))map.setLayoutProperty('b3d','visibility',flat?'none':'visible');
-  map.setLayerZoomRange('kfill',flat?0:9.2,24);go(flat?{pitch:0,bearing:0}:{pitch:HOME.pitch,bearing:HOME.bearing},700)};
+  map.setLayerZoomRange('kfill',flat?0:9.2,24);go(flat?{pitch:0,bearing:0}:{pitch:HOME.pitch,bearing:HOME.bearing},700);swapBuildings()};
 $('#zwarn').onclick=()=>{warnOn=!warnOn;$('#zwarn').setAttribute('aria-pressed',warnOn);if(ready&&map.getLayer('kwarn'))map.setLayoutProperty('kwarn','visibility',warnOn&&S.live!=='warn'?'visible':'none');warnLegend()};
 // Starkregen: Hinweiskarte des BKG als Kartendienst (WMS), zwei Szenarien, sichtbar ab Zoom 12
 let srOn=false,srSz='agw';const SRCOL=['#ccecff','#99ccff','#6e99ff','#3d66ff','#0033cc','#08306b'],SRLAB=['10','30','50','100','200','400'];
@@ -213,11 +216,12 @@ function berlinMs(y,m,d,min){let g=Date.UTC(y,m-1,d,0,min);for(let k=0;k<2;k++){
 let sunMin=720;
 function setSun(){if(!ready)return;const n=tparts(Date.now()),c=map.getCenter(),p=sunPos(berlinMs(n.year,n.month,n.day,sunMin),c.lat,c.lng),alt=p.alt/rad,az=(((p.az/rad+180)%360)+360)%360,dayK=Math.max(0,Math.min(1,(alt+6)/12));
   try{map.setLight({anchor:'map',position:[1.5,az,Math.max(5,Math.min(88,90-alt))],intensity:.12+.45*dayK,color:alt>10?'#ffffff':alt>-2?'#ffc890':'#8fa8ff'})}catch(e){}
+  if(DACH)DACH.sonne(az,alt);
   $('#sclock').textContent=hhmm(sunMin);$('#stext').textContent=alt>0?'Sonne '+f1.format(alt)+'° hoch':alt>-6?'Dämmerung':'Nacht'}
 function nowMin(){const n=tparts(Date.now());sunMin=n.hour*60+n.minute;$('#smin').value=sunMin;setSun()}
 const HH=byAgs['02000'];
 function swapBuildings(){if(!ready)return;const c=map.getCenter(),inHH=map.getZoom()>=12.5&&kreisAt(c.lng,c.lat)===HH,vis=(id,on)=>{if(map.getLayer(id))map.setLayoutProperty(id,'visibility',on&&!flat?'visible':'none')};
-  vis('hh3d',inHH&&!!map.getSource('hh'));vis('b3d',!inHH||!map.getLayer('hh3d'))}
+  vis('hh3d',inHH&&!!map.getSource('hh'));vis('hhdach',inHH&&!!map.getSource('hh'));vis('b3d',!inHH||!map.getLayer('hh3d'))}
 const pegelFC=list=>({type:'FeatureCollection',features:list.map(p=>({type:'Feature',properties:{t:p.name+'\n'+p.wert+' '+p.einheit},geometry:{type:'Point',coordinates:[p.lon,p.lat]}}))});
 let pegelP=null, warnP=null, WARN=null, warnOn=true;
 const WCOL=['','#ffe14d','#ff9a2e','#ff4d4d','#d84dff'], WNAME=['','Wetterwarnung','markantes Wetter','Unwetter','extremes Unwetter'];
@@ -432,7 +436,7 @@ function ortPanel(){const k=K[S.sel];
   loadOrt();loadLive();loadStrom()}
 const UCOL={1:'#ff3b3b',2:'#ff9f1c',3:'#ffe066'};
 // Flächige Überlagerungen (Regenradar, Starkregen, Zensus-Gitter) gehören über die 3D-Gebäude, sonst verdecken die Häuser sie in der Stadtansicht.
-function ueberHaus(id){try{if(!map.getLayer(id))return;const ls=map.getStyle().layers;let top=-1;ls.forEach((l,i)=>{if(l.id==='b3d'||l.id==='hh3d')top=i});if(top<0)return;const me=ls.findIndex(l=>l.id===id);if(me>top)return;const nach=ls[top+1];map.moveLayer(id,nach&&nach.id!==id?nach.id:undefined)}catch(e){}}
+function ueberHaus(id){try{if(!map.getLayer(id))return;const ls=map.getStyle().layers;let top=-1;ls.forEach((l,i)=>{if(l.id==='b3d'||l.id==='hh3d'||l.id==='hhdach')top=i});if(top<0)return;const me=ls.findIndex(l=>l.id===id);if(me>top)return;const nach=ls[top+1];map.moveLayer(id,nach&&nach.id!==id?nach.id:undefined)}catch(e){}}
 let unfN=0,hsN=0; // nur der jüngste Aufruf wird nachgeholt, wenn die Karte noch nicht bereit war
 function drawUnf(d,pt){const n=++unfN;if(!ready){if(map)setTimeout(()=>{if(n===unfN)drawUnf(d,pt)},700);return}['unf','unfr'].forEach(id=>{if(map.getLayer(id))map.removeLayer(id)});['unf','unfr'].forEach(id=>{if(map.getSource(id))map.removeSource(id)});if(!d||!pt)return;
   const r=Math.PI/180,ky=6371000*r,kx=ky*Math.cos(pt.lat*r),ring=[];for(let i=0;i<=64;i++){const a=i/64*2*Math.PI;ring.push([pt.lon+Math.cos(a)*d.radius_m/kx,pt.lat+Math.sin(a)*d.radius_m/ky])}

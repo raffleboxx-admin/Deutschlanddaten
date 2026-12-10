@@ -364,7 +364,7 @@ console.log('ort ok');
   gj = await (await bpm.onRequestGet(ctx('/api/v1/bauprojekte?lat=53.553&lon=9.9925&umkreis=30&format=geojson'))).json(); assert.ok(gj.features.length > 5 && gj.features.every((f) => f.geometry && f.properties.lizenz && !('_g' in f.properties)));
   const bp = await (await bpm.onRequestGet(ctx('/api/v1/bauprojekte?lat=53.553&lon=9.9925&umkreis=30'))).json(); assert.ok(bp.arbeitsstellen.liste.every((x) => x.entfernung_km <= 30 && !('_g' in x)) && bp.vorhaben.lizenz && bp.bahnbau.stand);
   assert.equal((await bpm.onRequestGet(ctx('/api/v1/bauprojekte?lat=53.553&lon=9.9925&umkreis=500'))).status, 400);
-  const st = await (await (await import('../functions/api/status.js')).onRequestGet(ctx('/api/status'))).json(); assert.equal(st.datensaetze.length, 14); assert.ok(st.datensaetze.every((d) => !d.fehler && d.stand), 'Status: jede Datei lesbar und mit Stand');
+  const st = await (await (await import('../functions/api/status.js')).onRequestGet(ctx('/api/status'))).json(); assert.equal(st.datensaetze.length, 15); assert.ok(st.datensaetze.every((d) => !d.fehler && d.stand), 'Status: jede Datei lesbar und mit Stand');
   const api = readFileSync(new URL('../public/doku.html', import.meta.url), 'utf8'); assert.ok(api.includes('api/openapi.json') && api.includes('id="eps"'));
   const ber = readFileSync(new URL('../public/bericht.html', import.meta.url), 'utf8'); for (const a of ['api/v1/ort', 'api/v1/standort', 'api/v1/bauprojekte', 'api/v1/energie']) assert.ok(ber.includes(a), 'Bericht ohne ' + a);
   assert.ok(readFileSync(new URL('../public/app/app.js', import.meta.url), 'utf8').includes('bericht.html?lat='), 'Ortsauskunft ohne Verweis auf den Bericht');
@@ -422,6 +422,15 @@ console.log('ort ok');
   console.log('mobilfunk ok:', mmeta.zellen, 'Zellen');
   console.log('breitband ok:', bmeta.zellen, 'Zellen, Jungfernstieg', JSON.stringify(Object.fromEntries(Object.entries((await bbw(9.9925, 53.553)).werte).map(([a, b]) => [a, b.wert]))));
   console.log('bodenrichtwert/laerm ok:', Object.keys(BL).length, 'Länder mit Dienst');
+  { // Hamburger Gebäude: Kennzahlen und Aufbau einer Dachdatei (tools/hamburg/build.py)
+    const hm = JSON.parse(readFileSync(new URL('../public/tiles/hh/meta.json', import.meta.url), 'utf8'));
+    assert.ok(hm.gebaeude > 380000 && hm.mit_dachflaechen > 200000 && hm.ohne_geometrie === 0); assert.match(hm.stand, /^\d{4}-\d{2}-\d{2}$/); assert.ok(hm.lizenz.includes('dl-de/by-2-0'));
+    const b = readFileSync(new URL('../public/tiles/hh/dach/8646_5293.bin', import.meta.url)), dv = new DataView(b.buffer, b.byteOffset, b.byteLength); let o = 4, pkt = 0;
+    for (let i = 0, n = dv.getUint32(0, true); i < n; i++) { const nv = dv.getUint32(o, true), ni = dv.getUint32(o + 4, true); o += 8; assert.ok(nv > 0 && nv <= 65535 && ni % 3 === 0);
+      let mx = 0; for (let k = 0; k < ni; k++) mx = Math.max(mx, dv.getUint16(o + nv * 6 + k * 2, true)); assert.ok(mx < nv, 'Index außerhalb der Punkte'); o += nv * 6 + ni * 2 + (ni % 2) * 2; pkt += nv; }
+    assert.equal(o, b.byteLength, 'Dachdatei: Länge passt nicht zum Aufbau'); assert.ok(pkt > 10000);
+    assert.ok(existsSync(new URL('../public/tiles/hh/14/8645/5293.pbf', import.meta.url)) && existsSync(new URL('../public/app/dach.js', import.meta.url)));
+  }
   console.log('api ok:', ENDPUNKTE.length, 'Schnittstellen,', qj.anzahl, 'Quellen,', DATEIEN.length, 'Rohdateien; bau:', jb.vergabe.ausschreibungen.anzahl, 'Ausschreibungen,', jb.energie.in_planung, 'Anlagen in Planung');
 }
 

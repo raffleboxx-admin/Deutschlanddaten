@@ -358,9 +358,11 @@
    "titel": "Gebäude und Bahnnetz Hamburg",
    "gruppe": "Karte",
    "url": "https://transparenz.hamburg.de",
-   "herausgeber": "Freie und Hansestadt Hamburg, Landesbetrieb Geoinformation und Vermessung (3D-Gebäudemodell LoD2-DE; Kacheln aus HamburgUnderground3D); Bahnnetz: © OpenStreetMap-Mitwirkende, hvv-Fahrplandaten",
+   "herausgeber": "Freie und Hansestadt Hamburg, Landesbetrieb Geoinformation und Vermessung (LGV): 3D-Gebäudemodell LoD2-DE; Bahnnetz: © OpenStreetMap-Mitwirkende, hvv-Fahrplandaten",
    "lizenz": "dl-de/by-2-0; ODbL",
-   "grenzen": "Gebäude als Block auf mittlerer Dachhöhe; Tunneltiefen geschätzt."
+   "stand": "Gebäude: Ausgabe vom 28. April 2026; laut Herausgeber Grundrisse vom Jahresanfang, Höhen aus dem Laserscan 2022 mit Ergänzungen aus Luftbildern 2024 und 2025",
+   "verarbeitung": "388.729 Gebäude unmittelbar aus den Dateien der Stadt: Grundriss aus dem Liegenschaftskataster, Trauf-, mittlere und Firsthöhe über dem Gelände, Dachflächen als Dreiecke. Aus der Nähe zeichnet die Karte die Dachformen; ebene Dächer und die Übersicht bleiben Blöcke.",
+   "grenzen": "Die Dachformen sind automatisch abgeleitet, Höhen laut Herausgeber auf etwa einen Meter genau, bei verwinkelten Dächern im Einzelfall gröber. Keine Fenster, Gauben oder Fassaden. Dachformen brauchen einen Browser mit WebGL 2, sonst bleibt es bei Blöcken. Tunneltiefen des Bahnnetzes geschätzt."
   },
   {
    "id": "suche",

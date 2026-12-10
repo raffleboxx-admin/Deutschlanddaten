@@ -15,8 +15,8 @@ Wetter, rund 150 offenen Quellen). Erste Stadt: Hamburg. Zielgruppe: alle Nutzer
   liegen in `public/data/karte.topo.json`, die Kreisdaten lädt die Seite aus `public/data/`. Themen-Reiter Jetzt, Wohnen, Verkehr, Kriminalität. Live-Ebenen des Reiters „Jetzt“ stehen im Register `LIVE` in `index.html`
   (je Ebene: Abruf, Wert je Kreis, Farbe, Legende, Seitenbereich); eine neue Live-Ebene ist ein weiterer Eintrag dort. Live-Daten erneuern sich alle sechs Minuten. Deutschland als Kreissäulen, beim Hineinzoomen Straßenkarte (OpenFreeMap, Stil dark),
   Gebäude in 3D, Infrastruktur (Open Infrastructure Map, Knopf ⚡: Strom-, Gas-, Öl-, Wasser-, Fernwärme- und Datenleitungen, Kraftwerke, Solar- und Windanlagen; Antippen über `infKlick()`), Adresssuche (Photon), Sonnenregler, Live-Abschnitt.
-- `public/tiles/hh/`: Hamburger LoD2-Gebäude als Vektorkacheln (z13/z14, Ebene `b`, Felder `h` mittlere
-  Dachhöhe und `r` Firsthöhe). `public/hh/netz.json`: Gleise, Tunnel-Ebenen, Stationen.
+- `public/tiles/hh/`: Hamburger LoD2-Gebäude, seit 10. Dezember 2026 unmittelbar aus dem 3D-Gebäudemodell der Stadt (`python3 tools/hamburg/build.py <Ordner> --stand JJJJ-MM-TT`; Archiv 628 MB von daten-hamburg.de, Deflate64, mit `unzip` entpacken; braucht lxml, shapely, pyproj, mapbox-vector-tile; 2 Minuten). Vektorkacheln z13/z14, Ebene `b`, Felder `h` mittlere
+  Dachhöhe, `r` Firsthöhe, `e` Traufhöhe (nur bei Gebäuden mit Dachflächen), `d` Dachform; `dach/x_y.bin` Dachflächen als Dreiecke je z14-Kachel (69 MB, Aufbau im Skript); `meta.json`. Die Karte zeichnet die Dächer mit `public/app/dach.js` (MapLibre-Custom-Layer `hhdach`, WebGL 2, Licht nach Sonnenregler), ab Zoom 14,6 (Handy 15,2); darunter und ohne WebGL 2 bleiben es Blöcke. Die Stadt gibt jährlich eine neue Ausgabe heraus, der Dateiname trägt das Datum; von Hand erneuern. `public/hh/netz.json`: Gleise, Tunnel-Ebenen, Stationen.
 - `public/data/`: `ebenen.json` (23 Ebenen mit Metadaten), `kreise.json` (Werte je Kreis), `kreise_geo.json`.
 - `public/data/gitter/`: Zensus-2022-Gitter 1 km (Einwohner, Miete, Leerstand, Eigentümerquote, Alter), erzeugt mit
   `python3 tools/gitter/build.py` direkt aus den Dateien von destatis.de (lauffähig, lädt selbst). Karte: Rasterbild ab Zoom 9,2
@@ -69,7 +69,6 @@ Offen:
 - Kriminalität kommt seit 10. Dezember 2026 direkt vom BKA (`tools/kriminalitaet/build.py`, Kreistabelle T01 der PKS 2025 und 2019 als Excel; bka.de bricht Downloads ab, das Skript setzt fort). Die frühere Aufbereitung Dritter stimmte für 2025 in allen 400 Kreisen und 15 Delikten mit dem Original überein, für 2019 in 397.
 - Die Kreissummen der Unfälle zählt `tools/unfaelle/build.py` seit 10. Dezember 2026 selbst aus den Unfallorten 2024 (identisch mit den früheren Werten).
 - Wohnen je Kreis (Miete, Leerstand, Heizenergie) kommt seit 10. Dezember 2026 aus der amtlichen Regionaltabelle des Zensus (`tools/zensus_kreise/build.py`, Blatt „CSV-Wohnungen“, 21 MB von destatis.de; die Spalte für Fernwärme heißt dort versehentlich `NERGIETRAEGER__8`). Nur das Durchschnittsalter je Kreis ist noch aus dem 1-km-Gitter hochgerechnet.
-- Hamburger Gebäude kommen aus einem privaten GitHub-Projekt, nicht direkt von der Stadt. Für die Veröffentlichung aus dem Original neu aufbauen.
 - Unfälle: `public/data/unfaelle/` kommt seit 9. Dezember 2026 direkt aus dem Unfallatlas (`tools/unfaelle/build.py`, 2023 bis 2025, je Unfall ein Punkt; `v1/unfaelle`, Block `unfaelle` in `v1/ort`). Die Originaldatei 2024 hat genau 268.519 Zeilen, die Kreissummen stimmen also mit dem Original überein.
 - Unfälle 2024: 268.519 in den Daten gegen 290.701 amtlich (Destatis), rund 92 %. Ob die Lücke über die
   Länder gleich verteilt ist, ist offen (Thüringen 260 je 100.000, Schleswig-Holstein 396).
@@ -80,7 +79,7 @@ Offen:
   `geschaetzt_2019` in `ebenen.json`, Feldname aus Verträglichkeit beibehalten). Das BKA rechnet 2019 mit Einwohnern nach Zensus 2011, 2025 nach Zensus 2022. Gekennzeichnet: Stern am Trend, gestrichelter Rand auf der Trendkarte,
   `vergleich_2019_geschaetzt` in der Schnittstelle.
 - Zensus-Kreiswerte: Die frühere Hochrechnung aus dem Gitter wich beim Leerstand im Median um 0,23 Prozentpunkte ab (bis 2 Punkte, bundesweit 4,5 statt 4,33 %); seit der Umstellung stehen die amtlichen Werte da.
-- Hamburg: Gebäude nur als Block auf mittlerer Dachhöhe, Tunneltiefen geschätzt (7 m je Ebene).
+- Hamburg: Tunneltiefen geschätzt (7 m je Ebene). Dächer ohne Gauben und Schattenwurf; Dachformen automatisch abgeleitet (Höhen laut Stadt auf etwa 1 m genau).
 
 ## Reihenfolge, die sich anbietet
 
