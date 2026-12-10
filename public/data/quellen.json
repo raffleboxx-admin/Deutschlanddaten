@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle.",
- "anzahl": 40,
+ "anzahl": 41,
  "quellen": [
   {
    "id": "vergabe",
@@ -270,6 +270,17 @@
    "stand": "Runde 4, Verkehr des Jahres 2021; Abruf bei jeder Anfrage",
    "verarbeitung": "Abgefragt wird das Lärmband am Punkt; gezeigt wird die höchste Pegelklasse über 24 Stunden (LDEN) und nachts (LNight).",
    "grenzen": "Berechnet in 4 m Höhe, keine Messung am Haus. Nur Schienenwege des Bundes; Straßenbahnen und U-Bahnen fehlen. Straßen-, Flug- und Industrielärm fehlen, weil der Kartendienst des Umweltbundesamts keine Lizenz nennt."
+  },
+  {
+   "id": "strassenlaerm",
+   "titel": "Straßenlärm Hamburg",
+   "gruppe": "An der Adresse",
+   "url": "https://suche.transparenz.hamburg.de/?q=L%C3%A4rmkarten+Hamburg",
+   "herausgeber": "Freie und Hansestadt Hamburg, Behörde für Umwelt, Klima, Energie und Agrarwirtschaft: Lärmkarten Hamburg 2022 (§ 47c BImSchG), Straßenverkehr",
+   "lizenz": "dl-de/by-2-0",
+   "stand": "Lärmkartierung 2022, Datei vom 16. August 2023; die Kartierung wird alle fünf Jahre erneuert",
+   "verarbeitung": "Die Stadt veröffentlicht die Pegelklassen als Flächen, die einem 10-Meter-Raster folgen. Daraus ist das Raster zurückgerechnet: je Zelle die Klasse über 24 Stunden (LDEN, ab 55 dB(A)) und nachts (LNight, ab 50 dB(A)). Bei 5.729 zufälligen Punkten stimmten 5.724 mit den Originalflächen überein; die Abweichungen liegen an Kilometerlinien, an denen die Ausgangsdaten geteilt sind, und am Stadtrand. Die Nachtebene der Datei enthält die Flächen der 24-Stunden-Ebene ein zweites Mal; diese Dubletten werden übersprungen.",
+   "grenzen": "Berechnete Pegel, keine Messung am Haus. Unter den Kartierschwellen steht kein Wert. Nur Straßenverkehr und nur Hamburg; für andere Orte zeigt die Seite keinen Straßenlärm, weil der bundesweite Dienst des Umweltbundesamts keine Lizenz nennt. Die früheren Kartendienste der Stadt zu diesem Datensatz antworteten am 10. Dezember 2026 nicht mehr; genutzt wird der Download aus dem Transparenzportal."
   },
   {
    "id": "umfeld",
