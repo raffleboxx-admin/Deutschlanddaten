@@ -397,7 +397,7 @@ console.log('ort ok');
   const { readFileSync, existsSync } = await import('node:fs');
   for (const s of ['quellen', 'impressum', 'datenschutz', 'ueber', 'bau']) assert.ok(existsSync(new URL(`../public/${s}.html`, import.meta.url)), s + '.html fehlt');
   const idx = ['index.html', 'app/app.js', 'app/hilfen.js', 'app/karte.css'].map((f) => readFileSync(new URL('../public/' + f, import.meta.url), 'utf8')).join('\n'); assert.ok(!/fonts\.googleapis|unpkg\.com|cdnjs\.cloudflare/.test(idx), 'keine Schriften oder Bibliotheken von Dritten');
-  const q = readFileSync(new URL('../public/quellen.html', import.meta.url), 'utf8'); for (const a of ['vergabe', 'bauwetter', 'haltestellen', 'unfaelle', 'baugrund', 'hochwassergefahr', 'schutzgebiete', 'baupreise', 'baugenehmigungen', 'energieanlagen', 'leitungen']) assert.ok(q.includes(`id="${a}"`), 'Anker ' + a);
+  const q = readFileSync(new URL('../public/quellen.html', import.meta.url), 'utf8'); for (const a of ['vergabe', 'bauwetter', 'haltestellen', 'unfaelle', 'baugrund', 'hochwassergefahr', 'schutzgebiete', 'wasserschutz', 'baupreise', 'baugenehmigungen', 'energieanlagen', 'leitungen']) assert.ok(q.includes(`id="${a}"`), 'Anker ' + a);
   console.log('gewerke/feed/seiten ok:', alle.ausschreibungen.anzahl, 'offen,', el.ausschreibungen.anzahl, 'Elektro,', alle.vorinformationen.anzahl, 'angekündigt'); }
 
 
@@ -409,6 +409,9 @@ console.log('ort ok');
   const sgb = st.schutzgebieteAusGeojson({ type: 'FeatureCollection', features: [{ layerName: 'Landschaftsschutzgebiete', properties: { NAME: 'Heidelandschaft', JAHR: '1968' } }, { layerName: 'Naturschutzgebiete', properties: { NAME: 'Lüneburger Heide', JAHR: 1922, LEG_LINK: 'https://www.nlwkn.niedersachsen.de/42732.html' } }, { layerName: 'Naturschutzgebiete', properties: { NAME: 'Lüneburger Heide' } }, { layerName: 'Unbekannt', properties: { NAME: 'x' } }] });
   assert.deepEqual(sgb, { in_schutzgebiet: true, gebiete: [{ art: 'Naturschutzgebiet', name: 'Lüneburger Heide', ausgewiesen_seit: 1922, verordnung: 'https://www.nlwkn.niedersachsen.de/42732.html' }, { art: 'Landschaftsschutzgebiet', name: 'Heidelandschaft', ausgewiesen_seit: 1968, verordnung: null }] });
   assert.deepEqual(st.schutzgebieteAusGeojson({ features: [] }), { in_schutzgebiet: false, gebiete: [] }); assert.equal(Object.keys(st.SCHUTZ).length, 8);
+  assert.deepEqual(st.wasserAusGeojson({ features: [{ layerName: 'AM.DrinkingWaterProtectionArea', properties: { Name: 'EICH 2', thematicIdentifier: 'DE_PD_402231245' } }, { layerName: 'AM.DrinkingWaterProtectionArea', properties: { Name: 'EICH 2', thematicIdentifier: 'DE_PD_402231245' } }, { layerName: 'AM.Floodplain', properties: { Name: 'Null', thematicIdentifier: 'ÜSG Gose-Elbe', specialisedZoneType: 'establishedFloodplain' } }, { layerName: 'AM.MarineRegion', properties: {} }] }),
+    { in_wasserschutzgebiet: true, in_ueberschwemmungsgebiet: true, gebiete: [{ art: 'Trinkwasserschutzgebiet', name: 'EICH 2', kennung: 'DE_PD_402231245' }, { art: 'Festgesetztes Überschwemmungsgebiet', name: null, kennung: 'ÜSG Gose-Elbe' }] });
+  assert.deepEqual(st.wasserAusGeojson({ features: [] }), { in_wasserschutzgebiet: false, in_ueberschwemmungsgebiet: false, gebiete: [] });
   { const vg = await import('../lib/vergabe.js'), V = JSON.parse(readFileSync(new URL('../public/data/vergabe.json', import.meta.url), 'utf8'));
     assert.equal(V.fassung, 4); const bb = V.ausschreibungen.filter((x) => x.verfahren === vg.BEABSICHTIGT); assert.ok(bb.length > 50, 'beabsichtigte Beschränkte Ausschreibungen'); assert.ok(bb.every((x) => x.schwelle === 'national'));
     assert.ok(V.ausschreibungen.filter((x) => x.schwelle === 'national' && x.verfahren === 'Öffentliche Ausschreibung').length > 1000);

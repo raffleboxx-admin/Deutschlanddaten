@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle.",
- "anzahl": 46,
+ "anzahl": 47,
  "quellen": [
   {
    "id": "vergabe",
@@ -55,7 +55,18 @@
    "lizenz": "GeoNutzV (Geodatennutzungsverordnung des Bundes)",
    "stand": "Laufend gepflegter Dienst; die Länder melden mit unterschiedlichem Stand",
    "verarbeitung": "Bei jeder Anfrage fragt der Server dieser Seite den Kartendienst am Punkt ab: Naturschutzgebiete, Nationalparke, Nationale Naturmonumente, FFH- und Vogelschutzgebiete (Natura 2000), Biosphärenreservate, Landschaftsschutzgebiete und Naturparke. Art und Name des Gebiets werden übernommen; die Antwort wird einen Tag zwischengespeichert.",
-   "grenzen": "Der Dienst nennt selbst die Einschränkung „Nicht für Planungszwecke geeignet“. Maßgeblich sind Verordnung und Karte der zuständigen Naturschutzbehörde. Nicht enthalten: Wasserschutzgebiete, gesetzlich geschützte Biotope, Denkmalschutz, Bodenschutz, Bebauungspläne."
+   "grenzen": "Der Dienst nennt selbst die Einschränkung „Nicht für Planungszwecke geeignet“. Maßgeblich sind Verordnung und Karte der zuständigen Naturschutzbehörde. Nicht enthalten: gesetzlich geschützte Biotope, Denkmalschutz, Bodenschutz, Bebauungspläne."
+  },
+  {
+   "id": "wasserschutz",
+   "titel": "Wasserschutz- und Überschwemmungsgebiete",
+   "gruppe": "Für Bauunternehmen",
+   "url": "https://geoportal.bafg.de/arcgis1/services/INSPIRE/AM/MapServer/WmsServer?SERVICE=WMS&amp;REQUEST=GetCapabilities",
+   "herausgeber": "Bundesanstalt für Gewässerkunde (BfG), INSPIRE-Dienst „Bewirtschaftungsgebiete“, mit den Daten der Länder aus dem Berichtsportal WasserBLIcK · geoportal.bafg.de. Quellenvermerk: WasserBLIcK/BfG & Zuständige Behörden der Länder, mit dem Datum der Abfrage",
+   "lizenz": "GeoNutzV (Geodatennutzungsverordnung des Bundes)",
+   "stand": "Laufend gepflegter Dienst; die Länder melden mit unterschiedlichem Stand",
+   "verarbeitung": "Bei jeder Anfrage fragt der Server dieser Seite den Kartendienst am Punkt ab: Trinkwasserschutzgebiete, Heilquellenschutzgebiete und Überschwemmungsgebiete. Art, Name und Kennung werden übernommen; die Antwort wird einen Tag zwischengespeichert.",
+   "grenzen": "Laut Dienst ist die bundesweite Flächendeckung nicht in jedem Fall gewährleistet; einzelne Länder geben ihre Daten nur eingeschränkt frei. „Kein gemeldetes Gebiet“ heißt deshalb nicht sicher, dass keines besteht. Die Schutzzone (I bis III) fehlt. Maßgeblich sind Verordnung und Karte der zuständigen Wasserbehörde."
   },
   {
    "id": "baupreise",
