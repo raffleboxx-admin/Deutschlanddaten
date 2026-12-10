@@ -86,8 +86,8 @@ Geprüft am 8. Dezember 2026 mit `wrangler pages dev` und einem echten Browser (
 
 | Daten | Quelle | Lizenz |
 |---|---|---|
-| Kriminalität 2019 und 2025 | Polizeiliche Kriminalstatistik, BKA; Kreistabellen aufbereitet mit pksR-data 2026.2 (Ö. F. Çoban). Keine amtlichen Zahlen des BKA. | dl-de/by-2-0 |
-| Bevölkerung | INKAR, BBSR Bonn 2026 | dl-de/by-2-0 |
+| Kriminalität 2019 und 2025 | PKS Bundeskriminalamt, Tabelle 01 Kreise, direkt aus den Dateien von bka.de (`python3 tools/kriminalitaet/build.py`) | dl-de/by-2-0 |
+| Bevölkerung je Kreis | Einwohnerzahlen aus den PKS-Tabellen des BKA (aus Fällen und Häufigkeitszahl zurückgerechnet) | dl-de/by-2-0 |
 | Verkehrsunfälle 2024 | Unfallatlas, Statistische Ämter des Bundes und der Länder; Kreissummen aus germany-accident-blackspots (R. Rana) | dl-de/by-2-0 |
 | Wohnen | Zensus 2022, Statistische Ämter; 1-km-Gitter über z22data (J. Lieth), auf Kreise hochgerechnet | dl-de/by-2-0 |
 | Kreisgrenzen | © GeoBasis-DE / BKG (VG250) | dl-de/by-2-0 |

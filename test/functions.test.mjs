@@ -39,6 +39,13 @@ assert.ok(mitTrend.length > 0 && mitTrend.every((m) => m.vergleich_2019_geschaet
 assert.ok(j.module.filter((m) => m.faelle != null).every((m) => (m.faelle < 20) === (m.kleine_fallzahl === true)));
 r = await kreis.onRequestGet(ctx('/api/v1/kreis/02000', { ags: '02000' })); j = await r.json();
 assert.ok(j.module.every((m) => !m.vergleich_2019_geschaetzt && !m.kleine_fallzahl));
+// Kriminalität aus den Kreistabellen des BKA: Stichproben gegen das Original (PKS 2025 V1.1, PKS 2019 V1.0)
+{ const { readFileSync } = await import('node:fs'); const kk = JSON.parse(readFileSync(new URL('../public/data/kreise.json', import.meta.url))), mm = JSON.parse(readFileSync(new URL('../public/data/ebenen.json', import.meta.url))), K = (a) => kk.find((x) => x.ags === a);
+  assert.deepEqual(K('01001').v.gesamt, [8637, 5576, 8335]); assert.equal(K('01001').pop, 96326);
+  assert.deepEqual(K('16063').v.gesamt, [7406, 4863, 7231], 'Wartburgkreis 2019 = Wartburgkreis + Eisenach'); assert.equal(K('16063').pop19, 165395);
+  assert.deepEqual(mm.geschaetzt_2019, ['16061', '16064']); assert.equal(mm.pks.berichtsjahr, 2025); assert.ok(/V1\.1/.test(mm.pks.version) && !/pksR|INKAR/.test(mm.quelle));
+  assert.ok(kk.every((k) => k.pop > 30000 && k.pop19 > 30000 && k.v.gesamt.every(Number.isInteger) && k.v.gesamt[1] <= k.v.gesamt[0]));
+  const by = await (await kreis.onRequestGet(ctx('/api/v1/kreis/09472', { ags: '09472' }))).json(); assert.ok(by.module.every((m) => !m.vergleich_2019_geschaetzt)); }
 console.log('kennzeichnung ok');
 
 // Wetterwarnungen je Kreis (mit Platzhalter für Bright Sky)

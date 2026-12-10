@@ -286,21 +286,22 @@
    "id": "kriminalitaet",
    "titel": "Kriminalität",
    "gruppe": "Je Kreis",
-   "url": "https://www.bka.de",
-   "herausgeber": "Polizeiliche Kriminalstatistik, Bundeskriminalamt; Kreistabellen aufbereitet mit pksR-data 2026.2 (Ö. F. Çoban)",
+   "url": "https://www.bka.de/DE/AktuelleInformationen/StatistikenLagebilder/PolizeilicheKriminalstatistik/pks_node.html",
+   "herausgeber": "PKS Bundeskriminalamt, Tabelle 01 „Fälle – ausgewählte Straftaten“, Bereich Kreise",
    "lizenz": "dl-de/by-2-0",
-   "stand": "Berichtsjahr 2025, Vergleich 2019",
-   "verarbeitung": "Häufigkeit je 100.000 Einwohner.",
-   "grenzen": "Keine amtlichen Zahlen des BKA, sondern eine Aufbereitung Dritter. Erfasst sind nur angezeigte Taten. Kreise mit weniger als 20 Fällen bleiben ohne Farbe; in neun Kreisen sind die Werte von 2019 wegen Gebietsänderungen geschätzt."
+   "stand": "Berichtsjahr 2025 (Version 1.1 vom 1. April 2026), Vergleich mit Berichtsjahr 2019 (Version 1.0 vom 4. Februar 2020)",
+   "verarbeitung": "Fallzahlen und aufgeklärte Fälle unverändert aus den Dateien des BKA (tools/kriminalitaet/build.py). Häufigkeit je 100.000 Einwohner wie beim BKA. Eisenach gehört seit 2021 zum Wartburgkreis; für 2019 sind beide addiert.",
+   "grenzen": "Erfasst sind nur Taten, die der Polizei bekannt wurden. Kreise mit weniger als 20 Fällen bleiben ohne Farbe. Eichsfeld und Unstrut-Hainich-Kreis haben seit 2019 Gemeinden getauscht; der Vergleich mit 2019 ist dort nur eine Näherung und so gekennzeichnet. Das BKA rechnet 2019 mit Einwohnerzahlen auf Grundlage des Zensus 2011, 2025 auf Grundlage des Zensus 2022; bundesweit liegt die ältere Zahl rund ein Prozent höher, die Veränderung seit 2019 fällt dadurch etwa einen Prozentpunkt zu hoch aus."
   },
   {
    "id": "bevoelkerung",
-   "titel": "Bevölkerung",
+   "titel": "Bevölkerung je Kreis",
    "gruppe": "Je Kreis",
-   "url": "https://www.inkar.de",
-   "herausgeber": "INKAR, Bundesinstitut für Bau-, Stadt- und Raumforschung (BBSR)",
+   "url": "https://www.bka.de",
+   "herausgeber": "Einwohnerzahlen, die das Bundeskriminalamt seiner Häufigkeitszahl zugrunde legt (Fortschreibung der Statistischen Ämter)",
    "lizenz": "dl-de/by-2-0",
-   "stand": "Ausgabe 2026"
+   "stand": "Wie in den PKS-Tabellen 2025 und 2019",
+   "verarbeitung": "Aus Fallzahl und Häufigkeitszahl der Zeile „Straftaten insgesamt“ zurückgerechnet."
   },
   {
    "id": "unfaelle-kreis",
