@@ -288,7 +288,7 @@ console.log('ort ok');
   assert.equal(f.status, 200); assert.ok(/atom\+xml/.test(f.headers.get('content-type'))); assert.ok(xml.startsWith('<?xml') && xml.includes('<entry>') && xml.includes('CC0')); assert.ok(!/&(?!amp;|lt;|gt;|quot;|apos;)/.test(xml), 'Feed ist sauber maskiert');
   const { readFileSync, existsSync } = await import('node:fs');
   for (const s of ['quellen', 'impressum', 'datenschutz', 'ueber', 'bau']) assert.ok(existsSync(new URL(`../public/${s}.html`, import.meta.url)), s + '.html fehlt');
-  const idx = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8'); assert.ok(!/fonts\.googleapis|unpkg\.com|cdnjs\.cloudflare/.test(idx), 'keine Schriften oder Bibliotheken von Dritten');
+  const idx = ['index.html', 'app/app.js', 'app/hilfen.js', 'app/karte.css'].map((f) => readFileSync(new URL('../public/' + f, import.meta.url), 'utf8')).join('\n'); assert.ok(!/fonts\.googleapis|unpkg\.com|cdnjs\.cloudflare/.test(idx), 'keine Schriften oder Bibliotheken von Dritten');
   const q = readFileSync(new URL('../public/quellen.html', import.meta.url), 'utf8'); for (const a of ['vergabe', 'bauwetter', 'haltestellen', 'unfaelle', 'baugrund', 'hochwassergefahr', 'baugenehmigungen', 'energieanlagen', 'leitungen']) assert.ok(q.includes(`id="${a}"`), 'Anker ' + a);
   console.log('gewerke/feed/seiten ok:', alle.ausschreibungen.anzahl, 'offen,', el.ausschreibungen.anzahl, 'Elektro,', alle.vorinformationen.anzahl, 'angekündigt'); }
 
@@ -367,7 +367,7 @@ console.log('ort ok');
   const st = await (await (await import('../functions/api/status.js')).onRequestGet(ctx('/api/status'))).json(); assert.equal(st.datensaetze.length, 14); assert.ok(st.datensaetze.every((d) => !d.fehler && d.stand), 'Status: jede Datei lesbar und mit Stand');
   const api = readFileSync(new URL('../public/doku.html', import.meta.url), 'utf8'); assert.ok(api.includes('api/openapi.json') && api.includes('id="eps"'));
   const ber = readFileSync(new URL('../public/bericht.html', import.meta.url), 'utf8'); for (const a of ['api/v1/ort', 'api/v1/standort', 'api/v1/bauprojekte', 'api/v1/energie']) assert.ok(ber.includes(a), 'Bericht ohne ' + a);
-  assert.ok(readFileSync(new URL('../public/index.html', import.meta.url), 'utf8').includes('bericht.html?lat='), 'Ortsauskunft ohne Verweis auf den Bericht');
+  assert.ok(readFileSync(new URL('../public/app/app.js', import.meta.url), 'utf8').includes('bericht.html?lat='), 'Ortsauskunft ohne Verweis auf den Bericht');
   for (const s of ['index', 'bau', 'quellen', 'ueber', 'impressum', 'datenschutz']) assert.ok(readFileSync(new URL(`../public/${s}.html`, import.meta.url), 'utf8').includes('href="doku.html"'), s + ' ohne Verweis auf die API');
   // Bodenrichtwert und Schienenlärm: Auswertung ohne Netz mit nachgestellten Antworten der Dienste
   const { bodenrichtwertAm, utm32, LAENDER: BL, OHNE } = await import('../lib/bodenrichtwert.js'), { laermAusGml, schienenlaermAm, KLASSEN } = await import('../lib/laerm.js');
@@ -383,7 +383,7 @@ console.log('ort ok');
   assert.deepEqual(laermAusGml('<wfs:FeatureCollection>' + band(1, 5) + band(1, 7) + band(2, 5) + band(2, 3) + band(4, 6) + '</wfs:FeatureCollection>'), { lden: 7, lnight: 6 }); assert.deepEqual(KLASSEN[7], [70, 74]);
   let sl = await schienenlaermAm(10, 53.55, antw('<wfs:FeatureCollection>' + band(1, 7) + band(2, 5) + '</wfs:FeatureCollection>')); assert.ok(sl.im_laermband && sl.lden.von_db === 70 && sl.lnight.von_db === 65 && sl.lizenz === 'dl-de/by-2-0');
   sl = await schienenlaermAm(10, 53.55, antw('<wfs:FeatureCollection/>')); assert.ok(sl.im_laermband === false && sl.lden === null); await assert.rejects(schienenlaermAm(10, 53.55, antw('<html>Wartung</html>')));
-  for (const [d, a] of [['index', 'api/v1/bodenrichtwert'], ['index', 'api/v1/laerm'], ['bericht', 'api/v1/bodenrichtwert'], ['bericht', 'api/v1/laerm'], ['quellen', 'id="bodenrichtwerte"'], ['quellen', 'id="schienenlaerm"'], ['datenschutz', 'Eisenbahn-Bundesamt']]) assert.ok(readFileSync(new URL(`../public/${d}.html`, import.meta.url), 'utf8').includes(a), d + ' ohne ' + a);
+  for (const [d, a] of [['app/app.js', 'api/v1/bodenrichtwert'], ['app/app.js', 'api/v1/laerm'], ['bericht', 'api/v1/bodenrichtwert'], ['bericht', 'api/v1/laerm'], ['quellen', 'id="bodenrichtwerte"'], ['quellen', 'id="schienenlaerm"'], ['datenschutz', 'Eisenbahn-Bundesamt']]) assert.ok(readFileSync(new URL(`../public/${d.includes('.') ? d : d + '.html'}`, import.meta.url), 'utf8').includes(a), d + ' ohne ' + a);
   // Breitband: Zellen aus der Originaldatei (Kennung und Werte am 9. Dezember 2026 abgelesen)
   const bbm = await import('../functions/api/v1/breitband.js'), bbw = async (lon, lat) => (await bbm.onRequestGet(ctx(`/api/v1/breitband?lat=${lat}&lon=${lon}`))).json();
   const { breitbandZelle } = await import('../lib/breitband.js'), bmeta = JSON.parse(readFileSync(new URL('../public/data/breitband/meta.json', import.meta.url), 'utf8')), blade = async (p) => { try { const b = readFileSync(new URL('../public' + p, import.meta.url)); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength); } catch (e) { return null; } };

@@ -56,8 +56,8 @@ Jedes Modul nennt Wert, Einheit, Bezugsjahr, Bundeswert, Lizenz und Hinweise. Ad
 - Wetter, Wetterwarnungen, Luftqualität, Hochwasserlage, Strommix und Wasserstände holt die Seite über `functions/api/live/` und erneuert sie alle
   sechs Minuten, solange sie sichtbar ist.
 - Die Kreisdaten lädt die Seite beim Öffnen aus `public/data/ebenen.json` und `public/data/kreise.json`.
-  Wer diese Dateien auf `main` ersetzt, aktualisiert Seite und Schnittstelle zugleich; `index.html` enthält
-  nur noch die Kreisgrenzen.
+  Wer diese Dateien auf `main` ersetzt, aktualisiert Seite und Schnittstelle zugleich. Die Kreisgrenzen
+  liegen in `public/data/karte.topo.json`, das Skript der Karte in `public/app/app.js`, die Stile in `public/app/karte.css`.
 - Die Statistiken selbst (Kriminalität, Unfälle, Zensus) erscheinen jährlich oder seltener und werden noch
   von Hand eingespielt.
 
@@ -118,7 +118,7 @@ Das 100-m-Gitter ist noch nicht eingebaut; dafür wären Kacheln (PMTiles auf R2
 
 ## Für Bauunternehmen
 
-Erste Zielgruppe mit eigenem Block in der Ortsauskunft (direkt unter der Kurzliste, `loadBau()` in `index.html`):
+Erste Zielgruppe mit eigenem Block in der Ortsauskunft (direkt unter der Kurzliste, `loadBau()` in `app/app.js`):
 
 - **Öffentliche Bauaufträge.** `python3 tools/vergabe/build.py` lädt die Tagesexporte des Bekanntmachungsservice des Bundes (oeffentlichevergabe.de, Lizenz CC0 laut Datensatz und Open-Data-Richtlinie der Seite) und schreibt die Bekanntmachungen der Art Bauleistung der letzten 60 Tage nach `public/data/vergabe.json`: Ausschreibungen mit Auftraggeber, Angebotsfrist (aus dem eForms-XML), Link zu den Vergabeunterlagen und geschätztem Wert, Zuschläge mit Auftragnehmer und Auftragswert, soweit gemeldet. Schon geladene Tage werden nicht erneut geholt; der Daten-Workflow läuft zweimal täglich. `v1/vergabe` wählt nach Entfernung zum Mittelpunkt des Kreises (NUTS 3, Punkte von Eurostat/GISCO). Grenzen: Die Lage ist der Kreis des Erfüllungsorts, nicht die Baustelle; Aufträge unterhalb der EU-Schwellen sind enthalten, aber nicht vollständig, weil nur oberhalb eine Meldepflicht an den Dienst besteht; fehlt die Frist in den Daten, gilt eine Ausschreibung 21 Tage nach Veröffentlichung als offen. Maßgeblich ist immer die Bekanntmachung beim Auftraggeber.
 - **Bauwetter.** `live/bauwetter` wertet die Vorhersage des DWD (über Bright Sky, CC BY 4.0) für die Arbeitszeit von 6 bis 18 Uhr aus und setzt feste Merkmale: Frost, unter +5 °C (Grenze für Beton- und Mauerarbeiten nach DIN EN 13670 mit DIN 1045-3), ab 5 mm Niederschlag, Böen ab 50 und ab 72 km/h. Die Schwellen stehen in der Antwort; Grenzwerte für Kran und Gerüst nennt die Seite bewusst nicht, sie stehen in der Betriebsanleitung.

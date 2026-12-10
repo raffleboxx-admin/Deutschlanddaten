@@ -11,8 +11,8 @@ Wetter, rund 150 offenen Quellen). Erste Stadt: Hamburg. Zielgruppe: alle Nutzer
 
 ## Was es gibt
 
-- `public/index.html`: die ganze Anwendung in einer Datei (MapLibre GL 4.7.1, d3, topojson). Die Kreisgrenzen
-  sind eingebettet, die Kreisdaten lädt die Seite aus `public/data/`. Themen-Reiter Jetzt, Wohnen, Verkehr, Kriminalität. Live-Ebenen des Reiters „Jetzt“ stehen im Register `LIVE` in `index.html`
+- `public/index.html` (nur noch das HTML-Gerüst), `public/app/app.js` (das Skript der Karte und der Ortsauskunft, als Modul geladen), `public/app/hilfen.js` (Helfer, Farbreihen) und `public/app/karte.css`; MapLibre GL 4.7.1, d3, topojson. Aufgeteilt am 10. Dezember 2026; wo dieses Dokument Funktionen, Register oder Stile „in `index.html`“ nennt, stehen sie seither in `app/app.js` oder `app/karte.css`. Nach Änderungen `node --check public/app/app.js`. Weitere Teile aus `app.js` in eigene Module zu ziehen ist offen (alles hängt noch in einer Funktion mit gemeinsamem Zustand). Die Kreisgrenzen
+  liegen in `public/data/karte.topo.json`, die Kreisdaten lädt die Seite aus `public/data/`. Themen-Reiter Jetzt, Wohnen, Verkehr, Kriminalität. Live-Ebenen des Reiters „Jetzt“ stehen im Register `LIVE` in `index.html`
   (je Ebene: Abruf, Wert je Kreis, Farbe, Legende, Seitenbereich); eine neue Live-Ebene ist ein weiterer Eintrag dort. Live-Daten erneuern sich alle sechs Minuten. Deutschland als Kreissäulen, beim Hineinzoomen Straßenkarte (OpenFreeMap, Stil dark),
   Gebäude in 3D, Infrastruktur (Open Infrastructure Map, Knopf ⚡: Strom-, Gas-, Öl-, Wasser-, Fernwärme- und Datenleitungen, Kraftwerke, Solar- und Windanlagen; Antippen über `infKlick()`), Adresssuche (Photon), Sonnenregler, Live-Abschnitt.
 - `public/tiles/hh/`: Hamburger LoD2-Gebäude als Vektorkacheln (z13/z14, Ebene `b`, Felder `h` mittlere
@@ -44,8 +44,8 @@ Wetter, rund 150 offenen Quellen). Erste Stadt: Hamburg. Zielgruppe: alle Nutzer
 - `test/functions.test.mjs`: `npm test`, läuft ohne Cloudflare.
 - `tools/pipeline/`: die Skripte, mit denen Daten und Seite erzeugt wurden. Sie enthalten feste Pfade der
   Chat-Umgebung (`/home/claude/...`) und sind als Vorlage gedacht, nicht als lauffähige Pipeline.
-  `index.html` wurde durch Textersetzung in Stufen erzeugt (basis_index.html -> gen_street.py -> gen_cf.py);
-  das sollte durch normalen, aufgeteilten Quellcode ersetzt werden.
+  `index.html` wurde ursprünglich durch Textersetzung in Stufen erzeugt (basis_index.html -> gen_street.py -> gen_cf.py);
+  seit der Aufteilung in `public/app/` wird der Quellcode unmittelbar bearbeitet, die Stufen-Skripte sind nur noch Geschichte.
 
 ## Stand der Prüfung (8. Dezember 2026, in Claude Code)
 
