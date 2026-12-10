@@ -318,10 +318,11 @@
    "titel": "Wohnen je Kreis",
    "gruppe": "Je Kreis",
    "url": "https://www.zensus2022.de",
-   "herausgeber": "Zensus 2022; 1-km-Gitter über z22data (J. Lieth), auf Kreise hochgerechnet",
+   "herausgeber": "Statistische Ämter des Bundes und der Länder, Zensus 2022, Regionaltabelle „Gebäude und Wohnungen“",
    "lizenz": "dl-de/by-2-0",
    "stand": "Stichtag 15. Mai 2022",
-   "grenzen": "Hochrechnung aus dem Gitter; unterdrückte Zellen fehlen. Leerstand bundesweit 4,5 % statt amtlich 4,3 %."
+   "verarbeitung": "Nettokaltmiete und Leerstandsquote unverändert aus der Tabelle; die Anteile der Heizenergieträger aus den Wohnungszahlen der Tabelle berechnet (tools/zensus_kreise/build.py).",
+   "grenzen": "Die Werte gelten für den ganzen Kreis. Das Durchschnittsalter steht nicht in den Regionaltabellen; es ist aus dem 1-km-Gitter des Zensus auf Kreise hochgerechnet, unterdrückte Zellen fehlen dabei."
   },
   {
    "id": "grenzen",
