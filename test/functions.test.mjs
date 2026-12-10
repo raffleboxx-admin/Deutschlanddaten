@@ -237,6 +237,16 @@ console.log('ort ok');
   console.log('unfaelle ok:', j.anzahl, 'in 300 m,', gross.anzahl, 'in 1000 m'); }
 
 // Haltestellen im Umkreis (DELFI über gtfs.de): sortiert nach Entfernung, Summen stimmen, Quelle und Lizenz genannt
+{ // Straßenlärm Hamburg aus dem Raster der Lärmkarte 2022
+  const { strassenlaermAusAssets } = await import('../lib/laerm.js');
+  let s = await strassenlaermAusAssets(ctx('/api/v1/laerm'), 9.9930, 53.5475);   // Willy-Brandt-Straße
+  assert.ok(s.abgedeckt && s.ueber_kartierschwelle && s.lden.von_db >= 65 && s.lnight.von_db >= 55 && s.lizenz === 'dl-de/by-2-0' && s.quelle.includes('Hamburg') && s.stand.includes('2022'));
+  const laut = s.lden.text;
+  s = await strassenlaermAusAssets(ctx('/api/v1/laerm'), 10.045, 53.625);         // Friedhof Ohlsdorf, abseits der Straßen
+  assert.ok(s.abgedeckt && !s.ueber_kartierschwelle && s.lden === null && s.lnight === null);
+  s = await strassenlaermAusAssets(ctx('/api/v1/laerm'), 11.5755, 48.1372); assert.ok(s.abgedeckt === false && s.hinweis && !('lden' in s));
+  console.log('strassenlaerm ok: Willy-Brandt-Straße', laut, '· Friedhof Ohlsdorf unter der Schwelle');
+}
 { // Bahnen Hamburg nach Soll-Fahrplan: Rechenkern der Karte
   const { zuege } = await import('../public/app/bahn.js'); const { readFileSync } = await import('node:fs');
   const d = JSON.parse(readFileSync(new URL('../public/hh/fahrplan.json', import.meta.url)));
@@ -399,7 +409,7 @@ console.log('ort ok');
   gj = await (await bpm.onRequestGet(ctx('/api/v1/bauprojekte?lat=53.553&lon=9.9925&umkreis=30&format=geojson'))).json(); assert.ok(gj.features.length > 5 && gj.features.every((f) => f.geometry && f.properties.lizenz && !('_g' in f.properties)));
   const bp = await (await bpm.onRequestGet(ctx('/api/v1/bauprojekte?lat=53.553&lon=9.9925&umkreis=30'))).json(); assert.ok(bp.arbeitsstellen.liste.every((x) => x.entfernung_km <= 30 && !('_g' in x)) && bp.vorhaben.lizenz && bp.bahnbau.stand);
   assert.equal((await bpm.onRequestGet(ctx('/api/v1/bauprojekte?lat=53.553&lon=9.9925&umkreis=500'))).status, 400);
-  const st = await (await (await import('../functions/api/status.js')).onRequestGet(ctx('/api/status'))).json(); assert.equal(st.datensaetze.length, 18); assert.ok(st.datensaetze.every((d) => !d.fehler && d.stand), 'Status: jede Datei lesbar und mit Stand');
+  const st = await (await (await import('../functions/api/status.js')).onRequestGet(ctx('/api/status'))).json(); assert.equal(st.datensaetze.length, 19); assert.ok(st.datensaetze.every((d) => !d.fehler && d.stand), 'Status: jede Datei lesbar und mit Stand');
   const api = readFileSync(new URL('../public/doku.html', import.meta.url), 'utf8'); assert.ok(api.includes('api/openapi.json') && api.includes('id="eps"'));
   const ber = readFileSync(new URL('../public/bericht.html', import.meta.url), 'utf8'); for (const a of ['api/v1/ort', 'api/v1/standort', 'api/v1/bauprojekte', 'api/v1/energie']) assert.ok(ber.includes(a), 'Bericht ohne ' + a);
   assert.ok(readFileSync(new URL('../public/app/app.js', import.meta.url), 'utf8').includes('bericht.html?lat='), 'Ortsauskunft ohne Verweis auf den Bericht');
