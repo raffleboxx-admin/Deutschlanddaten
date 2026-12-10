@@ -417,6 +417,15 @@ console.log('ort ok');
     assert.ok(V.ausschreibungen.filter((x) => x.schwelle === 'national' && x.verfahren === 'Öffentliche Ausschreibung').length > 1000);
     const p = V.orte[bb.find((x) => x.plz && (!x.frist || x.frist > '2026-12-31')).plz], erg = vg.vergabeImUmkreis(V, p[0], p[1], 30, 500, new Date('2026-12-10T12:00:00Z'));
     assert.ok(erg.ausschreibungen.liste.some((x) => x.beabsichtigt === true && x.verfahren === vg.BEABSICHTIGT)); assert.ok(erg.ausschreibungen.liste.some((x) => !x.beabsichtigt)); }
+  { const vg = await import('../lib/vergabe.js'), bw = await import('../functions/api/live/bauwetter.js'), V = JSON.parse(readFileSync(new URL('../public/data/vergabe.json', import.meta.url), 'utf8'));
+    assert.deepEqual(vg.suchwoerter('  Dach,  SCHULE x '), ['dach', 'schule']); assert.equal(vg.suchwoerter('a b c d e f g hh ii jj kk ll mm').length, 5);
+    const jetzt = new Date('2026-12-10T12:00:00Z'), alle = vg.vergabeImUmkreis(V, 10.0, 51.0, 200, 5000, jetzt), dach = vg.vergabeImUmkreis(V, 10.0, 51.0, 200, 5000, jetzt, null, 'Dach');
+    assert.equal(alle.suche, null); assert.deepEqual(dach.suche, ['dach']); assert.ok(dach.ausschreibungen.anzahl > 5 && dach.ausschreibungen.anzahl < alle.ausschreibungen.anzahl);
+    assert.ok(dach.ausschreibungen.liste.every((x) => (x.titel + ' ' + x.auftraggeber + ' ' + (x.ort || '')).toLowerCase().includes('dach'))); assert.equal(vg.vergabeImUmkreis(V, 10.0, 51.0, 200, 50, jetzt, null, 'qqzzxx').ausschreibungen.anzahl, 0);
+    // Sonnenzeiten: Hamburg zur Wintersonnenwende 8:35 bis 16:02 Uhr, München zur Sommersonnenwende 5:13 bis 21:17 Uhr (Sommerzeit)
+    const min = (s) => +s.slice(0, 2) * 60 + +s.slice(3), nah = (a, b) => Math.abs(min(a) - min(b)) <= 3; let so = bw.sonne('2026-12-21', 53.55, 9.99);
+    assert.ok(nah(so.sonnenaufgang, '08:35') && nah(so.sonnenuntergang, '16:02') && Math.abs(so.tageslicht_stunden - 7.5) < 0.2, JSON.stringify(so));
+    so = bw.sonne('2026-06-21', 48.14, 11.57); assert.ok(nah(so.sonnenaufgang, '05:13') && nah(so.sonnenuntergang, '21:17'), JSON.stringify(so)); }
   { const pl = await import('../lib/bebauungsplan.js');
     // Antworten der Dienste vom 10.12.2026, gekürzt
     assert.deepEqual(pl.hamburgAusText('hh_hh_festgestellt:\n  geltendes_planrecht: Hamburg-Altstadt47-Neustadt49\n  planrecht: https://www.daten-hamburg.de/a.pdf\n  begruendung: https://www.daten-hamburg.de/b.pdf\n  feststellungsdatum: 2011-07-05\n  geom: MULTIPOLYGON (((1 2,3 4)))\nhh_hh_festgestellt:\n  geltendes_planrecht: BSInnenstadt\n  feststellungsdatum: 1955-01-14\n').map((p) => [p.name, p.in_kraft_seit, p.dokument]), [['Hamburg-Altstadt47-Neustadt49', '2011-07-05', 'https://www.daten-hamburg.de/a.pdf'], ['BSInnenstadt', '1955-01-14', undefined]]);

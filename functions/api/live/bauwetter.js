@@ -39,6 +39,16 @@ export function auswerten(stunden, heute, maxTage = TAGE, bis = null) {
   });
 }
 
+// Sonnenauf- und -untergang (Näherung der NOAA, auf etwa eine Minute genau; Horizont ohne Gelände und Bebauung) in Ortszeit
+export function sonne(tag, lat, lon) {
+  const d = new Date(tag + 'T00:00:00Z'), n = Math.round((d - Date.UTC(d.getUTCFullYear(), 0, 1)) / 864e5) + 1, g = 2 * Math.PI / 365 * (n - 1), r = Math.PI / 180;
+  const eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+  const dk = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+  const c = Math.cos(90.833 * r) / (Math.cos(lat * r) * Math.cos(dk)) - Math.tan(lat * r) * Math.tan(dk); if (c < -1 || c > 1) return null;
+  const ha = Math.acos(c) / r, uhr = (min) => new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit' }).format(new Date(d.getTime() + min * 60000));
+  return { sonnenaufgang: uhr(720 - 4 * (lon + ha) - eq), sonnenuntergang: uhr(720 - 4 * (lon - ha) - eq), tageslicht_stunden: r1(8 * ha / 60) };
+}
+
 export async function onRequestGet(ctx) {
   const c = coords(new URL(ctx.request.url));
   if (c.error) return json({ error: c.error }, 400, 0);
@@ -46,7 +56,7 @@ export async function onRequestGet(ctx) {
   try {
     const res = await fetch(`https://api.brightsky.dev/weather?lat=${lat}&lon=${lon}&date=${heute}&last_date=${ende}&tz=Europe/Berlin`, { cf: { cacheTtl: 1800, cacheEverything: true } });
     if (!res.ok) return json({ error: 'Der Wetterdienst antwortet gerade nicht.', status: res.status }, 502, 30);
-    const d = await res.json(), tage = auswerten(d.weather || [], heute).filter((t) => t.stunden_arbeitszeit > 0), s = (d.sources || []).find((x) => x.observation_type === 'forecast') || (d.sources || [])[0] || {};
+    const d = await res.json(), tage = auswerten(d.weather || [], heute).filter((t) => t.stunden_arbeitszeit > 0).map((t) => ({ ...t, ...(sonne(t.tag, c.lat, c.lon) || {}) })), s = (d.sources || []).find((x) => x.observation_type === 'forecast') || (d.sources || [])[0] || {};
     return json({
       anfrage: { lat: c.lat, lon: c.lon }, gilt_fuer: `Vorhersagepunkt des DWD in der Nähe, Arbeitszeit ${ARBEIT_VON} bis ${ARBEIT_BIS} Uhr`,
       station: s.station_name || null, entfernung_m: s.distance ?? null, tage, schwellen: SCHWELLEN, merkmale: HINWEIS,
