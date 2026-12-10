@@ -35,7 +35,7 @@ API first: Alles, was die Seite zeigt, gibt es als JSON, ohne Schlüssel und mit
 | `GET /api/v1/gemeinde?lat=&lon=` oder `?ags=` | Gemeinde am Punkt mit Einwohnern, Fläche, Wohngebäuden, Wohnungen, Beschäftigten am Arbeitsort und Hebesätzen (Regionalstatistik, Grenzen BKG) |
 | `GET /api/v1/gemeinden?kreis=&format=csv` | Alle Gemeinden eines Kreises mit denselben Kennzahlen als Tabelle |
 | `GET /api/v1/breitband?lat=&lon=` | Festnetz-Internet in der 100-m-Zelle: Anteil der Haushalte und Gewerbestandorte mit mindestens 50, 100 und 1.000 Mbit/s und mit Glasfaser, aus dem Breitbandatlas der Bundesnetzagentur (Stand 30. Juni 2026, Meldung der Anbieter); im Block `mobilfunk` die Zahl der Netzbetreiber mit 2G, 4G und 5G in der Zelle (Mobilfunk-Monitoring) |
-| `GET /api/v1/laerm?lat=&lon=` | Lärm am Punkt, berechnet: Schienenlärm bundesweit (Eisenbahn-Bundesamt, Runde 4) und Straßenlärm in Hamburg (Lärmkarte 2022 der Stadt, 10-m-Raster), je Pegelklasse über 24 Stunden und nachts; Straßenlärm anderer Länder fehlt |
+| `GET /api/v1/laerm?lat=&lon=` | Lärm am Punkt, berechnet: Schienenlärm bundesweit (Eisenbahn-Bundesamt, Runde 4) und Straßenlärm in Hamburg (Lärmkarte 2022 der Stadt, 10-m-Raster) und Berlin (Strategische Lärmkarten 2022, Abfrage beim Geoportal Berlin), je Pegelklasse über 24 Stunden und nachts; Straßenlärm anderer Länder fehlt |
 | `GET /api/v1/haltestellen?lat=&lon=&radius=500` | Haltestellen im Umkreis (50 bis 2000 m) mit Verkehrsmitteln, Linien und Abfahrten an einem Werktag, Samstag und Sonntag laut Soll-Fahrplan |
 | `GET /api/v1/unfaelle?lat=&lon=&radius=300` | Unfälle mit Personenschaden im Umkreis (50 bis 1000 m) aus dem Unfallatlas, mit Summen je Jahr, Kategorie und Beteiligung und den einzelnen Punkten |
 | `GET /api/live/baustellen` | Gemeldete Baustellen und Sperrungen aus Hamburg, Baden-Württemberg und Berlin mit Zeitraum und Geometrie |
@@ -96,6 +96,7 @@ Geprüft am 8. Dezember 2026 mit `wrangler pages dev` und einem echten Browser (
 | Gebäude Hamburg | Freie und Hansestadt Hamburg, Landesbetrieb Geoinformation und Vermessung: 3D-Gebäudemodell LoD2-DE, Ausgabe vom 28. April 2026, unmittelbar aus den Dateien der Stadt (`tools/hamburg/build.py`) | dl-de/by-2-0 |
 | Straßenbäume Hamburg | Freie und Hansestadt Hamburg, Behörde für Umwelt, Klima, Energie und Agrarwirtschaft: Straßenbaumkataster, Abruf vom 10. Dezember 2026 (`tools/hamburg/baeume.py`) | dl-de/by-2-0 |
 | Straßenlärm Hamburg | Freie und Hansestadt Hamburg, Behörde für Umwelt, Klima, Energie und Agrarwirtschaft: Lärmkarten Hamburg 2022 (§ 47c BImSchG), als 10-m-Raster (`tools/laerm_hh/build.py`) | dl-de/by-2-0 |
+| Straßenlärm Berlin | Land Berlin, Umweltatlas: Strategische Lärmkarten 2022, Abfrage am Punkt beim Geoportal Berlin | dl-de/zero-2-0 |
 | Bahnen Hamburg nach Fahrplan | Hamburger Verkehrsverbund (hvv): Fahrplandaten (GTFS), Ausgabe vom 20. November 2026, Soll-Fahrplan ohne Echtzeit (`tools/hamburg/fahrplan.py`) | dl-de/by-2-0 |
 | Bahnnetz Hamburg | © OpenStreetMap-Mitwirkende; hvv Fahrplandaten (GTFS), Transparenzportal Hamburg | ODbL; dl-de/by-2-0 |
 | Straßenkarte, Gebäude sonst | OpenFreeMap, © OpenMapTiles, © OpenStreetMap-Mitwirkende | ODbL |

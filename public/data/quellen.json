@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle.",
- "anzahl": 41,
+ "anzahl": 42,
  "quellen": [
   {
    "id": "vergabe",
@@ -281,6 +281,17 @@
    "stand": "Lärmkartierung 2022, Datei vom 16. August 2023; die Kartierung wird alle fünf Jahre erneuert",
    "verarbeitung": "Die Stadt veröffentlicht die Pegelklassen als Flächen, die einem 10-Meter-Raster folgen. Daraus ist das Raster zurückgerechnet: je Zelle die Klasse über 24 Stunden (LDEN, ab 55 dB(A)) und nachts (LNight, ab 50 dB(A)). Bei 5.729 zufälligen Punkten stimmten 5.724 mit den Originalflächen überein; die Abweichungen liegen an Kilometerlinien, an denen die Ausgangsdaten geteilt sind, und am Stadtrand. Die Nachtebene der Datei enthält die Flächen der 24-Stunden-Ebene ein zweites Mal; diese Dubletten werden übersprungen.",
    "grenzen": "Berechnete Pegel, keine Messung am Haus. Unter den Kartierschwellen steht kein Wert. Nur Straßenverkehr und nur Hamburg; für andere Orte zeigt die Seite keinen Straßenlärm, weil der bundesweite Dienst des Umweltbundesamts keine Lizenz nennt. Die früheren Kartendienste der Stadt zu diesem Datensatz antworteten am 10. Dezember 2026 nicht mehr; genutzt wird der Download aus dem Transparenzportal."
+  },
+  {
+   "id": "strassenlaerm-berlin",
+   "titel": "Straßenlärm Berlin",
+   "gruppe": "An der Adresse",
+   "url": "https://gdi.berlin.de/services/wms/ua_stratlaerm_2022?SERVICE=WMS&amp;REQUEST=GetCapabilities",
+   "herausgeber": "Land Berlin, Umweltatlas: Strategische Lärmkarten 2022, bereitgestellt über das Geoportal Berlin",
+   "lizenz": "dl-de/zero-2-0",
+   "stand": "Strategische Lärmkarten 2022; die Kartierung wird alle fünf Jahre erneuert",
+   "verarbeitung": "Bei jeder Anfrage fragt der Server dieser Seite den Kartendienst des Landes am Punkt ab (Ebenen Straßenverkehr L DEN und L N) und gibt die Klasse so weiter, wie der Dienst sie nennt, zum Beispiel „ab 64 - 69 dB(A)“. Die Antwort wird einen Tag zwischengespeichert. Unter 55 dB(A) über 24 Stunden und unter 45 dB(A) nachts nennt der Dienst keine Klasse.",
+   "grenzen": "Berechnete Pegel, keine Messung am Haus. Nur Straßenverkehr auf dem untersuchten Straßennetz. Die Klassengrenzen des Dienstes überlappen sich in der Beschriftung (59 bis 64, 64 bis 69); sie werden nicht geglättet. Antwortet der Dienst nicht, bleibt die Angabe leer."
   },
   {
    "id": "umfeld",
