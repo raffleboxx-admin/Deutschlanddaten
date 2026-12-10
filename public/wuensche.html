@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Wünsche und Fragen · Deutschland Digital Twin</title><meta name="description" content="Was soll der Deutschland Digital Twin noch können? Wunsch oder Frage hinterlassen, öffentlich oder nur für den Betreiber, mit oder ohne Namen."><link rel="stylesheet" href="seite.css"><style>label{display:block;margin:14px 0 4px;color:var(--ink);font-weight:600}textarea,input[type=text],input[type=password]{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#0e1427;color:var(--ink);font:inherit}textarea{min-height:130px;resize:vertical}textarea:focus,input:focus{outline:2px solid var(--glow);outline-offset:1px}.wahl{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}.wahl label{flex:1 1 220px;margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-weight:400;color:#c9cfe2;cursor:pointer}.wahl input{margin-right:8px}.wahl label:has(input:checked){border-color:var(--glow);background:#171d33}button.haupt{margin-top:16px;padding:12px 22px;border:0;border-radius:10px;background:var(--glow);color:#1a1400;font:600 16px inherit;cursor:pointer}button.haupt:disabled{opacity:.5;cursor:default}button.klein{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);font:inherit;font-size:13.5px;cursor:pointer;margin:4px 6px 0 0}.falle{position:absolute;left:-9999px}.eintrag p{white-space:pre-wrap;overflow-wrap:anywhere}.antwort{border-left:3px solid var(--cool);padding:6px 12px;margin-top:10px;background:#0e1427;border-radius:0 8px 8px 0}#zahl{float:right;font-size:13px;color:var(--dim)}</style></head><body>
+<header><a class="brand" href="./">Deutschland <span>Digital Twin</span></a><nav><a href="./">Karte</a><a href="bau.html">Für den Bau</a><a href="quellen.html">Quellen</a><a href="doku.html">API</a><a href="blog.html">Blog</a><a href="wuensche.html" aria-current="page">Wünsche</a><a href="ueber.html">Über</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav></header>
+<main>
+<h1>Wünsche und Fragen</h1>
+<p class="lead">Was fehlt an deiner Adresse? Welche Zahl suchst du seit Jahren auf drei Behördenseiten? Schreib es hier hin.</p>
+<p>Ohne Konto und ohne E-Mail-Adresse. Du entscheidest, ob dein Eintrag auf dieser Seite erscheint oder nur beim Betreiber landet, und ob ein Name dransteht.</p>
+
+<div class="karte" id="formk">
+<form id="f" novalidate>
+<label for="t">Dein Wunsch oder deine Frage <span id="zahl">0 / 1000</span></label>
+<textarea id="t" name="text" maxlength="1000" required placeholder="Zum Beispiel: Ich hätte gern die Hebesätze der Nachbargemeinden im Vergleich."></textarea>
+<label for="n">Name <span class="klein" style="font-weight:400">(freiwillig; leer heißt anonym)</span></label>
+<input type="text" id="n" name="name" maxlength="60" autocomplete="off">
+<div class="falle" aria-hidden="true"><label>Bitte leer lassen<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+<label>Wer darf es lesen?</label>
+<div class="wahl"><label><input type="radio" name="o" value="1" checked>Alle: erscheint nach Freigabe auf dieser Seite</label><label><input type="radio" name="o" value="0">Nur der Betreiber: erscheint nirgends</label></div>
+<button class="haupt" id="senden">Abschicken</button>
+<p id="meld" class="klein" role="status" aria-live="polite"></p>
+</form>
+</div>
+<div class="warn" id="aus" hidden><p><b>Das Formular ist noch nicht freigeschaltet.</b> Der Speicher dafür wird gerade eingerichtet. Bis dahin: eine Mail an <a id="mail" href="impressum.html">die Adresse im Impressum</a> oder, öffentlich und mit GitHub-Konto, eine <a href="https://github.com/raffleboxx-admin/Deutschlanddaten/issues/new" rel="noopener">Meldung auf GitHub</a>.</p></div>
+
+<h2>Was andere sich wünschen</h2>
+<div id="liste"><p class="klein">Wird geladen …</p></div>
+
+<h2>Was mit einem Eintrag passiert</h2>
+<ul>
+<li>Gespeichert werden der Text, der Name, falls du einen nennst, deine Wahl und das Datum. Keine IP-Adresse, keine E-Mail-Adresse, kein Cookie.</li>
+<li>Öffentliche Einträge erscheinen erst, nachdem ein Mensch sie gelesen hat. Werbung, Beleidigungen und Angaben über andere Personen erscheinen nicht.</li>
+<li>Eine Antwort steht, wenn es eine gibt, direkt unter dem Eintrag. Eine persönliche Rückmeldung ist ohne Adresse nicht möglich.</li>
+<li>Löschen: eine kurze Mail an die Adresse im <a href="impressum.html">Impressum</a> genügt. Einzelheiten im <a href="datenschutz.html">Datenschutzhinweis</a>.</li>
+</ul>
+<script>
+const $=s=>document.querySelector(s),e=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),d=s=>s?s.split("-").reverse().join("."):"";
+$("#t").addEventListener("input",()=>$("#zahl").textContent=$("#t").value.length+" / 1000");
+function lade(){fetch("api/v1/wuensche").then(r=>r.json()).then(j=>{if(!j.eingerichtet){$("#aus").hidden=false;$("#formk").hidden=true;fetch("data/betreiber.json").then(r=>r.json()).then(b=>{if(b.email){$("#mail").href="mailto:"+b.email+"?subject="+encodeURIComponent("Wunsch für den Deutschland Digital Twin");$("#mail").textContent=b.email}}).catch(()=>{})}
+  $("#liste").innerHTML=j.wuensche.length?j.wuensche.map(w=>'<div class="karte eintrag"><p>'+e(w.text)+'</p><p class="klein">'+e(w.name)+" · "+d(w.datum)+"</p>"+(w.antwort?'<div class="antwort"><p>'+e(w.antwort)+'</p><p class="klein">Antwort vom '+d(w.antwort_datum)+"</p></div>":"")+"</div>").join(""):'<p class="klein">Noch kein freigegebener Eintrag. Der erste ist immer der mutigste.</p>'}).catch(()=>{$("#liste").innerHTML='<p class="klein">Die Einträge sind gerade nicht abrufbar.</p>'})}
+$("#f").addEventListener("submit",async ev=>{ev.preventDefault();const f=ev.target,t=f.text.value.trim(),m=$("#meld");if(t.length<10){m.textContent="Ein paar Worte mehr, bitte: mindestens 10 Zeichen.";return}
+  $("#senden").disabled=true;m.textContent="Wird gesendet …";
+  try{const r=await fetch("api/v1/wuensche",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({text:t,name:f.name.value,website:f.website.value,oeffentlich:f.o.value==="1"})}),j=await r.json();
+    if(r.ok){m.textContent=j.hinweis;f.reset();$("#zahl").textContent="0 / 1000"}else m.textContent=j.error||"Das hat nicht geklappt."}catch(x){m.textContent="Keine Verbindung. Dein Text steht noch im Feld."}
+  $("#senden").disabled=false});
+lade();
+</script>
+</main>
+</body></html>
