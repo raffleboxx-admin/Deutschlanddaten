@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle.",
- "anzahl": 45,
+ "anzahl": 46,
  "quellen": [
   {
    "id": "vergabe",
@@ -56,6 +56,17 @@
    "stand": "Laufend gepflegter Dienst; die Länder melden mit unterschiedlichem Stand",
    "verarbeitung": "Bei jeder Anfrage fragt der Server dieser Seite den Kartendienst am Punkt ab: Naturschutzgebiete, Nationalparke, Nationale Naturmonumente, FFH- und Vogelschutzgebiete (Natura 2000), Biosphärenreservate, Landschaftsschutzgebiete und Naturparke. Art und Name des Gebiets werden übernommen; die Antwort wird einen Tag zwischengespeichert.",
    "grenzen": "Der Dienst nennt selbst die Einschränkung „Nicht für Planungszwecke geeignet“. Maßgeblich sind Verordnung und Karte der zuständigen Naturschutzbehörde. Nicht enthalten: Wasserschutzgebiete, gesetzlich geschützte Biotope, Denkmalschutz, Bodenschutz, Bebauungspläne."
+  },
+  {
+   "id": "baupreise",
+   "titel": "Baupreisindizes",
+   "gruppe": "Für Bauunternehmen",
+   "url": "https://www.destatis.de/DE/Themen/Wirtschaft/Konjunkturindikatoren/Preise/bpr110.html",
+   "herausgeber": "Statistisches Bundesamt (Destatis), Preisindizes für Bauwerke",
+   "lizenz": "© Statistisches Bundesamt (Destatis); Vervielfältigung und Verbreitung mit Quellennachweis gestattet",
+   "stand": "3. Quartal 2026 (Berichtsmonat August), veröffentlicht am 9. Oktober 2026; vierteljährlich",
+   "verarbeitung": "Die Originalwerte (2021 = 100, einschließlich Umsatzsteuer) von acht Reihen werden unverändert übernommen. Die Veränderung zum Vorjahr und zum Vorquartal und die Umrechnung eines Betrags sind eigene Rechnungen aus den Indexständen (Verhältnis zweier Werte); sie können in der letzten Stelle von den Raten des Amtes abweichen.",
+   "grenzen": "Bundesdurchschnitt: keine Werte je Land oder Region. Neubau in konventioneller Bauart. Die Indizes einzelner Bauarbeiten (Rohbau, Dachdeckung, Heizung und weitere) stehen nur in der Datenbank GENESIS-Online, die ein Benutzerkonto verlangt, und fehlen deshalb. Die Seiten des Amtes reichen bis 2021 zurück. Ob und wie ein Vertrag Preise anpasst, regelt allein der Vertrag."
   },
   {
    "id": "baugenehmigungen",
