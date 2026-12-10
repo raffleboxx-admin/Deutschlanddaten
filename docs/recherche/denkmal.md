@@ -16,3 +16,7 @@ Gesucht: je Land ein offener Kartendienst der Denkmalbehörde, der am Punkt abfr
 | NRW, Rheinland-Pfalz, Baden-Württemberg, Mecklenburg-Vorpommern, Sachsen, Thüringen | – | – | kein offener Landesdienst gefunden (nicht abschließend) |
 
 Die Punktabfrage arbeitet mit einem Fenster von rund 60 m und der Toleranz des Dienstes; ein Treffer kann das Nachbargebäude sein.
+
+## Nachtrag 10. Dezember 2026: Bodendenkmalpflege Hamburg
+
+Der zweite Hamburger Dienst `geodienste.hamburg.de/HH_WMS_Denkmal_public` (Archäologisches Museum Hamburg, dl-de/by-2-0 laut Dienst und Transparenzportal) ist eingebunden: Bodendenkmäler, Grabungsschutzgebiete, Hügelgräbergruppen, historische Orts- und Stadtkerne, archäologische Vorbehalts- und Erwartungsflächen. Nicht abgefragt: Untersuchungsflächen, archäologisch bedeutsame Landschaften, weitere Fundplätze. Erwartungs- und Vorbehaltsflächen setzen `in_denkmal` nicht auf wahr. Geprüft am Rathausmarkt (Stadtkern Altstadt, Nr. 3329).
