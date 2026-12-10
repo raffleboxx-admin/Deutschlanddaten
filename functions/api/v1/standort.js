@@ -50,6 +50,8 @@ const SRG = 'https://sgx.geodatenzentrum.de/wms_starkregen', DGM = 'https://sgx.
 export const STARKREGEN_LAND = { '01': 'sh', '02': 'hh', '03': 'ni', '04': 'hb', '05': 'nw', '06': 'he', '07': 'rp', 10: 'sl', 11: 'be', 12: 'bb', 13: 'mv', 14: 'sn', 15: 'st', 16: 'th' };
 // Wert der Rasterzelle aus der GeoJSON-Antwort; -9999 heißt beim BKG „kein Wert“
 export function rasterwert(j, feld) { const f = ((j && j.features) || [])[0], v = f && f.properties && f.properties[feld] != null ? Number(f.properties[feld]) : NaN; return Number.isFinite(v) && v > -9000 ? v : null; }
+// Textantwort des BKG mit mehreren Ebenen: „Results for FeatureType '…:hh_tiefe_agw': … Tiefe = 11.0“ -> { tiefe_agw: 11, … }
+export function starkregenAusText(s) { const o = {}; for (const m of String(s || '').matchAll(/FeatureType '[^']*:[a-z]{2}_(tiefe|geschw)_(agw|extrem)':\s*-+\s*\w+ = (-?[\d.]+)/g)) { const v = Number(m[3]); o[m[1] + '_' + m[2]] = Number.isFinite(v) && v > -9000 ? v : null; } return o; }
 export function radonAusGeojson(j) { const p = (((j && j.features) || [])[0] || {}).properties; return { in_vorsorgegebiet: !!p, gemeinde: p ? w(p.name_description) || w(p.NAME) : null }; }
 const holeJson = async (u) => { const r = await fetch(u, { cf: { cacheTtl: 86400, cacheEverything: true } }); if (!r.ok) throw new Error('HTTP ' + r.status); const j = await r.json(); if (!Array.isArray(j.features)) throw new Error('unerwartete Antwort'); return j; };
 const versuch = async (f, fehler) => { try { return await f(); } catch (e) { return { fehler }; } };
@@ -90,9 +92,11 @@ export async function onRequestGet(ctx) {
       return { gilt_fuer: 'ganzer Kreis', ags, jahre: B.jahre, wohngebaeude: r.map((x) => x[0]), wohnungen: r.map((x) => x[1]), deutschland_wohnungen: B.deutschland.map((x) => x[1]), hinweis: B.hinweis, quelle: B.quelle, stand: B.stand, lizenz: B.lizenz }; }, 'Die Reihe der Baugenehmigungen ist gerade nicht lesbar.'),
     versuch(async () => { const k = ags && STARKREGEN_LAND[ags.slice(0, 2)];
       if (!k) return { verfuegbar: false, grund: 'Für Bayern und Baden-Württemberg enthält die Hinweiskarte noch keine Daten (bundesweit laut BKG bis Ende 2027 geplant).' };
-      const sz = k === 'sl' ? ['agw'] : ['agw', 'extrem'], werte = await Promise.all(sz.flatMap((s) => [['tiefe', 'Tiefe'], ['geschw', 'Geschwindigkeit']].map(async ([e, feld]) => rasterwert(await holeJson(gfi(SRG, c.lon, c.lat, `${k}_${e}_${s}`, 'application/json')), feld))));
-      const satz = (i) => ({ tiefe_cm: werte[i] == null ? null : Math.round(werte[i]), geschwindigkeit_m_s: werte[i + 1] == null ? null : Math.round(werte[i + 1] * 100) / 100 });
-      return { verfuegbar: true, aussergewoehnlich: satz(0), extrem: sz.length > 1 ? satz(2) : null, szenarien: 'außergewöhnlich: hundertjährlicher Regen von einer Stunde; extrem: 100 mm in einer Stunde (Nordrhein-Westfalen 90 mm)',
+      const sz = k === 'sl' ? ['agw'] : ['agw', 'extrem'], u = gfi(SRG, c.lon, c.lat, sz.flatMap((s) => [`${k}_tiefe_${s}`, `${k}_geschw_${s}`]).join(','), 'text/plain');
+      const lies = async () => { const r = await fetch(u, { cf: { cacheTtl: 86400, cacheEverything: true } }); if (!r.ok) throw new Error('BKG ' + r.status); const t = await r.text(); if (!/Results for FeatureType/.test(t)) throw new Error('unerwartete Antwort'); return starkregenAusText(t); };
+      let W; try { W = await lies(); } catch (e) { W = await lies(); }
+      const satz = (s) => ({ tiefe_cm: W['tiefe_' + s] == null ? null : Math.round(W['tiefe_' + s]), geschwindigkeit_m_s: W['geschw_' + s] == null ? null : Math.round(W['geschw_' + s] * 100) / 100 });
+      return { verfuegbar: true, aussergewoehnlich: satz('agw'), extrem: sz.length > 1 ? satz('extrem') : null, szenarien: 'außergewöhnlich: hundertjährlicher Regen von einer Stunde; extrem: 100 mm in einer Stunde (Nordrhein-Westfalen 90 mm)',
         hinweis: 'Rechnerische größte Wassertiefe und Fließgeschwindigkeit in der Rasterzelle am Punkt. Simulation ohne Kanalnetz und ohne Versickerung, keine Messung und keine Vorhersage; wenige Meter weiter kann der Wert anders sein. Der Dienst nennt keine Einheit; Zentimeter und Meter je Sekunde folgen aus seiner Legende. Rheinland-Pfalz und das Saarland liefern eigene Landeskarten mit abweichenden Annahmen.',
         quelle: `© BKG (${jahr}) dl-de/by-2-0, Datenquellen: https://sgx.geodatenzentrum.de/web_public/gdz/datenquellen/datenquellen_hwk_srg.pdf`, lizenz: 'dl-de/by-2-0' }; }, 'Der Starkregen-Dienst des BKG antwortet gerade nicht.'),
     versuch(async () => { const v = rasterwert(await holeJson(gfi(DGM, c.lon, c.lat, 'hoehe', 'application/json')), 'hoehe');
@@ -101,10 +105,12 @@ export async function onRequestGet(ctx) {
       hinweis: 'Übersichtskarte des BfS nach den Ausweisungen der Länder, ohne rechtliche Verbindlichkeit; maßgeblich ist die Festlegung des Landes. In Radon-Vorsorgegebieten verlangt das Strahlenschutzrecht bei Neubauten zusätzliche Schutzmaßnahmen (§ 123 StrlSchG, § 154 StrlSchV).',
       quelle: 'Bundesamt für Strahlenschutz (BfS); Basisdaten © GeoBasis-DE / BKG 2018', lizenz: 'dl-de/by-2-0' }), 'Der Dienst des Bundesamts für Strahlenschutz antwortet gerade nicht.'),
   ]);
+  // antwortet ein fremder Dienst gerade nicht, wird die Antwort nur kurz zwischengespeichert
+  const luecke = [geo, hyd, bod, hw, sg, ws, sr, gel, rad].some((b) => b && b.fehler);
   return json({
     anfrage: { lat: c.lat, lon: c.lon }, gilt_fuer: 'Punkt, in Übersichtskarten 1:200.000 bis 1:250.000',
     hinweis: 'Übersichtskarten zeigen, womit in der Gegend zu rechnen ist. Sie ersetzen kein Baugrundgutachten und sagen nichts über das einzelne Grundstück.',
     geologie: geo, grundwasserleiter: hyd, boden: bod, hochwassergefahr: hw, schutzgebiete: sg, wasserschutz: ws, starkregen: sr, gelaende: gel, radon: rad, baugenehmigungen: bg,
     nicht_enthalten: 'Schnee-, Wind- und Erdbebenzonen: Die Tabellen des DIBt und die Zonenkarte nach DIN sind nicht zur Weiterverwendung freigegeben.',
-  }, 200, 86400);
+  }, 200, luecke ? 300 : 86400);
 }
