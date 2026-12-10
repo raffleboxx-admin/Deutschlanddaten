@@ -89,7 +89,7 @@ export async function onRequestGet(ctx) {
         quelle: 'WasserBLIcK/BfG & Zuständige Behörden der Länder, ' + new Date().toISOString().slice(0, 10), lizenz: nutz }; }, 'Der Dienst der Bundesanstalt für Gewässerkunde antwortet gerade nicht.'),
     versuch(async () => { const B = await asset(ctx, '/data/baugenehmigungen.json'), r = ags && B.kreise[ags];
       if (!r) return { fehler: 'Für diesen Ort liegt keine Reihe vor.' };
-      return { gilt_fuer: 'ganzer Kreis', ags, jahre: B.jahre, wohngebaeude: r.map((x) => x[0]), wohnungen: r.map((x) => x[1]), deutschland_wohnungen: B.deutschland.map((x) => x[1]), hinweis: B.hinweis, quelle: B.quelle, stand: B.stand, lizenz: B.lizenz }; }, 'Die Reihe der Baugenehmigungen ist gerade nicht lesbar.'),
+      return { gilt_fuer: 'ganzer Kreis', ags, jahre: B.jahre, wohngebaeude: r.map((x) => x[0]), wohnungen: r.map((x) => x[1]), deutschland_wohnungen: B.deutschland.map((x) => x[1]), ...(B.ergaenzung && B.ergaenzung.kreise[ags] ? { neubau: { jahr: B.ergaenzung.jahr, ...Object.fromEntries(B.ergaenzung.felder.map((f, i) => [f, B.ergaenzung.kreise[ags][i]])), hinweis: B.ergaenzung.hinweis, tabellen: B.ergaenzung.tabellen } } : {}), hinweis: B.hinweis, quelle: B.quelle, stand: B.stand, lizenz: B.lizenz }; }, 'Die Reihe der Baugenehmigungen ist gerade nicht lesbar.'),
     versuch(async () => { const k = ags && STARKREGEN_LAND[ags.slice(0, 2)];
       if (!k) return { verfuegbar: false, grund: 'Für Bayern und Baden-Württemberg enthält die Hinweiskarte noch keine Daten (bundesweit laut BKG bis Ende 2027 geplant).' };
       const sz = k === 'sl' ? ['agw'] : ['agw', 'extrem'], u = gfi(SRG, c.lon, c.lat, sz.flatMap((s) => [`${k}_tiefe_${s}`, `${k}_geschw_${s}`]).join(','), 'text/plain');

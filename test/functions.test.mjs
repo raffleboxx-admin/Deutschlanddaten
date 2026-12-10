@@ -570,6 +570,8 @@ console.log('ort ok');
   assert.equal(Object.keys(B.kreise).length, 400); assert.ok(B.lizenz && B.quelle && B.stand);
   for (const r of Object.values(B.kreise)) assert.equal(r.length, B.jahre.length);
   assert.deepEqual(B.kreise['02000'][B.jahre.indexOf(2023)], [831, 4721]);
+  assert.ok(B.ergaenzung.jahr >= 2023 && B.ergaenzung.felder.length === 6 && Object.keys(B.ergaenzung.kreise).length === 400 && Object.values(B.ergaenzung.kreise).every((r) => r.length === 6), 'Ergänzung Neubau je Kreis');
+  if (B.ergaenzung.jahr === 2023) assert.deepEqual(B.ergaenzung.kreise['02000'], [85, 275, 1092, 5620, 72, 166.8]);
   console.log('standort ok:', B.jahre[0], 'bis', B.jahre[B.jahre.length - 1]); }
 
 // Energieanlagen aus dem Marktstammdatenregister: Umkreisabfrage und Zählung je Kreis
