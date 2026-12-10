@@ -32,6 +32,7 @@ jobs:
           python3 tools/vorhaben/build.py
           python3 tools/haltestellen/build.py
           python3 tools/baugenehmigungen/build.py
+          python3 tools/baumarkt/build.py || echo "Baumarkt: Abruf gescheitert, die alte Datei bleibt"
           python3 tools/energieanlagen/build.py
       - name: Prüfen
         run: npm test

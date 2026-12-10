@@ -68,7 +68,7 @@ export async function onRequestGet(ctx) {
   if (c.error) return json({ error: c.error }, 400, 0);
   const lon = Number(c.lon.toFixed(4)), lat = Number(c.lat.toFixed(4)), nutz = 'GeoNutzV (Geodatennutzungsverordnung des Bundes)';
   const jahr = new Date().getFullYear(); let ags = null; try { ags = kreisAt(await asset(ctx, '/data/kreise_geo.json'), c.lon, c.lat); } catch (e) {}
-  const [geo, hyd, bod, hw, sg, ws, bg, sr, gel, rad] = await Promise.all([
+  const [geo, hyd, bod, hw, sg, ws, bg, sr, gel, rad, bm] = await Promise.all([
     versuch(async () => { const f = await bgr('geologie/guek250/', lon, lat, '1,4,7'), g = f.find((x) => /Genese/.test(x._layer)) || {}, p = f.find((x) => /Petrographie/.test(x._layer)) || {}, s = f.find((x) => /Stratigraphie/.test(x._layer)) || {};
       return { einheit: w(g.Legendentext), entstehung: w(g.Petrogenese), gestein: w(p['Petrographie - kurz']) || w(p.Legendentext), alter: w(s.Legendentext), massstab: '1:250.000', quelle: 'GÜK250, © BGR und Staatliche Geologische Dienste', lizenz: nutz }; }, 'Der Dienst der BGR antwortet gerade nicht.'),
     versuch(async () => { const f = (await bgr('grundwasser/huek250/', lon, lat, '1'))[0] || {};
@@ -104,13 +104,20 @@ export async function onRequestGet(ctx) {
     versuch(async () => ({ ...radonAusGeojson(await holeJson(gfi(BFS, lon, lat, 'radonvorsorgegebiete', 'application/json') + '&propertyName=NAME,name_description,rpa')), stand: '2021-06-22',
       hinweis: 'Übersichtskarte des BfS nach den Ausweisungen der Länder, ohne rechtliche Verbindlichkeit; maßgeblich ist die Festlegung des Landes. In Radon-Vorsorgegebieten verlangt das Strahlenschutzrecht bei Neubauten zusätzliche Schutzmaßnahmen (§ 123 StrlSchG, § 154 StrlSchV).',
       quelle: 'Bundesamt für Strahlenschutz (BfS); Basisdaten © GeoBasis-DE / BKG 2018', lizenz: 'dl-de/by-2-0' }), 'Der Dienst des Bundesamts für Strahlenschutz antwortet gerade nicht.'),
+    versuch(async () => { const M = await asset(ctx, '/data/baumarkt.json'), g = ags && M.bauhauptgewerbe.kreise[ags], l = ags && M.bauland.kreise[ags];
+      if (!g && !l) return { fehler: 'Für diesen Ort liegen keine Kreiswerte vor.' };
+      const satz = (felder, w) => (w ? Object.fromEntries(felder.map((f, i) => [f, w[i]])) : null);
+      return { gilt_fuer: 'ganzer Kreis', ags,
+        bauhauptgewerbe: g ? { stichtag: M.bauhauptgewerbe.stichtag, umsatzjahr: M.bauhauptgewerbe.umsatzjahr, ...satz(M.bauhauptgewerbe.felder, g), deutschland: satz(M.bauhauptgewerbe.felder, M.bauhauptgewerbe.deutschland), hinweis: M.bauhauptgewerbe.hinweis } : null,
+        bauland: l ? { jahr: M.bauland.jahr, ...satz(M.bauland.felder, l), kleine_fallzahl: l[0] != null && l[0] < 10, deutschland: satz(M.bauland.felder, M.bauland.deutschland), hinweis: M.bauland.hinweis } : null,
+        quelle: M.quelle, stand: M.stand, lizenz: M.lizenz }; }, 'Die Kreiswerte zum Baumarkt sind gerade nicht lesbar.'),
   ]);
   // antwortet ein fremder Dienst gerade nicht, wird die Antwort nur kurz zwischengespeichert
   const luecke = [geo, hyd, bod, hw, sg, ws, sr, gel, rad].some((b) => b && b.fehler);
   return json({
     anfrage: { lat: c.lat, lon: c.lon }, gilt_fuer: 'Punkt, in Übersichtskarten 1:200.000 bis 1:250.000',
     hinweis: 'Übersichtskarten zeigen, womit in der Gegend zu rechnen ist. Sie ersetzen kein Baugrundgutachten und sagen nichts über das einzelne Grundstück.',
-    geologie: geo, grundwasserleiter: hyd, boden: bod, hochwassergefahr: hw, schutzgebiete: sg, wasserschutz: ws, starkregen: sr, gelaende: gel, radon: rad, baugenehmigungen: bg,
+    geologie: geo, grundwasserleiter: hyd, boden: bod, hochwassergefahr: hw, schutzgebiete: sg, wasserschutz: ws, starkregen: sr, gelaende: gel, radon: rad, baugenehmigungen: bg, baumarkt: bm,
     nicht_enthalten: 'Schnee-, Wind- und Erdbebenzonen: Die Tabellen des DIBt und die Zonenkarte nach DIN sind nicht zur Weiterverwendung freigegeben.',
   }, 200, luecke ? 300 : 86400);
 }

@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle.",
- "anzahl": 54,
+ "anzahl": 55,
  "quellen": [
   {
    "id": "vergabe",
@@ -99,6 +99,17 @@
    "stand": "Laufend gepflegter Dienst; die Länder melden mit unterschiedlichem Stand",
    "verarbeitung": "Bei jeder Anfrage fragt der Server dieser Seite den Kartendienst am Punkt ab: Trinkwasserschutzgebiete, Heilquellenschutzgebiete und Überschwemmungsgebiete. Art, Name und Kennung werden übernommen; die Antwort wird einen Tag zwischengespeichert.",
    "grenzen": "Laut Dienst ist die bundesweite Flächendeckung nicht in jedem Fall gewährleistet; einzelne Länder geben ihre Daten nur eingeschränkt frei. „Kein gemeldetes Gebiet“ heißt deshalb nicht sicher, dass keines besteht. Die Schutzzone (I bis III) fehlt. Maßgeblich sind Verordnung und Karte der zuständigen Wasserbehörde."
+  },
+  {
+   "id": "baumarkt",
+   "titel": "Baumarkt im Kreis (Bauhauptgewerbe, Bauland)",
+   "gruppe": "Für Bauunternehmen",
+   "url": "https://www.regionalstatistik.de",
+   "herausgeber": "Statistische Ämter des Bundes und der Länder, Regionalstatistik, Tabellen 44231-01-03-4 (Ergänzungserhebung im Bauhauptgewerbe) und 61511-01-03-4 (Statistik der Kaufwerte für Bauland)",
+   "lizenz": "dl-de/by-2-0",
+   "stand": "Bauhauptgewerbe: Stichtag 30. Juni 2024, Umsatz 2023. Bauland: Berichtsjahr 2025. Wird wöchentlich auf neue Fassungen geprüft.",
+   "verarbeitung": "Die Kreiswerte werden unverändert übernommen; Hamburg und Berlin stehen in der Tabelle als Land. Der Umsatz wird auf der Seite in Millionen Euro gerundet.",
+   "grenzen": "Bauhauptgewerbe heißt Hoch- und Tiefbau; das Ausbaugewerbe (Elektro, Sanitär, Maler und andere) fehlt. Betriebe zählen an ihrem Sitz, nicht dort, wo sie bauen. Der Kaufwert für Bauland ist der Durchschnitt der im Jahr gemeldeten Verkäufe unbebauter Grundstücke: Er hängt davon ab, was gerade verkauft wurde, ist kein Bodenrichtwert und schwankt bei wenigen Fällen stark (unter zehn Fällen wird das angezeigt). Einzelne Werte sind geheim zu halten und fehlen."
   },
   {
    "id": "baustoffpreise",
