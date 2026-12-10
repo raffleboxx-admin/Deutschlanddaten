@@ -18,6 +18,7 @@ export const DATENSAETZE = [
   { id: 'gitter', name: 'Zensus 2022 im 1-km-Gitter', datei: '/data/gitter/meta.json', takt_tage: null, quelle: 'gitter' },
   { id: 'gitter100', name: 'Zensus 2022 im 100-m-Gitter', datei: '/data/gitter100/meta.json', takt_tage: null, quelle: 'gitter100' },
   { id: 'umfeld', name: 'Einrichtungen im Umfeld (OpenStreetMap)', datei: '/data/umfeld/meta.json', takt_tage: 120, quelle: 'umfeld' },
+  { id: 'anfahrt', name: 'Beschränkungen für Lkw (OpenStreetMap)', datei: '/data/anfahrt/meta.json', takt_tage: 240, quelle: 'anfahrt' },
   { id: 'baeume', name: 'Straßenbäume Hamburg', datei: '/data/baeume/meta.json', takt_tage: 400, quelle: 'baeume' },
   { id: 'fahrplan', name: 'Bahnen Hamburg nach Soll-Fahrplan', datei: '/hh/fahrplan.json', takt_tage: 120, quelle: 'fahrplan' },
   { id: 'strassenlaerm', name: 'Straßenlärm Hamburg (Lärmkarte 2022)', datei: '/data/laerm_hh/meta.json', takt_tage: null, quelle: 'strassenlaerm' },

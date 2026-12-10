@@ -304,6 +304,16 @@ console.log('ort ok');
   console.log('baeume ok: Hamburg Rotherbaum 150 m,', n150, 'Straßenbäume');
 }
 { // Umfeld aus OpenStreetMap
+  { const an = await import('../functions/api/v1/anfahrt.js');
+    let r = await an.onRequestGet(ctx('/api/v1/anfahrt?lat=53.5503&lon=9.9920')), j = await r.json();
+    assert.equal(r.status, 200); assert.ok(j.anzahl > 5 && j.beschraenkungen.length <= 40 && /ODbL/.test(j.lizenz) && /nicht, dass die Anfahrt frei ist/.test(j.hinweis));
+    assert.ok(j.beschraenkungen.every((b, i, l) => b.entfernung_m <= 2000 && (!i || l[i - 1].entfernung_m <= b.entfernung_m)));
+    const ho = j.arten.find((a) => a.id === 'hoehe'); assert.ok(ho.kleinster_wert.wert > 0 && ho.kleinster_wert.einheit === 'm');
+    assert.equal(new Set(j.beschraenkungen.filter((b) => b.strasse).map((b) => b.art + b.wert + b.strasse)).size, j.beschraenkungen.filter((b) => b.strasse).length);
+    r = await an.onRequestGet(ctx('/api/v1/anfahrt?lat=54.2&lon=7.6')); j = await r.json(); assert.equal(j.anzahl, 0);
+    r = await an.onRequestGet(ctx('/api/v1/anfahrt?lat=53.55&lon=9.99&radius=9000')); assert.equal(r.status, 400);
+    r = await an.onRequestGet(ctx('/api/v1/anfahrt?lat=53.5503&lon=9.9920&format=csv')); assert.ok((await r.text()).includes('art;art_name;wert;einheit;strasse'));
+  }
   const um = await import('../functions/api/v1/umfeld.js');
   let r = await um.onRequestGet(ctx('/api/v1/umfeld?lat=48.1372&lon=11.5755&radius=1000')), j = await r.json();
   assert.equal(r.status, 200); assert.equal(j.radius_m, 1000); assert.ok(j.lizenz.includes('ODbL') && j.quelle.includes('OpenStreetMap') && j.stand);
@@ -397,7 +407,7 @@ console.log('ort ok');
   const { readFileSync, existsSync } = await import('node:fs');
   for (const s of ['quellen', 'impressum', 'datenschutz', 'ueber', 'bau']) assert.ok(existsSync(new URL(`../public/${s}.html`, import.meta.url)), s + '.html fehlt');
   const idx = ['index.html', 'app/app.js', 'app/hilfen.js', 'app/karte.css'].map((f) => readFileSync(new URL('../public/' + f, import.meta.url), 'utf8')).join('\n'); assert.ok(!/fonts\.googleapis|unpkg\.com|cdnjs\.cloudflare/.test(idx), 'keine Schriften oder Bibliotheken von Dritten');
-  const q = readFileSync(new URL('../public/quellen.html', import.meta.url), 'utf8'); for (const a of ['vergabe', 'bauwetter', 'haltestellen', 'unfaelle', 'baugrund', 'hochwassergefahr', 'schutzgebiete', 'wasserschutz', 'starkregen', 'gelaendehoehe', 'radon', 'bebauungsplan', 'flurstueck', 'baupreise', 'baugenehmigungen', 'energieanlagen', 'leitungen']) assert.ok(q.includes(`id="${a}"`), 'Anker ' + a);
+  const q = readFileSync(new URL('../public/quellen.html', import.meta.url), 'utf8'); for (const a of ['vergabe', 'bauwetter', 'haltestellen', 'unfaelle', 'baugrund', 'hochwassergefahr', 'schutzgebiete', 'wasserschutz', 'starkregen', 'gelaendehoehe', 'radon', 'bebauungsplan', 'flurstueck', 'anfahrt', 'baupreise', 'baugenehmigungen', 'energieanlagen', 'leitungen']) assert.ok(q.includes(`id="${a}"`), 'Anker ' + a);
   console.log('gewerke/feed/seiten ok:', alle.ausschreibungen.anzahl, 'offen,', el.ausschreibungen.anzahl, 'Elektro,', alle.vorinformationen.anzahl, 'angekündigt'); }
 
 
@@ -548,7 +558,7 @@ console.log('ort ok');
   gj = await (await bpm.onRequestGet(ctx('/api/v1/bauprojekte?lat=53.553&lon=9.9925&umkreis=30&format=geojson'))).json(); assert.ok(gj.features.length > 5 && gj.features.every((f) => f.geometry && f.properties.lizenz && !('_g' in f.properties)));
   const bp = await (await bpm.onRequestGet(ctx('/api/v1/bauprojekte?lat=53.553&lon=9.9925&umkreis=30'))).json(); assert.ok(bp.arbeitsstellen.liste.every((x) => x.entfernung_km <= 30 && !('_g' in x)) && bp.vorhaben.lizenz && bp.bahnbau.stand);
   assert.equal((await bpm.onRequestGet(ctx('/api/v1/bauprojekte?lat=53.553&lon=9.9925&umkreis=500'))).status, 400);
-  const st = await (await (await import('../functions/api/status.js')).onRequestGet(ctx('/api/status'))).json(); assert.equal(st.datensaetze.length, 20); assert.ok(st.datensaetze.every((d) => !d.fehler && d.stand), 'Status: jede Datei lesbar und mit Stand');
+  const st = await (await (await import('../functions/api/status.js')).onRequestGet(ctx('/api/status'))).json(); assert.equal(st.datensaetze.length, 21); assert.ok(st.datensaetze.every((d) => !d.fehler && d.stand), 'Status: jede Datei lesbar und mit Stand');
   const api = readFileSync(new URL('../public/doku.html', import.meta.url), 'utf8'); assert.ok(api.includes('api/openapi.json') && api.includes('id="eps"'));
   const ber = readFileSync(new URL('../public/bericht.html', import.meta.url), 'utf8'); for (const a of ['api/v1/ort', 'api/v1/standort', 'api/v1/bauprojekte', 'api/v1/energie']) assert.ok(ber.includes(a), 'Bericht ohne ' + a);
   assert.ok(readFileSync(new URL('../public/app/app.js', import.meta.url), 'utf8').includes('bericht.html?lat='), 'Ortsauskunft ohne Verweis auf den Bericht');

@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle.",
- "anzahl": 51,
+ "anzahl": 52,
  "quellen": [
   {
    "id": "vergabe",
@@ -379,6 +379,17 @@
    "stand": "Lärmkartierung 2022 (vierte Runde der EU-Umgebungslärmrichtlinie); die Kartierung wird alle fünf Jahre erneuert",
    "verarbeitung": "Bei jeder Anfrage fragt der Server dieser Seite den Kartendienst des Landes am Punkt ab (Straßenverkehr über 24 Stunden und nachts); die Antwort wird einen Tag zwischengespeichert. Niedersachsen, Sachsen, Brandenburg und Thüringen nennen die Pegelklasse, sie wird übernommen; treffen an einer Klassengrenze mehrere Flächen zu, gilt die höhere. Nordrhein-Westfalen liefert eine Kennzahl, deren erste beiden Ziffern die Untergrenze der Klasse sind; Werte unter den Klassen der Legende (55 dB(A) über 24 Stunden, 50 nachts) zeigt die Seite nicht. Hessen liefert den berechneten Pegel selbst; die Seite bildet daraus die übliche Klasse in 5-dB-Schritten und gibt den Pegel in der Schnittstelle zusätzlich als pegel_db aus.",
    "grenzen": "Berechnete Pegel, keine Messung am Haus. Kartiert sind in der Regel nur Hauptverkehrsstraßen mit mehr als drei Millionen Kraftfahrzeugen im Jahr und die Ballungsräume; nennt die Karte am Punkt keinen Pegel, kann dort trotzdem eine laute, nicht kartierte Straße liegen. In Niedersachsen fehlen die Ballungsräume Hannover, Hildesheim, Braunschweig, Osnabrück, Oldenburg und Göttingen, die selbst kartieren. Der niedersächsische Dienst braucht oft mehr als zehn Sekunden. Nicht eingebunden: Bayern (der Dienst des Landesamts für Umwelt, CC BY 4.0, antwortete bei der Prüfung am 10. Dezember 2026 am selben Punkt abwechselnd mit einem Pegel und ohne Wert), Baden-Württemberg (eigene Nutzungsvereinbarung statt offener Lizenz), Mecklenburg-Vorpommern (Straßenebenen nicht abfragbar), Saarland (Dienst antwortet zu langsam und fehlerhaft), Bremen (Lizenzangabe ohne Version), Rheinland-Pfalz, Sachsen-Anhalt und Schleswig-Holstein (kein offener Dienst für 2022 gefunden). Antwortet ein Dienst nicht, bleibt die Angabe leer."
+  },
+  {
+   "id": "anfahrt",
+   "titel": "Beschränkungen für Lkw (Anfahrt)",
+   "gruppe": "An der Adresse",
+   "url": "https://www.openstreetmap.org/copyright",
+   "herausgeber": "© OpenStreetMap-Mitwirkende · openstreetmap.org/copyright; Auszug Deutschland von Geofabrik",
+   "lizenz": "Open Database License (ODbL) 1.0; die aufbereiteten Dateien dieser Seite stehen ebenfalls unter ODbL",
+   "stand": "Auszug vom 9. Dezember 2026; wird von Hand erneuert",
+   "verarbeitung": "Aus dem Auszug werden die Straßen von der Autobahn bis zur Wohnstraße gelesen, die eine Durchfahrtshöhe, ein Gewicht, eine Achslast, eine Breite oder eine Länge als Zahl oder ein Lkw-Verbot tragen (rund 103.000 Einträge, davon 64.000 Gewichte, 17.500 Lkw-Verbote, 14.800 Höhen). Gespeichert wird die Mitte des Straßenabschnitts; mehrere Abschnitte derselben Straße mit demselben Wert erscheinen einmal.",
+   "grenzen": "Von Freiwilligen erfasst, nicht amtlich und nicht vollständig: Von rund 149.000 Straßenbrücken tragen nur etwa 10.500 ein Gewicht, von 52.000 Tunneln und Durchfahrten knapp 20.000 eine Höhe. Eine leere Liste heißt deshalb nicht, dass die Anfahrt frei ist. Zufahrten, Parkhäuser, Feld- und Waldwege sowie zeitliche und bedingte Beschränkungen fehlen. Entfernungen sind Luftlinie, keine Route. Maßgeblich sind die Schilder vor Ort; für Großraum- und Schwertransporte gilt das Genehmigungsverfahren."
   },
   {
    "id": "umfeld",
