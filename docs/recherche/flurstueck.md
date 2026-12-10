@@ -24,3 +24,7 @@ Gesucht: je Land ein offener Dienst, der zu einer Koordinate das Flurstück nenn
 Antwortzeiten 0,4 bis 1,4 Sekunden. Die Dienste liefern alle Flurstücke im Suchfenster (2 m); welches den Punkt enthält, prüft die Seite selbst an der Geometrie.
 
 Offen: Nutzung für Hessen und Baden-Württemberg ginge über eine zweite Abfrage (`ave:NutzungFlurstueck`, `nora:v_al_tatsaechliche_nutzung`).
+
+## Nachtrag 10. Dezember 2026: Ersatzweg Hamburg
+
+Die OGC-API `api.hamburg.de/datasets/v1/alkis_vereinfacht` lieferte am Abend des 10. Dezember 2026 keine Objekte mehr (Abbruch nach 20 Sekunden), während der WFS `geodienste.hamburg.de/WFS_HH_ALKIS_vereinfacht` (`ave:Flurstueck`, EPSG:25832, GML) in unter einer Sekunde antwortete. Seitdem fragt `flurstueckAm()` zuerst die API (höchstens acht Sekunden) und danach den WFS (Feld `ersatz` am Land).
