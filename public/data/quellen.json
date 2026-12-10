@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle.",
- "anzahl": 60,
+ "anzahl": 61,
  "quellen": [
   {
    "id": "vergabe",
@@ -78,6 +78,17 @@
    "stand": "Jahreswerte 2025; erscheint jährlich, wird von Hand erneuert",
    "verarbeitung": "Aus der Jahresdatei werden je Zählstelle Lage, Straße, der durchschnittliche tägliche Verkehr aller Kraftfahrzeuge und des Schwerverkehrs (Montag bis Sonntag), der Werktagswert, die Spitzenstunde je Richtung, die Veränderung zum Vorjahr und die Anmerkungen der BASt unverändert übernommen. Die Entfernung zum Ort ist Luftlinie.",
    "grenzen": "1.592 von 2.362 Zählstellen haben für 2025 einen Jahreswert; die übrigen fehlen. Gezählt wird nur an Autobahnen und Bundesstraßen, und der Wert gilt für den Querschnitt an der Zählstelle, nicht für die ganze Straße. Anmerkungen wie „Baustelle zeitweise“ oder „Datenprobleme“ stehen am Eintrag."
+  },
+  {
+   "id": "bodenkarte",
+   "titel": "Bodenkarte des Landes",
+   "gruppe": "Für Bauunternehmen",
+   "url": "https://www.lfu.bayern.de",
+   "herausgeber": "Nordrhein-Westfalen: Geologischer Dienst NRW, IS BK50 Bodenkarte 1:50.000 · Sachsen: Sächsisches Landesamt für Umwelt, Landwirtschaft und Geologie, Bodenkarte 1:50.000 · Bayern: Datenquelle: Bayerisches Landesamt für Umwelt, www.lfu.bayern.de, Übersichtsbodenkarte 1:25.000",
+   "lizenz": "dl-de/by-2-0 (Nordrhein-Westfalen, Sachsen), CC BY 4.0 (Bayern)",
+   "stand": "Nordrhein-Westfalen: Kartierjahr des Blattes steht an der Antwort. Bayern: Redaktionsstand 2024. Abgefragt wird bei jeder Anfrage, die Antwort wird einen Tag zwischengespeichert.",
+   "verarbeitung": "Am Punkt wird die Kartiereinheit so übernommen, wie der Dienst sie beschreibt. In Nordrhein-Westfalen kommen Grundwasser- und Staunässestufe, Eignung für Versickerung und Verdichtungsempfindlichkeit dazu; der Dienst liefert dafür Schlüssel, die Texte stammen aus seinen Legenden. Die Zuordnung wurde an Stichproben über die Kartenfarbe geprüft; Schlüssel ohne Beleg bleiben weg.",
+   "grenzen": "Die Karten beschreiben die oberen rund zwei Meter und gelten für die Fläche der Kartiereinheit. In bebauten Gebieten ist oft nichts kartiert. Kein Ersatz für Baugrundgutachten und Versickerungsversuch. Nur drei Länder; Niedersachsen und Baden-Württemberg geben ihre Bodenkarten nicht unter offener Lizenz frei, die übrigen Länder sind noch nicht geprüft."
   },
   {
    "id": "grundwasser",

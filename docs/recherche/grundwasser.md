@@ -25,3 +25,15 @@ Besonderheiten: Berlin liefert JSON nur über WMS 1.3.0 (bei 1.1.1 Vorlagenfehle
 | Sachsen | `luis.sachsen.de/arcgis/…/geologie/bohrungen/MapServer` (REST-Abfrage der Ebene 0; der WMS trifft Punkte nur pixelgenau) | Kennung, Endteufe, Jahr aus der Kurzbezeichnung, Verweis auf das Datenblatt, Zugriff laut Legende | dl-de/by-2-0 (Gebührenvermerk des WMS) |
 
 Geprüft: Köln Dom 57 Bohrungen in 300 m, Bochum 251 in 1 km, Dresden Altstadt 304 in 300 m, Freiberg 77. Nicht eingebunden: Hamburg (`bohrarchiv_geothermie` ohne Lizenzverweis), Baden-Württemberg (LGRB, AGB mit Kostenpflicht), BGR-Bohrpunktkarte (kein dokumentierter Dienst). NRW bietet daneben Geothermie-Eignung und die Bodenkarte BK50 als WMS (dl-de/by-2-0); beides ist noch nicht eingebunden.
+
+## Bodenkarten der Länder (10. Dezember 2026)
+
+Eingebunden in `v1/boden`:
+
+- Nordrhein-Westfalen: `https://www.wms.nrw.de/gd/bk050` (IS BK50, dl-de/by-2-0 laut Metadatensatz AB0F265C-DABE-4BCD-869A-D97DC328C141). Jede Ebene liefert bei GetFeatureInfo dieselben rund 100 Felder der Kartiereinheit. Klartext: `TYP_TEXT`, `ART_TEXT`, `EIN_TEXT`, `SBDA_TXT`, `BBODSCHV`. Schlüssel: `GW_STUFE` (0 bis 6; `GW_TIEFE` nennt die Klassenmitte in dm: 6, 10,5, 16,5, 25, 50), `SW_STUFE` mit `SW_CODE` (SW oder SH), `SIC` (Versickerung), `VER_KLA` (Verdichtung). Die Zuordnung zu den Legendentexten wurde über 140 und 120 Zufallspunkte geprüft: Farbe im Kartenbild gegen Farbe in der Legende. Belegt: `sic_1` grundnass, `sic_2` staunass, `sic_4` ungeeignet, `sic_6` bedingt geeignet, `sic_8` geeignet; `VER_KLA` 5 gering, 6 und 7 mittel, 8 und 9 hoch, 10 sehr hoch, 12 extrem hoch; Staunässe 0, 2, 3. Nicht belegt und deshalb ohne Text: übrige `sic_`-Werte, `VER_KLA` unter 5 und 11. Felder ohne belegte Einheit (`KF`, `NFK`) bleiben weg. Im Stadtgebiet (Köln) ist nichts kartiert.
+- Sachsen: `https://luis.sachsen.de/arcgis/services/boden/bk50/MapServer/WMSServer`, Ebene `1` (dl-de/by-2-0 laut Dienst). Texte `LEG_TXT`, `LBA_TXT`, `SME_TXT` in Umschrift ohne Umlaute; `GWS`, `VNG` sind Schlüssel ohne Legende und bleiben weg.
+- Bayern: `https://www.lfu.bayern.de/gdi/wms/boden/uebk25`, Ebene `kartiereinheiten_uebk25` (CC BY 4.0, Namensnennung „Datenquelle: Bayerisches Landesamt für Umwelt, www.lfu.bayern.de“). Nur der Text der Kartiereinheit; Städte als „Bebaute Flächen“.
+
+Nicht nutzbar: Niedersachsen (LBEG, Genehmigung), Baden-Württemberg (LGRB, keine offene Lizenz). Brandenburg (`inspire.brandenburg.de/services/boart_wms` leitet um) und die übrigen Länder sind noch nicht geprüft.
+
+Ebenfalls gesehen: Geothermie-Dienst NRW (`https://www.wms.nrw.de/gd/GT`, frei mit Quellenhinweis, aber ohne benannte Lizenz in den Fähigkeiten); nicht eingebaut.
