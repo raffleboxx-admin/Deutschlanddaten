@@ -1,0 +1,22 @@
+{
+ "quelle": "Deutscher Wetterdienst, KOSTRA-DWD-2020",
+ "lizenz": "CC BY 4.0",
+ "stand": "KOSTRA-DWD-2020",
+ "abruf": "2026-12-10",
+ "felder": 15989,
+ "bytes_je_feld": 57,
+ "dauerstufen_min": [
+  15,
+  60,
+  1440
+ ],
+ "wiederkehrzeiten_a": [
+  1,
+  5,
+  10,
+  30,
+  100
+ ],
+ "raster_km": 5,
+ "aufbau": "float32 Breite, float32 Länge, uint32 Index, 15 x uint16 Höhe in 0,1 mm (Dauerstufe außen, Wiederkehrzeit innen), 15 x uint8 Unsicherheitsbereich in Prozent"
+}
