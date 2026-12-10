@@ -15,6 +15,7 @@ export const DATENSAETZE = [
   { id: 'mobilfunk', name: 'Mobilfunk-Monitoring im 100-m-Gitter', datei: '/data/mobilfunk/meta.json', takt_tage: 120, quelle: 'mobilfunk' },
   { id: 'gemeinden', name: 'Gemeinden: Grenzen und Kennzahlen', datei: '/data/gemeinden/meta.json', takt_tage: 400, quelle: 'gemeinden' },
   { id: 'gitter', name: 'Zensus 2022 im 1-km-Gitter', datei: '/data/gitter/meta.json', takt_tage: null, quelle: 'gitter' },
+  { id: 'gitter100', name: 'Zensus 2022 im 100-m-Gitter', datei: '/data/gitter100/meta.json', takt_tage: null, quelle: 'gitter100' },
   { id: 'kreiswerte', name: 'Kriminalität, Unfälle und Wohnen je Kreis', datei: '/data/ebenen.json', takt_tage: null, quelle: 'kriminalitaet' },
 ];
 

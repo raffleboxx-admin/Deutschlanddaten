@@ -21,6 +21,7 @@ Wetter, rund 150 offenen Quellen). Erste Stadt: Hamburg. Zielgruppe: alle Nutzer
 - `public/data/gitter/`: Zensus-2022-Gitter 1 km (Einwohner, Miete, Leerstand, Eigentümerquote, Alter), erzeugt mit
   `python3 tools/gitter/build.py` direkt aus den Dateien von destatis.de (lauffähig, lädt selbst). Karte: Rasterbild ab Zoom 9,2
   für Miete, Leerstand, Alter; Klick zeigt die Zelle. Rechenkern in `lib/gitter.js`.
+- `public/data/gitter100/`: dieselben fünf Felder im 100-m-Gitter (seit 10. Dezember 2026; `python3 tools/gitter/build100.py [Ordner mit den ZIPs]`, 3,1 Millionen Zellen in 3.821 dünn besetzten Blöcken von 10 km, 44 MB). `zelle100()` in `lib/gitter.js`; Block `zelle_100m` in `v1/gitter`, `nachbarschaft_100m` in `v1/ort`. Die Seite zeigt daraus nur Einwohner, Miete und Leerstand, mit dem Hinweis, dass die Zahl die Zelle beschreibt und nicht ein Haus; keine Kartenebene.
 - Bedienung seit 9. Dezember 2026 („einfach wie eine Suchmaschine“, Wunsch des Nutzers): Startansicht `#hero` mit großer Suche, Standort-Knopf und Beispielorten; Antwort oben als Kurzliste `.sum` in `loadOrt()`, alles Weitere in aufklappbaren `details.fold`; Kartenschalter im Menü `#ebm` (Knopf ☰). Neue Funktionen zuerst aus Nutzersicht prüfen: Was will jemand an seiner Adresse wissen, und steht die Antwort ohne Scrollen da?
 - Ausrichtung seit 9. Dezember 2026: Ortsauskunft („Was gilt an dieser Adresse?“). Adresssuche oder Klick in der Stadtansicht öffnet `ortPanel()` in `index.html`,
   gespeist aus `v1/ort`; Link `#o-lat,lon`. Keine Gesamtnote je Adresse, keine Aussage über Bewohner. Eigene Domain ist angekündigt; Impressum und Datenschutzhinweis sind angelegt; Betreiber ist seit 10. Dezember 2026 die raffleboxx GmbH (Angaben aus deren Impressum, Auftrag des Nutzers).
@@ -64,7 +65,7 @@ Offen:
 
 ## Bekannte Mängel in den Daten
 
-- Die 23 Ebenen gelten je Kreis (400 Einheiten). Feiner sind nur die fünf Zensus-Felder im 1-km-Gitter; das 100-m-Gitter fehlt noch.
+- Die 23 Ebenen gelten je Kreis (400 Einheiten). Feiner sind nur die fünf Zensus-Felder im 1-km- und im 100-m-Gitter.
 - Kriminalität kommt seit 10. Dezember 2026 direkt vom BKA (`tools/kriminalitaet/build.py`, Kreistabelle T01 der PKS 2025 und 2019 als Excel; bka.de bricht Downloads ab, das Skript setzt fort). Die frühere Aufbereitung Dritter stimmte für 2025 in allen 400 Kreisen und 15 Delikten mit dem Original überein, für 2019 in 397.
 - Die Kreissummen der Unfälle zählt `tools/unfaelle/build.py` seit 10. Dezember 2026 selbst aus den Unfallorten 2024 (identisch mit den früheren Werten).
 - Wohnen je Kreis (Miete, Leerstand, Heizenergie) kommt seit 10. Dezember 2026 aus der amtlichen Regionaltabelle des Zensus (`tools/zensus_kreise/build.py`, Blatt „CSV-Wohnungen“, 21 MB von destatis.de; die Spalte für Fernwärme heißt dort versehentlich `NERGIETRAEGER__8`). Nur das Durchschnittsalter je Kreis ist noch aus dem 1-km-Gitter hochgerechnet.
@@ -85,7 +86,7 @@ Offen:
 
 1. Deployen und die Liste "Nie geprüft" abarbeiten.
 2. (Erledigt: Vollständigkeitshinweis an den Unfall-Ebenen, kleine Fallzahlen, geschätzte Kreise.)
-3. (1-km-Gitter ist erledigt, offen ist 100 m.) Zensus als 100-m- oder 1-km-Gitter für echte Nachbarschaftswerte (Quelle: zensus2022.de, Gitterdaten;
+3. (Erledigt, 1 km und 100 m; als Dateiblöcke statt Vektorkacheln.) Zensus als 100-m- oder 1-km-Gitter für echte Nachbarschaftswerte (Quelle: zensus2022.de, Gitterdaten;
    oder das Projekt JsLth/z22data). Als Vektorkacheln (PMTiles auf R2) statt als JSON.
 4. Daten aus Originalquellen: BKA (PKS-Kreistabellen), unfallatlas.statistikportal.de (Punktdaten mit
    Koordinaten, also adressgenau nutzbar), Transparenzportal Hamburg (LoD2, Baumkataster, hvv GTFS).
