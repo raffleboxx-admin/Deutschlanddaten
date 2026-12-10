@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle.",
- "anzahl": 57,
+ "anzahl": 58,
  "quellen": [
   {
    "id": "vergabe",
@@ -78,6 +78,16 @@
    "stand": "Jahreswerte 2025; erscheint jährlich, wird von Hand erneuert",
    "verarbeitung": "Aus der Jahresdatei werden je Zählstelle Lage, Straße, der durchschnittliche tägliche Verkehr aller Kraftfahrzeuge und des Schwerverkehrs (Montag bis Sonntag), der Werktagswert, die Spitzenstunde je Richtung, die Veränderung zum Vorjahr und die Anmerkungen der BASt unverändert übernommen. Die Entfernung zum Ort ist Luftlinie.",
    "grenzen": "1.592 von 2.362 Zählstellen haben für 2025 einen Jahreswert; die übrigen fehlen. Gezählt wird nur an Autobahnen und Bundesstraßen, und der Wert gilt für den Querschnitt an der Zählstelle, nicht für die ganze Straße. Anmerkungen wie „Baustelle zeitweise“ oder „Datenprobleme“ stehen am Eintrag."
+  },
+  {
+   "id": "grundwasser",
+   "titel": "Grundwasser (Flurabstand)",
+   "gruppe": "Für Bauunternehmen",
+   "herausgeber": "Berlin: Geoportal Berlin, Umweltatlas, Karten „Flurabstand des Grundwassers 2020“ und „Zu erwartender höchster Grundwasserstand (zeHGW)“ · Hamburg: Freie und Hansestadt Hamburg, Behörde für Umwelt, Klima, Energie und Agrarwirtschaft, Dienst „Grundwasserflurabstand“",
+   "lizenz": "dl-de/zero-2-0 (Berlin), dl-de/by-2-0 (Hamburg)",
+   "stand": "Berlin: 2020. Hamburg: hydrologische Jahre 2018 (kleinster Abstand) und 2019 (größter Abstand), bearbeitet 2021 und 2022. Abgefragt wird bei jeder Anfrage, die Antwort wird einen Tag zwischengespeichert.",
+   "verarbeitung": "Am Punkt wird die Klasse des Flurabstands so übernommen, wie der Dienst sie führt; die Grenzen in Metern werden aus dem Text der Klasse gelesen. In Berlin kommt der zu erwartende höchste Grundwasserstand in Metern über Normalhöhennull dazu.",
+   "grenzen": "Übersichtskarten, zwischen Messstellen gerechnet, in Klassen. Schichtenwasser, Stauwasser und kurzfristige Schwankungen fehlen. Kein Ersatz für Baugrundgutachten und Auskunft der Wasserbehörde. Nur Berlin und Hamburg; in den übrigen Ländern bleibt der Abschnitt weg (Niedersachsen: Nutzung der Karten des LBEG nur mit Genehmigung)."
   },
   {
    "id": "georisiko",
