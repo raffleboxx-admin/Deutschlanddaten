@@ -397,7 +397,7 @@ console.log('ort ok');
   const { readFileSync, existsSync } = await import('node:fs');
   for (const s of ['quellen', 'impressum', 'datenschutz', 'ueber', 'bau']) assert.ok(existsSync(new URL(`../public/${s}.html`, import.meta.url)), s + '.html fehlt');
   const idx = ['index.html', 'app/app.js', 'app/hilfen.js', 'app/karte.css'].map((f) => readFileSync(new URL('../public/' + f, import.meta.url), 'utf8')).join('\n'); assert.ok(!/fonts\.googleapis|unpkg\.com|cdnjs\.cloudflare/.test(idx), 'keine Schriften oder Bibliotheken von Dritten');
-  const q = readFileSync(new URL('../public/quellen.html', import.meta.url), 'utf8'); for (const a of ['vergabe', 'bauwetter', 'haltestellen', 'unfaelle', 'baugrund', 'hochwassergefahr', 'schutzgebiete', 'wasserschutz', 'bebauungsplan', 'baupreise', 'baugenehmigungen', 'energieanlagen', 'leitungen']) assert.ok(q.includes(`id="${a}"`), 'Anker ' + a);
+  const q = readFileSync(new URL('../public/quellen.html', import.meta.url), 'utf8'); for (const a of ['vergabe', 'bauwetter', 'haltestellen', 'unfaelle', 'baugrund', 'hochwassergefahr', 'schutzgebiete', 'wasserschutz', 'bebauungsplan', 'flurstueck', 'baupreise', 'baugenehmigungen', 'energieanlagen', 'leitungen']) assert.ok(q.includes(`id="${a}"`), 'Anker ' + a);
   console.log('gewerke/feed/seiten ok:', alle.ausschreibungen.anzahl, 'offen,', el.ausschreibungen.anzahl, 'Elektro,', alle.vorinformationen.anzahl, 'angekündigt'); }
 
 
@@ -426,6 +426,23 @@ console.log('ort ok');
     const min = (s) => +s.slice(0, 2) * 60 + +s.slice(3), nah = (a, b) => Math.abs(min(a) - min(b)) <= 3; let so = bw.sonne('2026-12-21', 53.55, 9.99);
     assert.ok(nah(so.sonnenaufgang, '08:35') && nah(so.sonnenuntergang, '16:02') && Math.abs(so.tageslicht_stunden - 7.5) < 0.2, JSON.stringify(so));
     so = bw.sonne('2026-06-21', 48.14, 11.57); assert.ok(nah(so.sonnenaufgang, '05:13') && nah(so.sonnenuntergang, '21:17'), JSON.stringify(so)); }
+  { const fl = await import('../lib/flurstueck.js');
+    assert.equal(Object.keys(fl.LAENDER).length + Object.keys(fl.OHNE).length, 16);
+    assert.deepEqual(fl.ausKennzeichen('160101136001710002'), { gemarkung_schluessel: '160101', flur: '136', nummer: '171/2' });
+    assert.deepEqual(fl.ausKennzeichen('020101___01396______'), { gemarkung_schluessel: '020101', flur: null, nummer: '1396' });
+    assert.deepEqual(fl.nutzungAusText('Straßenverkehr;845|Platz(funktion:Fußgängerzone);12'), [{ art: 'Straßenverkehr', flaeche_m2: 845 }, { art: 'Platz', flaeche_m2: 12 }]);
+    const f1 = fl.flurstueckAus({ gemarkung: 'Köln', gemaschl: '054958', flur: '031', flstnrzae: '1369', flaeche: 845.0, gemeinde: 'Köln', lagebeztxt: 'Unter Käster', tntxt: 'Straßenverkehr;845', buchungsblatt: 'x' });
+    assert.deepEqual([f1.gemarkung, f1.flur, f1.flurstueck, f1.flaeche_m2, f1.nutzung[0].art, 'buchungsblatt' in f1], ['Köln', '31', '1369', 845, 'Straßenverkehr', false]);
+    const quad = { type: 'Polygon', coordinates: [[[0, 0], [10, 0], [10, 10], [0, 10], [0, 0]]] };
+    assert.equal(fl.ausJson({ features: [{ geometry: quad, properties: { flstkennz: '11000191900558', afl: 5 } }] }, 5, 5).length, 1);
+    assert.equal(fl.ausJson({ features: [{ geometry: quad, properties: { flstkennz: '11000191900558' } }] }, 15, 5).length, 0);
+    const g = fl.ausGml('<wfs:member><cp:CadastralParcel><cp:areaValue uom="m2">1341.0</cp:areaValue><cp:label>305</cp:label><cp:nationalCadastralReference>01253701600305______</cp:nationalCadastralReference><gml:posList>0 0 10 0 10 10 0 10 0 0</gml:posList></cp:CadastralParcel></wfs:member>', 5, 5);
+    assert.deepEqual([g[0].flur, g[0].flurstueck, g[0].flaeche_m2, g[0].kennzeichen], ['16', '305', 1341, '01253701600305']);
+    let b = await fl.flurstueckAm(ctx('/api/v1/flurstueck'), 11.575, 48.137, async () => { throw new Error('kein Abruf erwartet'); }); assert.ok(b.abgedeckt === false && /Bayern/.test(b.grund));
+    b = await fl.flurstueckAm(ctx('/api/v1/flurstueck'), 6.9603, 50.9375, async (u) => { assert.ok(u.startsWith('https://ogc-api.nrw.de/lika/')); return new Response(JSON.stringify({ features: [{ geometry: { type: 'Polygon', coordinates: [[[6.96, 50.93], [6.97, 50.93], [6.97, 50.94], [6.96, 50.94], [6.96, 50.93]]] }, properties: { gemarkung: 'Köln', flur: '031', flstnrzae: '1369', flaeche: 845 } }] })); });
+    assert.ok(b.abgedeckt && b.flurstueck.flurstueck === '1369' && b.lizenz === 'dl-de/zero-2-0' && /kein amtlicher Auszug/.test(b.hinweis));
+    await assert.rejects(fl.flurstueckAm(ctx('/api/v1/flurstueck'), 13.405, 52.52, async () => new Response('<ows:ExceptionReport/>')));
+  }
   { const pl = await import('../lib/bebauungsplan.js');
     // Antworten der Dienste vom 10.12.2026, gekürzt
     assert.deepEqual(pl.hamburgAusText('hh_hh_festgestellt:\n  geltendes_planrecht: Hamburg-Altstadt47-Neustadt49\n  planrecht: https://www.daten-hamburg.de/a.pdf\n  begruendung: https://www.daten-hamburg.de/b.pdf\n  feststellungsdatum: 2011-07-05\n  geom: MULTIPOLYGON (((1 2,3 4)))\nhh_hh_festgestellt:\n  geltendes_planrecht: BSInnenstadt\n  feststellungsdatum: 1955-01-14\n').map((p) => [p.name, p.in_kraft_seit, p.dokument]), [['Hamburg-Altstadt47-Neustadt49', '2011-07-05', 'https://www.daten-hamburg.de/a.pdf'], ['BSInnenstadt', '1955-01-14', undefined]]);

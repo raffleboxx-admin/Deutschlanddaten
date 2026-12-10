@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle.",
- "anzahl": 48,
+ "anzahl": 49,
  "quellen": [
   {
    "id": "vergabe",
@@ -56,6 +56,16 @@
    "stand": "Laufend gepflegter Dienst; die Länder melden mit unterschiedlichem Stand",
    "verarbeitung": "Bei jeder Anfrage fragt der Server dieser Seite den Kartendienst am Punkt ab: Naturschutzgebiete, Nationalparke, Nationale Naturmonumente, FFH- und Vogelschutzgebiete (Natura 2000), Biosphärenreservate, Landschaftsschutzgebiete und Naturparke. Art und Name des Gebiets werden übernommen; die Antwort wird einen Tag zwischengespeichert.",
    "grenzen": "Der Dienst nennt selbst die Einschränkung „Nicht für Planungszwecke geeignet“. Maßgeblich sind Verordnung und Karte der zuständigen Naturschutzbehörde. Nicht enthalten: gesetzlich geschützte Biotope, Denkmalschutz, Bodenschutz, Bebauungspläne."
+  },
+  {
+   "id": "flurstueck",
+   "titel": "Flurstücke (Liegenschaftskataster)",
+   "gruppe": "Für Bauunternehmen",
+   "herausgeber": "Die Vermessungsverwaltungen von 15 Ländern, je ein Dienst mit dem vereinfachten ALKIS-Auszug ohne Eigentümer: Geobasis NRW, LGV Hamburg, Geoportal Berlin, LGB Brandenburg, GeoSN Sachsen, GDI-Th Thüringen, HVBG Hessen, LVermGeo Sachsen-Anhalt, LGLN Niedersachsen, GeoBasis-DE/M-V, LVermGeo Rheinland-Pfalz, LVGL Saarland, LGL Baden-Württemberg, Landesamt GeoInformation Bremen, LVermGeo Schleswig-Holstein",
+   "lizenz": "dl-de/zero-2-0 (Nordrhein-Westfalen, Berlin), dl-de/by-2-0 (Hamburg, Brandenburg, Sachsen-Anhalt, Rheinland-Pfalz, Saarland, Baden-Württemberg), CC BY 4.0 (Thüringen, Niedersachsen, Mecklenburg-Vorpommern, Bremen, Schleswig-Holstein), Hessen: Nutzung ohne Einschränkung (§ 18 HVGG), Sachsen: kostenfrei mit Quellenangabe",
+   "stand": "Laufend geführtes Kataster; abgefragt wird bei jeder Anfrage, die Antwort wird einen Tag zwischengespeichert",
+   "verarbeitung": "Am Punkt wird das Flurstück gelesen, in dessen Fläche der Punkt liegt (eigene Prüfung an der Geometrie): Kennzeichen, Gemarkung, Flur, Nummer, amtliche Fläche und, wo der Dienst sie führt, Lagebezeichnung und tatsächliche Nutzung. Andere Felder der Dienste werden nicht übernommen.",
+   "grenzen": "Kein amtlicher Auszug; verbindlich sind Katasteramt und Grundbuch. Keine Eigentümerangaben. Bayern fehlt, weil die Flurstücksdienste dort eine Anmeldung verlangen und gebührenpflichtig sind. Berlin, Hessen, Baden-Württemberg und Schleswig-Holstein nennen keine Nutzung, Schleswig-Holstein auch keinen Namen der Gemarkung. Die angezeigte Lage hängt davon ab, wie genau der Ort gewählt wurde."
   },
   {
    "id": "bebauungsplan",
