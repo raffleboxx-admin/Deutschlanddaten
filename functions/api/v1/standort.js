@@ -118,6 +118,6 @@ export async function onRequestGet(ctx) {
     anfrage: { lat: c.lat, lon: c.lon }, gilt_fuer: 'Punkt, in Übersichtskarten 1:200.000 bis 1:250.000',
     hinweis: 'Übersichtskarten zeigen, womit in der Gegend zu rechnen ist. Sie ersetzen kein Baugrundgutachten und sagen nichts über das einzelne Grundstück.',
     geologie: geo, grundwasserleiter: hyd, boden: bod, hochwassergefahr: hw, schutzgebiete: sg, wasserschutz: ws, starkregen: sr, gelaende: gel, radon: rad, baugenehmigungen: bg, baumarkt: bm,
-    nicht_enthalten: 'Schnee-, Wind- und Erdbebenzonen: Die Tabellen des DIBt und die Zonenkarte nach DIN sind nicht zur Weiterverwendung freigegeben.',
+    nicht_enthalten: 'Schnee-, Wind- und Erdbebenzonen: Die Tabellen des DIBt und die Zonenkarte nach DIN sind nicht zur Weiterverwendung freigegeben. Erdbebenzonen für Rheinland-Pfalz und die Erdbebengefährdung in Nordrhein-Westfalen stehen in /api/v1/georisiko.',
   }, 200, luecke ? 300 : 86400);
 }

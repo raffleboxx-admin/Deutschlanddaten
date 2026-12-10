@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle.",
- "anzahl": 55,
+ "anzahl": 56,
  "quellen": [
   {
    "id": "vergabe",
@@ -67,6 +67,17 @@
    "stand": "Laufend gepflegte Dienste; abgefragt wird bei jeder Anfrage, die Antwort wird einen Tag zwischengespeichert",
    "verarbeitung": "Am Punkt wird die Denkmalkarte abgefragt: Baudenkmale, Ensembles und Gesamtanlagen, Gartendenkmale, in Berlin und Hessen auch Bodendenkmale, in Hamburg die Welterbe-Zonen. Übernommen werden Art, Name oder Nummer, Bauzeit und der Verweis auf den Eintrag der Behörde.",
    "grenzen": "Die Abfrage erfasst den Punkt und wenige Meter darum; ein Treffer kann auch das Nachbargebäude sein. Umgebungsschutz und noch nicht kartierte Denkmäler zeigt die Karte nicht. Hamburg ohne Bodendenkmäler; Berlin nennt nur Nummer und Art. Die übrigen 13 Länder fehlen: Bayern veröffentlicht unter CC BY-ND, Bremen und Sachsen-Anhalt unter „CC-BY“ ohne Version, in Niedersachsen widersprechen sich Datensatz und Dienst, Brandenburg führt Baudenkmale nur für einen Teil des Landes, Schleswig-Holstein ohne Koordinaten, für die anderen wurde kein offener Dienst gefunden. Verbindlich sind die Denkmalliste und die Auskunft der Denkmalschutzbehörde."
+  },
+  {
+   "id": "georisiko",
+   "titel": "Bergbau und Georisiken",
+   "gruppe": "Für Bauunternehmen",
+   "url": "https://ogc-api.nrw.de/inspire-nz-gdu/v1",
+   "herausgeber": "Nordrhein-Westfalen: Geologischer Dienst NRW, „Gefährdungspotenziale des Untergrundes“ (Bürgerversion), ogc-api.nrw.de · Rheinland-Pfalz: Landesamt für Geologie und Bergbau, Erdbebenzonen (© LGB-RLP, dl-de/by-2-0, https://www.lgb-rlp.de, Daten bearbeitet) · Bayern: Bayerisches Landesamt für Umwelt, Gefahrenhinweiskarte Georisiken (Datenquelle: Bayerisches Landesamt für Umwelt, www.lfu.bayern.de) · Brandenburg: © Landesamt für Bergbau, Geologie und Rohstoffe Brandenburg, Dienst „Bergbau“ · Sachsen: Sächsisches Oberbergamt, Hohlraumkarte",
+   "lizenz": "dl-de/by-2-0 (Nordrhein-Westfalen, Rheinland-Pfalz, Brandenburg, Sachsen), CC BY 4.0 (Bayern)",
+   "stand": "Laufend gepflegte Dienste; abgefragt wird bei jeder Anfrage, die Antwort wird einen Tag zwischengespeichert",
+   "verarbeitung": "Am Punkt wird der Dienst des Landes abgefragt und die Bezeichnung des Dienstes übernommen. Sachsen: Hohlraumgebiete und Gebiete mit Grubenbauen unter Bergaufsicht. Brandenburg: Baubeschränkungsgebiete, Altbergbaugebiete mit Pufferzone, Flächen unter Bergaufsicht. Bayern: Senkungsgebiete, Dolinen und Erdfälle, Rutschungen, Hanganbrüche, Stein- und Blockschlag. Rheinland-Pfalz: Erdbebenzone und geologische Untergrundklasse. Nordrhein-Westfalen: Erdbebengefährdung, Karst, Erdfall, Subrosionssenke und Gasaustritt; dort wird zuerst das Planquadrat von 500 m am Punkt bestimmt und dann gelesen, welche Symbole der Dienst darin führt.",
+   "grenzen": "Jedes Land führt andere Themen; was geprüft wurde, steht an der Antwort. Es sind Hinweiskarten in Übersichtsmaßstäben, in Nordrhein-Westfalen aus Datenschutzgründen nur je 500 m, in Brandenburg laut Dienst mit größerer Lageungenauigkeit. Kein Eintrag heißt nicht, dass der Untergrund unbedenklich ist. Die Auskunft der Bergbehörde und ein Baugrundgutachten ersetzt das nicht. Elf Länder sind nicht abgedeckt."
   },
   {
    "id": "flurstueck",
