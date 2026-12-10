@@ -407,7 +407,7 @@ console.log('ort ok');
   const { readFileSync, existsSync } = await import('node:fs');
   for (const s of ['quellen', 'impressum', 'datenschutz', 'ueber', 'bau']) assert.ok(existsSync(new URL(`../public/${s}.html`, import.meta.url)), s + '.html fehlt');
   const idx = ['index.html', 'app/app.js', 'app/hilfen.js', 'app/karte.css'].map((f) => readFileSync(new URL('../public/' + f, import.meta.url), 'utf8')).join('\n'); assert.ok(!/fonts\.googleapis|unpkg\.com|cdnjs\.cloudflare/.test(idx), 'keine Schriften oder Bibliotheken von Dritten');
-  const q = readFileSync(new URL('../public/quellen.html', import.meta.url), 'utf8'); for (const a of ['vergabe', 'bauwetter', 'haltestellen', 'unfaelle', 'baugrund', 'hochwassergefahr', 'schutzgebiete', 'wasserschutz', 'starkregen', 'gelaendehoehe', 'radon', 'bebauungsplan', 'flurstueck', 'anfahrt', 'baupreise', 'baustoffpreise', 'baugenehmigungen', 'energieanlagen', 'leitungen']) assert.ok(q.includes(`id="${a}"`), 'Anker ' + a);
+  const q = readFileSync(new URL('../public/quellen.html', import.meta.url), 'utf8'); for (const a of ['vergabe', 'bauwetter', 'haltestellen', 'unfaelle', 'baugrund', 'hochwassergefahr', 'schutzgebiete', 'wasserschutz', 'starkregen', 'gelaendehoehe', 'radon', 'bebauungsplan', 'flurstueck', 'denkmal', 'anfahrt', 'baupreise', 'baustoffpreise', 'baugenehmigungen', 'energieanlagen', 'leitungen']) assert.ok(q.includes(`id="${a}"`), 'Anker ' + a);
   console.log('gewerke/feed/seiten ok:', alle.ausschreibungen.anzahl, 'offen,', el.ausschreibungen.anzahl, 'Elektro,', alle.vorinformationen.anzahl, 'angekündigt'); }
 
 
@@ -440,6 +440,21 @@ console.log('ort ok');
     const min = (s) => +s.slice(0, 2) * 60 + +s.slice(3), nah = (a, b) => Math.abs(min(a) - min(b)) <= 3; let so = bw.sonne('2026-12-21', 53.55, 9.99);
     assert.ok(nah(so.sonnenaufgang, '08:35') && nah(so.sonnenuntergang, '16:02') && Math.abs(so.tageslicht_stunden - 7.5) < 0.2, JSON.stringify(so));
     so = bw.sonne('2026-06-21', 48.14, 11.57); assert.ok(nah(so.sonnenaufgang, '05:13') && nah(so.sonnenuntergang, '21:17'), JSON.stringify(so)); }
+  { const dk = await import('../lib/denkmal.js');
+    assert.equal(Object.keys(dk.LAENDER).length + Object.keys(dk.OHNE).length, 16);
+    const hh = dk.hamburgAusXml('<gml:featureMember><de.hh.up:kd_gebaeude xmlns:de.hh.up="x" fid="A_1"><de.hh.up:bezeichnung>Rathaus</de.hh.up:bezeichnung><de.hh.up:fisid>11978</de.hh.up:fisid><de.hh.up:baujahr>1886 - 1897</de.hh.up:baujahr></de.hh.up:kd_gebaeude></gml:featureMember><gml:featureMember><de.hh.up:welterbe_kernzone xmlns:de.hh.up="x" fid="W_1"><de.hh.up:wk_objekt>Speicherstadt</de.hh.up:wk_objekt></de.hh.up:welterbe_kernzone></gml:featureMember><gml:featureMember><de.hh.up:kd_tafeln xmlns:de.hh.up="x" fid="T"><de.hh.up:bezeichnung>x</de.hh.up:bezeichnung></de.hh.up:kd_tafeln></gml:featureMember>');
+    assert.deepEqual(hh.map((x) => [x.art, x.name, x.nummer, x.bauzeit]), [['Baudenkmal', 'Rathaus', '11978', '1886 - 1897'], ['UNESCO-Welterbe (Kernzone)', 'Speicherstadt', null, null]]);
+    const be = dk.berlinAusText('{"features":[{"properties":{"Technischer Schlüssel":"OBJ_09065019"\n ,\n "Denkmalnummer"\n :\n"09065019"\n ,\n "Weitere Informationen" : "https://denkmaldatenbank.berlin.de/daobj.php?obj_dok_nr=09065019" , "Denkmalart"\n :\n"Baudenkmal"}}]},\n{"features":[]}');
+    assert.deepEqual(be, [{ art: 'Baudenkmal', name: null, nummer: '09065019', bauzeit: null, typ: null, verweis: 'https://denkmaldatenbank.berlin.de/daobj.php?obj_dok_nr=09065019' }]);
+    const he = dk.hessenAusJson({ features: [{ properties: { inspireID: 'LFDH1', siteDesignation: 'baudenkmal', siteName: 'Frankfurt, Stadt_Frankfurt_Innenstadt_Gerechtigkeitsbrunnen', publicationSource: 'javascript:alert(1)' } }, { properties: { siteDesignation: 'pufferzone' } }] });
+    assert.deepEqual([he.length, he[0].name, he[0].verweis], [1, 'Frankfurt, Innenstadt, Gerechtigkeitsbrunnen', null]);
+    const kein = async () => { throw new Error('kein Abruf erwartet'); };
+    let b = await dk.denkmalAm(ctx('/api/v1/denkmal'), 11.575, 48.137, kein); assert.ok(b.abgedeckt === false && /CC BY-ND/.test(b.grund));
+    b = await dk.denkmalAm(ctx('/api/v1/denkmal'), 8.6821, 50.1104, async (u) => { assert.ok(u.startsWith('https://geodienste.denkx.de/')); return new Response(JSON.stringify({ features: [{ properties: { inspireID: 'A', siteDesignation: 'baudenkmal', siteName: 'x_y_z' } }, { properties: { inspireID: 'A', siteDesignation: 'baudenkmal', siteName: 'x_y_z' } }] })); });
+    assert.ok(b.abgedeckt && b.in_denkmal && b.anzahl === 1 && b.lizenz === 'dl-de/by-2-0' && /Umgebungsschutz/.test(b.hinweis));
+    b = await dk.denkmalAm(ctx('/api/v1/denkmal'), 13.405, 52.52, async () => new Response('{"type":"FeatureCollection","features":[]}')); assert.ok(b.abgedeckt && !b.in_denkmal);
+    await assert.rejects(dk.denkmalAm(ctx('/api/v1/denkmal'), 13.405, 52.52, async () => new Response('<ServiceExceptionReport/>')));
+  }
   { const fl = await import('../lib/flurstueck.js');
     assert.equal(Object.keys(fl.LAENDER).length + Object.keys(fl.OHNE).length, 16);
     assert.deepEqual(fl.ausKennzeichen('160101136001710002'), { gemarkung_schluessel: '160101', flur: '136', nummer: '171/2' });
