@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle.",
- "anzahl": 36,
+ "anzahl": 38,
  "quellen": [
   {
    "id": "vergabe",
@@ -272,6 +272,17 @@
    "grenzen": "Berechnet in 4 m Höhe, keine Messung am Haus. Nur Schienenwege des Bundes; Straßenbahnen und U-Bahnen fehlen. Straßen-, Flug- und Industrielärm fehlen, weil der Kartendienst des Umweltbundesamts keine Lizenz nennt."
   },
   {
+   "id": "umfeld",
+   "titel": "Einrichtungen im Umfeld",
+   "gruppe": "An der Adresse",
+   "url": "https://www.openstreetmap.org/copyright",
+   "herausgeber": "© OpenStreetMap-Mitwirkende · www.openstreetmap.org/copyright; Auszug Deutschland von Geofabrik",
+   "lizenz": "ODbL",
+   "stand": "Auszug vom 9. Dezember 2026; wird von Hand erneuert",
+   "verarbeitung": "Rund 218.000 Einträge: Schulen, Kitas, Arzt- und Zahnarztpraxen, Apotheken, Krankenhäuser, Supermärkte, Baumärkte, Wertstoffhöfe und Tankstellen. Flächen zählen mit ihrem Mittelpunkt; dieselbe Einrichtung als Punkt und als Gebäude zählt einmal. Entfernungen sind Luftlinie. Praxen stehen ohne Namen da, weil der Name meist der einer Person ist. Die aufbereiteten Dateien unter /data/umfeld/ stehen ebenfalls unter der ODbL.",
+   "grenzen": "OpenStreetMap wird von Freiwilligen gepflegt und ist nicht vollständig; besonders Arztpraxen fehlen häufig, auf dem Land mehr als in der Stadt. Keine Angabe zu Öffnungszeiten, freien Plätzen, Schulform oder Fachrichtung. Baustoffhändler fehlen, weil sie in OpenStreetMap kaum erfasst sind."
+  },
+  {
    "id": "haltestellen",
    "titel": "Haltestellen und Abfahrten",
    "gruppe": "An der Adresse",
@@ -323,6 +334,17 @@
    "lizenz": "dl-de/by-2-0",
    "stand": "2024",
    "grenzen": "268.519 Unfälle in den Daten gegen 290.701 in der amtlichen Statistik."
+  },
+  {
+   "id": "einkommen",
+   "titel": "Einkommen je Kreis",
+   "gruppe": "Je Kreis",
+   "url": "https://www.statistikportal.de/de/vgrdl",
+   "herausgeber": "Arbeitskreis „Volkswirtschaftliche Gesamtrechnungen der Länder“ im Auftrag der Statistischen Ämter des Bundes und der Länder, Reihe 2, Kreisergebnisse Band 3",
+   "lizenz": "Vervielfältigung und Verbreitung mit Quellenangabe gestattet",
+   "stand": "Jahr 2024, Berechnungsstand August 2025, erschienen im November 2026; erscheint jährlich",
+   "verarbeitung": "Tabelle 2.4 unverändert übernommen: verfügbares Einkommen der privaten Haushalte je Einwohner.",
+   "grenzen": "Ein Durchschnitt über alle Einwohner, kein Lohn und kein Haushaltseinkommen; wenige sehr hohe Einkommen heben den Wert eines Kreises deutlich. Die Werte des jüngsten Jahres sind vorläufig und werden bei Revisionen geändert. Nichts unterhalb des Kreises."
   },
   {
    "id": "wohnen",

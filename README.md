@@ -23,7 +23,7 @@ API first: Alles, was die Seite zeigt, gibt es als JSON, ohne Schlüssel und mit
 
 | Aufruf | Antwort |
 |---|---|
-| `GET /api/v1/punkt?lat=53.55&lon=9.99` | Kreis zur Koordinate und alle 23 Ebenen im einheitlichen Format |
+| `GET /api/v1/punkt?lat=53.55&lon=9.99` | Kreis zur Koordinate und alle 24 Ebenen im einheitlichen Format |
 | `GET /api/v1/kreis/02000` | Dasselbe für einen Kreisschlüssel |
 | `GET /api/v1/vergabe?lat=&lon=&umkreis=50` | Offene Bauausschreibungen und vergebene Bauaufträge öffentlicher Auftraggeber im Umkreis (10 bis 200 km), mit Frist, Auftraggeber, Link zur Bekanntmachung und zu den Unterlagen, Auftragnehmer und Auftragswert |
 | `GET /api/v1/feed/vergabe?lat=&lon=&umkreis=&gewerk=` | Dieselbe Auswahl offener Bauausschreibungen als Atom-Feed zum Abonnieren |
@@ -40,6 +40,7 @@ API first: Alles, was die Seite zeigt, gibt es als JSON, ohne Schlüssel und mit
 | `GET /api/v1/unfaelle?lat=&lon=&radius=300` | Unfälle mit Personenschaden im Umkreis (50 bis 1000 m) aus dem Unfallatlas, mit Summen je Jahr, Kategorie und Beteiligung und den einzelnen Punkten |
 | `GET /api/live/baustellen` | Gemeldete Baustellen und Sperrungen aus Hamburg, Baden-Württemberg und Berlin mit Zeitraum und Geometrie |
 | `GET /api/v1/ort?lat=&lon=` | Ortsauskunft: alles, was an einer Koordinate gilt, in einer Antwort (Wetter, Warnungen im Kreis, Niederschlag aus dem Radar, nächste Luftmessstation, nächster Pegel der Länder, Zensus-Zelle 1 km, Verweis auf die Starkregenkarte, Kreiswerte). Jeder Block mit Quelle, Lizenz und der Angabe, wofür er gilt; fällt ein Dienst aus, steht dort `fehler` |
+| `GET /api/v1/umfeld?lat=&lon=&radius=` | Schulen, Kitas, Praxen, Apotheken, Krankenhäuser, Supermärkte, Baumärkte, Wertstoffhöfe und Tankstellen im Umkreis: je Art die Zahl und die nächsten drei (OpenStreetMap, ODbL; `python3 tools/umfeld/build.py`). |
 | `GET /api/v1/gitter?lat=&lon=` | Zensus-2022-Werte der 1-km-Gitterzelle: Einwohner, Miete, Leerstand, Eigentümerquote, Durchschnittsalter. Im Block `zelle_100m` dasselbe für die 100-m-Zelle (`python3 tools/gitter/build100.py`). Dieselben Werte stehen in `v1/punkt` unter `gitter_1km` |
 | `GET /api/live/wetter?lat=&lon=` | Aktuelles Wetter der nächsten DWD-Station, 10 Minuten zwischengespeichert |
 | `GET /api/live/pegel` | Aktuelle Wasserstände aller Pegel des Bundes, 5 Minuten zwischengespeichert |
