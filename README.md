@@ -89,7 +89,7 @@ Geprüft am 8. Dezember 2026 mit `wrangler pages dev` und einem echten Browser (
 | Kriminalität 2019 und 2025 | PKS Bundeskriminalamt, Tabelle 01 Kreise, direkt aus den Dateien von bka.de (`python3 tools/kriminalitaet/build.py`) | dl-de/by-2-0 |
 | Bevölkerung je Kreis | Einwohnerzahlen aus den PKS-Tabellen des BKA (aus Fällen und Häufigkeitszahl zurückgerechnet) | dl-de/by-2-0 |
 | Verkehrsunfälle 2024 | Unfallatlas, Statistische Ämter des Bundes und der Länder; Kreissummen mit `tools/unfaelle/build.py` aus den Unfallorten gezählt | dl-de/by-2-0 |
-| Wohnen | Zensus 2022, Statistische Ämter; 1-km-Gitter über z22data (J. Lieth), auf Kreise hochgerechnet | dl-de/by-2-0 |
+| Wohnen je Kreis | Zensus 2022, Regionaltabelle Gebäude und Wohnungen (`python3 tools/zensus_kreise/build.py`); Durchschnittsalter aus dem 1-km-Gitter | dl-de/by-2-0 |
 | Kreisgrenzen | © GeoBasis-DE / BKG (VG250) | dl-de/by-2-0 |
 | Gebäude Hamburg | Freie und Hansestadt Hamburg, Landesbetrieb Geoinformation und Vermessung: 3D-Gebäudemodell LoD2-DE; Kacheln aus HamburgUnderground3D (vulevu228) | dl-de/by-2-0 |
 | Bahnnetz Hamburg | © OpenStreetMap-Mitwirkende; hvv Fahrplandaten (GTFS), Transparenzportal Hamburg | ODbL; dl-de/by-2-0 |
