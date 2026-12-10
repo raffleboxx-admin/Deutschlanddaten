@@ -170,11 +170,11 @@
    "titel": "Baugenehmigungen",
    "gruppe": "Für Bauunternehmen",
    "url": "https://www.regionalstatistik.de",
-   "herausgeber": "Statistische Ämter des Bundes und der Länder, Regionalstatistik, Tabelle 31111-01-02-4",
+   "herausgeber": "Statistische Ämter des Bundes und der Länder, Regionalstatistik, Tabellen 31111-01-02-4 (Zeitreihe), 31111-02-02-4, 31121-01-02-4 und 31121-02-02-4",
    "lizenz": "dl-de/by-2-0",
    "stand": "Berichtsjahre 2014 bis 2023, Tabelle vom 13.12.2024; wird wöchentlich neu abgerufen",
-   "verarbeitung": "Genehmigte neue Wohngebäude und Wohnungen darin je Kreis und Jahr; Hamburg und Berlin aus den Landeswerten.",
-   "grenzen": "Nur neue Wohngebäude; Nichtwohngebäude, Umbauten und Sanierungen fehlen. Genehmigt heißt nicht gebaut. Die Zahlen erscheinen mit rund einem Jahr Verzug."
+   "verarbeitung": "Genehmigte neue Wohngebäude und Wohnungen darin je Kreis und Jahr; für das jüngste Jahr dazu genehmigte Nichtwohngebäude mit Nutzfläche und fertiggestellte Wohn- und Nichtwohngebäude. Hamburg und Berlin aus den Landeswerten.",
+   "grenzen": "Nur Neubauten; Umbauten und Sanierungen fehlen. Genehmigt heißt nicht gebaut. Die Zahlen erscheinen mit rund einem Jahr Verzug."
   },
   {
    "id": "baustellen",
