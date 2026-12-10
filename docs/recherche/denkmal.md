@@ -20,3 +20,9 @@ Die Punktabfrage arbeitet mit einem Fenster von rund 60 m und der Toleranz des D
 ## Nachtrag 10. Dezember 2026: Bodendenkmalpflege Hamburg
 
 Der zweite Hamburger Dienst `geodienste.hamburg.de/HH_WMS_Denkmal_public` (Archäologisches Museum Hamburg, dl-de/by-2-0 laut Dienst und Transparenzportal) ist eingebunden: Bodendenkmäler, Grabungsschutzgebiete, Hügelgräbergruppen, historische Orts- und Stadtkerne, archäologische Vorbehalts- und Erwartungsflächen. Nicht abgefragt: Untersuchungsflächen, archäologisch bedeutsame Landschaften, weitere Fundplätze. Erwartungs- und Vorbehaltsflächen setzen `in_denkmal` nicht auf wahr. Geprüft am Rathausmarkt (Stadtkern Altstadt, Nr. 3329).
+
+## Nachtrag 10. Dezember 2026: Nordrhein-Westfalen
+
+WFS `www.wfs.nrw.de/wfs/denkmal` (Ebenen `denkmal_flaechen` 33.872, `denkmal_punkte` 68.848, `denkmal_linien` 832; nur GML). Lizenz dl-de/zero-2-0 laut Metadatensatz „Listen der Denkmäler nach dem Denkmalschutzgesetz NRW“ im Katalog des Landes (CSW `apps.geoportal.nrw.de/csw/service`), dort auch der Vermerk „Datenbestand im Aufbau“. Abdeckung geprüft mit je 600 m um das Zentrum: Soest 430, Aachen 460, Bonn 342 Einträge; Köln, Düsseldorf, Dortmund, Münster, Paderborn null. Deshalb zwei Schritte in `nrw()`: Punkt (Flächen ± 3 m, Adresspunkte ± 20 m), ohne Treffer die Zahl im Umkreis von 1 km; null ergibt `erfasst: false`. Große Bauten mit entferntem Adresspunkt (Aachener Dom, Bonner Münster) werden am Punkt nicht gefunden; die Umkreiszahl steht dann dabei. Der WMS desselben Dienstes lieferte bei GetFeatureInfo durchweg leere Antworten und wird nicht genutzt.
+
+Niedersachsen: Der Dienst des Denkmalatlas verweist auf CC BY-SA 4.0; das steht nicht auf der Liste der hier genutzten Lizenzen und bleibt draußen.
