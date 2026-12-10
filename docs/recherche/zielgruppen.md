@@ -122,7 +122,7 @@ Betreiberangaben stehen seit 10. Dezember 2026 in `betreiber.json` (raffleboxx G
 
 Weiter offen, weil die Daten fehlen oder nicht frei sind: Unterschwellen-Vergaben, die nur auf Gemeindeseiten stehen; private Bauvorhaben; Wärmeplan-Gebiete bundesweit; Schnee-, Wind- und Erdbebenzonen; Straßenlärm (Lizenz); Bodenrichtwerte in acht Ländern.
 
-Noch nicht gebaut, aber machbar: Gemeindeebene und Zeitreihen aus der Regionalstatistik (der Dienst antwortete am Abend des 9. Dezember 2026 durchgehend mit 503).
+Gemeindeebene seit 10. Dezember 2026: `v1/gemeinde` und `v1/gemeinden` (CSV je Kreis). Zeitreihen je Gemeinde fehlen weiter: Der Tabellenabruf ohne Anmeldung liefert für Einwohner, Wohnungen, Beschäftigte und Hebesätze nur das jüngste Jahr.
 
 ## Nicht geprüft / offen
 

@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle.",
- "anzahl": 34,
+ "anzahl": 35,
  "quellen": [
   {
    "id": "vergabe",
@@ -215,6 +215,17 @@
    "stand": "30. Juni 2026; die Bundesnetzagentur veröffentlicht halbjährlich",
    "verarbeitung": "Aus der Datei mit 3,6 Millionen Gitterzellen von 100 m übernimmt die Seite sechs Werte je Zelle: Anteil der Haushalte mit mindestens 50, 100 und 1.000 Mbit/s, Anteil mit Glasfaser bis ins Haus oder in die Wohnung, und dieselben zwei Gigabit-Werte für Gewerbestandorte. Anteile sind auf ganze Prozent gerundet.",
    "grenzen": "Die Werte beruhen auf Meldungen der Netzbetreiber, nicht auf Messungen. Verfügbar heißt, dass ein Anschluss bestellt werden könnte, nicht, dass er gelegt ist. Der Wert gilt für die Zelle, nicht für ein einzelnes Haus; verbindlich ist die Auskunft des Anbieters."
+  },
+  {
+   "id": "gemeinden",
+   "titel": "Gemeinden",
+   "gruppe": "An der Adresse",
+   "url": "https://www.regionalstatistik.de",
+   "herausgeber": "Statistische Ämter des Bundes und der Länder, Regionalstatistik",
+   "lizenz": "dl-de/by-2-0",
+   "stand": "Einwohner, Fläche, Wohngebäude und Wohnungen 31. Dezember 2025; Beschäftigte am Arbeitsort 30. Juni 2025; Hebesätze 2023; Gebietsstand der Grenzen 1. Januar 2026",
+   "verarbeitung": "Fünf Tabellen der Regionalstatistik (12411-01-01-5, 11111-01-01-5, 31231-02-01-5, 13111-01-03-5, 71231-01-03-5) werden je Gemeinde zusammengeführt. Die Grenzen sind auf rund 30 m vereinfacht und dienen nur dazu, die Gemeinde zu einem Punkt zu finden. Einwohner je km² rechnet die Seite selbst.",
+   "grenzen": "Werte gelten für die ganze Gemeinde, nicht für einen Ortsteil. Dicht an einer Gemeindegrenze kann die Zuordnung abweichen. Wo eine Tabelle keinen Wert nennt, etwa bei gemeindefreien Gebieten oder aus Gründen der Geheimhaltung, bleibt er leer. Die Hebesätze haben den Stand 2023; maßgeblich ist die Satzung der Gemeinde."
   },
   {
    "id": "mobilfunk",

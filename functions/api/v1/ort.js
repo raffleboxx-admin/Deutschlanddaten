@@ -3,6 +3,7 @@
 // Bewusst keine Gesamtnote und keine Aussage über Bewohner: nur Sachangaben zum Ort.
 import { json, coords, asset, kreisAt, profile } from '../../../lib/core.js';
 import { zelleAusAssets } from '../../../lib/gitter.js';
+import { gemeindeAusAssets } from '../../../lib/gemeinde.js';
 import { breitbandAusAssets, mobilfunkAusAssets } from '../../../lib/breitband.js';
 import * as wetter from '../live/wetter.js';
 import * as warnungen from '../live/warnungen.js';
@@ -37,10 +38,11 @@ export async function onRequestGet(ctx) {
   if (!ags) return json({ error: 'Für diese Koordinate wurde kein Kreis gefunden.' }, 404, 3600);
   const ruf = async (mod, pfad) => { try { const r = await mod.onRequestGet({ ...ctx, request: new Request(new URL(pfad, url)) }); const j = await r.json(); return r.ok ? j : { fehler: j.error || 'Dienst nicht erreichbar.' }; } catch (e) { return { fehler: 'Dienst nicht erreichbar.' }; } };
   const q = `?lat=${c.lat}&lon=${c.lon}`;
-  const [W, WA, R, L, H, B, AS, U, HS, G, BB, MF] = await Promise.all([ruf(wetter, '/api/live/wetter' + q), ruf(warnungen, '/api/live/warnungen'), ruf(radar, '/api/live/radar' + q), ruf(luft, '/api/live/luft'), ruf(hochwasser, '/api/live/hochwasser'), ruf(baustellen, '/api/live/baustellen'), asset(ctx, '/data/arbeitsstellen.json').catch(() => null), unfaelleAusAssets(ctx, c.lon, c.lat, undefined, false).catch(() => ({ fehler: 'Unfalldaten nicht erreichbar.' })), haltestellenAusAssets(ctx, c.lon, c.lat, 1000, 8).catch(() => ({ fehler: 'Haltestellendaten nicht erreichbar.' })),
+  const [W, WA, R, L, H, B, AS, U, HS, G, BB, MF, GM] = await Promise.all([ruf(wetter, '/api/live/wetter' + q), ruf(warnungen, '/api/live/warnungen'), ruf(radar, '/api/live/radar' + q), ruf(luft, '/api/live/luft'), ruf(hochwasser, '/api/live/hochwasser'), ruf(baustellen, '/api/live/baustellen'), asset(ctx, '/data/arbeitsstellen.json').catch(() => null), unfaelleAusAssets(ctx, c.lon, c.lat, undefined, false).catch(() => ({ fehler: 'Unfalldaten nicht erreichbar.' })), haltestellenAusAssets(ctx, c.lon, c.lat, 1000, 8).catch(() => ({ fehler: 'Haltestellendaten nicht erreichbar.' })),
     zelleAusAssets(ctx, c.lon, c.lat).catch(() => ({ fehler: 'Gitterdaten nicht erreichbar.' })),
     breitbandAusAssets(ctx, c.lon, c.lat).catch(() => ({ fehler: 'Breitbanddaten nicht erreichbar.' })),
-    mobilfunkAusAssets(ctx, c.lon, c.lat).catch(() => ({ fehler: 'Mobilfunkdaten nicht erreichbar.' }))]);
+    mobilfunkAusAssets(ctx, c.lon, c.lat).catch(() => ({ fehler: 'Mobilfunkdaten nicht erreichbar.' })),
+    gemeindeAusAssets(ctx, c.lon, c.lat, ags).catch(() => ({ fehler: 'Gemeindedaten nicht erreichbar.' }))]);
   const p = profile(meta, kreise, ags);
 
   const jetzt = {};
@@ -69,6 +71,7 @@ export async function onRequestGet(ctx) {
     anfrage: { lat: c.lat, lon: c.lon },
     hinweis: 'Sachangaben zum Ort aus offenen amtlichen Quellen. Keine Gesamtbewertung, keine Aussage über Bewohner, keine Auskunft zur Versicherbarkeit. Die Koordinate wird nicht gespeichert.',
     kreis: { ags: p.ags, name: p.name, typ: p.typ, land: p.land, einwohner: p.einwohner },
+    gemeinde: GM,
     jetzt,
     nachbarschaft_1km: G,
     breitband: BB,

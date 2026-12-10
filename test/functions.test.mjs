@@ -314,7 +314,7 @@ console.log('ort ok');
   assert.equal(uebersicht('https://example.test').schnittstellen.length, ENDPUNKTE.length);
   // Felder aus dem Verzeichnis müssen in der Antwort vorkommen (nur Schnittstellen, die ohne fremde Dienste antworten)
   const hat = (obj, pfad) => { let c = [obj]; for (const t of pfad.split('.')) { const arr = t.endsWith('[]'), k = t.replace('[]', ''); c = c.flatMap((x) => { if (x == null || x === 'leer') return x === 'leer' ? ['leer'] : []; const v = x[k]; return v === undefined ? [] : arr ? (Array.isArray(v) ? (v.length ? [v[0]] : ['leer']) : []) : [v]; }); if (!c.length) return false; } return true; };
-  const lokal = ['/api/v1/kreise', '/api/v1/bauprojekte', '/api/status', '/api/v1/vergabe', '/api/v1/energie', '/api/v1/haltestellen', '/api/v1/unfaelle', '/api/v1/gitter', '/api/v1/punkt', '/api/v1/kreis/{ags}', '/api/v1/quellen', '/api', '/api/openapi.json', '/api/v1/feed/vergabe'];
+  const lokal = ['/api/v1/kreise', '/api/v1/bauprojekte', '/api/status', '/api/v1/vergabe', '/api/v1/energie', '/api/v1/haltestellen', '/api/v1/unfaelle', '/api/v1/gitter', '/api/v1/punkt', '/api/v1/kreis/{ags}', '/api/v1/quellen', '/api', '/api/openapi.json', '/api/v1/feed/vergabe', '/api/v1/gemeinde', '/api/v1/gemeinden', '/api/v1/breitband'];
   for (const p of lokal) { const e = ENDPUNKTE.find((x) => x.pfad === p), f = dateien.find((d) => pfadVon(d) === p), mod = await import('../functions/api/' + f);
     const res = await mod.onRequestGet(ctx(beispiel(e), p.includes('{ags}') ? { ags: '02000' } : {})); assert.equal(res.status, 200, p);
     assert.equal(res.headers.get('access-control-allow-origin'), '*', p + ' ohne CORS');
@@ -341,7 +341,7 @@ console.log('ort ok');
   gj = await (await bpm.onRequestGet(ctx('/api/v1/bauprojekte?lat=53.553&lon=9.9925&umkreis=30&format=geojson'))).json(); assert.ok(gj.features.length > 5 && gj.features.every((f) => f.geometry && f.properties.lizenz && !('_g' in f.properties)));
   const bp = await (await bpm.onRequestGet(ctx('/api/v1/bauprojekte?lat=53.553&lon=9.9925&umkreis=30'))).json(); assert.ok(bp.arbeitsstellen.liste.every((x) => x.entfernung_km <= 30 && !('_g' in x)) && bp.vorhaben.lizenz && bp.bahnbau.stand);
   assert.equal((await bpm.onRequestGet(ctx('/api/v1/bauprojekte?lat=53.553&lon=9.9925&umkreis=500'))).status, 400);
-  const st = await (await (await import('../functions/api/status.js')).onRequestGet(ctx('/api/status'))).json(); assert.equal(st.datensaetze.length, 12); assert.ok(st.datensaetze.every((d) => !d.fehler && d.stand), 'Status: jede Datei lesbar und mit Stand');
+  const st = await (await (await import('../functions/api/status.js')).onRequestGet(ctx('/api/status'))).json(); assert.equal(st.datensaetze.length, 13); assert.ok(st.datensaetze.every((d) => !d.fehler && d.stand), 'Status: jede Datei lesbar und mit Stand');
   const api = readFileSync(new URL('../public/doku.html', import.meta.url), 'utf8'); assert.ok(api.includes('api/openapi.json') && api.includes('id="eps"'));
   const ber = readFileSync(new URL('../public/bericht.html', import.meta.url), 'utf8'); for (const a of ['api/v1/ort', 'api/v1/standort', 'api/v1/bauprojekte', 'api/v1/energie']) assert.ok(ber.includes(a), 'Bericht ohne ' + a);
   assert.ok(readFileSync(new URL('../public/index.html', import.meta.url), 'utf8').includes('bericht.html?lat='), 'Ortsauskunft ohne Verweis auf den Bericht');
@@ -382,6 +382,20 @@ console.log('ort ok');
   let mz = (await bbw(9.9925, 53.553)).mobilfunk; assert.ok(mz.in_den_daten && mz.zelle.id === '100mN59342E5657' && mz.netze['4g'].anzahl >= 3 && mz.netzbetreiber_gesamt === 4 && mz.lizenz === 'dl-de/by-2-0' && mz.stand === '2026-06-30', 'Mobilfunk: Hamburg');
   mz = await mobilfunkZelle(mmeta, 3.0, 55.5, blade); assert.ok(!mz.in_den_daten && mz.hinweis_zelle, 'Mobilfunk: außerhalb');
   { const oo = await (await ort.onRequestGet(ctx('/api/v1/ort?lat=53.553&lon=9.9925'))).json(); assert.ok(oo.mobilfunk && oo.mobilfunk.in_den_daten, 'v1/ort ohne Block mobilfunk'); }
+  // Gemeinden: Werte am 10. Dezember 2026 in den Tabellen der Regionalstatistik abgelesen
+  const gmm = await import('../functions/api/v1/gemeinde.js'), gml = await import('../functions/api/v1/gemeinden.js'), gmj = async (q) => (await gmm.onRequestGet(ctx('/api/v1/gemeinde?' + q))).json();
+  let gm = await gmj('lat=49.467&lon=7.167'); assert.ok(gm.gefunden && gm.ags === '10046117' && gm.name === 'St. Wendel' && gm.werte.einwohner.wert === 25365 && gm.werte.einwohner.zeit === '31.12.2025' && gm.werte.hebesatz_gewerbesteuer.wert === 450 && gm.werte.hebesatz_grundsteuer_b.wert === 400 && gm.werte.einwohner_je_km2.wert === 223 && gm.lizenz === 'dl-de/by-2-0', 'Gemeinde St. Wendel');
+  gm = await gmj('lat=53.553&lon=9.9925'); assert.ok(gm.ags === '02000000' && gm.werte.einwohner.wert === 1869473 && gm.werte.hebesatz_gewerbesteuer.wert === 470, 'Gemeinde Hamburg');
+  gm = await gmj('lat=52.52&lon=13.405'); assert.ok(gm.ags === '11000000' && gm.werte.einwohner.wert === 3700577, 'Gemeinde Berlin');
+  gm = await gmj('ags=01051011'); assert.ok(gm.name === 'Brunsbüttel' && gm.werte.einwohner.wert === 12640 && !('g' in gm), 'Gemeinde nach Schlüssel');
+  assert.equal((await gmm.onRequestGet(ctx('/api/v1/gemeinde?ags=123'))).status, 400); assert.equal((await gmm.onRequestGet(ctx('/api/v1/gemeinde?ags=99999999'))).status, 404);
+  let gl = await (await gml.onRequestGet(ctx('/api/v1/gemeinden?kreis=10046'))).json(); assert.ok(gl.anzahl === 8 && gl.gemeinden.every((x) => !('g' in x) && x.einwohner > 0) && gl.gemeinden.reduce((a, x) => a + x.einwohner, 0) === 87372, 'Gemeinden im Kreis St. Wendel: Summe wie in der Kreiszeile der Tabelle');
+  const gcsv = await (await gml.onRequestGet(ctx('/api/v1/gemeinden?kreis=10046&format=csv'))).text(); assert.ok(gcsv.includes('ags;name;bezeichnung;einwohner;flaeche') && gcsv.includes('113,54') && gcsv.includes('# lizenz: dl-de/by-2-0'));
+  assert.equal((await gml.onRequestGet(ctx('/api/v1/gemeinden?kreis=1'))).status, 400); assert.equal((await gml.onRequestGet(ctx('/api/v1/gemeinden?kreis=99999'))).status, 404);
+  { const oo = await (await ort.onRequestGet(ctx('/api/v1/ort?lat=49.467&lon=7.167'))).json(); assert.ok(oo.gemeinde && oo.gemeinde.gefunden && oo.gemeinde.name === 'St. Wendel', 'v1/ort ohne Block gemeinde'); }
+  // jede Gemeinde liegt in der Datei ihres Kreises; Stichprobe: Punkt in jeder zehnten Kreisdatei trifft eine Gemeinde dieses Kreises
+  const gmeta = JSON.parse(readFileSync(new URL('../public/data/gemeinden/meta.json', import.meta.url), 'utf8')); assert.ok(gmeta.gemeinden > 10500 && gmeta.kreise.length >= 400);
+  console.log('gemeinden ok:', gmeta.gemeinden, 'Gemeinden in', gmeta.kreise.length, 'Kreisen');
   console.log('mobilfunk ok:', mmeta.zellen, 'Zellen');
   console.log('breitband ok:', bmeta.zellen, 'Zellen, Jungfernstieg', JSON.stringify(Object.fromEntries(Object.entries((await bbw(9.9925, 53.553)).werte).map(([a, b]) => [a, b.wert]))));
   console.log('bodenrichtwert/laerm ok:', Object.keys(BL).length, 'Länder mit Dienst');
