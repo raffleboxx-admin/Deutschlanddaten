@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle.",
- "anzahl": 58,
+ "anzahl": 59,
  "quellen": [
   {
    "id": "vergabe",
@@ -88,6 +88,17 @@
    "stand": "Berlin: 2020. Hamburg: hydrologische Jahre 2018 (kleinster Abstand) und 2019 (größter Abstand), bearbeitet 2021 und 2022. Abgefragt wird bei jeder Anfrage, die Antwort wird einen Tag zwischengespeichert.",
    "verarbeitung": "Am Punkt wird die Klasse des Flurabstands so übernommen, wie der Dienst sie führt; die Grenzen in Metern werden aus dem Text der Klasse gelesen. In Berlin kommt der zu erwartende höchste Grundwasserstand in Metern über Normalhöhennull dazu.",
    "grenzen": "Übersichtskarten, zwischen Messstellen gerechnet, in Klassen. Schichtenwasser, Stauwasser und kurzfristige Schwankungen fehlen. Kein Ersatz für Baugrundgutachten und Auskunft der Wasserbehörde. Nur Berlin und Hamburg; in den übrigen Ländern bleibt der Abschnitt weg (Niedersachsen: Nutzung der Karten des LBEG nur mit Genehmigung)."
+  },
+  {
+   "id": "bohrungen",
+   "titel": "Bohrungen (Aufschlussdaten)",
+   "gruppe": "Für Bauunternehmen",
+   "url": "https://ogc-api.nrw.de/brgnrw/v1",
+   "herausgeber": "Nordrhein-Westfalen: Geologischer Dienst NRW, „Bohrungen in NRW“ (Datenbank Aufschlüsse und Bohrungen), ogc-api.nrw.de · Sachsen: Sächsisches Landesamt für Umwelt, Landwirtschaft und Geologie (LfULG), Dienst „Aufschlussdaten“",
+   "lizenz": "dl-de/by-2-0 (beide)",
+   "stand": "Laufend gepflegte Dienste (Sachsen: alle zwei Wochen); abgefragt wird bei jeder Anfrage, die Antwort wird einen Tag zwischengespeichert",
+   "verarbeitung": "Im Umkreis werden die Bohrungen geholt und nach Luftlinie sortiert. Übernommen werden Kennung, Tiefe (in NRW Länge der Bohrung, in Sachsen Endteufe), Jahr, in NRW der Zweck laut Schlüsselliste des Dienstes, in Sachsen der Verweis auf das Datenblatt, dazu ob Schichtdaten vorliegen.",
+   "grenzen": "Nur Stammdaten, keine Schichtenverzeichnisse. Nicht jede Bohrung ist gemeldet; Lagen alter Bohrungen sind ungenau. Eine Bohrung in der Nähe ersetzt keine Baugrunduntersuchung. Nur Nordrhein-Westfalen und Sachsen; anderswo bleibt der Abschnitt weg."
   },
   {
    "id": "georisiko",

@@ -16,3 +16,12 @@ Besonderheiten: Berlin liefert JSON nur über WMS 1.3.0 (bei 1.1.1 Vorlagenfehle
 - Niedersachsen (LBEG, NIBIS): technisch gut (Grundwasseroberfläche, Setzungsempfindlichkeit, Bodenklassen), aber die Nutzungsbedingungen geben nur ein einfaches, nicht übertragbares Nutzungsrecht; Veröffentlichung nur mit Genehmigung.
 - Nordrhein-Westfalen: Grundwassergleichen nur als Download (1,5 GB, dl-de/zero-2-0), kein Flurabstand am Punkt; die Bodenkarte BK50 nennt Grundwassereinfluss nur für die obersten zwei Meter.
 - Bayern, Hessen, Brandenburg und die übrigen: kein offener Dienst gefunden (nicht abschließend).
+
+# Bohrungen im Umkreis (`lib/bohrungen.js`)
+
+| Land | Dienst | Inhalt | Lizenz |
+|---|---|---|---|
+| Nordrhein-Westfalen | OGC-API `ogc-api.nrw.de/brgnrw/v1/collections/Bohrungen` | Kennung, Länge, Datum, Zweck (Schlüsselliste `codelist_drillingPurpose`), Freigabe der Schichtdaten | dl-de/by-2-0 (Lizenzverweis des Dienstes) |
+| Sachsen | `luis.sachsen.de/arcgis/…/geologie/bohrungen/MapServer` (REST-Abfrage der Ebene 0; der WMS trifft Punkte nur pixelgenau) | Kennung, Endteufe, Jahr aus der Kurzbezeichnung, Verweis auf das Datenblatt, Zugriff laut Legende | dl-de/by-2-0 (Gebührenvermerk des WMS) |
+
+Geprüft: Köln Dom 57 Bohrungen in 300 m, Bochum 251 in 1 km, Dresden Altstadt 304 in 300 m, Freiberg 77. Nicht eingebunden: Hamburg (`bohrarchiv_geothermie` ohne Lizenzverweis), Baden-Württemberg (LGRB, AGB mit Kostenpflicht), BGR-Bohrpunktkarte (kein dokumentierter Dienst). NRW bietet daneben Geothermie-Eignung und die Bodenkarte BK50 als WMS (dl-de/by-2-0); beides ist noch nicht eingebunden.
