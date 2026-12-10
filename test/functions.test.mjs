@@ -338,6 +338,35 @@ console.log('ort ok');
   assert.equal(t.length, 2); assert.equal(t[0].tag, '2026-12-10'); assert.equal(t[0].wochentag, 'Donnerstag'); assert.equal(t[0].stunden_arbeitszeit, 12);
   assert.deepEqual(t[0].merkmale, ['kalt', 'nachtfrost']); assert.equal(t[0].temperatur_min, 3); assert.equal(t[0].temperatur_min_ganzer_tag, -2);
   assert.deepEqual(t[1].merkmale, ['regen', 'sturm']); assert.equal(t[1].niederschlag_mm, 12); assert.equal(t[1].stunden_mit_niederschlag, 12);
+  // Rückblick: Zeitraumprüfung, Auswertung vergangener Tage, Zählung, CSV (Bright Sky nachgestellt)
+  const rb = await import('../functions/api/v1/wetterrueckblick.js');
+  assert.deepEqual(rb.zeitraum(null, null, '2026-12-10'), { von: '2026-11-10', bis: '2026-12-09', tage: 30 });
+  assert.ok(rb.zeitraum('2026-12-01', '2026-12-10', '2026-12-10').error.includes('gestern')); assert.ok(rb.zeitraum('2026-01-01', '2026-06-01', '2026-12-10').error.includes('92'));
+  assert.ok(rb.zeitraum('2026-02-30', '2026-03-02', '2026-12-10').error); assert.ok(rb.zeitraum('2026-03-05', '2026-03-02', '2026-12-10').error); assert.ok(rb.zeitraum('2009-12-01', '2009-12-05', '2026-12-10').error);
+  const alt = bw.auswerten(stunden, '2026-12-09', 92, '2026-12-10'); assert.equal(alt.length, 2); assert.equal(alt[0].tag, '2026-12-09');
+  const zs = rb.zusammenfassen([{ tag: '2026-12-04', merkmale: ['frost'] }, { tag: '2026-12-05', merkmale: ['regen', 'sturm'] }, { tag: '2026-12-07', merkmale: ['kalt'], lueckenhaft: true }]);
+  assert.deepEqual([zs.tage, zs.werktage_mo_bis_fr, zs.je_merkmal.frost, zs.je_merkmal.regen.werktage_mo_bis_fr, zs.tage_mit_frost_regen_oder_sturm, zs.tage_mit_luecken], [3, 2, { tage: 1, werktage_mo_bis_fr: 1 }, 0, { tage: 2, werktage_mo_bis_fr: 1 }, 1]);
+  { const echt = globalThis.fetch; let gerufen = '';
+    globalThis.fetch = async (u) => { gerufen = String(u); const w = []; for (let h = 0; h < 24; h++) { w.push(st('2026-11-03', h, -1, 0, 20)); if (h < 10) w.push(st('2026-11-04', h, 6, 2, 30)); } return new Response(JSON.stringify({ weather: w, sources: [{ station_name: 'Teststation', dwd_station_id: '00001', distance: 4200, height: 11, observation_type: 'historical' }] })); };
+    try {
+      let r = await rb.onRequestGet(ctx('/api/v1/wetterrueckblick?lat=53.55&lon=9.99&von=2026-11-03&bis=2026-11-04')), j = await r.json();
+      assert.equal(r.status, 200); assert.ok(gerufen.includes('date=2026-11-03') && gerufen.includes('last_date=2026-11-05') && gerufen.includes('lat=53.55'));
+      assert.deepEqual(j.tage.map((x) => [x.tag, x.merkmale.join(), x.lueckenhaft]), [['2026-11-03', 'frost', false], ['2026-11-04', 'regen', true]]);
+      assert.ok(j.zusammenfassung.je_merkmal.frost.tage === 1 && j.stationen[0].name === 'Teststation' && j.stationen[0].art === 'geprüfte Messung' && j.lizenz === 'CC BY 4.0' && /nicht auf der Baustelle/.test(j.hinweis));
+      r = await rb.onRequestGet(ctx('/api/v1/wetterrueckblick?lat=53.55&lon=9.99&von=2026-11-03&bis=2026-11-04&format=csv')); const csv = await r.text();
+      assert.ok(r.headers.get('content-type').startsWith('text/csv') && csv.includes('2026-11-03') && csv.includes('# quelle: Deutscher Wetterdienst') && csv.includes('Teststation'));
+      assert.equal((await rb.onRequestGet(ctx('/api/v1/wetterrueckblick?lat=53.55&lon=9.99&von=2030-01-01&bis=2030-01-02'))).status, 400);
+    } finally { globalThis.fetch = echt; } }
+  // Fristen-Kalender
+  const fr = await import('../functions/api/v1/feed/fristen.js');
+  assert.deepEqual(fr.fristZeilen('2026-12-18T10:00:00+01:00'), ['DTSTART;TZID=Europe/Berlin:20261218T093000', 'DTEND;TZID=Europe/Berlin:20261218T100000']);
+  assert.deepEqual(fr.fristZeilen('2026-12-31'), ['DTSTART;VALUE=DATE:20261231', 'DTEND;VALUE=DATE:20270101']); assert.equal(fr.fristZeilen(null), null); assert.deepEqual(fr.fristZeilen('2026-12-18T00:10')[0], 'DTSTART;TZID=Europe/Berlin:20261218T000000');
+  { const r = await fr.onRequestGet(ctx('/api/v1/feed/fristen?lat=53.55&lon=9.99&umkreis=100')), ics = await r.text();
+    assert.equal(r.status, 200); assert.ok(r.headers.get('content-type').startsWith('text/calendar') && ics.startsWith('BEGIN:VCALENDAR') && ics.trimEnd().endsWith('END:VCALENDAR') && ics.includes('BEGIN:VTIMEZONE'));
+    const n = (ics.match(/BEGIN:VEVENT/g) || []).length; assert.equal(n, (ics.match(/END:VEVENT/g) || []).length); assert.equal(String(n), r.headers.get('x-eintraege')); assert.ok(n > 0 && ics.split('\r\n').every((z) => z.length <= 75), 'Zeilen gefaltet');
+    assert.equal(new Set(ics.match(/UID:[^\r]+/g)).size, n, 'UID eindeutig');
+    assert.equal((await fr.onRequestGet(ctx('/api/v1/feed/fristen?lat=53.55&lon=9.99&gewerk=gibtsnicht'))).status, 400);
+    console.log('wetterrueckblick/fristen ok:', n, 'Fristen im Kalender'); }
   console.log('bauwetter ok'); }
 
 // Öffentliche Bauaufträge im Umkreis: Auswahl nach Kreis, offen nach Frist, Quelle und Lizenz genannt
@@ -416,7 +445,7 @@ console.log('ort ok');
   assert.equal(uebersicht('https://example.test').schnittstellen.length, ENDPUNKTE.length);
   // Felder aus dem Verzeichnis müssen in der Antwort vorkommen (nur Schnittstellen, die ohne fremde Dienste antworten)
   const hat = (obj, pfad) => { let c = [obj]; for (const t of pfad.split('.')) { const arr = t.endsWith('[]'), k = t.replace('[]', ''); c = c.flatMap((x) => { if (x == null || x === 'leer') return x === 'leer' ? ['leer'] : []; const v = x[k]; return v === undefined ? [] : arr ? (Array.isArray(v) ? (v.length ? [v[0]] : ['leer']) : []) : [v]; }); if (!c.length) return false; } return true; };
-  const lokal = ['/api/v1/kreise', '/api/v1/bauprojekte', '/api/status', '/api/v1/vergabe', '/api/v1/energie', '/api/v1/haltestellen', '/api/v1/unfaelle', '/api/v1/gitter', '/api/v1/punkt', '/api/v1/kreis/{ags}', '/api/v1/quellen', '/api', '/api/openapi.json', '/api/v1/feed/vergabe', '/api/v1/gemeinde', '/api/v1/gemeinden', '/api/v1/breitband', '/api/v1/wuensche'];
+  const lokal = ['/api/v1/kreise', '/api/v1/bauprojekte', '/api/status', '/api/v1/vergabe', '/api/v1/energie', '/api/v1/haltestellen', '/api/v1/unfaelle', '/api/v1/gitter', '/api/v1/punkt', '/api/v1/kreis/{ags}', '/api/v1/quellen', '/api', '/api/openapi.json', '/api/v1/feed/vergabe', '/api/v1/feed/fristen', '/api/v1/gemeinde', '/api/v1/gemeinden', '/api/v1/breitband', '/api/v1/wuensche'];
   for (const p of lokal) { const e = ENDPUNKTE.find((x) => x.pfad === p), f = dateien.find((d) => pfadVon(d) === p), mod = await import('../functions/api/' + f);
     const res = await mod.onRequestGet(ctx(beispiel(e), p.includes('{ags}') ? { ags: '02000' } : {})); assert.equal(res.status, 200, p);
     assert.equal(res.headers.get('access-control-allow-origin'), '*', p + ' ohne CORS');
