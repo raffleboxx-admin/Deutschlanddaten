@@ -397,7 +397,7 @@ console.log('ort ok');
   const { readFileSync, existsSync } = await import('node:fs');
   for (const s of ['quellen', 'impressum', 'datenschutz', 'ueber', 'bau']) assert.ok(existsSync(new URL(`../public/${s}.html`, import.meta.url)), s + '.html fehlt');
   const idx = ['index.html', 'app/app.js', 'app/hilfen.js', 'app/karte.css'].map((f) => readFileSync(new URL('../public/' + f, import.meta.url), 'utf8')).join('\n'); assert.ok(!/fonts\.googleapis|unpkg\.com|cdnjs\.cloudflare/.test(idx), 'keine Schriften oder Bibliotheken von Dritten');
-  const q = readFileSync(new URL('../public/quellen.html', import.meta.url), 'utf8'); for (const a of ['vergabe', 'bauwetter', 'haltestellen', 'unfaelle', 'baugrund', 'hochwassergefahr', 'schutzgebiete', 'baugenehmigungen', 'energieanlagen', 'leitungen']) assert.ok(q.includes(`id="${a}"`), 'Anker ' + a);
+  const q = readFileSync(new URL('../public/quellen.html', import.meta.url), 'utf8'); for (const a of ['vergabe', 'bauwetter', 'haltestellen', 'unfaelle', 'baugrund', 'hochwassergefahr', 'schutzgebiete', 'baupreise', 'baugenehmigungen', 'energieanlagen', 'leitungen']) assert.ok(q.includes(`id="${a}"`), 'Anker ' + a);
   console.log('gewerke/feed/seiten ok:', alle.ausschreibungen.anzahl, 'offen,', el.ausschreibungen.anzahl, 'Elektro,', alle.vorinformationen.anzahl, 'angekündigt'); }
 
 
@@ -409,6 +409,16 @@ console.log('ort ok');
   const sgb = st.schutzgebieteAusGeojson({ type: 'FeatureCollection', features: [{ layerName: 'Landschaftsschutzgebiete', properties: { NAME: 'Heidelandschaft', JAHR: '1968' } }, { layerName: 'Naturschutzgebiete', properties: { NAME: 'Lüneburger Heide', JAHR: 1922, LEG_LINK: 'https://www.nlwkn.niedersachsen.de/42732.html' } }, { layerName: 'Naturschutzgebiete', properties: { NAME: 'Lüneburger Heide' } }, { layerName: 'Unbekannt', properties: { NAME: 'x' } }] });
   assert.deepEqual(sgb, { in_schutzgebiet: true, gebiete: [{ art: 'Naturschutzgebiet', name: 'Lüneburger Heide', ausgewiesen_seit: 1922, verordnung: 'https://www.nlwkn.niedersachsen.de/42732.html' }, { art: 'Landschaftsschutzgebiet', name: 'Heidelandschaft', ausgewiesen_seit: 1968, verordnung: null }] });
   assert.deepEqual(st.schutzgebieteAusGeojson({ features: [] }), { in_schutzgebiet: false, gebiete: [] }); assert.equal(Object.keys(st.SCHUTZ).length, 8);
+  { const bp = await import('../functions/api/v1/baupreise.js'); let r = await bp.onRequestGet(ctx('/api/v1/baupreise')), j = await r.json();
+    assert.equal(r.status, 200); assert.equal(j.reihen.length, 8); assert.equal(j.basis, '2021 = 100'); assert.equal(j.umrechnung, null); assert.ok(j.quelle && j.lizenz && j.stand);
+    for (const x of j.reihen) { assert.equal(x.werte.length, j.quartale.length); const m = [0, 1, 2, 3].map((i) => x.werte[i]).reduce((a, b) => a + b) / 4; assert.ok(Math.abs(m - 100) < 0.11, 'Jahresmittel 2021 ' + x.id); assert.equal(x.index, x.werte.at(-1)); }
+    // Raten des Amtes für das 3. Quartal 2026 (Seiten bpr110 und bpr210): Wohngebäude +5,5 % zum Vorjahr, Straßenbau +6,9 %
+    if (j.quartale.at(-1) === '2026-3') { assert.equal(j.reihen.find((x) => x.id === 'wohngebaeude').veraenderung_vorjahr_prozent, 5.5); assert.equal(j.reihen.find((x) => x.id === 'strassenbau').veraenderung_vorjahr_prozent, 6.9); }
+    const D = { quartale: ['2021-1', '2021-2'], reihen: [{ id: 'a', name: 'A', werte: [100, 125] }] };
+    assert.deepEqual(bp.umrechnen(D, D.reihen[0], '2021-1', '2021-2', 2000), { reihe: 'a', name: 'A', von: '2021-1', bis: '2021-2', index_von: 100, index_bis: 125, faktor: 1.25, veraenderung_prozent: 25, betrag: 2000, betrag_fortgeschrieben: 2500 });
+    r = await bp.onRequestGet(ctx('/api/v1/baupreise?reihe=strassenbau&von=2021-1&betrag=100000')); j = await r.json(); assert.equal(j.reihen.length, 1); assert.equal(j.umrechnung.reihe, 'strassenbau'); assert.equal(j.umrechnung.index_von, 97.7); assert.ok(j.umrechnung.betrag_fortgeschrieben > 100000);
+    for (const p of ['reihe=x', 'von=2019-1', 'betrag=5', 'von=2021-1&betrag=-1', 'format=geojson']) assert.equal((await bp.onRequestGet(ctx('/api/v1/baupreise?' + p))).status, 400, p);
+    const csv = await (await bp.onRequestGet(ctx('/api/v1/baupreise?format=csv'))).text(); assert.ok(csv.includes('wohngebaeude;Neubau Wohngebäude;2021-1;95,0') || csv.includes('wohngebaeude;Neubau Wohngebäude;2021-1;95'), csv.slice(0, 600)); }
   const B = JSON.parse(readFileSync(new URL('../public/data/baugenehmigungen.json', import.meta.url), 'utf8'));
   assert.equal(Object.keys(B.kreise).length, 400); assert.ok(B.lizenz && B.quelle && B.stand);
   for (const r of Object.values(B.kreise)) assert.equal(r.length, B.jahre.length);
@@ -448,7 +458,7 @@ console.log('ort ok');
   assert.equal(uebersicht('https://example.test').schnittstellen.length, ENDPUNKTE.length);
   // Felder aus dem Verzeichnis müssen in der Antwort vorkommen (nur Schnittstellen, die ohne fremde Dienste antworten)
   const hat = (obj, pfad) => { let c = [obj]; for (const t of pfad.split('.')) { const arr = t.endsWith('[]'), k = t.replace('[]', ''); c = c.flatMap((x) => { if (x == null || x === 'leer') return x === 'leer' ? ['leer'] : []; const v = x[k]; return v === undefined ? [] : arr ? (Array.isArray(v) ? (v.length ? [v[0]] : ['leer']) : []) : [v]; }); if (!c.length) return false; } return true; };
-  const lokal = ['/api/v1/kreise', '/api/v1/bauprojekte', '/api/status', '/api/v1/vergabe', '/api/v1/energie', '/api/v1/haltestellen', '/api/v1/unfaelle', '/api/v1/gitter', '/api/v1/punkt', '/api/v1/kreis/{ags}', '/api/v1/quellen', '/api', '/api/openapi.json', '/api/v1/feed/vergabe', '/api/v1/feed/fristen', '/api/v1/gemeinde', '/api/v1/gemeinden', '/api/v1/breitband', '/api/v1/wuensche'];
+  const lokal = ['/api/v1/kreise', '/api/v1/bauprojekte', '/api/status', '/api/v1/vergabe', '/api/v1/energie', '/api/v1/haltestellen', '/api/v1/unfaelle', '/api/v1/gitter', '/api/v1/punkt', '/api/v1/kreis/{ags}', '/api/v1/quellen', '/api/v1/baupreise', '/api', '/api/openapi.json', '/api/v1/feed/vergabe', '/api/v1/feed/fristen', '/api/v1/gemeinde', '/api/v1/gemeinden', '/api/v1/breitband', '/api/v1/wuensche'];
   for (const p of lokal) { const e = ENDPUNKTE.find((x) => x.pfad === p), f = dateien.find((d) => pfadVon(d) === p), mod = await import('../functions/api/' + f);
     const res = await mod.onRequestGet(ctx(beispiel(e), p.includes('{ags}') ? { ags: '02000' } : {})); assert.equal(res.status, 200, p);
     assert.equal(res.headers.get('access-control-allow-origin'), '*', p + ' ohne CORS');
@@ -475,7 +485,7 @@ console.log('ort ok');
   gj = await (await bpm.onRequestGet(ctx('/api/v1/bauprojekte?lat=53.553&lon=9.9925&umkreis=30&format=geojson'))).json(); assert.ok(gj.features.length > 5 && gj.features.every((f) => f.geometry && f.properties.lizenz && !('_g' in f.properties)));
   const bp = await (await bpm.onRequestGet(ctx('/api/v1/bauprojekte?lat=53.553&lon=9.9925&umkreis=30'))).json(); assert.ok(bp.arbeitsstellen.liste.every((x) => x.entfernung_km <= 30 && !('_g' in x)) && bp.vorhaben.lizenz && bp.bahnbau.stand);
   assert.equal((await bpm.onRequestGet(ctx('/api/v1/bauprojekte?lat=53.553&lon=9.9925&umkreis=500'))).status, 400);
-  const st = await (await (await import('../functions/api/status.js')).onRequestGet(ctx('/api/status'))).json(); assert.equal(st.datensaetze.length, 19); assert.ok(st.datensaetze.every((d) => !d.fehler && d.stand), 'Status: jede Datei lesbar und mit Stand');
+  const st = await (await (await import('../functions/api/status.js')).onRequestGet(ctx('/api/status'))).json(); assert.equal(st.datensaetze.length, 20); assert.ok(st.datensaetze.every((d) => !d.fehler && d.stand), 'Status: jede Datei lesbar und mit Stand');
   const api = readFileSync(new URL('../public/doku.html', import.meta.url), 'utf8'); assert.ok(api.includes('api/openapi.json') && api.includes('id="eps"'));
   const ber = readFileSync(new URL('../public/bericht.html', import.meta.url), 'utf8'); for (const a of ['api/v1/ort', 'api/v1/standort', 'api/v1/bauprojekte', 'api/v1/energie']) assert.ok(ber.includes(a), 'Bericht ohne ' + a);
   assert.ok(readFileSync(new URL('../public/app/app.js', import.meta.url), 'utf8').includes('bericht.html?lat='), 'Ortsauskunft ohne Verweis auf den Bericht');
