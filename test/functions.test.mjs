@@ -414,7 +414,7 @@ console.log('ort ok');
   const { readFileSync, existsSync } = await import('node:fs');
   for (const s of ['quellen', 'impressum', 'datenschutz', 'ueber', 'bau']) assert.ok(existsSync(new URL(`../public/${s}.html`, import.meta.url)), s + '.html fehlt');
   const idx = ['index.html', 'app/app.js', 'app/hilfen.js', 'app/karte.css'].map((f) => readFileSync(new URL('../public/' + f, import.meta.url), 'utf8')).join('\n'); assert.ok(!/fonts\.googleapis|unpkg\.com|cdnjs\.cloudflare/.test(idx), 'keine Schriften oder Bibliotheken von Dritten');
-  const q = readFileSync(new URL('../public/quellen.html', import.meta.url), 'utf8'); for (const a of ['vergabe', 'bauwetter', 'grundwasser', 'zaehlstellen', 'georisiko', 'haltestellen', 'unfaelle', 'baugrund', 'hochwassergefahr', 'schutzgebiete', 'wasserschutz', 'starkregen', 'gelaendehoehe', 'radon', 'bebauungsplan', 'flurstueck', 'denkmal', 'anfahrt', 'baupreise', 'baustoffpreise', 'baumarkt', 'baugenehmigungen', 'energieanlagen', 'leitungen']) assert.ok(q.includes(`id="${a}"`), 'Anker ' + a);
+  const q = readFileSync(new URL('../public/quellen.html', import.meta.url), 'utf8'); for (const a of ['vergabe', 'bauwetter', 'bohrungen', 'grundwasser', 'zaehlstellen', 'georisiko', 'haltestellen', 'unfaelle', 'baugrund', 'hochwassergefahr', 'schutzgebiete', 'wasserschutz', 'starkregen', 'gelaendehoehe', 'radon', 'bebauungsplan', 'flurstueck', 'denkmal', 'anfahrt', 'baupreise', 'baustoffpreise', 'baumarkt', 'baugenehmigungen', 'energieanlagen', 'leitungen']) assert.ok(q.includes(`id="${a}"`), 'Anker ' + a);
   console.log('gewerke/feed/seiten ok:', alle.ausschreibungen.anzahl, 'offen,', el.ausschreibungen.anzahl, 'Elektro,', alle.vorinformationen.anzahl, 'angekündigt'); }
 
 
@@ -449,6 +449,16 @@ console.log('ort ok');
     const min = (s) => +s.slice(0, 2) * 60 + +s.slice(3), nah = (a, b) => Math.abs(min(a) - min(b)) <= 3; let so = bw.sonne('2026-12-21', 53.55, 9.99);
     assert.ok(nah(so.sonnenaufgang, '08:35') && nah(so.sonnenuntergang, '16:02') && Math.abs(so.tageslicht_stunden - 7.5) < 0.2, JSON.stringify(so));
     so = bw.sonne('2026-06-21', 48.14, 11.57); assert.ok(nah(so.sonnenaufgang, '05:13') && nah(so.sonnenuntergang, '21:17'), JSON.stringify(so)); }
+  { const bo = await import('../lib/bohrungen.js');
+    const nwj = { numberMatched: 2, features: [{ geometry: { type: 'Point', coordinates: [6.9590, 50.9413] }, properties: { bnum: '183905', datum: '01.01.1994', 'zweck.title': 'GTE', laenge: 16.3, status: 'Schichtdaten freigegeben' } }, { geometry: { type: 'Point', coordinates: [6.9584, 50.9414] }, properties: { bnum: '1', datum: '', 'zweck.title': '', laenge: null, status: 'Schichtdaten (noch) nicht freigegeben' } }] };
+    assert.deepEqual(bo.nrwAusJson(nwj).liste.map((b) => [b.kennung, b.tiefe_m, b.jahr, b.zweck, b.schichtdaten]), [['183905', 16.3, 1994, 'Baugrund (geotechnische Untersuchung)', 'freigegeben'], ['1', null, null, null, 'nicht freigegeben']]);
+    const snj = { features: [{ attributes: { IDENT: 591303, AKBEZ: '6....6....2016', ENDTEUFE: 10, URL: 'https://www.umwelt.sachsen.de/x?a=1&b=2', LEGEND_SYMBOL: '11' }, geometry: { x: 13.7381, y: 51.0501 } }, { attributes: { IDENT: 2, AKBEZ: 'B', ENDTEUFE: 0, URL: 'javascript:alert(1)', LEGEND_SYMBOL: '00' }, geometry: { x: 13.7390, y: 51.0500 } }] };
+    assert.deepEqual(bo.sachsenAusJson(snj).liste.map((b) => [b.kennung, b.tiefe_m, b.jahr, b.schichtdaten, b.verweis]), [['591303', 10, 2016, 'vorhanden, Zugriff beschränkt', 'https://www.umwelt.sachsen.de/x?a=1&b=2'], ['2', null, null, 'keine', null]]);
+    let b = await bo.bohrungenAm(ctx('/api/v1/bohrungen'), 9.99, 53.55, 300, async () => { throw new Error('darf nicht abfragen'); }); assert.ok(b.abgedeckt === false && /kein offener Dienst/.test(b.grund));
+    b = await bo.bohrungenAm(ctx('/api/v1/bohrungen'), 6.9583, 50.9413, 300, async (u) => { assert.ok(/brgnrw.*bbox=6\.95/.test(u)); return new Response(JSON.stringify(nwj)); });
+    assert.ok(b.abgedeckt && b.anzahl === 2 && b.bohrungen[0].kennung === '1' && b.bohrungen[0].entfernung_m < b.bohrungen[1].entfernung_m && b.groesste_tiefe_m === 16.3 && b.unvollstaendig === false && /Baugrunduntersuchung/.test(b.hinweis));
+    b = await bo.bohrungenAm(ctx('/api/v1/bohrungen'), 13.738, 51.050, 50, async () => new Response(JSON.stringify(snj))); assert.ok(b.anzahl === 1 && b.bohrungen[0].kennung === '591303', 'Sachsen: nur innerhalb des Umkreises');
+    const bf = await import('../functions/api/v1/bohrungen.js'); assert.equal((await bf.onRequestGet(ctx('/api/v1/bohrungen?lat=50.94&lon=6.95&radius=5000'))).status, 400); }
   { const gw = await import('../lib/grundwasser.js');
     assert.deepEqual([gw.klasse('4 - 7 m'), gw.klasse('1,5 - 2 m'), gw.klasse('7,0 bis 10,0'), gw.klasse('< 1 m'), gw.klasse('> 40 m'), gw.klasse('Gewässerfläche')], [[4, 7], [1.5, 2], [7, 10], [null, 1], [40, null], null]);
     assert.deepEqual(gw.berlinFlurabstand('{"features":[{"properties":{"Flurabstand":"4 - 7 m"}}]}'), [{ bezeichnung: 'Flurabstand des Grundwassers 2020', klasse: '4 - 7 m', grenzen_m: [4, 7], stand: '2020' }]);
