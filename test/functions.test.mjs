@@ -244,7 +244,7 @@ console.log('ort ok');
   const laut = s.lden.text;
   s = await strassenlaermAusAssets(ctx('/api/v1/laerm'), 10.045, 53.625);         // Friedhof Ohlsdorf, abseits der Straßen
   assert.ok(s.abgedeckt && !s.ueber_kartierschwelle && s.lden === null && s.lnight === null);
-  s = await strassenlaermAusAssets(ctx('/api/v1/laerm'), 11.5755, 48.1372); assert.ok(s.abgedeckt === false && s.hinweis && !('lden' in s) && s.gebiete.includes('Berlin'));
+  s = await strassenlaermAusAssets(ctx('/api/v1/laerm'), 9.18, 48.78, async () => { throw new Error('kein Abruf erwartet'); }); assert.ok(s.abgedeckt === false && s.hinweis && !('lden' in s) && s.gebiete.includes('Berlin') && s.gebiete.includes('Hessen') && !s.gebiete.includes('Bayern') && s.gebiete.length === 8, 'Stuttgart: nicht abgedeckt');
   // Berlin: Antwort des Kartendienstes nachgestellt (zwei aneinandergehängte Dokumente, wie der Dienst sie bei zwei Ebenen liefert)
   const { berlinKlasse, berlinAusAntwort } = await import('../lib/laerm.js');
   assert.deepEqual(berlinKlasse('ab 64 - 69 dB(A)'), { von_db: 64, bis_db: 69, text: '64 bis 69 dB(A)', klasse_laut_dienst: 'ab 64 - 69 dB(A)' }); assert.equal(berlinKlasse('ab 75 dB(A)').bis_db, null); assert.equal(berlinKlasse(' bis 45 dB(A)'), null);
@@ -255,7 +255,30 @@ console.log('ort ok');
   assert.ok(s.abgedeckt && s.gebiet === 'Berlin' && s.lden.von_db === 64 && s.lnight.text === '55 bis 59 dB(A)' && s.lizenz === 'dl-de/zero-2-0' && abruf.includes('gdi.berlin.de') && abruf.includes('52.51'));
   s = await strassenlaermAusAssets(ctx('/api/v1/laerm'), 13.65, 52.43, holen(be('bis 55 dB(A)', ' bis 45 dB(A)'))); assert.ok(s.abgedeckt && s.in_der_karte && !s.ueber_kartierschwelle && s.lden === null);
   await assert.rejects(strassenlaermAusAssets(ctx('/api/v1/laerm'), 13.454, 52.514, holen('<html>Wartung</html>')));
-  abruf = ''; s = await strassenlaermAusAssets(ctx('/api/v1/laerm'), 13.06, 52.40, holen('')); assert.ok(s.abgedeckt === false && abruf === '', 'Potsdam: kein Abruf beim Berliner Dienst');
+  abruf = ''; s = await strassenlaermAusAssets(ctx('/api/v1/laerm'), 13.06, 52.40, holen('GetFeatureInfo results: Search returned no results.')); assert.ok(s.abgedeckt && s.gebiet === 'Brandenburg' && s.lden === null && abruf.includes('inspire.brandenburg.de') && !abruf.includes('gdi.berlin.de'), 'Potsdam: Dienst Brandenburgs, nicht der Berliner');
+  { // Sechs weitere Länder: Antworten der Kartendienste nachgestellt (Wortlaut aus echten Abfragen vom 10. Dezember 2026)
+    const { nrwAusText, pegelAusText, kategorienAusText, brandenburgAusText, thueringenAusGml, LAENDER_STRASSE } = await import('../lib/laerm.js');
+    assert.deepEqual(nrwAusText('@str_isof_denClassify.Pixel Value;Classify.Class value;75111000;5;\n@str_isof_ngtClassify.Pixel Value;Classify.Class value;65111000;4;'), { lden: [75, null], lnight: [65, 69], karte: true });
+    assert.deepEqual(nrwAusText('@str_isof_denClassify.Pixel Value;Classify.Class value;50111000;0; @str_isof_ngtClassify.Pixel Value;NoData;'), { lden: null, lnight: null, karte: true }, 'NRW: Klasse 0 steht nicht in der Legende');
+    let p = pegelAusText('@Hessen_2022_Laerm_PLUS_Strassen_LDEN Classify.Pixelwert;Classify.Klassenwert; 77.180000;7; @Hessen_2022_Laerm_PLUS_Strassen_LNight Classify.Pixelwert;Classify.Klassenwert; 68.230003;5; ', /LNight/);
+    assert.deepEqual([p.lden, p.lnight, p.pegel], [[75, null], [65, 69], { lden: 77.2, lnight: 68.2 }]);
+    p = pegelAusText('@aggroadlden2022 Classify.Pixel Value;\n Classify.Class value;\n 54.900002;\n 0;\n @aggroadln2022 Classify.Pixel Value;\n NoData;\n', /ln2022/); assert.deepEqual([p.lden, p.lnight], [[55, 59], null], 'Bayern: 54,9 rundet auf 55');
+    assert.deepEqual(pegelAusText('@mroadbylden2022 Classify.Pixel Value; Classify.Class value; 77.425003; 4; @mroadbyln2022 Classify.Pixel Value; Classify.Class value; 69.789001; 4;', /ln2022/).lnight, [70, null]);
+    let k = kategorienAusText('@Hauptverkehrsstraßen Schallpegel LDEN (24 h) FID;CATEGORY;Shape;SHAPE.AREA;SHAPE.LEN; 181938;Lden7074;Polygon;0;0; 181365;Lden6569;Polygon;0;0; @Hauptverkehrsstraßen Schallpegel Ln nachts (22-6 Uhr) FID;CATEGORY;Shape; 151296;Lnight5559;Polygon;0;0; 151281;Lnight6064;Polygon;0;0;');
+    assert.deepEqual([k.lden, k.lnight], [[70, 74], [60, 64]], 'Sachsen: höchste Klasse gilt'); assert.deepEqual(kategorienAusText('1;LdenAb75;Polygon').lden, [75, null]); assert.equal(kategorienAusText('No features found').lden, null);
+    k = brandenburgAusText("GetFeatureInfo results: Layer 'pdm_strasse_lden2022' Feature 102: index = 'LDEN ab 75 dB(A)' Layer 'pdm_strasse_lnight2022' Feature 1202: index = 'LNight ab 60 bis 64 dB(A)' Layer 'bb_strasse_lden2022' Feature 2: index = '65 - 69' Layer 'bb_strasse_lnight2022' Feature 3: index = '60 - 64'");
+    assert.deepEqual([k.lden, k.lnight], [[75, null], [60, 64]]); assert.deepEqual(brandenburgAusText("Layer 'bb_strasse_lden2022' Feature 4: index = '> 75'").lden, [75, null]);
+    k = thueringenAusGml('<FeatureCollection><gml:featureMember><tmlnu:laermindex_tan fid="a"><tmlnu:Jahr>2022.0</tmlnu:Jahr><tmlnu:Wert>60.0</tmlnu:Wert></tmlnu:laermindex_tan></gml:featureMember><gml:featureMember><tmlnu:laermindex_n fid="b"><tmlnu:Jahr>2022.0</tmlnu:Jahr><tmlnu:Wert>70.0</tmlnu:Wert></tmlnu:laermindex_n></gml:featureMember></FeatureCollection>');
+    assert.deepEqual([k.lden, k.lnight], [[60, 64], [70, null]]);
+    const rufe = []; const dienst = (antwort) => async (u) => { rufe.push(u); return new Response(antwort); };
+    s = await strassenlaermAusAssets(ctx('/api/v1/laerm'), 8.2312, 50.0745, dienst('@Hessen_2022_Laerm_PLUS_Strassen_LDEN Classify.Pixelwert;Classify.Klassenwert; 63.299999;4; @Hessen_2022_Laerm_PLUS_Strassen_LNight Classify.Pixelwert;Classify.Klassenwert; 54.000000;2; '));
+    assert.ok(s.abgedeckt && s.gebiet === 'Hessen' && s.nur_kartiertes_netz && s.lden.text === '60 bis 64 dB(A)' && s.lnight.von_db === 50 && s.pegel_db.lden === 63.3 && s.lizenz === 'CC BY 4.0' && rufe.length === 1 && rufe[0].includes('geodienste-umwelt.hessen.de') && rufe[0].includes('BBOX=50.07'), 'Wiesbaden');
+    s = await strassenlaermAusAssets(ctx('/api/v1/laerm'), 11.5755, 48.1372, async () => { throw new Error('kein Abruf erwartet'); }); assert.ok(s.abgedeckt === false, 'München: Bayern ist nicht eingebunden');
+    s = await strassenlaermAusAssets(ctx('/api/v1/laerm'), 6.7828, 51.2128, dienst('@str_isof_denClassify.Pixel Value;NoData;')); assert.ok(s.abgedeckt && s.gebiet === 'Nordrhein-Westfalen' && !s.ueber_kartierschwelle && s.lden === null && /nicht kartiert/.test(s.hinweis));
+    await assert.rejects(strassenlaermAusAssets(ctx('/api/v1/laerm'), 13.7385, 51.044, dienst('<ServiceExceptionReport/>')), 'Sachsen: Fehlerantwort');
+    assert.deepEqual(Object.keys(LAENDER_STRASSE).sort(), ['03', '05', '06', '12', '14', '16']);
+    for (const d of ['quellen', 'datenschutz']) assert.ok((await (await ctx('/' + d + '.html').env.ASSETS.fetch(new URL('http://x/' + d + '.html'))).text()).includes(d === 'quellen' ? 'id="strassenlaerm-laender"' : 'Thüringen'), d + ' nennt die Länderdienste');
+  }
   console.log('strassenlaerm ok: Willy-Brandt-Straße', laut, '· Friedhof Ohlsdorf unter der Schwelle');
 }
 { // Bahnen Hamburg nach Soll-Fahrplan: Rechenkern der Karte

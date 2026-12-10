@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle.",
- "anzahl": 43,
+ "anzahl": 44,
  "quellen": [
   {
    "id": "vergabe",
@@ -292,6 +292,17 @@
    "stand": "Strategische Lärmkarten 2022; die Kartierung wird alle fünf Jahre erneuert",
    "verarbeitung": "Bei jeder Anfrage fragt der Server dieser Seite den Kartendienst des Landes am Punkt ab (Ebenen Straßenverkehr L DEN und L N) und gibt die Klasse so weiter, wie der Dienst sie nennt, zum Beispiel „ab 64 - 69 dB(A)“. Die Antwort wird einen Tag zwischengespeichert. Unter 55 dB(A) über 24 Stunden und unter 45 dB(A) nachts nennt der Dienst keine Klasse.",
    "grenzen": "Berechnete Pegel, keine Messung am Haus. Nur Straßenverkehr auf dem untersuchten Straßennetz. Die Klassengrenzen des Dienstes überlappen sich in der Beschriftung (59 bis 64, 64 bis 69); sie werden nicht geglättet. Antwortet der Dienst nicht, bleibt die Angabe leer."
+  },
+  {
+   "id": "strassenlaerm-laender",
+   "titel": "Straßenlärm in sechs weiteren Ländern",
+   "gruppe": "An der Adresse",
+   "url": "https://www.wms.nrw.de/umwelt/laerm_stufe4?SERVICE=WMS&amp;REQUEST=GetCapabilities",
+   "herausgeber": "Nordrhein-Westfalen: Landesamt für Natur, Umwelt und Verbraucherschutz NRW, Quellenverweis „Land NRW“ (Dienst); Niedersachsen: Staatliches Gewerbeaufsichtsamt Hildesheim, Umweltkarten Niedersachsen (Dienst); Hessen: Hessisches Landesamt für Naturschutz, Umwelt und Geologie (Dienst); Sachsen: Sächsisches Landesamt für Umwelt, Landwirtschaft und Geologie (Dienst); Brandenburg: © Landesamt für Umwelt Brandenburg (Dienst); Thüringen: © GDI-Th, Thüringer Landesamt für Umwelt, Bergbau und Naturschutz (Dienst)",
+   "lizenz": "Nordrhein-Westfalen dl-de/by-2-0; Niedersachsen dl-de/by-2-0 (laut Metadatensatz); Hessen CC BY 4.0 (laut Metadatensatz); Sachsen dl-de/by-2-0; Brandenburg dl-de/by-2-0; Thüringen CC BY 4.0",
+   "stand": "Lärmkartierung 2022 (vierte Runde der EU-Umgebungslärmrichtlinie); die Kartierung wird alle fünf Jahre erneuert",
+   "verarbeitung": "Bei jeder Anfrage fragt der Server dieser Seite den Kartendienst des Landes am Punkt ab (Straßenverkehr über 24 Stunden und nachts); die Antwort wird einen Tag zwischengespeichert. Niedersachsen, Sachsen, Brandenburg und Thüringen nennen die Pegelklasse, sie wird übernommen; treffen an einer Klassengrenze mehrere Flächen zu, gilt die höhere. Nordrhein-Westfalen liefert eine Kennzahl, deren erste beiden Ziffern die Untergrenze der Klasse sind; Werte unter den Klassen der Legende (55 dB(A) über 24 Stunden, 50 nachts) zeigt die Seite nicht. Hessen liefert den berechneten Pegel selbst; die Seite bildet daraus die übliche Klasse in 5-dB-Schritten und gibt den Pegel in der Schnittstelle zusätzlich als pegel_db aus.",
+   "grenzen": "Berechnete Pegel, keine Messung am Haus. Kartiert sind in der Regel nur Hauptverkehrsstraßen mit mehr als drei Millionen Kraftfahrzeugen im Jahr und die Ballungsräume; nennt die Karte am Punkt keinen Pegel, kann dort trotzdem eine laute, nicht kartierte Straße liegen. In Niedersachsen fehlen die Ballungsräume Hannover, Hildesheim, Braunschweig, Osnabrück, Oldenburg und Göttingen, die selbst kartieren. Der niedersächsische Dienst braucht oft mehr als zehn Sekunden. Nicht eingebunden: Bayern (der Dienst des Landesamts für Umwelt, CC BY 4.0, antwortete bei der Prüfung am 10. Dezember 2026 am selben Punkt abwechselnd mit einem Pegel und ohne Wert), Baden-Württemberg (eigene Nutzungsvereinbarung statt offener Lizenz), Mecklenburg-Vorpommern (Straßenebenen nicht abfragbar), Saarland (Dienst antwortet zu langsam und fehlerhaft), Bremen (Lizenzangabe ohne Version), Rheinland-Pfalz, Sachsen-Anhalt und Schleswig-Holstein (kein offener Dienst für 2022 gefunden). Antwortet ein Dienst nicht, bleibt die Angabe leer."
   },
   {
    "id": "umfeld",
