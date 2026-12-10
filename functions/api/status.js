@@ -18,6 +18,7 @@ export const DATENSAETZE = [
   { id: 'gitter100', name: 'Zensus 2022 im 100-m-Gitter', datei: '/data/gitter100/meta.json', takt_tage: null, quelle: 'gitter100' },
   { id: 'umfeld', name: 'Einrichtungen im Umfeld (OpenStreetMap)', datei: '/data/umfeld/meta.json', takt_tage: 120, quelle: 'umfeld' },
   { id: 'baeume', name: 'Straßenbäume Hamburg', datei: '/data/baeume/meta.json', takt_tage: 400, quelle: 'baeume' },
+  { id: 'fahrplan', name: 'Bahnen Hamburg nach Soll-Fahrplan', datei: '/hh/fahrplan.json', takt_tage: 120, quelle: 'fahrplan' },
   { id: 'hamburg', name: 'Gebäude Hamburg mit Dachformen', datei: '/tiles/hh/meta.json', takt_tage: 500, quelle: 'hamburg' },
   { id: 'kreiswerte', name: 'Kriminalität, Unfälle und Wohnen je Kreis', datei: '/data/ebenen.json', takt_tage: null, quelle: 'kriminalitaet' },
 ];

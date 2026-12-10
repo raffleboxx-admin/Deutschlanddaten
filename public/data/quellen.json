@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle.",
- "anzahl": 39,
+ "anzahl": 40,
  "quellen": [
   {
    "id": "vergabe",
@@ -385,6 +385,17 @@
    "stand": "Gebäude: Ausgabe vom 28. April 2026; laut Herausgeber Grundrisse vom Jahresanfang, Höhen aus dem Laserscan 2022 mit Ergänzungen aus Luftbildern 2024 und 2025",
    "verarbeitung": "388.729 Gebäude unmittelbar aus den Dateien der Stadt: Grundriss aus dem Liegenschaftskataster, Trauf-, mittlere und Firsthöhe über dem Gelände, Dachflächen als Dreiecke. Aus der Nähe zeichnet die Karte die Dachformen; ebene Dächer und die Übersicht bleiben Blöcke.",
    "grenzen": "Die Dachformen sind automatisch abgeleitet, Höhen laut Herausgeber auf etwa einen Meter genau, bei verwinkelten Dächern im Einzelfall gröber. Keine Fenster, Gauben oder Fassaden. Dachformen brauchen einen Browser mit WebGL 2, sonst bleibt es bei Blöcken. Tunneltiefen des Bahnnetzes geschätzt."
+  },
+  {
+   "id": "fahrplan",
+   "titel": "Bahnen Hamburg nach Fahrplan",
+   "gruppe": "Karte",
+   "url": "https://suche.transparenz.hamburg.de/?q=hvv+Fahrplandaten+GTFS",
+   "herausgeber": "Hamburger Verkehrsverbund (hvv): Fahrplandaten (GTFS), über das Transparenzportal Hamburg",
+   "lizenz": "dl-de/by-2-0",
+   "stand": "Ausgabe vom 20. November 2026; Stichtage 15., 19. und 20. Dezember 2026; wird von Hand erneuert",
+   "verarbeitung": "Fahrten der U-Bahn, S-Bahn und AKN an einem Werktag, einem Samstag und einem Sonntag (3.452, 3.235 und 2.459 Fahrten). Die Karte rechnet daraus jede Sekunde, wo ein Zug laut Fahrplan ist; zwischen zwei Halten ist die Lage gleichmäßig über die Fahrzeit verteilt.",
+   "grenzen": "Soll-Fahrplan, keine Echtzeit: Verspätungen, Ausfälle und kurzfristige Sperrungen fehlen. Feiertage werden wie der Wochentag behandelt, auf den sie fallen. Montag bis Freitag gilt der Fahrplan des Stichtags Dienstag. Busse, Fähren und Regionalzüge sind nicht enthalten."
   },
   {
    "id": "baeume",

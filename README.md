@@ -95,6 +95,7 @@ Geprüft am 8. Dezember 2026 mit `wrangler pages dev` und einem echten Browser (
 | Kreisgrenzen | © GeoBasis-DE / BKG (VG250) | dl-de/by-2-0 |
 | Gebäude Hamburg | Freie und Hansestadt Hamburg, Landesbetrieb Geoinformation und Vermessung: 3D-Gebäudemodell LoD2-DE, Ausgabe vom 28. April 2026, unmittelbar aus den Dateien der Stadt (`tools/hamburg/build.py`) | dl-de/by-2-0 |
 | Straßenbäume Hamburg | Freie und Hansestadt Hamburg, Behörde für Umwelt, Klima, Energie und Agrarwirtschaft: Straßenbaumkataster, Abruf vom 10. Dezember 2026 (`tools/hamburg/baeume.py`) | dl-de/by-2-0 |
+| Bahnen Hamburg nach Fahrplan | Hamburger Verkehrsverbund (hvv): Fahrplandaten (GTFS), Ausgabe vom 20. November 2026, Soll-Fahrplan ohne Echtzeit (`tools/hamburg/fahrplan.py`) | dl-de/by-2-0 |
 | Bahnnetz Hamburg | © OpenStreetMap-Mitwirkende; hvv Fahrplandaten (GTFS), Transparenzportal Hamburg | ODbL; dl-de/by-2-0 |
 | Straßenkarte, Gebäude sonst | OpenFreeMap, © OpenMapTiles, © OpenStreetMap-Mitwirkende | ODbL |
 | Leitungen | Open Infrastructure Map auf Basis von OpenStreetMap (Kacheln `map/power` und `map/telecoms`); Bereitstellung nach bestem Bemühen, keine zugesagte Verfügbarkeit | ODbL |

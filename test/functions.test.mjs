@@ -237,6 +237,16 @@ console.log('ort ok');
   console.log('unfaelle ok:', j.anzahl, 'in 300 m,', gross.anzahl, 'in 1000 m'); }
 
 // Haltestellen im Umkreis (DELFI über gtfs.de): sortiert nach Entfernung, Summen stimmen, Quelle und Lizenz genannt
+{ // Bahnen Hamburg nach Soll-Fahrplan: Rechenkern der Karte
+  const { zuege } = await import('../public/app/bahn.js'); const { readFileSync } = await import('node:fs');
+  const d = JSON.parse(readFileSync(new URL('../public/hh/fahrplan.json', import.meta.url)));
+  assert.ok(d.lizenz === 'dl-de/by-2-0' && d.stichtage.length === 3 && d.hinweis.includes('Keine Echtzeit'));
+  for (const m of d.muster) { m.k = [0]; for (let i = 1; i < m.p.length; i++) m.k.push(m.k[i - 1] + Math.hypot((m.p[i][0] - m.p[i - 1][0]) * 66140, (m.p[i][1] - m.p[i - 1][1]) * 111320)); m.dauer = m.h[m.h.length - 1][2];
+    assert.ok(m.h.every((h, i) => !i || (h[1] >= m.h[i - 1][1] && h[2] >= m.h[i - 1][3])), 'Halte in Fahrtrichtung'); }
+  const frueh = zuege(d, { s: 8 * 3600, tag: 0, vortag: 0 }).features, nachts = zuege(d, { s: 3 * 3600 + 1800, tag: 0, vortag: 0 }).features;
+  assert.ok(frueh.length > 100 && nachts.length < 10); assert.ok(frueh.every((f) => f.geometry.coordinates[0] > 9.3 && f.geometry.coordinates[0] < 10.6 && f.geometry.coordinates[1] > 53.2 && f.geometry.coordinates[1] < 54.2 && f.properties.n && f.properties.halt));
+  console.log('fahrplan ok:', frueh.length, 'Züge am Werktag um 8 Uhr,', nachts.length, 'um 3:30 Uhr');
+}
 { // Straßenbäume Hamburg
   const bm = await import('../functions/api/v1/baeume.js');
   let r = await bm.onRequestGet(ctx('/api/v1/baeume?lat=53.5670&lon=9.9850&radius=150')), j = await r.json();
@@ -389,7 +399,7 @@ console.log('ort ok');
   gj = await (await bpm.onRequestGet(ctx('/api/v1/bauprojekte?lat=53.553&lon=9.9925&umkreis=30&format=geojson'))).json(); assert.ok(gj.features.length > 5 && gj.features.every((f) => f.geometry && f.properties.lizenz && !('_g' in f.properties)));
   const bp = await (await bpm.onRequestGet(ctx('/api/v1/bauprojekte?lat=53.553&lon=9.9925&umkreis=30'))).json(); assert.ok(bp.arbeitsstellen.liste.every((x) => x.entfernung_km <= 30 && !('_g' in x)) && bp.vorhaben.lizenz && bp.bahnbau.stand);
   assert.equal((await bpm.onRequestGet(ctx('/api/v1/bauprojekte?lat=53.553&lon=9.9925&umkreis=500'))).status, 400);
-  const st = await (await (await import('../functions/api/status.js')).onRequestGet(ctx('/api/status'))).json(); assert.equal(st.datensaetze.length, 17); assert.ok(st.datensaetze.every((d) => !d.fehler && d.stand), 'Status: jede Datei lesbar und mit Stand');
+  const st = await (await (await import('../functions/api/status.js')).onRequestGet(ctx('/api/status'))).json(); assert.equal(st.datensaetze.length, 18); assert.ok(st.datensaetze.every((d) => !d.fehler && d.stand), 'Status: jede Datei lesbar und mit Stand');
   const api = readFileSync(new URL('../public/doku.html', import.meta.url), 'utf8'); assert.ok(api.includes('api/openapi.json') && api.includes('id="eps"'));
   const ber = readFileSync(new URL('../public/bericht.html', import.meta.url), 'utf8'); for (const a of ['api/v1/ort', 'api/v1/standort', 'api/v1/bauprojekte', 'api/v1/energie']) assert.ok(ber.includes(a), 'Bericht ohne ' + a);
   assert.ok(readFileSync(new URL('../public/app/app.js', import.meta.url), 'utf8').includes('bericht.html?lat='), 'Ortsauskunft ohne Verweis auf den Bericht');
