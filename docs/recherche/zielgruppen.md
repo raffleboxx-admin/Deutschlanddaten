@@ -118,7 +118,7 @@ Aus Abschnitt 3 ist umgesetzt:
 | Breitband und Mobilfunk | `v1/breitband`: Festnetz im 100-m-Gitter, Block `mobilfunk` mit der Zahl der Netzbetreiber je Technik |
 | Kreiswerte als Tabelle | `v1/kreise?format=csv` |
 
-Weiter offen, weil es ohne den Betreiber nicht geht: Betreiberangaben in `betreiber.json`, eigene Domain, E-Mail-Benachrichtigung (braucht einen Versanddienst und die Entscheidung, Adressen zu speichern).
+Betreiberangaben stehen seit 10. Dezember 2026 in `betreiber.json` (raffleboxx GmbH). Weiter offen, weil es ohne den Betreiber nicht geht: eigene Domain und E-Mail-Benachrichtigung (das Speichern der Adressen ist erlaubt, es fehlt eine Absender-Domain).
 
 Weiter offen, weil die Daten fehlen oder nicht frei sind: Unterschwellen-Vergaben, die nur auf Gemeindeseiten stehen; private Bauvorhaben; Wärmeplan-Gebiete bundesweit; Schnee-, Wind- und Erdbebenzonen; Straßenlärm (Lizenz); Bodenrichtwerte in acht Ländern.
 
