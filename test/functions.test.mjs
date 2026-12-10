@@ -407,7 +407,7 @@ console.log('ort ok');
   const { readFileSync, existsSync } = await import('node:fs');
   for (const s of ['quellen', 'impressum', 'datenschutz', 'ueber', 'bau']) assert.ok(existsSync(new URL(`../public/${s}.html`, import.meta.url)), s + '.html fehlt');
   const idx = ['index.html', 'app/app.js', 'app/hilfen.js', 'app/karte.css'].map((f) => readFileSync(new URL('../public/' + f, import.meta.url), 'utf8')).join('\n'); assert.ok(!/fonts\.googleapis|unpkg\.com|cdnjs\.cloudflare/.test(idx), 'keine Schriften oder Bibliotheken von Dritten');
-  const q = readFileSync(new URL('../public/quellen.html', import.meta.url), 'utf8'); for (const a of ['vergabe', 'bauwetter', 'haltestellen', 'unfaelle', 'baugrund', 'hochwassergefahr', 'schutzgebiete', 'wasserschutz', 'starkregen', 'gelaendehoehe', 'radon', 'bebauungsplan', 'flurstueck', 'anfahrt', 'baupreise', 'baugenehmigungen', 'energieanlagen', 'leitungen']) assert.ok(q.includes(`id="${a}"`), 'Anker ' + a);
+  const q = readFileSync(new URL('../public/quellen.html', import.meta.url), 'utf8'); for (const a of ['vergabe', 'bauwetter', 'haltestellen', 'unfaelle', 'baugrund', 'hochwassergefahr', 'schutzgebiete', 'wasserschutz', 'starkregen', 'gelaendehoehe', 'radon', 'bebauungsplan', 'flurstueck', 'anfahrt', 'baupreise', 'baustoffpreise', 'baugenehmigungen', 'energieanlagen', 'leitungen']) assert.ok(q.includes(`id="${a}"`), 'Anker ' + a);
   console.log('gewerke/feed/seiten ok:', alle.ausschreibungen.anzahl, 'offen,', el.ausschreibungen.anzahl, 'Elektro,', alle.vorinformationen.anzahl, 'angekündigt'); }
 
 
@@ -482,6 +482,16 @@ console.log('ort ok');
     b = await pl.bebauungsplanAm(ctx('/api/v1/bebauungsplan'), 7.4653, 51.5139, async () => new Response('{"features":[]}')); assert.ok(b.abgedeckt && b.anzahl === 0 && b.im_dienst_vollstaendig === false);
     await assert.rejects(pl.bebauungsplanAm(ctx('/api/v1/bebauungsplan'), 9.992, 53.5505, async () => new Response('<ServiceExceptionReport/>')));
     assert.equal(Object.keys(pl.LAENDER).length + Object.keys(pl.OHNE).length, 16); }
+  { const bs = await import('../functions/api/v1/baustoffpreise.js'); let r = await bs.onRequestGet(ctx('/api/v1/baustoffpreise')), j = await r.json();
+    assert.equal(r.status, 200); assert.equal(j.reihen.length, 28); assert.equal(j.monate[0], '2015-01'); assert.ok(/Quellenangabe gestattet/.test(j.lizenz) && /keine Einkaufspreise/.test(j.hinweis));
+    const ze = j.reihen.find((x) => x.id === 'zement'); assert.equal(ze.werte.length, j.monate.length); assert.ok(ze.index > 100 && ze.veraenderung_vorjahr_prozent != null);
+    const m21 = j.monate.map((m, i) => (m.startsWith('2021') ? ze.werte[i] : null)).filter((v) => v != null); assert.ok(Math.abs(m21.reduce((a, b) => a + b, 0) / 12 - 100) < 0.15);
+    r = await bs.onRequestGet(ctx('/api/v1/baustoffpreise?reihe=betonstahl&von=2021-06&bis=2022-06&betrag=1000')); j = await r.json();
+    const bst = j.reihen[0], a = bst.werte[j.monate.indexOf('2021-06')], b = bst.werte[j.monate.indexOf('2022-06')]; assert.equal(j.umrechnung.betrag_fortgeschrieben, Math.round(1000 * b / a * 100) / 100);
+    assert.equal(bs.monatText('2026-10'), 'Oktober 2026');
+    for (const p of ['reihe=x', 'reihe=zement&von=2014-01', 'betrag=5', 'von=2021-01&betrag=5', 'reihe=zement&von=2021-01&betrag=-1', 'format=geojson']) assert.equal((await bs.onRequestGet(ctx('/api/v1/baustoffpreise?' + p))).status, 400, p);
+    const csv = await (await bs.onRequestGet(ctx('/api/v1/baustoffpreise?reihe=zement&format=csv'))).text(); assert.ok(csv.includes('zement;Zement;2021-01;'));
+  }
   { const bp = await import('../functions/api/v1/baupreise.js'); let r = await bp.onRequestGet(ctx('/api/v1/baupreise')), j = await r.json();
     assert.equal(r.status, 200); assert.equal(j.reihen.length, 8); assert.equal(j.basis, '2021 = 100'); assert.equal(j.umrechnung, null); assert.ok(j.quelle && j.lizenz && j.stand);
     for (const x of j.reihen) { assert.equal(x.werte.length, j.quartale.length); const m = [0, 1, 2, 3].map((i) => x.werte[i]).reduce((a, b) => a + b) / 4; assert.ok(Math.abs(m - 100) < 0.11, 'Jahresmittel 2021 ' + x.id); assert.equal(x.index, x.werte.at(-1)); }
@@ -558,7 +568,7 @@ console.log('ort ok');
   gj = await (await bpm.onRequestGet(ctx('/api/v1/bauprojekte?lat=53.553&lon=9.9925&umkreis=30&format=geojson'))).json(); assert.ok(gj.features.length > 5 && gj.features.every((f) => f.geometry && f.properties.lizenz && !('_g' in f.properties)));
   const bp = await (await bpm.onRequestGet(ctx('/api/v1/bauprojekte?lat=53.553&lon=9.9925&umkreis=30'))).json(); assert.ok(bp.arbeitsstellen.liste.every((x) => x.entfernung_km <= 30 && !('_g' in x)) && bp.vorhaben.lizenz && bp.bahnbau.stand);
   assert.equal((await bpm.onRequestGet(ctx('/api/v1/bauprojekte?lat=53.553&lon=9.9925&umkreis=500'))).status, 400);
-  const st = await (await (await import('../functions/api/status.js')).onRequestGet(ctx('/api/status'))).json(); assert.equal(st.datensaetze.length, 21); assert.ok(st.datensaetze.every((d) => !d.fehler && d.stand), 'Status: jede Datei lesbar und mit Stand');
+  const st = await (await (await import('../functions/api/status.js')).onRequestGet(ctx('/api/status'))).json(); assert.equal(st.datensaetze.length, 22); assert.ok(st.datensaetze.every((d) => !d.fehler && d.stand), 'Status: jede Datei lesbar und mit Stand');
   const api = readFileSync(new URL('../public/doku.html', import.meta.url), 'utf8'); assert.ok(api.includes('api/openapi.json') && api.includes('id="eps"'));
   const ber = readFileSync(new URL('../public/bericht.html', import.meta.url), 'utf8'); for (const a of ['api/v1/ort', 'api/v1/standort', 'api/v1/bauprojekte', 'api/v1/energie']) assert.ok(ber.includes(a), 'Bericht ohne ' + a);
   assert.ok(readFileSync(new URL('../public/app/app.js', import.meta.url), 'utf8').includes('bericht.html?lat='), 'Ortsauskunft ohne Verweis auf den Bericht');

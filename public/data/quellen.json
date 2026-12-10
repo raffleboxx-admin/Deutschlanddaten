@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle.",
- "anzahl": 52,
+ "anzahl": 53,
  "quellen": [
   {
    "id": "vergabe",
@@ -90,6 +90,17 @@
    "grenzen": "Laut Dienst ist die bundesweite Flächendeckung nicht in jedem Fall gewährleistet; einzelne Länder geben ihre Daten nur eingeschränkt frei. „Kein gemeldetes Gebiet“ heißt deshalb nicht sicher, dass keines besteht. Die Schutzzone (I bis III) fehlt. Maßgeblich sind Verordnung und Karte der zuständigen Wasserbehörde."
   },
   {
+   "id": "baustoffpreise",
+   "titel": "Baustoffpreise",
+   "gruppe": "Für Bauunternehmen",
+   "url": "https://www.destatis.de/DE/Themen/Wirtschaft/Preise/Erzeugerpreisindex-gewerbliche-Produkte/_inhalt.html",
+   "herausgeber": "Statistisches Bundesamt (Destatis), Statistischer Bericht „Indizes der Erzeugerpreise gewerblicher Produkte (Inlandsabsatz)“",
+   "lizenz": "© Statistisches Bundesamt (Destatis); Vervielfältigung und Verbreitung, auch auszugsweise, mit Quellenangabe gestattet",
+   "stand": "Oktober 2026; monatlich, wird von Hand erneuert",
+   "verarbeitung": "Aus der langen Reihe des Berichts werden 28 Güterarten ab Januar 2015 unverändert übernommen (2021 = 100): Baustoffe von Zement bis Kabel und Dieselkraftstoff. Die Veränderung zum Vorjahresmonat und zum Vormonat und die Umrechnung eines Betrags sind eigene Rechnungen aus den Indexständen.",
+   "grenzen": "Erzeugerpreise: was Hersteller im Inland erlösen, ohne Umsatzsteuer, im Bundesdurchschnitt. Das sind keine Einkaufspreise beim Baustoffhändler und keine regionalen Werte. Die jüngsten Monate sind vorläufig und können sich ändern. Bei keramischen Fliesen und Kabeln beginnt die Reihe erst 2021. Dämmstoffe weist der Bericht nicht eigens aus. Ob und wie ein Vertrag Stoffpreise anpasst, regelt allein der Vertrag."
+  },
+  {
    "id": "baupreise",
    "titel": "Baupreisindizes",
    "gruppe": "Für Bauunternehmen",
@@ -98,7 +109,7 @@
    "lizenz": "© Statistisches Bundesamt (Destatis); Vervielfältigung und Verbreitung mit Quellennachweis gestattet",
    "stand": "3. Quartal 2026 (Berichtsmonat August), veröffentlicht am 9. Oktober 2026; vierteljährlich",
    "verarbeitung": "Die Originalwerte (2021 = 100, einschließlich Umsatzsteuer) von acht Reihen werden unverändert übernommen. Die Veränderung zum Vorjahr und zum Vorquartal und die Umrechnung eines Betrags sind eigene Rechnungen aus den Indexständen (Verhältnis zweier Werte); sie können in der letzten Stelle von den Raten des Amtes abweichen.",
-   "grenzen": "Bundesdurchschnitt: keine Werte je Land oder Region. Neubau in konventioneller Bauart. Die Indizes einzelner Bauarbeiten (Rohbau, Dachdeckung, Heizung und weitere) stehen nur in der Datenbank GENESIS-Online, die ein Benutzerkonto verlangt, und fehlen deshalb. Die Seiten des Amtes reichen bis 2021 zurück. Ob und wie ein Vertrag Preise anpasst, regelt allein der Vertrag."
+   "grenzen": "Bundesdurchschnitt: keine Werte je Land oder Region. Neubau in konventioneller Bauart. Die Indizes einzelner Bauarbeiten (Rohbau, Dachdeckung, Heizung und weitere) stehen nur in der Datenbank GENESIS-Online, die ein Benutzerkonto verlangt, und fehlen deshalb. Die Seiten des Amtes reichen bis 2021 zurück. Das Amt hat angekündigt, die Themenseite „Konjunkturindikatoren“, von der die Werte stammen, Anfang 2027 abzuschalten; sie wird seit Ende Oktober 2026 nicht mehr aktualisiert. Ob und wie ein Vertrag Preise anpasst, regelt allein der Vertrag."
   },
   {
    "id": "baugenehmigungen",
