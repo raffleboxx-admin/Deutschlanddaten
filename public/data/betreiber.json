@@ -1,10 +1,12 @@
 {
   "_hinweis": "Angaben des Betreibers für Impressum, Datenschutzhinweis und die Seite Über. Leere Felder werden auf den Seiten als fehlend angezeigt.",
-  "name": "",
-  "anschrift": "",
-  "email": "",
-  "telefon": "",
+  "name": "raffleboxx GmbH",
+  "anschrift": "Bahnhofstraße 16\n66606 St. Wendel",
+  "email": "service@raffleboxx.de",
+  "telefon": "(+49) 171 3114798",
   "ust_id": "",
-  "inhaltlich_verantwortlich": "",
-  "ueber_mich": ""
+  "inhaltlich_verantwortlich": "Martin Christoph Gerlach, Bahnhofstraße 16, 66606 St. Wendel",
+  "ueber_mich": "Der Deutschland Digital Twin ist ein Open-Data-Projekt der raffleboxx GmbH aus St. Wendel.",
+  "vertreten_durch": "Geschäftsführer Martin Christoph Gerlach",
+  "register": "Amtsgericht Saarbrücken, HRB 109696"
 }
