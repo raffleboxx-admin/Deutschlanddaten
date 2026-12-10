@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle.",
- "anzahl": 53,
+ "anzahl": 54,
  "quellen": [
   {
    "id": "vergabe",
@@ -56,6 +56,17 @@
    "stand": "Laufend gepflegter Dienst; die Länder melden mit unterschiedlichem Stand",
    "verarbeitung": "Bei jeder Anfrage fragt der Server dieser Seite den Kartendienst am Punkt ab: Naturschutzgebiete, Nationalparke, Nationale Naturmonumente, FFH- und Vogelschutzgebiete (Natura 2000), Biosphärenreservate, Landschaftsschutzgebiete und Naturparke. Art und Name des Gebiets werden übernommen; die Antwort wird einen Tag zwischengespeichert.",
    "grenzen": "Der Dienst nennt selbst die Einschränkung „Nicht für Planungszwecke geeignet“. Maßgeblich sind Verordnung und Karte der zuständigen Naturschutzbehörde. Nicht enthalten: gesetzlich geschützte Biotope, Denkmalschutz, Bodenschutz, Bebauungspläne."
+  },
+  {
+   "id": "denkmal",
+   "titel": "Denkmalschutz",
+   "gruppe": "Für Bauunternehmen",
+   "url": "https://geodienste.denkx.de/geoserver/denkx/wms?SERVICE=WMS&amp;REQUEST=GetCapabilities",
+   "herausgeber": "Hamburg: Freie und Hansestadt Hamburg, zuständige Behörde (Denkmalschutzamt), Dienst „Denkmalkartierung“ · Berlin: Geoportal Berlin, Denkmalkarte (Landesdenkmalamt) · Hessen: Landesamt für Denkmalpflege Hessen (LfDH), geodienste.denkx.de",
+   "lizenz": "dl-de/by-2-0 (Hamburg, Hessen), dl-de/zero-2-0 (Berlin)",
+   "stand": "Laufend gepflegte Dienste; abgefragt wird bei jeder Anfrage, die Antwort wird einen Tag zwischengespeichert",
+   "verarbeitung": "Am Punkt wird die Denkmalkarte abgefragt: Baudenkmale, Ensembles und Gesamtanlagen, Gartendenkmale, in Berlin und Hessen auch Bodendenkmale, in Hamburg die Welterbe-Zonen. Übernommen werden Art, Name oder Nummer, Bauzeit und der Verweis auf den Eintrag der Behörde.",
+   "grenzen": "Die Abfrage erfasst den Punkt und wenige Meter darum; ein Treffer kann auch das Nachbargebäude sein. Umgebungsschutz und noch nicht kartierte Denkmäler zeigt die Karte nicht. Hamburg ohne Bodendenkmäler; Berlin nennt nur Nummer und Art. Die übrigen 13 Länder fehlen: Bayern veröffentlicht unter CC BY-ND, Bremen und Sachsen-Anhalt unter „CC-BY“ ohne Version, in Niedersachsen widersprechen sich Datensatz und Dienst, Brandenburg führt Baudenkmale nur für einen Teil des Landes, Schleswig-Holstein ohne Koordinaten, für die anderen wurde kein offener Dienst gefunden. Verbindlich sind die Denkmalliste und die Auskunft der Denkmalschutzbehörde."
   },
   {
    "id": "flurstueck",
