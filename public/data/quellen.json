@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle.",
- "anzahl": 38,
+ "anzahl": 39,
  "quellen": [
   {
    "id": "vergabe",
@@ -385,6 +385,17 @@
    "stand": "Gebäude: Ausgabe vom 28. April 2026; laut Herausgeber Grundrisse vom Jahresanfang, Höhen aus dem Laserscan 2022 mit Ergänzungen aus Luftbildern 2024 und 2025",
    "verarbeitung": "388.729 Gebäude unmittelbar aus den Dateien der Stadt: Grundriss aus dem Liegenschaftskataster, Trauf-, mittlere und Firsthöhe über dem Gelände, Dachflächen als Dreiecke. Aus der Nähe zeichnet die Karte die Dachformen; ebene Dächer und die Übersicht bleiben Blöcke.",
    "grenzen": "Die Dachformen sind automatisch abgeleitet, Höhen laut Herausgeber auf etwa einen Meter genau, bei verwinkelten Dächern im Einzelfall gröber. Keine Fenster, Gauben oder Fassaden. Dachformen brauchen einen Browser mit WebGL 2, sonst bleibt es bei Blöcken. Tunneltiefen des Bahnnetzes geschätzt."
+  },
+  {
+   "id": "baeume",
+   "titel": "Straßenbäume Hamburg",
+   "gruppe": "Karte",
+   "url": "https://geodienste.hamburg.de/HH_WFS_Strassenbaumkataster?SERVICE=WFS&amp;REQUEST=GetCapabilities",
+   "herausgeber": "Freie und Hansestadt Hamburg, Behörde für Umwelt, Klima, Energie und Agrarwirtschaft: Straßenbaumkataster Hamburg",
+   "lizenz": "dl-de/by-2-0",
+   "stand": "Abruf vom 10. Dezember 2026, Berichtsjahr 2026; wird von Hand erneuert",
+   "verarbeitung": "229.876 Bäume mit Art, Pflanzjahr, Kronendurchmesser und Stammumfang, unmittelbar aus dem Dienst der Stadt. Die Karte zeichnet die Krone als Kreis in ihrer angegebenen Breite. Pflanzjahre vor 1700 oder in der Zukunft gelten als keine Angabe (1.150 Bäume ohne Pflanzjahr, 809 ohne Kronendurchmesser).",
+   "grenzen": "Nur Bäume auf öffentlichen Straßenflurstücken; Bäume in Parks, Wäldern und auf Privatgrund sind nicht enthalten. Der Dienst liefert keine Baumhöhe, deshalb stehen die Bäume nicht als Körper in der 3D-Ansicht. Andere Städte sind noch nicht eingebunden."
   },
   {
    "id": "suche",
