@@ -397,7 +397,7 @@ console.log('ort ok');
   const { readFileSync, existsSync } = await import('node:fs');
   for (const s of ['quellen', 'impressum', 'datenschutz', 'ueber', 'bau']) assert.ok(existsSync(new URL(`../public/${s}.html`, import.meta.url)), s + '.html fehlt');
   const idx = ['index.html', 'app/app.js', 'app/hilfen.js', 'app/karte.css'].map((f) => readFileSync(new URL('../public/' + f, import.meta.url), 'utf8')).join('\n'); assert.ok(!/fonts\.googleapis|unpkg\.com|cdnjs\.cloudflare/.test(idx), 'keine Schriften oder Bibliotheken von Dritten');
-  const q = readFileSync(new URL('../public/quellen.html', import.meta.url), 'utf8'); for (const a of ['vergabe', 'bauwetter', 'haltestellen', 'unfaelle', 'baugrund', 'hochwassergefahr', 'baugenehmigungen', 'energieanlagen', 'leitungen']) assert.ok(q.includes(`id="${a}"`), 'Anker ' + a);
+  const q = readFileSync(new URL('../public/quellen.html', import.meta.url), 'utf8'); for (const a of ['vergabe', 'bauwetter', 'haltestellen', 'unfaelle', 'baugrund', 'hochwassergefahr', 'schutzgebiete', 'baugenehmigungen', 'energieanlagen', 'leitungen']) assert.ok(q.includes(`id="${a}"`), 'Anker ' + a);
   console.log('gewerke/feed/seiten ok:', alle.ausschreibungen.anzahl, 'offen,', el.ausschreibungen.anzahl, 'Elektro,', alle.vorinformationen.anzahl, 'angekündigt'); }
 
 
@@ -406,6 +406,9 @@ console.log('ort ok');
   const x = st.hochwasserAusXml('<FeatureInfoResponse><FIELDS LikelihoodOfOccurrence="low/extrem" SpecificHazardType="seaWater"/><FIELDS LikelihoodOfOccurrence="medium" SpecificHazardType="fluvial"/><FIELDS LikelihoodOfOccurrence="medium" SpecificHazardType="fluvial"/></FeatureInfoResponse>');
   assert.equal(x.in_gefahrenflaeche, true); assert.equal(x.szenarien.length, 2); assert.equal(x.szenarien[0].kennung, 'medium'); assert.equal(x.szenarien[1].art, 'Küste und Sturmflut');
   assert.equal(st.hochwasserAusXml('<FeatureInfoResponse></FeatureInfoResponse>').in_gefahrenflaeche, false);
+  const sgb = st.schutzgebieteAusGeojson({ type: 'FeatureCollection', features: [{ layerName: 'Landschaftsschutzgebiete', properties: { NAME: 'Heidelandschaft', JAHR: '1968' } }, { layerName: 'Naturschutzgebiete', properties: { NAME: 'Lüneburger Heide', JAHR: 1922, LEG_LINK: 'https://www.nlwkn.niedersachsen.de/42732.html' } }, { layerName: 'Naturschutzgebiete', properties: { NAME: 'Lüneburger Heide' } }, { layerName: 'Unbekannt', properties: { NAME: 'x' } }] });
+  assert.deepEqual(sgb, { in_schutzgebiet: true, gebiete: [{ art: 'Naturschutzgebiet', name: 'Lüneburger Heide', ausgewiesen_seit: 1922, verordnung: 'https://www.nlwkn.niedersachsen.de/42732.html' }, { art: 'Landschaftsschutzgebiet', name: 'Heidelandschaft', ausgewiesen_seit: 1968, verordnung: null }] });
+  assert.deepEqual(st.schutzgebieteAusGeojson({ features: [] }), { in_schutzgebiet: false, gebiete: [] }); assert.equal(Object.keys(st.SCHUTZ).length, 8);
   const B = JSON.parse(readFileSync(new URL('../public/data/baugenehmigungen.json', import.meta.url), 'utf8'));
   assert.equal(Object.keys(B.kreise).length, 400); assert.ok(B.lizenz && B.quelle && B.stand);
   for (const r of Object.values(B.kreise)) assert.equal(r.length, B.jahre.length);

@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle.",
- "anzahl": 44,
+ "anzahl": 45,
  "quellen": [
   {
    "id": "vergabe",
@@ -45,6 +45,17 @@
    "stand": "Kartendienst der BfG, Abruf bei jeder Anfrage",
    "verarbeitung": "Abfrage am gewählten Punkt: liegt er in einer Fläche, und für welches Szenario (häufig, mittel, selten oder extrem; Fluss oder Küste).",
    "grenzen": "Nicht überall flächendeckend, keine Wassertiefen. Liegt ein Punkt in keiner Fläche, heißt das nicht, dass kein Risiko besteht. Flächen hinter Deichen können als Gefahrenfläche des seltenen Szenarios gemeldet sein."
+  },
+  {
+   "id": "schutzgebiete",
+   "titel": "Schutzgebiete",
+   "gruppe": "Für Bauunternehmen",
+   "url": "https://geodienste.bfn.de/ogc/wms/schutzgebiet?SERVICE=WMS&amp;REQUEST=GetCapabilities",
+   "herausgeber": "Bundesamt für Naturschutz (BfN), Dienst „Schutzgebiete“, mit den Daten der Länder",
+   "lizenz": "GeoNutzV (Geodatennutzungsverordnung des Bundes)",
+   "stand": "Laufend gepflegter Dienst; die Länder melden mit unterschiedlichem Stand",
+   "verarbeitung": "Bei jeder Anfrage fragt der Server dieser Seite den Kartendienst am Punkt ab: Naturschutzgebiete, Nationalparke, Nationale Naturmonumente, FFH- und Vogelschutzgebiete (Natura 2000), Biosphärenreservate, Landschaftsschutzgebiete und Naturparke. Art und Name des Gebiets werden übernommen; die Antwort wird einen Tag zwischengespeichert.",
+   "grenzen": "Der Dienst nennt selbst die Einschränkung „Nicht für Planungszwecke geeignet“. Maßgeblich sind Verordnung und Karte der zuständigen Naturschutzbehörde. Nicht enthalten: Wasserschutzgebiete, gesetzlich geschützte Biotope, Denkmalschutz, Bodenschutz, Bebauungspläne."
   },
   {
    "id": "baugenehmigungen",
