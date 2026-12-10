@@ -1,5 +1,11 @@
 # Gebäudekacheln und Dachflächen Hamburg: als Protobuf ausweisen, damit Cloudflare sie komprimiert ausliefert,
 # und einen Tag im Browser halten (die Daten ändern sich einmal im Jahr).
-/tiles/hh/*
+/tiles/hh/13/*
+  Content-Type: application/x-protobuf
+  Cache-Control: public, max-age=86400
+/tiles/hh/14/*
+  Content-Type: application/x-protobuf
+  Cache-Control: public, max-age=86400
+/tiles/hh/dach/*
   Content-Type: application/x-protobuf
   Cache-Control: public, max-age=86400
