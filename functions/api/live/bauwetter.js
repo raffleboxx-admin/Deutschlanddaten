@@ -2,8 +2,9 @@
 import { json, coords } from '../../../lib/core.js';
 
 export const ARBEIT_VON = 6, ARBEIT_BIS = 18, TAGE = 7;
+export const MERKMALE = ['frost', 'kalt', 'nachtfrost', 'regen', 'boeen', 'sturm'];
 export const SCHWELLEN = { frost_grad: 0, kalt_grad: 5, regen_mm: 5, boeen_kmh: 50, sturm_kmh: 72 };
-const HINWEIS = {
+export const HINWEIS = {
   frost: 'Frost in der Arbeitszeit',
   kalt: 'unter +5 °C in der Arbeitszeit: Für Beton- und Mauerarbeiten gelten dann besondere Regeln (unter anderem DIN EN 13670 mit DIN 1045-3).',
   nachtfrost: 'Frost in der Nacht davor oder danach',
@@ -15,17 +16,17 @@ const fmtTag = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin', yea
 const fmtStd = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', hour: '2-digit', hourCycle: 'h23' });
 const r1 = (v) => (v == null ? null : Math.round(v * 10) / 10);
 
-export function auswerten(stunden, heute) {
+export function auswerten(stunden, heute, maxTage = TAGE, bis = null) {
   const tage = new Map();
   for (const s of stunden) {
     const t = new Date(s.timestamp), tag = fmtTag.format(t), h = Number(fmtStd.format(t));
-    if (tag < heute) continue;
+    if (tag < heute || (bis && tag > bis)) continue;
     if (!tage.has(tag)) tage.set(tag, { alle: [], arbeit: [] });
     const e = tage.get(tag); e.alle.push(s); if (h >= ARBEIT_VON && h < ARBEIT_BIS) e.arbeit.push(s);
   }
   const min = (a, f) => a.reduce((m, s) => (s[f] == null ? m : m == null ? s[f] : Math.min(m, s[f])), null);
   const max = (a, f) => a.reduce((m, s) => (s[f] == null ? m : m == null ? s[f] : Math.max(m, s[f])), null);
-  return [...tage.entries()].sort().slice(0, TAGE).map(([tag, e]) => {
+  return [...tage.entries()].sort().slice(0, maxTage).map(([tag, e]) => {
     const a = e.arbeit, tmin = min(a, 'temperature'), nmin = min(e.alle, 'temperature'), regen = a.length ? a.reduce((s, x) => s + (x.precipitation || 0), 0) : null, boe = max(a, 'wind_gust_speed');
     const merk = [];
     if (tmin != null && tmin < SCHWELLEN.frost_grad) merk.push('frost'); else if (tmin != null && tmin < SCHWELLEN.kalt_grad) merk.push('kalt');

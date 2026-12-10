@@ -20,9 +20,9 @@
    "url": "https://brightsky.dev",
    "herausgeber": "Deutscher Wetterdienst (Vorhersage MOSMIX und Messungen), abgerufen über Bright Sky",
    "lizenz": "CC BY 4.0",
-   "stand": "Halbstündlich; sieben Tage voraus",
+   "stand": "Halbstündlich; sieben Tage voraus. Wetter-Rückblick: Stationsmessungen ab 2010 bis gestern",
    "verarbeitung": "Ausgewertet wird die Arbeitszeit von 6 bis 18 Uhr. Feste Schwellen: Frost unter 0 °C, kalt unter +5 °C (Grenze für Beton- und Mauerarbeiten nach DIN EN 13670 mit DIN 1045-3), viel Regen ab 5 mm, starke Böen ab 50 km/h, Sturmböen ab 72 km/h.",
-   "grenzen": "Vorhersage für den nächsten Vorhersagepunkt des DWD, kein Messwert an der Baustelle. Grenzwerte für Kran, Gerüst und Hebebühne stehen in der Betriebsanleitung."
+   "grenzen": "Vorhersage für den nächsten Vorhersagepunkt des DWD, kein Messwert an der Baustelle. Grenzwerte für Kran, Gerüst und Hebebühne stehen in der Betriebsanleitung. Der Wetter-Rückblick (v1/wetterrueckblick) wertet mit denselben Schwellen die Messungen der nächstgelegenen DWD-Stationen aus und nennt Station und Entfernung; je Messgröße kann es eine andere Station sein. Regen und Böen können wenige Kilometer weiter anders gewesen sein. Tage mit fehlenden Stunden oder Messgrößen sind als lückenhaft gekennzeichnet. Die Zählung ist keine rechtliche Bewertung; für Streitfälle erstellt der Deutsche Wetterdienst amtliche Gutachten."
   },
   {
    "id": "baugrund",
