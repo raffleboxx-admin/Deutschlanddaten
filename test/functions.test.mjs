@@ -314,7 +314,7 @@ console.log('ort ok');
   assert.equal(uebersicht('https://example.test').schnittstellen.length, ENDPUNKTE.length);
   // Felder aus dem Verzeichnis müssen in der Antwort vorkommen (nur Schnittstellen, die ohne fremde Dienste antworten)
   const hat = (obj, pfad) => { let c = [obj]; for (const t of pfad.split('.')) { const arr = t.endsWith('[]'), k = t.replace('[]', ''); c = c.flatMap((x) => { if (x == null || x === 'leer') return x === 'leer' ? ['leer'] : []; const v = x[k]; return v === undefined ? [] : arr ? (Array.isArray(v) ? (v.length ? [v[0]] : ['leer']) : []) : [v]; }); if (!c.length) return false; } return true; };
-  const lokal = ['/api/v1/kreise', '/api/v1/bauprojekte', '/api/status', '/api/v1/vergabe', '/api/v1/energie', '/api/v1/haltestellen', '/api/v1/unfaelle', '/api/v1/gitter', '/api/v1/punkt', '/api/v1/kreis/{ags}', '/api/v1/quellen', '/api', '/api/openapi.json', '/api/v1/feed/vergabe', '/api/v1/gemeinde', '/api/v1/gemeinden', '/api/v1/breitband'];
+  const lokal = ['/api/v1/kreise', '/api/v1/bauprojekte', '/api/status', '/api/v1/vergabe', '/api/v1/energie', '/api/v1/haltestellen', '/api/v1/unfaelle', '/api/v1/gitter', '/api/v1/punkt', '/api/v1/kreis/{ags}', '/api/v1/quellen', '/api', '/api/openapi.json', '/api/v1/feed/vergabe', '/api/v1/gemeinde', '/api/v1/gemeinden', '/api/v1/breitband', '/api/v1/wuensche'];
   for (const p of lokal) { const e = ENDPUNKTE.find((x) => x.pfad === p), f = dateien.find((d) => pfadVon(d) === p), mod = await import('../functions/api/' + f);
     const res = await mod.onRequestGet(ctx(beispiel(e), p.includes('{ags}') ? { ags: '02000' } : {})); assert.equal(res.status, 200, p);
     assert.equal(res.headers.get('access-control-allow-origin'), '*', p + ' ohne CORS');
@@ -401,3 +401,36 @@ console.log('ort ok');
   console.log('bodenrichtwert/laerm ok:', Object.keys(BL).length, 'Länder mit Dienst');
   console.log('api ok:', ENDPUNKTE.length, 'Schnittstellen,', qj.anzahl, 'Quellen,', DATEIEN.length, 'Rohdateien; bau:', jb.vergabe.ausschreibungen.anzahl, 'Ausschreibungen,', jb.energie.in_planung, 'Anlagen in Planung');
 }
+
+// Wünsche und Fragen: Prüfung der Eingabe, Ablage in einem nachgebauten KV-Speicher, Freigabe nur mit Schlüssel
+{ const w = await import('../lib/wuensche.js'), fn = await import('../functions/api/v1/wuensche.js');
+  assert.ok(w.pruefe({ text: 'kurz' }).fehler); assert.ok(w.pruefe({ text: 'x'.repeat(1001) }).fehler); assert.ok(w.pruefe({ text: 'Bitte Schulen ergänzen.', website: 'http://x' }).fehler);
+  assert.ok(w.pruefe({ text: 'a http://a b http://b c http://c d' }).fehler); assert.ok(w.pruefe(null).fehler);
+  const p = w.pruefe({ text: '  Bitte Schulen\r\n\r\n\r\n\r\nergänzen.  ', name: ' Anna ', oeffentlich: 'ja' }, new Date('2026-12-10T10:00:00Z')).eintrag;
+  assert.equal(p.text, 'Bitte Schulen\n\nergänzen.'); assert.equal(p.name, 'Anna'); assert.equal(p.oeffentlich, false); assert.equal(p.status, 'neu'); assert.equal(p.datum, '2026-12-10'); assert.match(p.id, /^[0-9a-f]{16}$/);
+  const m = new Map(), kv = { get: async (k) => m.get(k) ?? null, put: async (k, v) => { m.set(k, v); }, delete: async (k) => { m.delete(k); }, list: async ({ prefix }) => ({ keys: [...m.keys()].filter((k) => k.startsWith(prefix)).map((name) => ({ name })), list_complete: true }) };
+  const TOKEN = 'ein-langer-testschluessel', env = { WUENSCHE: kv, ADMIN_TOKEN: TOKEN };
+  const anfrage = (body, kopf = {}, e = env, q = '') => ({ request: new Request('https://example.test/api/v1/wuensche' + q, body === undefined ? { headers: kopf } : { method: 'POST', headers: { 'content-type': 'application/json', ...kopf }, body: typeof body === 'string' ? body : JSON.stringify(body) }), env: e, params: {} });
+  const A = { authorization: 'Bearer ' + TOKEN };
+  // ohne Speicher: Lesen meldet das, Schreiben antwortet 503
+  let r = await fn.onRequestGet(anfrage(undefined, {}, {})), j = await r.json(); assert.equal(r.status, 200); assert.equal(j.eingerichtet, false); assert.equal(j.anzahl, 0);
+  assert.equal((await fn.onRequestPost(anfrage({ text: 'Bitte Schulen ergänzen.' }, {}, {}))).status, 503);
+  // Einsendung, erst nach Freigabe sichtbar; nicht öffentliche nie
+  assert.equal((await fn.onRequestPost(anfrage('kein json'))).status, 400); assert.equal((await fn.onRequestPost(anfrage({ text: 'zu kurz' }))).status, 400);
+  r = await fn.onRequestPost(anfrage({ text: 'Bitte Schulen und Kitas ergänzen.', name: 'Anna', oeffentlich: true })); j = await r.json(); assert.equal(r.status, 201); const id1 = j.id;
+  r = await fn.onRequestPost(anfrage({ text: 'Nur für den Betreiber gedacht.', oeffentlich: false })); const id2 = (await r.json()).id; assert.equal(r.status, 201);
+  j = await (await fn.onRequestGet(anfrage())).json(); assert.equal(j.eingerichtet, true); assert.equal(j.anzahl, 0);
+  assert.equal((await fn.onRequestGet(anfrage(undefined, {}, env, '?alle=1'))).status, 401); assert.equal((await fn.onRequestGet(anfrage(undefined, { authorization: 'Bearer falsch' }, env, '?alle=1'))).status, 401);
+  assert.equal((await fn.onRequestGet(anfrage(undefined, { authorization: 'Bearer kurz' }, { WUENSCHE: kv, ADMIN_TOKEN: 'kurz' }, '?alle=1'))).status, 401, 'zu kurzer Schlüssel darf nicht gelten');
+  j = await (await fn.onRequestGet(anfrage(undefined, A, env, '?alle=1'))).json(); assert.equal(j.anzahl, 2);
+  assert.equal((await fn.onRequestPost(anfrage({ aktion: 'bearbeiten', id: id1, status: 'frei' }))).status, 401);
+  assert.equal((await fn.onRequestPost(anfrage({ aktion: 'bearbeiten', id: 'gibtsnicht', status: 'frei' }, A))).status, 404);
+  assert.equal((await fn.onRequestPost(anfrage({ aktion: 'bearbeiten', id: id1, status: 'quatsch' }, A))).status, 400);
+  assert.equal((await fn.onRequestPost(anfrage({ aktion: 'bearbeiten', id: id1, status: 'frei', antwort: 'Steht auf der Liste.' }, A))).status, 200);
+  assert.equal((await fn.onRequestPost(anfrage({ aktion: 'bearbeiten', id: id2, status: 'frei' }, A))).status, 200);
+  j = await (await fn.onRequestGet(anfrage())).json(); assert.equal(j.anzahl, 1); assert.deepEqual(Object.keys(j.wuensche[0]).sort(), ['antwort', 'antwort_datum', 'datum', 'id', 'name', 'text']); assert.equal(j.wuensche[0].name, 'Anna'); assert.equal(j.wuensche[0].antwort, 'Steht auf der Liste.');
+  assert.equal((await fn.onRequestPost(anfrage({ aktion: 'bearbeiten', id: id1, loeschen: true }, A))).status, 200); assert.equal((await (await fn.onRequestGet(anfrage())).json()).anzahl, 0);
+  // Tagesgrenze
+  m.set('z:' + new Date().toISOString().slice(0, 10), String(w.GRENZEN.je_tag)); assert.equal((await fn.onRequestPost(anfrage({ text: 'Noch ein Wunsch für heute.' }))).status, 429);
+  assert.equal(fn.onRequestOptions().status, 204);
+  console.log('wuensche ok'); }
