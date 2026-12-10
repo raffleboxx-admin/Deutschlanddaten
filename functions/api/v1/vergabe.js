@@ -10,7 +10,7 @@ export async function onRequestGet(ctx) {
   const g = (url.searchParams.get('gewerk') || '').split(',').map((x) => x.trim()).filter(Boolean), erlaubt = [...Object.keys(GEWERKE), GEWERK_SONST];
   if (g.some((x) => !erlaubt.includes(x))) return json({ error: 'Parameter gewerk: ' + erlaubt.join(', ') + ' (mehrere mit Komma).' }, 400, 0);
   const f = formatVon(url); if (!f) return json({ error: FORMAT_FEHLER }, 400, 0);
-  try { const v = vergabeImUmkreis(await asset(ctx, '/data/vergabe.json'), c.lon, c.lat, Math.round(km), f === 'json' ? 40 : 5000, new Date(), g.length ? g : null);
+  try { const v = vergabeImUmkreis(await asset(ctx, '/data/vergabe.json'), c.lon, c.lat, Math.round(km), f === 'json' ? 40 : 5000, new Date(), g.length ? g : null, url.searchParams.get('q'));
     return ausgabe(f, { anfrage: { lat: c.lat, lon: c.lon }, ...v }, v.ausschreibungen.liste, { quelle: v.quelle, lizenz: v.lizenz, stand: v.stand, hinweis: 'Offene Ausschreibungen. Lage: Punkt des Kreises, nicht der Baustelle. ' + v.hinweis }, 3600, 'ausschreibungen'); }
   catch (e) { return json({ error: 'Die Vergabedaten sind gerade nicht verfügbar.' }, 502, 60); }
 }
