@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle.",
- "anzahl": 59,
+ "anzahl": 60,
  "quellen": [
   {
    "id": "vergabe",
@@ -250,6 +250,17 @@
    "stand": "Kartendienst des BKG",
    "verarbeitung": "Der Server dieser Seite fragt die Höhe der Rasterzelle am Punkt ab und rundet auf ganze Meter (Höhenbezug DHHN, Meter über Normalhöhennull).",
    "grenzen": "Gitterweite 200 m; laut Dokumentation des BKG je nach Gelände bis zu ± 40 m ungenau, im Gebirge deutlich zu niedrig auf Gipfeln. Kein Ersatz für eine Vermessung."
+  },
+  {
+   "id": "bemessungsregen",
+   "titel": "Bemessungsregen (Starkniederschlagshöhen)",
+   "gruppe": "Für Bauunternehmen",
+   "url": "https://opendata.dwd.de/climate_environment/CDC/grids_germany/return_periods/precipitation/KOSTRA/KOSTRA_DWD_2020/",
+   "herausgeber": "Deutscher Wetterdienst, KOSTRA-DWD-2020 (Koordinierte Starkniederschlagsregionalisierung und -auswertung)",
+   "lizenz": "CC BY 4.0",
+   "stand": "KOSTRA-DWD-2020, Tabellen des DWD vom Februar 2023",
+   "verarbeitung": "Aus den Tabellen des DWD übernimmt die Seite je Rasterfeld die Niederschlagshöhen für 15 Minuten, 60 Minuten und 24 Stunden bei Wiederkehrzeiten von 1, 5, 10, 30 und 100 Jahren samt Unsicherheitsbereich. Die Regenspende ist aus der Höhe umgerechnet. Zugeordnet wird das Rasterfeld mit der nächstgelegenen Feldmitte.",
+   "grenzen": "Statistische Werte für ein Rasterfeld von 5 km Kantenlänge, keine Messung am Ort. Der DWD nennt je Wert einen Unsicherheitsbereich von etwa ± 10 bis ± 35 %. Die übrigen Dauerstufen (5 Minuten bis 7 Tage) und Wiederkehrzeiten stehen in den Tabellen des DWD. Welche Werte für eine Bemessung gelten, bestimmen Regelwerk und Planung."
   },
   {
    "id": "radon",
