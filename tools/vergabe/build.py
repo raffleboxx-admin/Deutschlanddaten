@@ -34,12 +34,20 @@ def schwelle_aus(x):
     r, t, a = (m.group(1).decode().strip().lower() if m else ''), (s.group(1).decode().strip() if s else ''), (v.group(1).decode().strip().lower() if v else '')
     if r[:1] == '3' or t.isdigit():
         return 'eu'
-    if r or t[:1] == 'E' or a.startswith('de-'):
+    if r or t[:1] == 'E' or a.startswith('de-') or a in VERFAHREN_NATIONAL:
         return 'national'
     return None
 
 
 VERFAHREN = {'open': 'Offenes Verfahren', 'selective': 'Nicht offenes Verfahren', 'limited': 'Verhandlungsverfahren', 'direct': 'Direktvergabe'}
+# Verfahrensart nationaler Bekanntmachungen aus dem eForms-XML; nur Codes, deren Bedeutung feststeht (übrige bleiben ohne Angabe)
+VERFAHREN_NATIONAL = {'de-open': 'Öffentliche Ausschreibung', 'de-restricted-wo-call': 'Beschränkte Ausschreibung ohne Teilnahmewettbewerb', 'de-restricted-w-call': 'Beschränkte Ausschreibung mit Teilnahmewettbewerb',
+                      'beabsichtigte beschränkte ausschreibung': 'Beabsichtigte Beschränkte Ausschreibung'}
+
+
+def verfahren_national(x):
+    v = VERFART.search(x)
+    return VERFAHREN_NATIONAL.get(v.group(1).decode().strip().lower()) if v else None
 
 
 def hole(url, versuche=3):
@@ -70,13 +78,14 @@ def tag_laden(tag, punkte, plz):
         z = zipfile.ZipFile(io.BytesIO(roh))
     except zipfile.BadZipFile:
         return None
-    fristen, schwellen = {}, {}
+    fristen, schwellen, national = {}, {}, {}
     xml = hole(API.format(tag, 'eforms.zip'))
     if xml:
         zx = zipfile.ZipFile(io.BytesIO(xml))
         for n in zx.namelist():
             x = zx.read(n)
             schwellen[n.rsplit('.', 1)[0]] = schwelle_aus(x)
+            national[n.rsplit('.', 1)[0]] = verfahren_national(x)
             m = FRIST.findall(x)
             if m:
                 d, t = min(m)
@@ -114,7 +123,7 @@ def tag_laden(tag, punkte, plz):
             elif 'tender' in art:
                 wert = (t.get('value') or {}).get('amount')
                 aus.append({**kopf, 'frist': fristen.get(n.rsplit('.', 1)[0]), 'wert_geschaetzt': wert if wert and wert > 1 else None,
-                            'verfahren': VERFAHREN.get(t.get('procurementMethod')), 'lose': len(t.get('lots', [])) or None,
+                            'verfahren': national.get(n.rsplit('.', 1)[0]) or VERFAHREN.get(t.get('procurementMethod')), 'lose': len(t.get('lots', [])) or None,
                             'unterlagen': next((x.get('url') for x in t.get('documents', []) if str(x.get('url', '')).startswith('http')), None)})
             else:
                 firmen = [p['name'] for p in r.get('parties', []) if 'supplier' in (p.get('roles') or []) and p.get('name')]
@@ -138,7 +147,7 @@ def main():
     plz = {k: [round(v[0] / v[2], 4), round(v[1] / v[2], 4), v[3], v[4]] for k, v in plz.items()}
     alt = json.loads(ZIEL.read_text(encoding='utf-8')) if ZIEL.exists() and '--neu' not in sys.argv else {}
     fenster = [(heute - datetime.timedelta(days=i)).isoformat() for i in range(1, TAGE + 1)]
-    da = set(alt.get('tage', [])) & set(fenster) if alt.get('fassung') == 3 else set()
+    da = set(alt.get('tage', [])) & set(fenster) if alt.get('fassung') == 4 else set()
     aus = [x for x in alt.get('ausschreibungen', []) if x['tag'] in da]
     zu = [x for x in alt.get('zuschlaege', []) if x['tag'] in da]
     vor = [x for x in alt.get('vorinformationen', []) if x['tag'] in da]
@@ -164,7 +173,7 @@ def main():
         'quelle': 'Bekanntmachungsservice des Bundes (Datenservice Öffentlicher Einkauf), oeffentlichevergabe.de',
         'quelle_url': 'https://oeffentlichevergabe.de', 'lizenz': 'CC0', 'lizenz_url': 'https://opendefinition.org/licenses/cc-zero/',
         'stand': 'Veröffentlichungen vom ' + '.'.join(reversed(min(da).split('-'))) + ' bis ' + '.'.join(reversed(max(da).split('-'))) if da else None,
-        'abruf': heute.isoformat(), 'fassung': 3,
+        'abruf': heute.isoformat(), 'fassung': 4,
         'hinweis': 'Nur Bekanntmachungen über Bauleistungen und Planungsleistungen (Architektur- und Ingenieurbüros), die öffentliche Auftraggeber an den Bekanntmachungsservice gemeldet haben; EU-weite Verfahren '
                    'vollständig, nationale Verfahren unterhalb der Schwellenwerte nur, soweit die Vergabeplattform des Auftraggebers dorthin meldet. Die Lage ist der Ort oder Kreis des Erfüllungsorts, nicht die Baustelle. '
                    'Maßgeblich sind allein die Bekanntmachung und die Vergabeunterlagen beim Auftraggeber; Fristen dort prüfen.',
