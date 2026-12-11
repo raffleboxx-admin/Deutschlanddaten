@@ -1,4 +1,4 @@
-// GET /api/live/baustellen  ->  gemeldete Baustellen und Sperrungen aus Hamburg, Baden-Württemberg, Berlin, Sachsen, Schleswig-Holstein und den Städten Rostock, München und Ingolstadt
+// GET /api/live/baustellen  ->  gemeldete Baustellen und Sperrungen aus Hamburg, Baden-Württemberg, Berlin, Sachsen, Schleswig-Holstein und den Städten Rostock, München, Ingolstadt und Aachen
 // Nur diese fünf Länder bieten die Daten offen lizenziert und ohne Anmeldung an (docs/recherche/bauprojekte.md, Abschnitt 4).
 // Hamburg, Baden-Württemberg und Berlin werden bei jedem Aufruf gefragt; Sachsen (Datei zum Herunterladen) und Schleswig-Holstein
 // (langsamer WFS, mehrere Punkte je Baustelle), München (5 MB Flächen) und Ingolstadt (UTM-Koordinaten) kommen aus Dateien, die der Workflow zweimal täglich erneuert.
@@ -32,6 +32,10 @@ export const QUELLEN = {
     quelle: 'Hanse- und Universitätsstadt Rostock (Baustellen)', lizenz: 'CC0 1.0',
     lies(f) { const p = f.properties || {}, c = f.geometry && f.geometry.type === 'Point' && f.geometry.coordinates; if (!ok(c)) return null; const v = String(p.verkehrsbeeintraechtigungen || ''), nr = [p.von, p.nach].filter(Boolean).map((x) => String(x).replace(/\s*\(\d+\)$/, '')).join(' bis '); // Querstraßen tragen ihren Straßenschlüssel in Klammern
       return { titel: kurz([p.strasse_name, nr].filter(Boolean).join(' '), 160), art: 'Baustelle', sperrung: /Vollsperrung/i.test(v) ? 'Vollsperrung' : /halbseitige Sperrung/i.test(v) ? 'halbseitige Sperrung' : null, von: tagIso(p.baubeginn), bis: tagIso(p.bauende), text: kurz([p.sparte, p.baumassnahme !== p.sparte && p.baumassnahme, v].filter(Boolean).join('. ')), traeger: null, punkt: r5(c), linie: null }; } },
+  AC: { land: 'Aachen', stadt: true, url: 'https://bsis.aachen.de/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=BSIS:PUNKTE_ALLE&outputFormat=application/json&srsName=EPSG:4326',
+    quelle: 'Stadt Aachen, Baustelleninformationssystem (Baustellen Stadt Aachen)', lizenz: 'dl-de/by-2-0',
+    lies(f) { const p = f.properties || {}, g = f.geometry || {}, c = g.type === 'Point' ? g.coordinates : g.type === 'MultiPoint' && g.coordinates.length ? g.coordinates[0] : null; if (!ok(c)) return null; const s = String(p.symbol || ''); // Bauherr und ausführende Firma bleiben weg: dort stehen auch Namen von Personen
+      return { titel: kurz(p.strassen, 160), art: 'Baustelle', sperrung: /^Vollsperrung/.test(s) ? 'Vollsperrung' : /^Teilsperrung/.test(s) ? 'Teilsperrung' : /^starke Verkehrsbehinderung/.test(s) ? 'starke Verkehrsbehinderung' : null, von: tagIso(p.von), bis: tagIso(p.bis), text: kurz([p.name, p.bereich, p.einschraen].filter(Boolean).join('. ')), traeger: null, punkt: r5(c), linie: null }; } },
   SN: { land: 'Sachsen', datei: '/data/sperrungen_sn.json', liste: 'sperrungen',
     quelle: 'Baustelleninformationssystem Sachsen (Landesamt für Straßenbau und Verkehr)', lizenz: 'CC BY 4.0',
     lies(b) { if (!ok(b.punkt)) return null; const sp = /sperrung/i.test(b.art || '');
@@ -70,7 +74,7 @@ export async function onRequestGet(ctx) {
   if (!baustellen.length) return json({ error: 'Keiner der Baustellendienste antwortet gerade.', quellen }, 502, 60);
   return json({
     abgerufen: new Date().toISOString(), stand: 'laufend gepflegt von den Ländern; Hamburg, Baden-Württemberg und Berlin hier höchstens 15 Minuten zwischengespeichert, Sachsen, Schleswig-Holstein, München und Ingolstadt zweimal täglich abgeholt (Feld datei_vom)',
-    hinweis: 'Nur Hamburg, Baden-Württemberg, Berlin, Sachsen, Schleswig-Holstein und die Städte Rostock, München und Ingolstadt: Andere Länder bieten ihre Baustellen nicht offen und ohne Anmeldung an. Jedes Land meldet nach eigenen Regeln (Hamburg größere Maßnahmen als Punkt, Baden-Württemberg, Berlin und Sachsen Abschnitte als Linie, Schleswig-Holstein, Rostock und Ingolstadt einen Punkt je Baustelle, München eine Fläche, hier als ihr Mittelpunkt; Rostock und Ingolstadt melden auch Baustellen an Gebäuden und Leitungen im Straßenraum; Sachsen meldet Sperrungen und Verkehrsbeschränkungen, auch aus anderem Anlass als Bauarbeiten). Abgelaufene Meldungen sind ausgelassen; "geplant" heißt Beginn in der Zukunft. Autobahnen sind nicht vollständig enthalten.',
+    hinweis: 'Nur Hamburg, Baden-Württemberg, Berlin, Sachsen, Schleswig-Holstein und die Städte Rostock, München, Ingolstadt und Aachen: Andere Länder bieten ihre Baustellen nicht offen und ohne Anmeldung an. Jedes Land meldet nach eigenen Regeln (Hamburg größere Maßnahmen als Punkt, Baden-Württemberg, Berlin und Sachsen Abschnitte als Linie, Schleswig-Holstein, Rostock, Ingolstadt und Aachen einen Punkt je Baustelle, München eine Fläche, hier als ihr Mittelpunkt; Rostock, Ingolstadt und Aachen melden auch Baustellen an Gebäuden und Leitungen im Straßenraum; Sachsen meldet Sperrungen und Verkehrsbeschränkungen, auch aus anderem Anlass als Bauarbeiten). Abgelaufene Meldungen sind ausgelassen; "geplant" heißt Beginn in der Zukunft. Autobahnen sind nicht vollständig enthalten.',
     quellen, anzahl: baustellen.length, baustellen,
   }, 200, 900);
 }

@@ -189,6 +189,8 @@ console.log('ort ok');
     if (u.includes('mobidata')) return new Response(JSON.stringify({ features: [
       { geometry: { type: 'LineString', coordinates: [[9.1, 48.7], [9.11, 48.71], [9.12, 48.72]] }, properties: { type: 'ROAD_CLOSED', street: 'B27', description: 'Deckenerneuerung', starttime: morgen + 'T00:00:00.000+01:00', endtime: '2099-01-01T00:00:00.000+01:00' } }] }));
     throw new Error('offline'); };
+  { const a = bs.QUELLEN.AC.lies({ geometry: { type: 'MultiPoint', coordinates: [[6.0839, 50.7753]] }, properties: { strassen: 'Paugasse', name: 'Arbeiten mit Autokran', bereich: 'Hausnummer 20', einschraen: 'Einengung der Fahrbahn.', symbol: 'Vollsperrung - aktuell', bauherr: 'Stadt Aachen - Herr X', firma: 'Y GmbH', von: '2026-12-14Z', bis: '2026-12-15Z' } });
+    assert.ok(a.titel === 'Paugasse' && a.sperrung === 'Vollsperrung' && a.von === '2026-12-14' && a.bis === '2026-12-15' && a.traeger === null && !/Herr|GmbH/.test(a.text) && a.punkt[0] === 6.0839, 'Baustellen Aachen'); }
   { const h = bs.QUELLEN.HRO.lies({ geometry: { type: 'Point', coordinates: [12.1459725, 54.0879148] }, properties: { strasse_name: 'Am Wendländer Schilde', von: '8', nach: '11', sparte: 'Fernwärmeleitung', baubeginn: '2026-11-16T07:00:00+01:00', bauende: '2026-12-18T16:00:00+01:00', verkehrsbeeintraechtigungen: 'Sicherungsmaßnahmen entlang der Straße, Vollsperrung', baumassnahme: 'Herstellung Hausanschluss Fernwärme' } });
     assert.ok(h.titel === 'Am Wendländer Schilde 8 bis 11' && h.sperrung === 'Vollsperrung' && h.von === '2026-11-16' && h.bis === '2026-12-18' && /^Fernwärmeleitung\. Herstellung/.test(h.text) && h.traeger === null); }
   { const an = await import('../lib/anfahrt.js'); const gj = { features: [{ geometry: { type: 'LineString', coordinates: [[10.0, 53.55], [10.01, 53.55]] }, properties: { strassenname: 'Teststraße', wegenummer: '75', wegeart: 'Bundesstraße' } }] };
@@ -197,7 +199,7 @@ console.log('ort ok');
     const g1 = await an.schwertransportAm(10.005, 53.551, async (u) => { assert.ok(/grossraum_schwertransport_netz\/items\?f=json&limit=1000&bbox=9\.98/.test(u)); return new Response(JSON.stringify(gj)); }); assert.ok(g1.strecke_im_umkreis && g1.lizenz === 'dl-de/by-2-0');
     assert.ok((await an.schwertransportAm(10.005, 53.551, async () => new Response('x', { status: 500 }))).fehler); }
   let r = await bs.onRequestGet(), j = await r.json();
-  assert.equal(r.status, 200); assert.equal(j.anzahl, 2); assert.equal(j.quellen.length, 8); assert.ok(['HRO', 'MUC', 'IN'].every((k) => j.quellen.find((q) => q.kuerzel === k).nur_stadt));
+  assert.equal(r.status, 200); assert.equal(j.anzahl, 2); assert.equal(j.quellen.length, 9); assert.ok(['HRO', 'MUC', 'IN', 'AC'].every((k) => j.quellen.find((q) => q.kuerzel === k).nur_stadt));
   assert.ok(j.quellen.every(q => /^(dl-de\/by-2-0|CC BY 4\.0|CC0 1\.0)$/.test(q.lizenz) && q.quelle)); assert.ok(j.quellen.find(q => q.kuerzel === 'SN').fehler); assert.ok(j.quellen.find(q => q.kuerzel === 'BE').fehler);
   const hh = j.baustellen.find(b => b.land === 'HH'), bw = j.baustellen.find(b => b.land === 'BW');
   assert.equal(hh.titel, 'Brücke'); assert.equal(hh.von, '2020-01-01'); assert.equal(hh.geplant, false); assert.equal(hh.linie, null);
