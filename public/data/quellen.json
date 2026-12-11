@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle.",
- "anzahl": 65,
+ "anzahl": 66,
  "quellen": [
   {
    "id": "vergabe",
@@ -143,6 +143,17 @@
    "stand": "Laufend gepflegte Dienste (Sachsen: alle zwei Wochen); abgefragt wird bei jeder Anfrage, die Antwort wird einen Tag zwischengespeichert. Datensatz der BGR je Land unterschiedlich: Hamburg und Bayern Juni 2021, Baden-Württemberg März 2024, Mecklenburg-Vorpommern August 2024, Sachsen-Anhalt Oktober 2020, Thüringen November 2023 (Datum der Datei); abgerufen am 11. Dezember 2026, wird von Hand erneuert",
    "verarbeitung": "Im Umkreis werden die Bohrungen geholt und nach Luftlinie sortiert. Übernommen werden Kennung, Tiefe (in NRW Länge der Bohrung, in Sachsen Endteufe), Jahr, in NRW der Zweck laut Schlüsselliste des Dienstes, in Sachsen der Verweis auf das Datenblatt, in Berlin Endteufe und der Verweis auf das Schichtprofil als Bild, in Brandenburg Teufe und, wo ein digitales Schichtenverzeichnis vorliegt, das Profilbild (beide Sammlungen des Dienstes, mit und ohne Schichtenverzeichnis), in Schleswig-Holstein Endtiefe, Bohrbeginn, der Fachbereich des Archivs als Zweck (zum Beispiel Baugrund), der Freigabestatus und der Verweis auf die Profilsäule; in Niedersachsen Kennung, Tiefe der Bohrung, Bohrbeginn, der Fachbereich als Zweck, ob Schichtdaten vorliegen, und der Verweis auf die Bohrsäule (höchstens 300 je Fachbereich und Anfrage); dazu ob Schichtdaten vorliegen. Datensatz der BGR: aus den GML-Dateien je Land werden Lage des Bohransatzpunkts (aus UTM in Länge und Breite umgerechnet), Länge der Bohrung als Tiefe und der Zweck laut Codeliste der GDI-DE übernommen und in Blöcken von 0,1 Grad abgelegt (rund 1,15 Millionen Bohrungen).",
    "grenzen": "Nur Stammdaten, keine Schichtenverzeichnisse. Nicht jede Bohrung ist gemeldet; Lagen alter Bohrungen sind ungenau. Eine Bohrung in der Nähe ersetzt keine Baugrunduntersuchung. Brandenburg nennt weder Jahr noch Zweck. Schleswig-Holstein liefert je Anfrage höchstens 1.000 Bohrungen; darüber steht „oder mehr“. Der Datensatz der BGR zeigt nur Bohrungen, die die Geologischen Dienste freigegeben haben, und wird unregelmäßig erneuert; er nennt weder Jahr noch Schichtdaten, und die meisten Bohrungen wurden laut BGR von Dritten gemeldet, ohne Gewähr für die Richtigkeit. Niedersachsen: Bohrungen der Fachbereiche Steine und Erden und Tiefbohrungen sind nicht abgefragt; Namen der Bohrungen nennen oft den Auftraggeber und werden nicht übernommen. Hessen, Rheinland-Pfalz, das Saarland und Bremen fehlen; dort bleibt der Abschnitt weg."
+  },
+  {
+   "id": "altlasten",
+   "titel": "Altlasten und Verdachtsflächen",
+   "gruppe": "Für Bauunternehmen",
+   "url": "https://nibis.lbeg.de/cardomap3/",
+   "herausgeber": "Niedersachsen: NIBIS® Kartenserver: Altablagerungen, Rüstungsaltlasten, Schlammgrubenverdachtsflächen – Landesamt für Bergbau, Energie und Geologie (LBEG), Hannover, nibis.lbeg.de; die Altablagerungen liefern die unteren Bodenschutzbehörden der Landkreise und kreisfreien Städte",
+   "lizenz": "CC BY 4.0 (laut Metadaten der Datensätze)",
+   "stand": "Altablagerungen werden laut LBEG etwa alle drei Jahre erneuert, das Datum je Eintrag steht im Feld stand; Rüstungsaltlasten aus der Erhebung 1989 bis 1997; Schlammgruben mit Bearbeitungsstand der Fördermaßnahme. Abgefragt wird bei jeder Anfrage, die Antwort wird einen Tag zwischengespeichert",
+   "verarbeitung": "Im Umkreis werden die Punkte der drei Ebenen geholt und nach Luftlinie sortiert. Altablagerungen: Ort, Standortnummer, Fläche, Volumen, Erstbewertung (0 bis 100 Punkte; ab 60 laut Karte vorrangiger Erkundungsbedarf) oder Bearbeitungsstand, zuständige Behörde, Datum, Verweis auf die Detailseite des LBEG. Rüstungsaltlasten: Standort, Art, Belastung, frühere und heutige Nutzung. Schlammgruben: Bezeichnung, Gemeinde, Status, Stand der Fördermaßnahme. Der Name der Altablagerung und der Betreiber der Schlammgrube werden nicht übernommen, weil sie Namen von Personen oder Firmen enthalten können.",
+   "grenzen": "Nur Punkte, keine Flächen: die Entfernung gilt zum erfassten Punkt, die Ablagerung kann größer sein. Altstandorte (ehemalige Betriebsflächen) fehlen; das vollständige Altlastenkataster führt die untere Bodenschutzbehörde, nur sie gibt verbindlich Auskunft. Kein Eintrag heißt nicht, dass der Boden unbelastet ist. Kampfmittel sind nicht erfasst. Die übrigen Länder sind nicht abgedeckt; die Stadt Herne veröffentlicht ihr Kataster offen, ihr Dienst war bei der Prüfung in Wartung."
   },
   {
    "id": "georisiko",
