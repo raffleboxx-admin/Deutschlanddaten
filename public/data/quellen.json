@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle.",
- "anzahl": 63,
+ "anzahl": 64,
  "quellen": [
   {
    "id": "vergabe",
@@ -78,6 +78,16 @@
    "stand": "Jahreswerte 2025; erscheint jährlich, wird von Hand erneuert",
    "verarbeitung": "Aus der Jahresdatei werden je Zählstelle Lage, Straße, der durchschnittliche tägliche Verkehr aller Kraftfahrzeuge und des Schwerverkehrs (Montag bis Sonntag), der Werktagswert, die Spitzenstunde je Richtung, die Veränderung zum Vorjahr und die Anmerkungen der BASt unverändert übernommen. Die Entfernung zum Ort ist Luftlinie.",
    "grenzen": "1.592 von 2.362 Zählstellen haben für 2025 einen Jahreswert; die übrigen fehlen. Gezählt wird nur an Autobahnen und Bundesstraßen, und der Wert gilt für den Querschnitt an der Zählstelle, nicht für die ganze Straße. Anmerkungen wie „Baustelle zeitweise“ oder „Datenprobleme“ stehen am Eintrag."
+  },
+  {
+   "id": "waermeplanung",
+   "titel": "Kommunale Wärmeplanung",
+   "gruppe": "Für Bauunternehmen",
+   "herausgeber": "Hamburg: Freie und Hansestadt Hamburg, Behörde für Umwelt, Klima, Energie und Agrarwirtschaft, Datensätze „Wärmenetzeignungsgebiete“, „Kommunale Wärmeplanung Hamburg – Eignungsprüfung“ und „Gebiete mit Wärmenetz“ · Berlin: Geoportal Berlin, Karte „Wärmeplanung“ (Wärmeversorgungsgebiete je Stützjahr, Hinweise zur Geothermienutzung)",
+   "lizenz": "dl-de/by-2-0 (Hamburg; die Eignungsprüfung dl-de/zero-2-0), dl-de/zero-2-0 (Berlin)",
+   "stand": "Laufend gepflegte Dienste; abgefragt wird bei jeder Anfrage, die Antwort wird einen Tag zwischengespeichert. Hamburg aktualisiert die Angaben zu den Wärmenetzen laut Dienst mindestens einmal im Jahr.",
+   "verarbeitung": "Am Punkt werden die Einstufung des Gebiets und ihre Erläuterung übernommen, dazu Name, Betreiber und Kennwerte vorhandener Wärmenetze (Hamburg) oder der Netzbetreiber (Berlin). Die Betreiber sind die von der Stadt als Ansprechpartner für Anschlussanfragen veröffentlichten Unternehmen.",
+   "grenzen": "Nur Hamburg und Berlin. Die Einstufung ist Planungsstand und begründet keinen Anspruch auf einen Anschluss; in Hamburg ist die Wärmeplanung noch nicht abgeschlossen. Die Angaben zu den Netzen sind laut Stadt nur so vollständig, wie die Unternehmen sie freigegeben haben. Straßen- und Freiflächen haben in Berlin keine Einstufung."
   },
   {
    "id": "satzungen",
