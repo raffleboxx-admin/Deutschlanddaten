@@ -1,6 +1,8 @@
-// GET /api/live/baustellen  ->  gemeldete Baustellen und Sperrungen aus Hamburg, Baden-Württemberg und Berlin
-// Nur diese drei Länder bieten die Daten offen lizenziert und ohne Anmeldung an (docs/recherche/bauprojekte.md, Abschnitt 4).
-import { json } from '../../../lib/core.js';
+// GET /api/live/baustellen  ->  gemeldete Baustellen und Sperrungen aus Hamburg, Baden-Württemberg, Berlin, Sachsen und Schleswig-Holstein
+// Nur diese fünf Länder bieten die Daten offen lizenziert und ohne Anmeldung an (docs/recherche/bauprojekte.md, Abschnitt 4).
+// Hamburg, Baden-Württemberg und Berlin werden bei jedem Aufruf gefragt; Sachsen (Datei zum Herunterladen) und Schleswig-Holstein
+// (langsamer WFS, mehrere Punkte je Baustelle) kommen aus Dateien, die der Workflow zweimal täglich erneuert.
+import { json, asset } from '../../../lib/core.js';
 
 const kurz = (t, n = 600) => { t = String(t == null ? '' : t).replace(/\s+/g, ' ').trim(); return t ? (t.length > n ? t.slice(0, n - 1) + '…' : t) : null; };
 const r5 = c => [Math.round(c[0] * 1e5) / 1e5, Math.round(c[1] * 1e5) / 1e5];
@@ -24,32 +26,41 @@ export const QUELLEN = {
       const gs = g.type === 'GeometryCollection' ? g.geometries || [] : [g], pt = gs.find(x => x.type === 'Point'), ln = gs.find(x => x.type === 'LineString');
       const l = ln ? ln.coordinates.filter(ok).map(r5) : null, c = pt ? pt.coordinates : l && l.length ? mitte(l) : null; if (!ok(c)) return null; const v = p.validity || {};
       return { titel: kurz(p.street, 160), art: p.subtype === 'Sperrung' ? 'Sperrung' : 'Baustelle', sperrung: p.severity && p.severity !== 'keine Sperrung' ? p.severity : null, von: tagIso(v.from), bis: tagIso(v.to), text: kurz([p.section, p.content].filter(Boolean).join('. ')), traeger: null, punkt: r5(c), linie: l && l.length > 1 ? l : null }; } },
+  SN: { land: 'Sachsen', datei: '/data/sperrungen_sn.json', liste: 'sperrungen',
+    quelle: 'Baustelleninformationssystem Sachsen (Landesamt für Straßenbau und Verkehr)', lizenz: 'CC BY 4.0',
+    lies(b) { if (!ok(b.punkt)) return null; const sp = /sperrung/i.test(b.art || '');
+      return { titel: b.titel, art: sp ? 'Sperrung' : 'Baustelle', sperrung: sp || /beschränkung|verbot/i.test(b.art || '') ? b.art : null, von: b.von, bis: b.bis, text: kurz([b.klasse, b.text].filter(Boolean).join('. ')), traeger: b.traeger || null, punkt: b.punkt, linie: b.linie && b.linie.length > 1 ? b.linie : null }; } },
+  SH: { land: 'Schleswig-Holstein', datei: '/data/baustellen_sh.json', liste: 'baustellen',
+    quelle: 'Land Schleswig-Holstein, Landesbetrieb Straßenbau und Verkehr (Baustellen Schleswig-Holstein)', lizenz: 'CC BY 4.0',
+    lies(b) { return ok(b.punkt) ? { titel: b.titel, art: b.art, sperrung: b.sperrung, von: b.von, bis: b.bis, text: b.text, traeger: null, punkt: b.punkt, linie: null } : null; } },
 };
 
-async function lade(kz, heute) {
-  const q = QUELLEN[kz], res = await fetch(q.url, { cf: { cacheTtl: 900, cacheEverything: true } });
-  if (!res.ok) throw new Error('HTTP ' + res.status);
-  const d = await res.json(), out = []; let i = 0;
+async function lade(kz, heute, ctx) {
+  const q = QUELLEN[kz]; let d, stand;
+  if (q.datei) { if (!ctx || !ctx.env || !ctx.env.ASSETS) throw new Error('ohne Dateien'); const a = await asset(ctx, q.datei); d = { features: a[q.liste] }; stand = a.meta.abruf; }
+  else { const res = await fetch(q.url, { cf: { cacheTtl: 900, cacheEverything: true } });
+    if (!res.ok) throw new Error('HTTP ' + res.status); d = await res.json(); }
+  const out = []; let i = 0;
   for (const f of d.features || []) {
     const b = q.lies(f); i++; if (!b) continue;
     if (b.bis && b.bis < heute) continue; // abgelaufene Meldungen nicht zeigen
     out.push({ id: kz + '-' + i, land: kz, ...b, geplant: !!(b.von && b.von > heute) });
   }
-  return { out, gesamt: (d.features || []).length };
+  return { out, gesamt: (d.features || []).length, stand };
 }
 
-export async function onRequestGet() {
+export async function onRequestGet(ctx) {
   const heute = new Date().toISOString().slice(0, 10), kzs = Object.keys(QUELLEN);
-  const erg = await Promise.allSettled(kzs.map(k => lade(k, heute)));
+  const erg = await Promise.allSettled(kzs.map(k => lade(k, heute, ctx)));
   const baustellen = [], quellen = kzs.map((k, i) => {
-    const q = QUELLEN[k], e = erg[i], basis = { kuerzel: k, land: q.land, quelle: q.quelle, lizenz: q.lizenz };
-    if (e.status !== 'fulfilled') return { ...basis, fehler: 'Der Dienst antwortet gerade nicht.' };
-    baustellen.push(...e.value.out); return { ...basis, anzahl: e.value.out.length, in_quelle: e.value.gesamt };
+    const q = QUELLEN[k], e = erg[i], basis = { kuerzel: k, land: q.land, quelle: q.quelle, lizenz: q.lizenz, abruf: q.datei ? 'zweimal täglich aus einer Datei' : 'bei jedem Aufruf' };
+    if (e.status !== 'fulfilled') return { ...basis, fehler: q.datei ? 'Die Datei ist gerade nicht lesbar.' : 'Der Dienst antwortet gerade nicht.' };
+    baustellen.push(...e.value.out); return { ...basis, anzahl: e.value.out.length, in_quelle: e.value.gesamt, ...(e.value.stand ? { datei_vom: e.value.stand } : {}) };
   });
-  if (!baustellen.length) return json({ error: 'Keiner der drei Baustellendienste antwortet gerade.', quellen }, 502, 60);
+  if (!baustellen.length) return json({ error: 'Keiner der fünf Baustellendienste antwortet gerade.', quellen }, 502, 60);
   return json({
-    abgerufen: new Date().toISOString(), stand: 'laufend gepflegt von den Ländern; hier höchstens 15 Minuten zwischengespeichert',
-    hinweis: 'Nur Hamburg, Baden-Württemberg und Berlin: Andere Länder bieten ihre Baustellen nicht offen und ohne Anmeldung an. Jedes Land meldet nach eigenen Regeln (Hamburg größere Maßnahmen als Punkt, Baden-Württemberg und Berlin Abschnitte als Linie). Abgelaufene Meldungen sind ausgelassen; "geplant" heißt Beginn in der Zukunft. Autobahnen sind nicht vollständig enthalten.',
+    abgerufen: new Date().toISOString(), stand: 'laufend gepflegt von den Ländern; Hamburg, Baden-Württemberg und Berlin hier höchstens 15 Minuten zwischengespeichert, Sachsen und Schleswig-Holstein zweimal täglich abgeholt (Feld datei_vom)',
+    hinweis: 'Nur Hamburg, Baden-Württemberg, Berlin, Sachsen und Schleswig-Holstein: Andere Länder bieten ihre Baustellen nicht offen und ohne Anmeldung an. Jedes Land meldet nach eigenen Regeln (Hamburg größere Maßnahmen als Punkt, Baden-Württemberg, Berlin und Sachsen Abschnitte als Linie, Schleswig-Holstein einen Punkt je Baustelle; Sachsen meldet Sperrungen und Verkehrsbeschränkungen, auch aus anderem Anlass als Bauarbeiten). Abgelaufene Meldungen sind ausgelassen; "geplant" heißt Beginn in der Zukunft. Autobahnen sind nicht vollständig enthalten.',
     quellen, anzahl: baustellen.length, baustellen,
   }, 200, 900);
 }
