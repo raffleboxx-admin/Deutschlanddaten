@@ -591,6 +591,8 @@ async function loadBod(my,pt){let d=null;try{const r=await fetch('api/v1/boden?l
 async function loadGw(my,pt){let d=null;try{const r=await fetch('api/v1/grundwasser?lat='+pt.lat.toFixed(5)+'&lon='+pt.lon.toFixed(5));if(r.ok)d=await r.json()}catch(e){}if(my!==oseq||!$('#gws')||!d||!d.abgedeckt)return;
   let h='<h3>Grundwasser</h3>';
   h+=d.wert_vorhanden?'<ul class="read">'+d.flurabstand.map(x=>'<li>'+esc(x.bezeichnung)+': <b>'+esc(x.klasse)+'</b>'+(x.grenzen_m?' unter Gelände':'')+'</li>').join('')+(d.hoechster_grundwasserstand_m_nhn!=null?'<li>Zu erwartender höchster Grundwasserstand: <b>'+String(d.hoechster_grundwasserstand_m_nhn).replace('.',',')+' m über NHN</b></li>':'')+'</ul>':'<p class="plain">Die Karte des Landes nennt hier keinen Flurabstand.</p>';
+  h+=(d.weitere||[]).length?'<p class="plain" style="margin-top:8px">Planungskarten der Stadt am Punkt:</p><ul class="read">'+d.weitere.map(x=>'<li>'+esc(x.thema)+': <b>'+esc(x.wert)+'</b>'+(x.einzelheit?' · '+esc(x.einzelheit):'')+(x.stand?' · Stand '+esc(x.stand):'')+(/^https?:\/\//.test(x.verweis||'')?' · <a href="'+esc(x.verweis)+'" rel="noopener">Erläuterung</a>':'')+'</li>').join('')+'</ul>':'';
+  if((d.ausgefallen||[]).length)h+='<p class="src">Gerade nicht abrufbar: '+esc(d.ausgefallen.join(', '))+'.</p>';
   h+='<p class="src">Gilt für: '+esc(d.bezug)+'. '+esc(d.hinweis)+'</p><p class="src" style="margin-top:6px">Quelle: '+esc(d.quelle)+', '+esc(d.lizenz)+' · <a href="quellen.html#grundwasser">Einzelheiten</a></p>';
   $('#gws').innerHTML=h}
 async function loadGeo(my,pt){let d=null;try{const r=await fetch('api/v1/georisiko?lat='+pt.lat.toFixed(5)+'&lon='+pt.lon.toFixed(5));if(r.ok)d=await r.json()}catch(e){}if(my!==oseq||!$('#geo'))return;
@@ -598,6 +600,7 @@ async function loadGeo(my,pt){let d=null;try{const r=await fetch('api/v1/georisi
   if(!d)h+='<p class="src">Der Dienst des Landes antwortet gerade nicht.</p>';
   else if(!d.abgedeckt)h+='<p class="plain">Für diesen Ort ist kein offener Dienst zu Bergbau oder Georisiken eingebunden.</p><p class="src">'+esc(d.grund||'')+' Auskunft geben die Bergbehörde und der Geologische Dienst des Landes.</p>';
   else{h+=d.hinweise.length?'<p class="plain">Die Hinweiskarte des Landes verzeichnet hier:</p><ul class="read">'+d.hinweise.map(x=>'<li><b>'+esc(x.text)+'</b>'+(x.einzelheit?' · '+esc(x.einzelheit):'')+(x.stand?' · Stand '+esc(x.stand):'')+'</li>').join('')+'</ul>':'<p class="plain">Die Hinweiskarte des Landes verzeichnet hier keinen Eintrag.</p>';
+    if((d.ausgefallen||[]).length)h+='<p class="src">Gerade nicht abrufbar: '+esc(d.ausgefallen.join(', '))+'.</p>';
     h+='<p class="src">Geprüft: '+esc(d.geprueft.join(', '))+'. Gilt für: '+esc(d.genauigkeit)+'.</p><p class="src" style="margin-top:6px">'+esc(d.hinweis)+'</p><p class="src" style="margin-top:6px">Quelle: '+esc(d.quelle)+', '+esc(d.lizenz)+' · <a href="quellen.html#georisiko">Einzelheiten</a></p>'}
   $('#geo').innerHTML=h}
 async function loadDk(my,pt){let d=null;try{const r=await fetch('api/v1/denkmal?lat='+pt.lat.toFixed(5)+'&lon='+pt.lon.toFixed(5));if(r.ok)d=await r.json()}catch(e){}if(my!==oseq||!$('#dkm'))return;
