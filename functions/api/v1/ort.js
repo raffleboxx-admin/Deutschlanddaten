@@ -28,7 +28,7 @@ function abstandLinie(c, linie) {
   }
   return Math.round(best * 10) / 10;
 }
-const STAEDTE_MIT_BAUSTELLEN = { 13003: 'HRO', '09162': 'MUC', '09161': 'IN', '05334002': 'AC' }; // Städte mit eigenem offenem Dienst, Schlüssel ist der Kreis oder, bei kreisangehörigen Städten, die Gemeinde
+const STAEDTE_MIT_BAUSTELLEN = { 13003: 'HRO', '09162': 'MUC', '09161': 'IN', '05334002': 'AC', '05913': 'DO', '05515': 'MS' }; // Städte mit eigenem offenem Dienst, Schlüssel ist der Kreis oder, bei kreisangehörigen Städten, die Gemeinde
 const LAENDER_MIT_BAUSTELLEN = { Hamburg: 'HH', 'Baden-Württemberg': 'BW', Berlin: 'BE', Sachsen: 'SN', 'Schleswig-Holstein': 'SH' };
 export const UMKREIS_KM = 1, UMKREIS_AUTOBAHN_KM = 3;
 
@@ -57,7 +57,7 @@ export async function onRequestGet(ctx) {
   if (L.fehler) jetzt.luft = L; else { const s = naechste(L.stationen, c); jetzt.luft = { gilt_fuer: 'nächste Messstation', station: s.name, ort: s.ort, art: s.art, entfernung_km: s.entfernung_km, index: s.index, klasse: s.klasse, werte: s.werte, stunde_ab: s.stunde_ab, einheit: L.einheit, hinweis: L.hinweis + ' Die Station steht nicht an der angefragten Koordinate; je weiter entfernt, desto weniger sagt ihr Wert über den Ort.', quelle: L.quelle, lizenz: L.lizenz }; }
   if (H.fehler) jetzt.hochwasser = H; else { const s = naechste(H.pegel, c); jetzt.hochwasser = { gilt_fuer: 'nächster Pegel der Länder', pegel: s.name, gewaesser: s.gewaesser, entfernung_km: s.entfernung_km, klasse: s.klasse, klassenname: s.klassenname, zeit_ortszeit: s.zeit_ortszeit, link: s.link, hinweis: H.hinweis + ' Der nächste Pegel muss nicht an dem Gewässer liegen, das den Ort betrifft.', quelle: H.quelle, lizenz: H.lizenz, stand: H.stand }; }
 
-  // Baustellen im Umkreis: Meldungen der Länder nur für Hamburg, Baden-Württemberg, Berlin, Sachsen, Schleswig-Holstein und die Städte Rostock, München, Ingolstadt, Aachen; Autobahn-Arbeitsstellen bundesweit
+  // Baustellen im Umkreis: Meldungen der Länder nur für Hamburg, Baden-Württemberg, Berlin, Sachsen, Schleswig-Holstein und die Städte Rostock, München, Ingolstadt, Aachen, Dortmund, Münster; Autobahn-Arbeitsstellen bundesweit
   const kz = LAENDER_MIT_BAUSTELLEN[p.land] || STAEDTE_MIT_BAUSTELLEN[ags] || (GM && STAEDTE_MIT_BAUSTELLEN[GM.ags]), bau = { gilt_fuer: `Umkreis ${UMKREIS_KM} km (Autobahn-Arbeitsstellen: ${UMKREIS_AUTOBAHN_KM} km)` };
   if (!kz) bau.land = { abgedeckt: false, hinweis: `Für ${p.land} gibt es keine offen lizenzierten Baustellendaten ohne Anmeldung; hier stehen deshalb nur Arbeitsstellen auf Autobahnen.` };
   else if (B.fehler || !(B.quellen || []).some((x) => x.kuerzel === kz && !x.fehler)) bau.land = { abgedeckt: true, fehler: 'Der Baustellendienst antwortet gerade nicht.' }; // auch wenn eine ältere Antwort die Quelle noch nicht kennt

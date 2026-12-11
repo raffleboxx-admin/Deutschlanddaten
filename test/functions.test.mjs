@@ -191,6 +191,11 @@ console.log('ort ok');
     throw new Error('offline'); };
   { const a = bs.QUELLEN.AC.lies({ geometry: { type: 'MultiPoint', coordinates: [[6.0839, 50.7753]] }, properties: { strassen: 'Paugasse', name: 'Arbeiten mit Autokran', bereich: 'Hausnummer 20', einschraen: 'Einengung der Fahrbahn.', symbol: 'Vollsperrung - aktuell', bauherr: 'Stadt Aachen - Herr X', firma: 'Y GmbH', von: '2026-12-14Z', bis: '2026-12-15Z' } });
     assert.ok(a.titel === 'Paugasse' && a.sperrung === 'Vollsperrung' && a.von === '2026-12-14' && a.bis === '2026-12-15' && a.traeger === null && !/Herr|GmbH/.test(a.text) && a.punkt[0] === 6.0839, 'Baustellen Aachen'); }
+  { const d = bs.QUELLEN.DO.lies({ geografische_koordinate: { lon: 7.4614, lat: 51.5428 }, art_der_baumassnahme: 'Dammstr. 8 _ Notmaßnahme Strom & Gas //halbs. Sp.', auftraggeber: 'Privatmaßnahme', von: '2026-12-10', bis: '2026-12-23', stadtbezirk: 'Eving' });
+    assert.ok(d.titel === 'Dammstr. 8' && d.sperrung === 'halbseitige Sperrung' && d.bis === '2026-12-23' && !/Privat/.test(d.text) && /Eving/.test(d.text), 'Baustellen Dortmund');
+    assert.equal(bs.QUELLEN.DO.lies({ geo_point_2d: { lon: 7.5, lat: 51.5 }, art_der_baumassnahme: 'Donarstr. 18a-20a - Straßensanierung // VSP' }).sperrung, 'Vollsperrung');
+    const m = bs.QUELLEN.MS.lies({ geometry: { type: 'LineString', coordinates: [[7.6006, 51.9342], [7.6010, 51.9344], [7.6016, 51.9347]] }, properties: { bezeichnung: 'B51 - Brückenneubau', typ_bez: 'Teilsperrung', beginntam: '2024-01-04T00:00:00', endetam: '2026-12-31T00:00:00', information: 'Text', nachname1: 'X', firmenname1: 'Y' } });
+    assert.ok(m.titel === 'B51 - Brückenneubau' && m.sperrung === 'Teilsperrung' && m.bis === '2026-12-31' && m.linie.length === 3 && m.traeger === null, 'Baustellen Münster'); }
   { const h = bs.QUELLEN.HRO.lies({ geometry: { type: 'Point', coordinates: [12.1459725, 54.0879148] }, properties: { strasse_name: 'Am Wendländer Schilde', von: '8', nach: '11', sparte: 'Fernwärmeleitung', baubeginn: '2026-11-16T07:00:00+01:00', bauende: '2026-12-18T16:00:00+01:00', verkehrsbeeintraechtigungen: 'Sicherungsmaßnahmen entlang der Straße, Vollsperrung', baumassnahme: 'Herstellung Hausanschluss Fernwärme' } });
     assert.ok(h.titel === 'Am Wendländer Schilde 8 bis 11' && h.sperrung === 'Vollsperrung' && h.von === '2026-11-16' && h.bis === '2026-12-18' && /^Fernwärmeleitung\. Herstellung/.test(h.text) && h.traeger === null); }
   { const an = await import('../lib/anfahrt.js'); const gj = { features: [{ geometry: { type: 'LineString', coordinates: [[10.0, 53.55], [10.01, 53.55]] }, properties: { strassenname: 'Teststraße', wegenummer: '75', wegeart: 'Bundesstraße' } }] };
@@ -199,8 +204,8 @@ console.log('ort ok');
     const g1 = await an.schwertransportAm(10.005, 53.551, async (u) => { assert.ok(/grossraum_schwertransport_netz\/items\?f=json&limit=1000&bbox=9\.98/.test(u)); return new Response(JSON.stringify(gj)); }); assert.ok(g1.strecke_im_umkreis && g1.lizenz === 'dl-de/by-2-0');
     assert.ok((await an.schwertransportAm(10.005, 53.551, async () => new Response('x', { status: 500 }))).fehler); }
   let r = await bs.onRequestGet(), j = await r.json();
-  assert.equal(r.status, 200); assert.equal(j.anzahl, 2); assert.equal(j.quellen.length, 9); assert.ok(['HRO', 'MUC', 'IN', 'AC'].every((k) => j.quellen.find((q) => q.kuerzel === k).nur_stadt));
-  assert.ok(j.quellen.every(q => /^(dl-de\/by-2-0|CC BY 4\.0|CC0 1\.0)$/.test(q.lizenz) && q.quelle)); assert.ok(j.quellen.find(q => q.kuerzel === 'SN').fehler); assert.ok(j.quellen.find(q => q.kuerzel === 'BE').fehler);
+  assert.equal(r.status, 200); assert.equal(j.anzahl, 2); assert.equal(j.quellen.length, 11); assert.ok(['HRO', 'MUC', 'IN', 'AC', 'DO', 'MS'].every((k) => j.quellen.find((q) => q.kuerzel === k).nur_stadt));
+  assert.ok(j.quellen.every(q => /^(dl-de\/by-2-0|dl-de\/zero-2-0|CC BY 4\.0|CC0 1\.0)$/.test(q.lizenz) && q.quelle)); assert.ok(j.quellen.find(q => q.kuerzel === 'SN').fehler); assert.ok(j.quellen.find(q => q.kuerzel === 'BE').fehler);
   const hh = j.baustellen.find(b => b.land === 'HH'), bw = j.baustellen.find(b => b.land === 'BW');
   assert.equal(hh.titel, 'Brücke'); assert.equal(hh.von, '2020-01-01'); assert.equal(hh.geplant, false); assert.equal(hh.linie, null);
   assert.equal(bw.sperrung, 'Straße gesperrt'); assert.equal(bw.geplant, true); assert.equal(bw.linie.length, 3); assert.deepEqual(bw.punkt, [9.11, 48.71]);
