@@ -125,11 +125,12 @@
    "id": "grundwasser",
    "titel": "Grundwasser (Flurabstand)",
    "gruppe": "Für Bauunternehmen",
-   "herausgeber": "Berlin: Geoportal Berlin, Umweltatlas, Karten „Flurabstand des Grundwassers 2020“ und „Zu erwartender höchster Grundwasserstand (zeHGW)“ · Hamburg: Freie und Hansestadt Hamburg, Behörde für Umwelt, Klima, Energie und Agrarwirtschaft, Dienst „Grundwasserflurabstand“",
+   "url": "https://api.hamburg.de/datasets/v1/versickerung",
+   "herausgeber": "Berlin: Geoportal Berlin, Umweltatlas, Karten „Flurabstand des Grundwassers 2020“ und „Zu erwartender höchster Grundwasserstand (zeHGW)“ · Hamburg: Freie und Hansestadt Hamburg, Behörde für Umwelt, Klima, Energie und Agrarwirtschaft, Dienst „Grundwasserflurabstand“ sowie die Planungskarten „Versickerungspotentialkarte Hamburg“, „Nutzungsbedingungen Geothermie“ und „Einbau Ersatzbaustoffe“ (api.hamburg.de)",
    "lizenz": "dl-de/zero-2-0 (Berlin), dl-de/by-2-0 (Hamburg)",
-   "stand": "Berlin: 2020. Hamburg: hydrologische Jahre 2018 (kleinster Abstand) und 2019 (größter Abstand), bearbeitet 2021 und 2022. Abgefragt wird bei jeder Anfrage, die Antwort wird einen Tag zwischengespeichert.",
-   "verarbeitung": "Am Punkt wird die Klasse des Flurabstands so übernommen, wie der Dienst sie führt; die Grenzen in Metern werden aus dem Text der Klasse gelesen. In Berlin kommt der zu erwartende höchste Grundwasserstand in Metern über Normalhöhennull dazu.",
-   "grenzen": "Übersichtskarten, zwischen Messstellen gerechnet, in Klassen. Schichtenwasser, Stauwasser und kurzfristige Schwankungen fehlen. Kein Ersatz für Baugrundgutachten und Auskunft der Wasserbehörde. Nur Berlin und Hamburg; in den übrigen Ländern bleibt der Abschnitt weg (Niedersachsen: Nutzung der Karten des LBEG nur mit Genehmigung)."
+   "stand": "Berlin: 2020. Hamburg: hydrologische Jahre 2018 (kleinster Abstand) und 2019 (größter Abstand), bearbeitet 2021 und 2022; Versickerungspotential bearbeitet 2024, Ersatzbaustoffe 2023 (der Stand steht am Wert). Abgefragt wird bei jeder Anfrage, die Antwort wird einen Tag zwischengespeichert.",
+   "verarbeitung": "Am Punkt wird die Klasse des Flurabstands so übernommen, wie der Dienst sie führt; die Grenzen in Metern werden aus dem Text der Klasse gelesen. In Berlin kommt der zu erwartende höchste Grundwasserstand in Metern über Normalhöhennull dazu. In Hamburg kommen drei Planungskarten im Wortlaut des Dienstes dazu: Wahrscheinlichkeit und Tiefe der Versickerung von Regenwasser mit den dafür genannten Anlagen, die Nutzungsbedingungen für Erdwärmesonden und die Klasse für den Einbau von Ersatzbaustoffen.",
+   "grenzen": "Übersichtskarten, zwischen Messstellen gerechnet, in Klassen. Schichtenwasser, Stauwasser und kurzfristige Schwankungen fehlen. Kein Ersatz für Baugrundgutachten und Auskunft der Wasserbehörde. Die Hamburger Planungskarten sind Orientierung: Über Versickerungsanlagen, Erdwärmesonden und den Einbau von Ersatzbaustoffen entscheidet die Behörde im Einzelfall. Nur Berlin und Hamburg; in den übrigen Ländern bleibt der Abschnitt weg (Niedersachsen: Nutzung der Karten des LBEG nur mit Genehmigung)."
   },
   {
    "id": "bohrungen",
