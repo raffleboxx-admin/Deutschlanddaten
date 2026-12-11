@@ -1,12 +1,12 @@
 {
-  "_hinweis": "Angaben des Betreibers für Impressum, Datenschutzhinweis und die Seite Über. Leere Felder werden auf den Seiten als fehlend angezeigt.",
-  "name": "raffleboxx GmbH",
-  "anschrift": "Bahnhofstraße 16\n66606 St. Wendel",
-  "email": "service@raffleboxx.de",
-  "telefon": "(+49) 171 3114798",
+  "_hinweis": "Angaben des Betreibers. Auf Wunsch des Betreibers (11. Dezember 2026) vorerst leer; Impressum und Datenschutzhinweis schreiben „Angaben folgen“.",
+  "name": "",
+  "anschrift": "",
+  "email": "",
+  "telefon": "",
   "ust_id": "",
-  "inhaltlich_verantwortlich": "Martin Christoph Gerlach, Bahnhofstraße 16, 66606 St. Wendel",
+  "inhaltlich_verantwortlich": "",
   "ueber_mich": "",
-  "vertreten_durch": "Geschäftsführer Martin Christoph Gerlach",
-  "register": "Amtsgericht Saarbrücken, HRB 109696"
+  "vertreten_durch": "",
+  "register": ""
 }
