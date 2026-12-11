@@ -26,3 +26,11 @@ Nicht eingebunden (Register `OHNE`):
 - Bremen: Dienst funktioniert, „CC-BY“ ohne Version. Bremerhaven nicht geprüft.
 - Saarland: Rechte laut Dienst bei den Gemeinden.
 - Hessen, Niedersachsen, Rheinland-Pfalz: kein landesweiter Dienst, nur Dienste einzelner Gemeinden.
+
+## Städte mit eigenem Dienst (11. Dezember 2026)
+
+In Ländern ohne landesweiten Dienst helfen Dienste großer Städte. Register `STAEDTE` in `lib/bebauungsplan.js` (Schlüssel: Kreis), Vorrang vor `LAENDER`.
+
+- **Frankfurt am Main** (06412): WFS `planas.frankfurt.de/wfs/bebauungsplaene_geltungsbereiche` (QGIS-Server), Ebenen `bplan_rv` (rechtsverbindlich) und `bplan_iv` (im Verfahren), in einer Abfrage. Felder `projekt_nr`, `titel` (teils „Ohne Titel“, dann „Plan <Nummer>“), `typ`, `status`, `inkrafttreten`, `link_planas`. dl-de/by-2-0 laut GovData. BBOX in EPSG:4326 als Länge, Breite.
+- **Dresden** (14612): WFS `kommisdd.dresden.de/net3/public/ogc.ashx`, NodeId 489 (`cls:L354`, Bebauungspläne) und 759 (`cls:L575`, VE- und VB-Pläne). Felder `name1`, `name2`, `schluessel`, `korr_nr` (Änderung), `verf_art`, `plan_stand` („In Kraft getreten“ und Verfahrensstände), `ab_dat`. dl-de/by-2-0. Koordinaten als Breite, Länge. Im Dezember 2026 rund 380 Bebauungspläne und 160 VE-/VB-Pläne.
+- Geprüft, nicht eingebunden: **München** (WFS `gsm_wfs:vagrund_baug_umgriff_opendata`, nur Plannummern ohne Stand, Pläne in Kraft und in Aufstellung gemischt), **Nürnberg** (ArcGIS-Dienst `BISS_MP_F_V` antwortet „Service not found“), **Stuttgart** (nur Web-Karte), **Mainz** (Lizenzangaben widersprüchlich).
