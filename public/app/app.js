@@ -587,7 +587,9 @@ async function loadWr(my,pt){let d=null;try{const r=await fetch('api/v1/wasserre
   $('#wsr').innerHTML=h}
 async function loadBod(my,pt){let d=null;try{const r=await fetch('api/v1/boden?lat='+pt.lat.toFixed(5)+'&lon='+pt.lon.toFixed(5));if(r.ok)d=await r.json()}catch(e){}if(my!==oseq||!$('#bod')||!d||!d.abgedeckt)return;
   let h='<h3>Bodenkarte des Landes</h3>';
-  h+=d.kartiert?'<p class="plain"><b>'+esc(d.bodeneinheit)+'</b></p>'+(d.merkmale.length?'<ul class="read">'+d.merkmale.map(x=>'<li>'+esc(x.name)+': <b>'+esc(x.wert)+'</b></li>').join('')+'</ul>':''):'<p class="plain">Die Bodenkarte des Landes führt an diesem Punkt keine Kartiereinheit (bebautes oder nicht kartiertes Gebiet).</p>';
+  h+=d.kartiert?'<p class="plain"><b>'+esc(d.bodeneinheit)+'</b></p>'+(d.merkmale.length?'<ul class="read">'+d.merkmale.map(x=>'<li>'+esc(x.name)+': <b>'+esc(x.wert)+'</b></li>').join('')+'</ul>':''):'<p class="plain">Die Bodenkarte des Landes führt an diesem Punkt keine Kartiereinheit (bebautes oder nicht kartiertes Gebiet).'+(d.merkmale.length?' '+esc(d.merkmale.map(x=>x.name+': '+x.wert).join(' · ')):'')+'</p>';
+  if(d.sulfatsauer&&d.sulfatsauer.length)h+='<p class="plain" style="margin-top:8px">Sulfatsaure Böden (wichtig für Aushub und Entsorgung):</p><ul class="read">'+d.sulfatsauer.map(x=>'<li>'+esc(x.tiefe)+': <b>'+esc(x.inhalt)+'</b>'+(x.erkundung?'<br><span class="src">Empfehlung der Karte: '+esc(x.erkundung)+'</span>':'')+'</li>').join('')+'</ul>';
+  if((d.ausgefallen||[]).length)h+='<p class="src">Gerade nicht erreichbar: '+esc(d.ausgefallen.join(', '))+'.</p>';
   h+='<p class="src">Maßstab '+esc(d.massstab)+'. '+esc(d.hinweis)+'</p><p class="src" style="margin-top:6px">Quelle: '+esc(d.quelle)+', '+esc(d.lizenz)+' · <a href="quellen.html#bodenkarte">Einzelheiten</a></p>';
   $('#bod').innerHTML=h}
 async function loadGw(my,pt){let d=null;try{const r=await fetch('api/v1/grundwasser?lat='+pt.lat.toFixed(5)+'&lon='+pt.lon.toFixed(5));if(r.ok)d=await r.json()}catch(e){}if(my!==oseq||!$('#gws')||!d||!d.abgedeckt)return;

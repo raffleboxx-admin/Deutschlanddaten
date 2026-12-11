@@ -13,7 +13,7 @@ Besonderheiten: Berlin liefert JSON nur über WMS 1.3.0 (bei 1.1.1 Vorlagenfehle
 
 ## Nicht eingebunden
 
-- Niedersachsen (LBEG, NIBIS): technisch gut (Grundwasseroberfläche, Setzungsempfindlichkeit, Bodenklassen), aber die Nutzungsbedingungen geben nur ein einfaches, nicht übertragbares Nutzungsrecht; Veröffentlichung nur mit Genehmigung.
+- Niedersachsen (LBEG, NIBIS): technisch gut (Grundwasseroberfläche, Setzungsempfindlichkeit, Bodenklassen), aber die Nutzungsbedingungen geben nur ein einfaches, nicht übertragbares Nutzungsrecht; Veröffentlichung nur mit Genehmigung. Nachtrag 11. Dezember 2026: Die Metadaten der BK50 und der Karten sulfatsaurer Böden (NIBIS, Stand Juni 2026) nennen ausdrücklich CC BY 4.0; diese drei sind deshalb in `v1/boden` eingebunden (mit mittleren Grundwasserständen der BK50). Die übrigen Karten je Datensatz prüfen.
 - Nordrhein-Westfalen: Grundwassergleichen nur als Download (1,5 GB, dl-de/zero-2-0), kein Flurabstand am Punkt; die Bodenkarte BK50 nennt Grundwassereinfluss nur für die obersten zwei Meter.
 - Bayern, Hessen, Brandenburg und die übrigen: kein offener Dienst gefunden (nicht abschließend).
 
