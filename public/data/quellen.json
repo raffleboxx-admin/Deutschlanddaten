@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle.",
- "anzahl": 61,
+ "anzahl": 62,
  "quellen": [
   {
    "id": "vergabe",
@@ -80,6 +80,17 @@
    "grenzen": "1.592 von 2.362 Zählstellen haben für 2025 einen Jahreswert; die übrigen fehlen. Gezählt wird nur an Autobahnen und Bundesstraßen, und der Wert gilt für den Querschnitt an der Zählstelle, nicht für die ganze Straße. Anmerkungen wie „Baustelle zeitweise“ oder „Datenprobleme“ stehen am Eintrag."
   },
   {
+   "id": "wasserrecht",
+   "titel": "Wasserschutzzonen und festgesetzte Überschwemmungsgebiete der Länder",
+   "gruppe": "Für Bauunternehmen",
+   "url": "https://www.lfu.bayern.de",
+   "herausgeber": "Hamburg: Freie und Hansestadt Hamburg, Behörde für Umwelt, Klima, Energie und Agrarwirtschaft · Berlin: Geoportal Berlin, Wasserschutzgebiete · Sachsen: Sächsisches Landesamt für Umwelt, Landwirtschaft und Geologie (LfULG) · Hessen: Darstellung auf der Grundlage von Daten des Hessischen Landesamtes für Naturschutz, Umwelt und Geologie (HLNUG) · Bayern: Datenquelle: Bayerisches Landesamt für Umwelt, www.lfu.bayern.de · Nordrhein-Westfalen: Land NRW, Landesamt für Natur, Umwelt und Verbraucherschutz",
+   "lizenz": "dl-de/by-2-0 (Hamburg, Sachsen, Nordrhein-Westfalen), dl-de/zero-2-0 (Berlin), CC BY 4.0 (Hessen, Bayern)",
+   "stand": "Laufend gepflegte Dienste; abgefragt wird bei jeder Anfrage, die Antwort wird einen Tag zwischengespeichert",
+   "verarbeitung": "Am Punkt werden Gebiet, Schutzzone, Status, Datum und der Verweis auf die Verordnung so übernommen, wie der Dienst sie führt. Die Antwort nennt je Land, was geprüft wurde.",
+   "grenzen": "Bayern nennt keine Schutzzone. Nordrhein-Westfalen gibt die Wasserschutzgebiete für gewerbliche Zwecke nur mit Genehmigung frei; dort stehen nur die festgesetzten Überschwemmungsgebiete. Für Berlin fehlen die Überschwemmungsgebiete. Vorläufig gesicherte oder geplante Gebiete fehlen meist. Welche Verbote und Auflagen gelten, steht in der Verordnung; Auskunft gibt die untere Wasserbehörde. In den übrigen Ländern bleibt der Abschnitt weg; die bundesweite Zusammenstellung ohne Zone steht unter Wasserschutz."
+  },
+  {
    "id": "bodenkarte",
    "titel": "Bodenkarte des Landes",
    "gruppe": "Für Bauunternehmen",
@@ -105,10 +116,10 @@
    "titel": "Bohrungen (Aufschlussdaten)",
    "gruppe": "Für Bauunternehmen",
    "url": "https://ogc-api.nrw.de/brgnrw/v1",
-   "herausgeber": "Nordrhein-Westfalen: Geologischer Dienst NRW, „Bohrungen in NRW“ (Datenbank Aufschlüsse und Bohrungen), ogc-api.nrw.de · Sachsen: Sächsisches Landesamt für Umwelt, Landwirtschaft und Geologie (LfULG), Dienst „Aufschlussdaten“",
-   "lizenz": "dl-de/by-2-0 (beide)",
+   "herausgeber": "Nordrhein-Westfalen: Geologischer Dienst NRW, „Bohrungen in NRW“ (Datenbank Aufschlüsse und Bohrungen), ogc-api.nrw.de · Sachsen: Sächsisches Landesamt für Umwelt, Landwirtschaft und Geologie (LfULG), Dienst „Aufschlussdaten“ · Berlin: Geoportal Berlin, Geologische Bohrdaten",
+   "lizenz": "dl-de/by-2-0 (Nordrhein-Westfalen, Sachsen), dl-de/zero-2-0 (Berlin)",
    "stand": "Laufend gepflegte Dienste (Sachsen: alle zwei Wochen); abgefragt wird bei jeder Anfrage, die Antwort wird einen Tag zwischengespeichert",
-   "verarbeitung": "Im Umkreis werden die Bohrungen geholt und nach Luftlinie sortiert. Übernommen werden Kennung, Tiefe (in NRW Länge der Bohrung, in Sachsen Endteufe), Jahr, in NRW der Zweck laut Schlüsselliste des Dienstes, in Sachsen der Verweis auf das Datenblatt, dazu ob Schichtdaten vorliegen.",
+   "verarbeitung": "Im Umkreis werden die Bohrungen geholt und nach Luftlinie sortiert. Übernommen werden Kennung, Tiefe (in NRW Länge der Bohrung, in Sachsen Endteufe), Jahr, in NRW der Zweck laut Schlüsselliste des Dienstes, in Sachsen der Verweis auf das Datenblatt, in Berlin Endteufe und der Verweis auf das Schichtprofil als Bild, dazu ob Schichtdaten vorliegen.",
    "grenzen": "Nur Stammdaten, keine Schichtenverzeichnisse. Nicht jede Bohrung ist gemeldet; Lagen alter Bohrungen sind ungenau. Eine Bohrung in der Nähe ersetzt keine Baugrunduntersuchung. Nur Nordrhein-Westfalen und Sachsen; anderswo bleibt der Abschnitt weg."
   },
   {
