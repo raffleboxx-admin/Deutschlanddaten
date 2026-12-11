@@ -91,14 +91,14 @@
   },
   {
    "id": "satzungen",
-   "titel": "Sanierungs-, Erhaltungs- und Entwicklungsgebiete; Aufgrabeverbote",
+   "titel": "Sanierungs-, Erhaltungs- und Entwicklungsgebiete; Aufgrabeverbote; Stellplatzsatzung",
    "gruppe": "Für Bauunternehmen",
    "url": "https://geodatenkatalog.frankfurt.de",
-   "herausgeber": "Berlin: Geoportal Berlin, Karten „Sanierungsgebiete“, „Erhaltungsverordnungsgebiete“, „Entwicklungsbereiche“ und „Aufgrabeverbote“ · Hamburg: Freie und Hansestadt Hamburg, Behörde für Stadtentwicklung und Wohnen, Städtebauliche und Soziale Erhaltungsverordnungen, Fördergebiete der Integrierten Stadtteilentwicklung · Frankfurt am Main: Stadtplanungsamt, Erhaltungssatzungen (geodatenkatalog.frankfurt.de)",
-   "lizenz": "dl-de/zero-2-0 (Berlin), dl-de/by-2-0 (Hamburg, Frankfurt am Main)",
+   "herausgeber": "Berlin: Geoportal Berlin, Karten „Sanierungsgebiete“, „Erhaltungsverordnungsgebiete“, „Entwicklungsbereiche“ und „Aufgrabeverbote“ · Hamburg: Freie und Hansestadt Hamburg, Behörde für Stadtentwicklung und Wohnen, Städtebauliche und Soziale Erhaltungsverordnungen, Fördergebiete der Integrierten Stadtteilentwicklung · Frankfurt am Main: Stadtplanungsamt, Erhaltungssatzungen und Stellplatzsatzung (geodatenkatalog.frankfurt.de) · Rostock: Hanse- und Universitätsstadt Rostock, Sanierungsgebiete (Datei auf geo.sv.rostock.de) · Trier: Stadt Trier, Sanierungsgebiete (WFS geoportal.trier.de)",
+   "lizenz": "dl-de/zero-2-0 (Berlin), dl-de/by-2-0 (Hamburg, Frankfurt am Main, Trier), CC0 1.0 (Rostock)",
    "stand": "Laufend gepflegte Dienste; abgefragt wird bei jeder Anfrage, die Antwort wird einen Tag zwischengespeichert",
-   "verarbeitung": "Am Punkt werden Art, Name und Datum des Gebiets übernommen. Berlin: Aufgrabeverbote im Umkreis von 150 Metern, nach Abstand zum Straßenabschnitt sortiert, mit betroffener Fläche (Fahrbahn, Gehweg, Radweg) und dem Datum, an dem das Verbot endet.",
-   "grenzen": "Nur Berlin, Hamburg und Frankfurt am Main; in Frankfurt nur Erhaltungssatzungen (in Kraft und im Verfahren), keine Sanierungsgebiete. Aufgehobene Gebiete und Satzungen in Vorbereitung fehlen (Hamburg: Soziale Erhaltungsverordnungen in Aufstellung sind dabei). Aufgrabeverbote sind laut Dienst eine erste Information nach Meldung der Bezirke, ohne genaue Lage und Ausdehnung. Ob ein Vorhaben eine Genehmigung braucht, steht in der Satzung; Auskunft gibt das Bezirksamt oder das Bauamt der Stadt."
+   "verarbeitung": "Am Punkt werden Art, Name und Datum des Gebiets übernommen. Berlin: Aufgrabeverbote im Umkreis von 150 Metern, nach Abstand zum Straßenabschnitt sortiert, mit betroffener Fläche (Fahrbahn, Gehweg, Radweg) und dem Datum, an dem das Verbot endet. Frankfurt am Main: Zone der Stellplatzsatzung am Punkt mit dem Satz, auf den die Herstellungspflicht beschränkt ist. Rostock: Liegt der Punkt in einer durch Teilaufhebungssatzung aufgehobenen Fläche, gilt er nicht mehr als im Gebiet. Die Stadt wird über die Gemeindegrenze erkannt, weil die Kreisgrenzen der Seite vereinfacht sind.",
+   "grenzen": "Nur Berlin, Hamburg, Frankfurt am Main, Rostock und Trier; in Frankfurt nur Erhaltungssatzungen (in Kraft und im Verfahren) und die Stellplatzsatzung, keine Sanierungsgebiete; in Rostock und Trier nur Sanierungsgebiete. Die Freiburger Stellplatzsatzung steht nur unter den Nutzungsbedingungen des städtischen Geoportals und ist deshalb nicht eingebunden; Köln (soziale Erhaltungssatzungen, Sanierungsgebiete, Stellplatzsatzung) antwortete der Prüfumgebung nicht, die Chemnitzer Erhaltungssatzungen waren nicht abrufbar. Aufgehobene Gebiete und Satzungen in Vorbereitung fehlen (Hamburg: Soziale Erhaltungsverordnungen in Aufstellung sind dabei). Aufgrabeverbote sind laut Dienst eine erste Information nach Meldung der Bezirke, ohne genaue Lage und Ausdehnung. Ob ein Vorhaben eine Genehmigung braucht, steht in der Satzung; Auskunft gibt das Bezirksamt oder das Bauamt der Stadt."
   },
   {
    "id": "wasserrecht",
