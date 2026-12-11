@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle.",
- "anzahl": 62,
+ "anzahl": 63,
  "quellen": [
   {
    "id": "vergabe",
@@ -78,6 +78,16 @@
    "stand": "Jahreswerte 2025; erscheint jährlich, wird von Hand erneuert",
    "verarbeitung": "Aus der Jahresdatei werden je Zählstelle Lage, Straße, der durchschnittliche tägliche Verkehr aller Kraftfahrzeuge und des Schwerverkehrs (Montag bis Sonntag), der Werktagswert, die Spitzenstunde je Richtung, die Veränderung zum Vorjahr und die Anmerkungen der BASt unverändert übernommen. Die Entfernung zum Ort ist Luftlinie.",
    "grenzen": "1.592 von 2.362 Zählstellen haben für 2025 einen Jahreswert; die übrigen fehlen. Gezählt wird nur an Autobahnen und Bundesstraßen, und der Wert gilt für den Querschnitt an der Zählstelle, nicht für die ganze Straße. Anmerkungen wie „Baustelle zeitweise“ oder „Datenprobleme“ stehen am Eintrag."
+  },
+  {
+   "id": "satzungen",
+   "titel": "Sanierungs-, Erhaltungs- und Entwicklungsgebiete; Aufgrabeverbote",
+   "gruppe": "Für Bauunternehmen",
+   "herausgeber": "Berlin: Geoportal Berlin, Karten „Sanierungsgebiete“, „Erhaltungsverordnungsgebiete“, „Entwicklungsbereiche“ und „Aufgrabeverbote“ · Hamburg: Freie und Hansestadt Hamburg, Behörde für Stadtentwicklung und Wohnen, Städtebauliche und Soziale Erhaltungsverordnungen, Fördergebiete der Integrierten Stadtteilentwicklung",
+   "lizenz": "dl-de/zero-2-0 (Berlin), dl-de/by-2-0 (Hamburg)",
+   "stand": "Laufend gepflegte Dienste; abgefragt wird bei jeder Anfrage, die Antwort wird einen Tag zwischengespeichert",
+   "verarbeitung": "Am Punkt werden Art, Name und Datum des Gebiets übernommen. Berlin: Aufgrabeverbote im Umkreis von 150 Metern, nach Abstand zum Straßenabschnitt sortiert, mit betroffener Fläche (Fahrbahn, Gehweg, Radweg) und dem Datum, an dem das Verbot endet.",
+   "grenzen": "Nur Berlin und Hamburg. Aufgehobene Gebiete und Satzungen in Vorbereitung fehlen (Hamburg: Soziale Erhaltungsverordnungen in Aufstellung sind dabei). Aufgrabeverbote sind laut Dienst eine erste Information nach Meldung der Bezirke, ohne genaue Lage und Ausdehnung. Ob ein Vorhaben eine Genehmigung braucht, steht in der Satzung; Auskunft gibt das Bezirksamt."
   },
   {
    "id": "wasserrecht",
