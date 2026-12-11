@@ -9,6 +9,11 @@ zusätzlich einzelne Bauarbeiten, verlangt aber seit 2025 ein Benutzerkonto.
 
 Aufruf: python3 tools/baupreise/build.py [Ordner mit bpr110.html und bpr210.html]
         -> public/data/baupreise.json
+        python3 tools/baupreise/build.py --eurostat
+        -> schreibt die vorhandene Datei fort: Destatis schaltet die Seiten Anfang 2027 ab. Eurostat führt den Index für
+           neue Wohngebäude (Datensatz sts_copi_q, Deutschland, Erzeugerpreise, 2021 = 100, CC BY 4.0) mit denselben Werten
+           weiter. Das Skript vergleicht alle gemeinsamen Quartale mit der Datei und hängt nur neuere an; die übrigen
+           Reihen bekommen dort keinen Wert.
 Die Seiten zeigen etwa die letzten sechs Jahre; ältere Quartale bleiben aus der vorhandenen Datei erhalten.
 """
 import datetime, html, json, pathlib, re, sys, urllib.request
@@ -57,7 +62,37 @@ def lies(seite, ordner):
     return werte, stand
 
 
+EUROSTAT = 'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_copi_q?format=JSON&geo=DE&unit=I21&indic_bt=PRC_PRR&sinceTimePeriod=2021-Q1'
+
+
+def eurostat():
+    a = json.loads(ZIEL.read_text(encoding='utf-8'))
+    with urllib.request.urlopen(urllib.request.Request(EUROSTAT, headers={'User-Agent': 'opendata-client'}), timeout=90) as r:
+        d = json.load(r)
+    assert d['id'][-1] == 'time' and all(n == 1 for n in d['size'][:-1]), d['size']  # genau eine Reihe
+    neu = {k.replace('-Q', '-'): d['value'].get(str(i)) for k, i in d['dimension']['time']['category']['index'].items()}
+    wohn = next(r for r in a['reihen'] if r['id'] == 'wohngebaeude')
+    alt = dict(zip(a['quartale'], wohn['werte']))
+    gemeinsam = [q for q in alt if alt[q] is not None and neu.get(q) is not None]
+    abweichend = [(q, alt[q], neu[q]) for q in gemeinsam if abs(alt[q] - neu[q]) > 0.051]
+    assert len(gemeinsam) >= 12 and not abweichend, abweichend  # Eurostat muss die Destatis-Reihe sein
+    key = lambda q: tuple(map(int, q.split('-')))
+    dazu = sorted((q for q in neu if neu[q] is not None and key(q) > key(a['quartale'][-1])), key=key)
+    for q in dazu:
+        a['quartale'].append(q)
+        for r in a['reihen']:
+            r['werte'].append(neu[q] if r['id'] == 'wohngebaeude' else None)
+    if dazu:
+        f = a['meta'].setdefault('fortschreibung', {'reihe': 'wohngebaeude', 'ab': dazu[0], 'quelle': 'Eurostat, Datensatz sts_copi_q (Erzeugerpreise im Baugewerbe, neue Wohngebäude)', 'lizenz': 'CC BY 4.0', 'url': 'https://ec.europa.eu/eurostat/databrowser/view/sts_copi_q/default/table?lang=de'})
+        f['stand'] = dazu[-1].replace('-', ' Q')
+        a['meta']['stand'], a['meta']['abruf'] = f['stand'], datetime.date.today().isoformat()
+        ZIEL.write_text(json.dumps(a, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
+    print(len(gemeinsam), 'gemeinsame Quartale stimmen überein,', len(dazu), 'neue angehängt', dazu)
+
+
 def main():
+    if '--eurostat' in sys.argv:
+        return eurostat()
     ordner = sys.argv[1] if len(sys.argv) > 1 else None
     alt = {}
     if ZIEL.exists():
