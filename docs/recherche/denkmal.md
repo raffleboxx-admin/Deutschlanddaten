@@ -8,7 +8,7 @@ Gesucht: je Land ein offener Kartendienst der Denkmalbehörde, der am Punkt abfr
 | Berlin | WMS `gdi.berlin.de/services/wms/denkmale` | dl-de/zero-2-0 | eingebunden; nur WMS 1.3.0 liefert JSON, bei mehreren Ebenen mehrere Dokumente hintereinander; Brandenburger Tor geprüft |
 | Hessen | WMS `geodienste.denkx.de/geoserver/denkx/wms` | dl-de/by-2-0 (laut Metadatensatz im GDI-DE-Katalog, Quellenvermerk LfDH) | eingebunden; Römerberg geprüft |
 | Niedersachsen | WMS des Denkmalatlas | Datensatz CC BY 4.0, Dienst nennt „restricted“ | nicht eingebunden, Widerspruch ungeklärt |
-| Brandenburg | `gis-bldam-brandenburg.de/ows/` | dl-de/by-2-0 | Bodendenkmale vollständig, Baudenkmale nur für die Gebiete der gedruckten Denkmaltopographien; nicht eingebunden |
+| Brandenburg | `gis-bldam-brandenburg.de/ows/` | dl-de/by-2-0 | Bodendenkmale vollständig, Baudenkmale nur für die Gebiete der gedruckten Denkmaltopographien; seit 11. Dezember 2026 eingebunden, aber nur Bodendenkmale und Grabungsschutzgebiete (`ows/bodendenkmale`, GML; der WMS nennt Nummer, Kreiskürzel und ein Datum ohne Erläuterung) |
 | Saarland | ArcGIS-WMS des Geoportals | CC BY 4.0 | antwortet, in der Prüfung kein Treffer; nicht eingebunden |
 | Bayern | `geoservices.bayern.de/od/wms/gdi/v1/denkmal` | CC BY-ND 4.0 | Lizenz nicht auf der Liste |
 | Schleswig-Holstein | Denkmalliste als JSON/CSV | CC BY 4.0 | ohne Koordinaten |
