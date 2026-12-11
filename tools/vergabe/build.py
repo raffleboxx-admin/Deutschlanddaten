@@ -162,7 +162,7 @@ def main():
     # je Verfahren nur die jüngste Fassung der Ausschreibung (Berichtigungen ersetzen die ältere)
     juengste = {}
     for x in sorted(aus, key=lambda x: (x['tag'], x['id'])):
-        juengste[x['verfahren_id'] or x['id']] = x
+        juengste[x.get('verfahren_id') or x['id']] = x
     aus = sorted(juengste.values(), key=lambda x: (x['tag'], x['id']), reverse=True)
     zu = sorted({x['id']: x for x in zu}.values(), key=lambda x: (x['tag'], x['id']), reverse=True)
     vor = sorted({x['id']: x for x in vor}.values(), key=lambda x: (x['tag'], x['id']), reverse=True)
