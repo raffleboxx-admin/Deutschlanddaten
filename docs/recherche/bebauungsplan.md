@@ -25,7 +25,8 @@ Nicht eingebunden (Register `OHNE`):
 - Sachsen-Anhalt: `xplan2.geodatenportal.sachsen-anhalt.de`, 5.670 Pläne, keine Lizenz.
 - Bremen: Dienst funktioniert, „CC-BY“ ohne Version. Bremerhaven nicht geprüft.
 - Saarland: Rechte laut Dienst bei den Gemeinden.
-- Hessen, Niedersachsen, Rheinland-Pfalz: kein landesweiter Dienst, nur Dienste einzelner Gemeinden.
+- Hessen, Niedersachsen: kein landesweiter Dienst, nur Dienste einzelner Gemeinden.
+- Rheinland-Pfalz (seit 11. Dezember 2026 eingebunden): OGC-API `geoportal.rlp.de/spatial-objects/557/collections/gdi-rp:bplan_polygon`, ein Register der Plan-Metadaten, die Gemeinden an die GDI-RP melden (14.954 Einträge im Dezember 2026). Felder `title` (meist „Name - Gemeinde“), `abstract`, `responsible_party_name`, `link` (Metadaten); kein Datum der Rechtskraft, kein Plandokument. `limit` nur 1, 5, 10, 20, 50, 100, … BBOX Länge, Breite; liefert Schnitt mit dem Kasten, Punkt in Fläche prüft `rlpAusJson`. Mainz, Trier, Kaiserslautern und Ludwigshafen fehlen. Lizenz der Dienste laut GovData dl-de/by-2-0.
 
 ## Städte mit eigenem Dienst (11. Dezember 2026)
 
@@ -33,4 +34,8 @@ In Ländern ohne landesweiten Dienst helfen Dienste großer Städte. Register `S
 
 - **Frankfurt am Main** (06412): WFS `planas.frankfurt.de/wfs/bebauungsplaene_geltungsbereiche` (QGIS-Server), Ebenen `bplan_rv` (rechtsverbindlich) und `bplan_iv` (im Verfahren), in einer Abfrage. Felder `projekt_nr`, `titel` (teils „Ohne Titel“, dann „Plan <Nummer>“), `typ`, `status`, `inkrafttreten`, `link_planas`. dl-de/by-2-0 laut GovData. BBOX in EPSG:4326 als Länge, Breite.
 - **Dresden** (14612): WFS `kommisdd.dresden.de/net3/public/ogc.ashx`, NodeId 489 (`cls:L354`, Bebauungspläne) und 759 (`cls:L575`, VE- und VB-Pläne). Felder `name1`, `name2`, `schluessel`, `korr_nr` (Änderung), `verf_art`, `plan_stand` („In Kraft getreten“ und Verfahrensstände), `ab_dat`. dl-de/by-2-0. Koordinaten als Breite, Länge. Im Dezember 2026 rund 380 Bebauungspläne und 160 VE-/VB-Pläne.
+- **Freiburg im Breisgau** (08311, Vorrang vor dem Teilbestand Baden-Württembergs): WFS `geoportal.freiburg.de/wfs/stpla_bplan/wfs_mapfile/geltungsbereiche`, Ebene `ms:geltungsbereiche` (nur in Kraft), GeoJSON. Felder `plannr`, `planbez` (Art und Name in Anführungszeichen), `status_enm`, `datum`, `ausfertigung_laden`, `begruendung_laden`. dl-de/by-2-0, Vermerk „Datengrundlage: Stadt Freiburg, www.freiburg.de“.
+- **Landkreis Fulda** (06631): WFS `gmsck09.kc-systemhaus.de/geoserver/BPLKFD/wfs`, Ebene `BPLKFD:BP_LKFD`, GeoJSON, 2.879 Einträge aus 23 Kommunen. Felder `PLAN_NAME` (Unterstriche, Umlaute umschrieben), `PLAN_NR`, `PLAN_ART` (auch Innen- und Außenbereichssatzungen), `DAT_RECHT`, `GMD`, `LINK_SONST` (Planurkunde), `LINK_BEGRUENDUNG`. Laut Metadaten alle rechtskräftigen Pläne und Satzungen der Kommunen. CC0 laut GovData.
+- Geprüft, nicht erreichbar: **Kreis Kleve** und **Kreis Wesel** (XPlanSyn-WFS des KRZN, dl-de/zero-2-0): Die Cloud-Sitzung bekommt nur eine Seite „Zugriff ist derzeit nicht möglich“.
+- Kandidaten für später: die Vogelsberger Gemeinden (je ein Dienst, CC0), Göttingen und Memmingen (nur Dateien), Stuttgart (nur Web-Karte).
 - Geprüft, nicht eingebunden: **München** (WFS `gsm_wfs:vagrund_baug_umgriff_opendata`, nur Plannummern ohne Stand, Pläne in Kraft und in Aufstellung gemischt), **Nürnberg** (ArcGIS-Dienst `BISS_MP_F_V` antwortet „Service not found“), **Stuttgart** (nur Web-Karte), **Mainz** (Lizenzangaben widersprüchlich).
