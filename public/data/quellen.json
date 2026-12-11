@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle.",
- "anzahl": 64,
+ "anzahl": 65,
  "quellen": [
   {
    "id": "vergabe",
@@ -235,12 +235,12 @@
    "id": "baustellen",
    "titel": "Baustellen und Sperrungen",
    "gruppe": "Für Bauunternehmen",
-   "url": "https://www.mobidata-bw.de",
-   "herausgeber": "Hamburg: Behörde für Verkehr und Mobilitätswende · Baden-Württemberg: MobiData BW · Berlin: Verkehrsinformationszentrale · Sachsen: Baustelleninformationssystem Sachsen (Landesamt für Straßenbau und Verkehr) · Schleswig-Holstein: Landesbetrieb Straßenbau und Verkehr (LBV.SH)",
-   "lizenz": "Hamburg, Baden-Württemberg, Berlin: dl-de/by-2-0 · Sachsen, Schleswig-Holstein: CC BY 4.0",
-   "stand": "Hamburg, Baden-Württemberg, Berlin: viertelstündlich · Sachsen, Schleswig-Holstein: zweimal täglich",
+   "url": "https://www.opendata-hro.de/dataset/baustellen",
+   "herausgeber": "Hamburg: Behörde für Verkehr und Mobilitätswende · Baden-Württemberg: MobiData BW · Berlin: Verkehrsinformationszentrale · Sachsen: Baustelleninformationssystem Sachsen (Landesamt für Straßenbau und Verkehr) · Schleswig-Holstein: Landesbetrieb Straßenbau und Verkehr (LBV.SH) · Rostock: Hanse- und Universitätsstadt Rostock (opendata-hro.de)",
+   "lizenz": "Hamburg, Baden-Württemberg, Berlin: dl-de/by-2-0 · Sachsen, Schleswig-Holstein: CC BY 4.0 · Rostock: CC0 1.0",
+   "stand": "Hamburg, Baden-Württemberg, Berlin, Rostock: viertelstündlich · Sachsen, Schleswig-Holstein: zweimal täglich",
    "verarbeitung": "Abgelaufene Meldungen werden ausgelassen. Sachsen: Linien auf höchstens 14 Punkte vereinfacht. Schleswig-Holstein: mehrere Punkte derselben Baustelle zu einem zusammengefasst; Tagesbaustellen ohne Jahresangabe behalten den Wortlaut der Meldung.",
-   "grenzen": "Nur fünf Länder veröffentlichen ihre Baustellen offen; für alle anderen sagt die Seite, dass Daten fehlen. Sachsen meldet Sperrungen und Verkehrsbeschränkungen, auch aus anderem Anlass als Bauarbeiten. In Schleswig-Holstein sind es die Meldungen des Landesbetriebs, Gemeindestraßen nur teilweise."
+   "grenzen": "Nur fünf Länder und die Stadt Rostock veröffentlichen ihre Baustellen offen; für alle anderen sagt die Seite, dass Daten fehlen. Sachsen meldet Sperrungen und Verkehrsbeschränkungen, auch aus anderem Anlass als Bauarbeiten. In Schleswig-Holstein sind es die Meldungen des Landesbetriebs, Gemeindestraßen nur teilweise. Rostock meldet auch Baustellen an Gebäuden und Leitungen im Straßenraum."
   },
   {
    "id": "arbeitsstellen",
@@ -510,6 +510,17 @@
    "stand": "Lärmkartierung 2022 (vierte Runde der EU-Umgebungslärmrichtlinie); die Kartierung wird alle fünf Jahre erneuert",
    "verarbeitung": "Bei jeder Anfrage fragt der Server dieser Seite den Kartendienst des Landes am Punkt ab (Straßenverkehr über 24 Stunden und nachts); die Antwort wird einen Tag zwischengespeichert. Niedersachsen, Sachsen, Brandenburg und Thüringen nennen die Pegelklasse, sie wird übernommen; treffen an einer Klassengrenze mehrere Flächen zu, gilt die höhere. Nordrhein-Westfalen liefert eine Kennzahl, deren erste beiden Ziffern die Untergrenze der Klasse sind; Werte unter den Klassen der Legende (55 dB(A) über 24 Stunden, 50 nachts) zeigt die Seite nicht. Hessen liefert den berechneten Pegel selbst; die Seite bildet daraus die übliche Klasse in 5-dB-Schritten und gibt den Pegel in der Schnittstelle zusätzlich als pegel_db aus.",
    "grenzen": "Berechnete Pegel, keine Messung am Haus. Kartiert sind in der Regel nur Hauptverkehrsstraßen mit mehr als drei Millionen Kraftfahrzeugen im Jahr und die Ballungsräume; nennt die Karte am Punkt keinen Pegel, kann dort trotzdem eine laute, nicht kartierte Straße liegen. In Niedersachsen fehlen die Ballungsräume Hannover, Hildesheim, Braunschweig, Osnabrück, Oldenburg und Göttingen, die selbst kartieren. Der niedersächsische Dienst braucht oft mehr als zehn Sekunden. Nicht eingebunden: Bayern (der Dienst des Landesamts für Umwelt, CC BY 4.0, antwortete bei der Prüfung am 10. Dezember 2026 am selben Punkt abwechselnd mit einem Pegel und ohne Wert), Baden-Württemberg (eigene Nutzungsvereinbarung statt offener Lizenz), Mecklenburg-Vorpommern (Straßenebenen nicht abfragbar), Saarland (Dienst antwortet zu langsam und fehlerhaft), Bremen (Lizenzangabe ohne Version), Rheinland-Pfalz, Sachsen-Anhalt und Schleswig-Holstein (kein offener Dienst für 2022 gefunden). Antwortet ein Dienst nicht, bleibt die Angabe leer."
+  },
+  {
+   "id": "schwertransport",
+   "titel": "Großraum- und Schwertransport-Netz Hamburg",
+   "gruppe": "An der Adresse",
+   "url": "https://api.hamburg.de/datasets/v1/grossraum_und_schwertransport_routen",
+   "herausgeber": "Freie und Hansestadt Hamburg, Behörde für Inneres und Sport: „Großraum- und Schwertransport-Routen in Hamburg“",
+   "lizenz": "dl-de/by-2-0",
+   "stand": "Laufend gepflegter Dienst; abgefragt wird bei jeder Anfrage, die Antwort wird einen Tag zwischengespeichert",
+   "verarbeitung": "Im Umkreis von 1.500 Metern wird die nächste Strecke des Netzes gesucht und mit Straßenname, Wegeart und Entfernung in Luftlinie genannt.",
+   "grenzen": "Nur Hamburg. Die Zusammenstellung unterstützt Anträge auf Ausnahmegenehmigung (VEMAGS); sie ersetzt weder die Genehmigung noch die Prüfung des Fahrwegs. Der Weg von der Strecke bis zur Baustelle ist nicht geprüft."
   },
   {
    "id": "anfahrt",
