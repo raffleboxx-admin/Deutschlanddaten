@@ -83,11 +83,11 @@
    "id": "waermeplanung",
    "titel": "Kommunale Wärmeplanung",
    "gruppe": "Für Bauunternehmen",
-   "herausgeber": "Hamburg: Freie und Hansestadt Hamburg, Behörde für Umwelt, Klima, Energie und Agrarwirtschaft, Datensätze „Wärmenetzeignungsgebiete“, „Kommunale Wärmeplanung Hamburg – Eignungsprüfung“ und „Gebiete mit Wärmenetz“ · Berlin: Geoportal Berlin, Karte „Wärmeplanung“ (Wärmeversorgungsgebiete je Stützjahr, Hinweise zur Geothermienutzung)",
-   "lizenz": "dl-de/by-2-0 (Hamburg; die Eignungsprüfung dl-de/zero-2-0), dl-de/zero-2-0 (Berlin)",
+   "herausgeber": "Hamburg: Freie und Hansestadt Hamburg, Behörde für Umwelt, Klima, Energie und Agrarwirtschaft, Datensätze „Wärmenetzeignungsgebiete“, „Kommunale Wärmeplanung Hamburg – Eignungsprüfung“ und „Gebiete mit Wärmenetz“ · Berlin: Geoportal Berlin, Karte „Wärmeplanung“ (Wärmeversorgungsgebiete je Stützjahr, Hinweise zur Geothermienutzung) · Bayern: Datenquelle: Bayerisches Landesamt für Umwelt, www.lfu.bayern.de, Karte „Oberflächennahe Geothermie“ (Nutzungsmöglichkeiten für Erdwärmesonden, Grundwasserwärmepumpen und Erdwärmekollektoren)",
+   "lizenz": "dl-de/by-2-0 (Hamburg; die Eignungsprüfung dl-de/zero-2-0), dl-de/zero-2-0 (Berlin), CC BY 4.0 (Bayern)",
    "stand": "Laufend gepflegte Dienste; abgefragt wird bei jeder Anfrage, die Antwort wird einen Tag zwischengespeichert. Hamburg aktualisiert die Angaben zu den Wärmenetzen laut Dienst mindestens einmal im Jahr.",
    "verarbeitung": "Am Punkt werden die Einstufung des Gebiets und ihre Erläuterung übernommen, dazu Name, Betreiber und Kennwerte vorhandener Wärmenetze (Hamburg) oder der Netzbetreiber (Berlin). Die Betreiber sind die von der Stadt als Ansprechpartner für Anschlussanfragen veröffentlichten Unternehmen.",
-   "grenzen": "Nur Hamburg und Berlin. Die Einstufung ist Planungsstand und begründet keinen Anspruch auf einen Anschluss; in Hamburg ist die Wärmeplanung noch nicht abgeschlossen. Die Angaben zu den Netzen sind laut Stadt nur so vollständig, wie die Unternehmen sie freigegeben haben. Straßen- und Freiflächen haben in Berlin keine Einstufung."
+   "grenzen": "Für Bayern ist keine Wärmeplanung eingebunden, nur die Karte des Landesamts zur oberflächennahen Geothermie; sie ist eine Übersicht, über eine Anlage entscheidet die Wasserbehörde. Nur Hamburg und Berlin. Die Einstufung ist Planungsstand und begründet keinen Anspruch auf einen Anschluss; in Hamburg ist die Wärmeplanung noch nicht abgeschlossen. Die Angaben zu den Netzen sind laut Stadt nur so vollständig, wie die Unternehmen sie freigegeben haben. Straßen- und Freiflächen haben in Berlin keine Einstufung."
   },
   {
    "id": "satzungen",
