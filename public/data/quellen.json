@@ -234,11 +234,11 @@
    "titel": "Baustellen und Sperrungen",
    "gruppe": "Für Bauunternehmen",
    "url": "https://www.mobidata-bw.de",
-   "herausgeber": "Hamburg: Behörde für Verkehr und Mobilitätswende · Baden-Württemberg: MobiData BW · Berlin: Verkehrsinformationszentrale",
-   "lizenz": "dl-de/by-2-0",
-   "stand": "Viertelstündlich",
-   "verarbeitung": "Abgelaufene Meldungen werden ausgelassen.",
-   "grenzen": "Nur drei Länder veröffentlichen ihre Baustellen offen; für alle anderen sagt die Seite, dass Daten fehlen."
+   "herausgeber": "Hamburg: Behörde für Verkehr und Mobilitätswende · Baden-Württemberg: MobiData BW · Berlin: Verkehrsinformationszentrale · Sachsen: Baustelleninformationssystem Sachsen (Landesamt für Straßenbau und Verkehr) · Schleswig-Holstein: Landesbetrieb Straßenbau und Verkehr (LBV.SH)",
+   "lizenz": "Hamburg, Baden-Württemberg, Berlin: dl-de/by-2-0 · Sachsen, Schleswig-Holstein: CC BY 4.0",
+   "stand": "Hamburg, Baden-Württemberg, Berlin: viertelstündlich · Sachsen, Schleswig-Holstein: zweimal täglich",
+   "verarbeitung": "Abgelaufene Meldungen werden ausgelassen. Sachsen: Linien auf höchstens 14 Punkte vereinfacht. Schleswig-Holstein: mehrere Punkte derselben Baustelle zu einem zusammengefasst; Tagesbaustellen ohne Jahresangabe behalten den Wortlaut der Meldung.",
+   "grenzen": "Nur fünf Länder veröffentlichen ihre Baustellen offen; für alle anderen sagt die Seite, dass Daten fehlen. Sachsen meldet Sperrungen und Verkehrsbeschränkungen, auch aus anderem Anlass als Bauarbeiten. In Schleswig-Holstein sind es die Meldungen des Landesbetriebs, Gemeindestraßen nur teilweise."
   },
   {
    "id": "arbeitsstellen",

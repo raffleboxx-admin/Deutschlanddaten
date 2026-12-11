@@ -25,6 +25,10 @@ jobs:
         run: python3 tools/arbeitsstellen/build.py
       - name: Öffentliche Bauaufträge (Bekanntmachungsservice des Bundes)
         run: python3 tools/vergabe/build.py
+      - name: Sperrungen in Sachsen, Baustellen in Schleswig-Holstein
+        run: |
+          python3 tools/sperrungen_sn/build.py || echo "Sachsen: Abruf gescheitert, die alte Datei bleibt"
+          python3 tools/baustellen_sh/build.py || echo "Schleswig-Holstein: Abruf gescheitert, die alte Datei bleibt"
       - name: Bahnstrecken im Bau, Vorhaben des Bundes, Haltestellen
         if: github.event_name == 'workflow_dispatch' || github.event.schedule == '43 3 * * 1'
         run: |
