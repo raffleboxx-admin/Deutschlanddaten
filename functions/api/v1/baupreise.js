@@ -8,8 +8,9 @@ export const quartalText = (q) => { const [j, n] = q.split('-'); return n + '. Q
 export const berichtsmonat = (q) => ['Februar', 'Mai', 'August', 'November'][q.split('-')[1] - 1] + ' ' + q.split('-')[0];
 
 export function kennzahlen(D, reihe) {
-  const w = reihe.werte, n = w.length - 1, rate = (a, b) => (a != null && b != null ? r1((a / b - 1) * 100) : null);
-  return { id: reihe.id, name: reihe.name, gruppe: reihe.gruppe, index: w[n], veraenderung_vorjahr_prozent: n >= 4 ? rate(w[n], w[n - 4]) : null, veraenderung_vorquartal_prozent: n >= 1 ? rate(w[n], w[n - 1]) : null };
+  // letzter vorhandener Wert: nach der Fortschreibung über Eurostat enden die übrigen Reihen früher
+  const w = reihe.werte; let n = w.length - 1; while (n > 0 && w[n] == null) n--; const rate = (a, b) => (a != null && b != null ? r1((a / b - 1) * 100) : null);
+  return { id: reihe.id, name: reihe.name, gruppe: reihe.gruppe, index: w[n], quartal: D.quartale[n], veraenderung_vorjahr_prozent: n >= 4 ? rate(w[n], w[n - 4]) : null, veraenderung_vorquartal_prozent: n >= 1 ? rate(w[n], w[n - 1]) : null };
 }
 // Betrag vom Quartal „von“ auf das Quartal „bis“ fortschreiben (Verhältnis der Indexstände)
 export function umrechnen(D, reihe, von, bis, betrag) {
@@ -34,7 +35,7 @@ export async function onRequestGet(ctx) {
   const gewaehlt = D.reihen.filter((r) => !rid || r.id === rid);
   const kopf = { quelle: D.meta.quelle, lizenz: D.meta.lizenz, stand: quartalText(letztes) + ' (Berichtsmonat ' + berichtsmonat(letztes) + ')', basis: D.basis,
     hinweis: 'Bundesdurchschnitt, einschließlich Umsatzsteuer, Neubau in konventioneller Bauart; je Quartal ein Berichtsmonat (Februar, Mai, August, November). Keine regionalen Werte und keine einzelnen Gewerke. Die Umrechnung ist das Verhältnis zweier Indexstände; ob und wie ein Vertrag Preise anpasst, regelt allein der Vertrag.' };
-  const body = { ...kopf, veroeffentlicht: D.meta.veroeffentlicht, abgerufen: D.meta.abruf, quartale: D.quartale,
+  const body = { ...kopf, veroeffentlicht: D.meta.veroeffentlicht, abgerufen: D.meta.abruf, fortschreibung: D.meta.fortschreibung || null, quartale: D.quartale,
     reihen: gewaehlt.map((r) => ({ ...kennzahlen(D, r), werte: r.werte })),
     umrechnung: von ? umrechnen(D, gewaehlt.length === 1 ? gewaehlt[0] : D.reihen[0], von, bis, betrag) : null, quelle_url: D.meta.url };
   const zeilen = []; for (const r of gewaehlt) D.quartale.forEach((q, i) => zeilen.push({ reihe: r.id, name: r.name, quartal: q, index: r.werte[i] }));

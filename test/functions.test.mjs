@@ -633,6 +633,7 @@ console.log('ort ok');
     const D = { quartale: ['2021-1', '2021-2'], reihen: [{ id: 'a', name: 'A', werte: [100, 125] }] };
     assert.deepEqual(bp.umrechnen(D, D.reihen[0], '2021-1', '2021-2', 2000), { reihe: 'a', name: 'A', von: '2021-1', bis: '2021-2', index_von: 100, index_bis: 125, faktor: 1.25, veraenderung_prozent: 25, betrag: 2000, betrag_fortgeschrieben: 2500 });
     r = await bp.onRequestGet(ctx('/api/v1/baupreise?reihe=strassenbau&von=2021-1&betrag=100000')); j = await r.json(); assert.equal(j.reihen.length, 1); assert.equal(j.umrechnung.reihe, 'strassenbau'); assert.equal(j.umrechnung.index_von, 97.7); assert.ok(j.umrechnung.betrag_fortgeschrieben > 100000);
+    { const k = bp.kennzahlen({ quartale: ['2025-4', '2026-1', '2026-2', '2026-3', '2026-4', '2027-1'] }, { id: 'x', name: 'X', gruppe: 'G', werte: [100, 101, 102, 103, 110, null] }); assert.ok(k.index === 110 && k.quartal === '2026-4' && k.veraenderung_vorjahr_prozent === 10 && k.veraenderung_vorquartal_prozent === 6.8); }
     for (const p of ['reihe=x', 'von=2019-1', 'betrag=5', 'von=2021-1&betrag=-1', 'format=geojson']) assert.equal((await bp.onRequestGet(ctx('/api/v1/baupreise?' + p))).status, 400, p);
     const csv = await (await bp.onRequestGet(ctx('/api/v1/baupreise?format=csv'))).text(); assert.ok(csv.includes('wohngebaeude;Neubau Wohngebäude;2021-1;95,0') || csv.includes('wohngebaeude;Neubau Wohngebäude;2021-1;95'), csv.slice(0, 600)); }
   const B = JSON.parse(readFileSync(new URL('../public/data/baugenehmigungen.json', import.meta.url), 'utf8'));
