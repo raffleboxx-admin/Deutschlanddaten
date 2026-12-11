@@ -1,0 +1,58 @@
+{
+ "quelle": "Staatliche Geologische Dienste der Länder, bereitgestellt von der Bundesanstalt für Geowissenschaften und Rohstoffe (BGR): INSPIRE German Borehole Locations (GBL)",
+ "lizenz": "GeoNutzV",
+ "abruf": "2026-12-11",
+ "block_grad": 0.1,
+ "laender": {
+  "02": {
+   "land": "Hamburg",
+   "anzahl": 231620,
+   "bloecke": 23,
+   "stand_datei": "2021-06-11"
+  },
+  "08": {
+   "land": "Baden-Württemberg",
+   "anzahl": 344902,
+   "bloecke": 509,
+   "stand_datei": "2024-03-25"
+  },
+  "09": {
+   "land": "Bayern",
+   "anzahl": 251320,
+   "bloecke": 945,
+   "stand_datei": "2021-06-11"
+  },
+  "13": {
+   "land": "Mecklenburg-Vorpommern",
+   "anzahl": 111918,
+   "bloecke": 432,
+   "stand_datei": "2024-08-14"
+  },
+  "15": {
+   "land": "Sachsen-Anhalt",
+   "anzahl": 88315,
+   "bloecke": 328,
+   "stand_datei": "2020-10-28"
+  },
+  "16": {
+   "land": "Thüringen",
+   "anzahl": 121486,
+   "bloecke": 278,
+   "stand_datei": "2023-11-08"
+  }
+ },
+ "zwecke": [
+  "unknownBoreholePurpose",
+  "geotechnicalSurvey",
+  "geothermalEnergy",
+  "hydrogeologicalSurvey",
+  "geologicalSurvey",
+  "pedologicalSurvey",
+  "explorationExploitationEnergyResources",
+  "explorationExploitationRawMaterial",
+  "geophysicalSurvey",
+  "explorationExploitationNonmetallicMineralDeposits",
+  "explorationNaturalUndergroundStorage"
+ ],
+ "stand": "Dateien der Länder vom 2020-10-28 bis 2024-08-14"
+}

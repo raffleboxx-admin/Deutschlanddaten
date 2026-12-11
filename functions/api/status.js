@@ -18,6 +18,7 @@ export const DATENSAETZE = [
   { id: 'baupreise', name: 'Baupreisindizes', datei: '/data/baupreise.json', takt_tage: 60, quelle: 'baupreise' },
   { id: 'baustoffpreise', name: 'Baustoffpreise (Erzeugerpreisindizes)', datei: '/data/baustoffpreise.json', takt_tage: 30, quelle: 'baustoffpreise' },
   { id: 'unfaelle', name: 'Unfälle mit Personenschaden', datei: '/data/unfaelle/meta.json', takt_tage: null, quelle: 'unfaelle' },
+  { id: 'bohrungen_gbl', name: 'Bohrpunkte der BGR (sechs Länder)', datei: '/data/bohrungen/meta.json', takt_tage: 200, quelle: 'bohrungen' },
   { id: 'breitband', name: 'Breitbandatlas im 100-m-Gitter', datei: '/data/breitband/meta.json', takt_tage: 200, quelle: 'breitband' },
   { id: 'mobilfunk', name: 'Mobilfunk-Monitoring im 100-m-Gitter', datei: '/data/mobilfunk/meta.json', takt_tage: 120, quelle: 'mobilfunk' },
   { id: 'gemeinden', name: 'Gemeinden: Grenzen und Kennzahlen', datei: '/data/gemeinden/meta.json', takt_tage: 400, quelle: 'gemeinden' },
