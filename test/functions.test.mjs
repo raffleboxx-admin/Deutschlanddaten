@@ -465,6 +465,10 @@ console.log('ort ok');
     assert.ok(b.land === 'Berlin' && b.lizenz === 'dl-de/zero-2-0' && b.anzahl === 1 && b.unvollstaendig === false && b.bohrungen[0].kennung === '423D-109' && b.bohrungen[0].tiefe_m === 8.5 && b.bohrungen[0].jahr === 1980 && /^https:\/\/gdi\.berlin\.de/.test(b.bohrungen[0].verweis), 'Bohrungen Berlin');
     b = await bo.bohrungenAm(ctx('/api/v1/bohrungen'), 13.738, 51.050, 50, async () => new Response(JSON.stringify(snj))); assert.ok(b.anzahl === 1 && b.bohrungen[0].kennung === '591303', 'Sachsen: nur innerhalb des Umkreises');
     const bf = await import('../functions/api/v1/bohrungen.js'); assert.equal((await bf.onRequestGet(ctx('/api/v1/bohrungen?lat=50.94&lon=6.95&radius=5000'))).status, 400); }
+  { const { geduldig } = await import('../lib/core.js'); const us = [];
+    const h = geduldig(async (u) => { us.push(u); return new Response(us.length === 1 ? '<ServiceExceptionReport>java.lang.NullPointerException</ServiceExceptionReport>' : '{"features":[]}'); });
+    assert.equal(await (await h('https://x.example/wms?a=1', {})).text(), '{"features":[]}'); assert.ok(us.length === 2 && us[1] === 'https://x.example/wms?a=1&_v=1');
+    assert.equal(await (await geduldig(async () => new Response('ok'))('https://x.example/a')).text(), 'ok'); assert.equal((await geduldig(async () => new Response('x', { status: 500 }))('https://x.example/a')).status, 500); }
   { const wp = await import('../lib/waerme.js');
     let e = wp.hamburgEignung([{ flaechenkategorie: 'Wärmenetzgebiet: In diesem Gebiet existiert bereits ein Wärmenetz.', faq: 'https://www.hamburg.de/faq' }]); assert.ok(e[0].wert === 'Wärmenetzgebiet' && /^In diesem/.test(e[0].erlaeuterung) && e[0].verweis);
     const n = wp.hamburgNetze([{ netzname: 'Stadtnetz', betreiber: 'B GmbH', kontakt: 'https://x.example/a', erneuerbare_waerme: 31, primaerenergiefaktor_geg: 0.33000001311302185, co2_geg: 64.0, bezugsjahr: '2025' }, { netzname: 'Stadtnetz', betreiber: 'B GmbH' }]); assert.ok(n.length === 1 && n[0].primaerenergiefaktor === 0.33 && n[0].anteil_erneuerbar_prozent === 31 && n[0].steckbrief === null);
