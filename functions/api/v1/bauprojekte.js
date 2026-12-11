@@ -25,7 +25,7 @@ export async function onRequestGet(ctx) {
   if (!Number.isFinite(um) || um < 1 || um > UMKREIS_MAX_KM) return json({ error: `Parameter umkreis: Zahl in Kilometern zwischen 1 und ${UMKREIS_MAX_KM}.` }, 400, 0);
   const f = formatVon(url); if (!f) return json({ error: FORMAT_FEHLER }, 400, 0);
   const out = { anfrage: { lat: c.lat, lon: c.lon }, gilt_fuer: `Linien, die dem Punkt auf höchstens ${um} km nahekommen`, umkreis_km: um,
-    hinweis: 'Gemeldete Baustellen der Länder Hamburg, Baden-Württemberg, Berlin, Sachsen und Schleswig-Holstein und der Städte Rostock, München und Ingolstadt stehen unter /api/live/baustellen. Straßen im Bau aus OpenStreetMap sind nur in der Karte.' }, alle = [];
+    hinweis: 'Gemeldete Baustellen der Länder Hamburg, Baden-Württemberg, Berlin, Sachsen und Schleswig-Holstein und der Städte Rostock, München, Ingolstadt und Aachen stehen unter /api/live/baustellen. Straßen im Bau aus OpenStreetMap sind nur in der Karte.' }, alle = [];
   await Promise.all(TEILE.map(async ([k, name]) => {
     try {
       const d = await asset(ctx, `/data/${k}.json`), liste = [];
