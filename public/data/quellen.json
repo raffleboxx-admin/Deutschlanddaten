@@ -83,12 +83,12 @@
    "id": "bodenkarte",
    "titel": "Bodenkarte des Landes",
    "gruppe": "Für Bauunternehmen",
-   "url": "https://www.lfu.bayern.de",
-   "herausgeber": "Nordrhein-Westfalen: Geologischer Dienst NRW, IS BK50 Bodenkarte 1:50.000 · Sachsen: Sächsisches Landesamt für Umwelt, Landwirtschaft und Geologie, Bodenkarte 1:50.000 · Bayern: Datenquelle: Bayerisches Landesamt für Umwelt, www.lfu.bayern.de, Übersichtsbodenkarte 1:25.000",
-   "lizenz": "dl-de/by-2-0 (Nordrhein-Westfalen, Sachsen), CC BY 4.0 (Bayern)",
-   "stand": "Nordrhein-Westfalen: Kartierjahr des Blattes steht an der Antwort. Bayern: Redaktionsstand 2024. Abgefragt wird bei jeder Anfrage, die Antwort wird einen Tag zwischengespeichert.",
+   "url": "https://www.lgb-rlp.de",
+   "herausgeber": "Nordrhein-Westfalen: Geologischer Dienst NRW, IS BK50 Bodenkarte 1:50.000 · Hessen: Darstellung auf der Grundlage von Daten des Hessischen Landesamtes für Naturschutz, Umwelt und Geologie (HLNUG), Bodenflächendaten 1:50.000 · Rheinland-Pfalz: ©LGB-RLP, dl-de/by-2-0, www.lgb-rlp.de [Daten bearbeitet], Bodenflächendaten 1:50.000 · Berlin: Geoportal Berlin, Umweltatlas, Bodengesellschaften 2020 · Sachsen: Sächsisches Landesamt für Umwelt, Landwirtschaft und Geologie, Bodenkarte 1:50.000 · Bayern: Datenquelle: Bayerisches Landesamt für Umwelt, www.lfu.bayern.de, Übersichtsbodenkarte 1:25.000",
+   "lizenz": "dl-de/by-2-0 (Nordrhein-Westfalen, Rheinland-Pfalz, Sachsen), CC BY 4.0 (Bayern, Hessen), dl-de/zero-2-0 (Berlin)",
+   "stand": "Nordrhein-Westfalen: Kartierjahr des Blattes steht an der Antwort. Bayern: Redaktionsstand 2024. Berlin: 2020. Abgefragt wird bei jeder Anfrage, die Antwort wird einen Tag zwischengespeichert.",
    "verarbeitung": "Am Punkt wird die Kartiereinheit so übernommen, wie der Dienst sie beschreibt. In Nordrhein-Westfalen kommen Grundwasser- und Staunässestufe, Eignung für Versickerung und Verdichtungsempfindlichkeit dazu; der Dienst liefert dafür Schlüssel, die Texte stammen aus seinen Legenden. Die Zuordnung wurde an Stichproben über die Kartenfarbe geprüft; Schlüssel ohne Beleg bleiben weg.",
-   "grenzen": "Die Karten beschreiben die oberen rund zwei Meter und gelten für die Fläche der Kartiereinheit. In bebauten Gebieten ist oft nichts kartiert. Kein Ersatz für Baugrundgutachten und Versickerungsversuch. Nur drei Länder; Niedersachsen und Baden-Württemberg geben ihre Bodenkarten nicht unter offener Lizenz frei, die übrigen Länder sind noch nicht geprüft."
+   "grenzen": "Die Karten beschreiben die oberen rund zwei Meter und gelten für die Fläche der Kartiereinheit. In bebauten Gebieten ist oft nichts kartiert. Kein Ersatz für Baugrundgutachten und Versickerungsversuch. In Berlin gilt die Angabe für den Block des Umweltatlas; Straßenflächen sind dort nicht erfasst, und die Einstufung „potenziell oder real schadstoffbelastet“ ist eine Angabe zur Bodengesellschaft, keine Altlastenauskunft. Sechs Länder; Niedersachsen und Baden-Württemberg geben ihre Bodenkarten nicht unter offener Lizenz frei, in Brandenburg antwortete die Karte 1:50.000 an den Prüfpunkten ohne Wert."
   },
   {
    "id": "grundwasser",

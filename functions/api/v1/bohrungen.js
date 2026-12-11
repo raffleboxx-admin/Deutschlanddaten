@@ -1,4 +1,4 @@
-// GET /api/v1/bohrungen?lat=50.9413&lon=6.9583&radius=300  ->  vorhandene Bohrungen im Umkreis aus der Aufschlussdatenbank des Landes (Nordrhein-Westfalen, Sachsen)
+// GET /api/v1/bohrungen?lat=50.9413&lon=6.9583&radius=300  ->  vorhandene Bohrungen im Umkreis aus der Aufschlussdatenbank des Landes (Nordrhein-Westfalen, Sachsen, Berlin)
 import { json, coords, formatVon, ausgabe, FORMAT_FEHLER } from '../../../lib/core.js';
 import { bohrungenAm, LAENDER, RADIUS_STANDARD_M, RADIUS_MAX_M } from '../../../lib/bohrungen.js';
 
