@@ -1,4 +1,4 @@
-// GET /api/v1/boden?lat=51.6&lon=8.1  ->  Bodenkarte des Landes am Punkt (Nordrhein-Westfalen, Sachsen, Bayern)
+// GET /api/v1/boden?lat=51.6&lon=8.1  ->  Bodenkarte des Landes am Punkt (sechs Länder)
 import { json, coords } from '../../../lib/core.js';
 import { bodenAm, LAENDER } from '../../../lib/boden.js';
 

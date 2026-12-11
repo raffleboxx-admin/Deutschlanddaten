@@ -37,3 +37,12 @@ Eingebunden in `v1/boden`:
 Nicht nutzbar: Niedersachsen (LBEG, Genehmigung), Baden-Württemberg (LGRB, keine offene Lizenz). Brandenburg (`inspire.brandenburg.de/services/boart_wms` leitet um) und die übrigen Länder sind noch nicht geprüft.
 
 Ebenfalls gesehen: Geothermie-Dienst NRW (`https://www.wms.nrw.de/gd/GT`, frei mit Quellenhinweis, aber ohne benannte Lizenz in den Fähigkeiten); nicht eingebaut.
+
+Nachtrag 11. Dezember 2026, ebenfalls in `v1/boden`:
+
+- Hessen: `https://geodienste-umwelt.hessen.de/arcgis/rest/services/inspire/boden/MapServer/identify`, Ebenen 4 und 5 (`BODENEINHEIT, SUBSTRAT, GRUPPE, UNTERGRUPPE, MORPHOLOGIE`). CC BY 4.0 laut Fees des zugehörigen WMS, mit Quellenvermerk. Der Paralleldienst `boden/bfd50` verbietet laut Recherche die kommerzielle Nutzung und wird nicht verwendet.
+- Rheinland-Pfalz: `https://mapserver.lgb-rlp.de/cgi-bin/in_bfd50`, Ebene `BODENHAUPTGRUPPE`, GML (`EINHEIT, HAUPTGRUPPE, GRUPPE, UNTERGRUPPE`). dl-de/by-2-0 laut Dienst, Vermerk „©LGB-RLP (Jahr des Datenbezugs), dl-de/by-2-0, https://www.lgb-rlp.de [Daten bearbeitet]“.
+- Berlin: `https://gdi.berlin.de/services/wms/ua_bodengesellschaften_2020`, Ebene `bodengesellschaften2020`, WMS 1.3.0, JSON. dl-de/zero-2-0. Blockkarte; auf Straßenflächen leer.
+- Brandenburg: `https://inspire.brandenburg.de/services/bokarten_wms`, Ebene `bk50` (dl-de/by-2-0) antwortete an acht Punkten im Land mit „Search returned no results“; nicht eingebaut.
+
+Bohrungen Berlin: `https://gdi.berlin.de/services/wfs/bohrdaten`, Typ `bohrdaten:bohrpunkte` (dl-de/zero-2-0), Felder `langname, endteufe, bohrbeginn, bohrverfahren, profil`; in `v1/bohrungen` eingebaut.
