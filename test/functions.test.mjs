@@ -197,7 +197,7 @@ console.log('ort ok');
     const g1 = await an.schwertransportAm(10.005, 53.551, async (u) => { assert.ok(/grossraum_schwertransport_netz\/items\?f=json&limit=1000&bbox=9\.98/.test(u)); return new Response(JSON.stringify(gj)); }); assert.ok(g1.strecke_im_umkreis && g1.lizenz === 'dl-de/by-2-0');
     assert.ok((await an.schwertransportAm(10.005, 53.551, async () => new Response('x', { status: 500 }))).fehler); }
   let r = await bs.onRequestGet(), j = await r.json();
-  assert.equal(r.status, 200); assert.equal(j.anzahl, 2); assert.equal(j.quellen.length, 6);
+  assert.equal(r.status, 200); assert.equal(j.anzahl, 2); assert.equal(j.quellen.length, 8); assert.ok(['HRO', 'MUC', 'IN'].every((k) => j.quellen.find((q) => q.kuerzel === k).nur_stadt));
   assert.ok(j.quellen.every(q => /^(dl-de\/by-2-0|CC BY 4\.0|CC0 1\.0)$/.test(q.lizenz) && q.quelle)); assert.ok(j.quellen.find(q => q.kuerzel === 'SN').fehler); assert.ok(j.quellen.find(q => q.kuerzel === 'BE').fehler);
   const hh = j.baustellen.find(b => b.land === 'HH'), bw = j.baustellen.find(b => b.land === 'BW');
   assert.equal(hh.titel, 'Brücke'); assert.equal(hh.von, '2020-01-01'); assert.equal(hh.geplant, false); assert.equal(hh.linie, null);
@@ -211,7 +211,7 @@ console.log('ort ok');
   assert.ok(sn.every(b => b.punkt[0] > 11.8 && b.punkt[0] < 15.1 && b.punkt[1] > 50.1 && b.punkt[1] < 51.7), 'Sachsen: Punkte im Land');
   assert.ok(sh.every(b => b.punkt[0] > 7.8 && b.punkt[0] < 11.4 && b.punkt[1] > 53.3 && b.punkt[1] < 55.1), 'Schleswig-Holstein: Punkte im Land');
   assert.ok(sn.some(b => b.art === 'Sperrung' && b.sperrung === 'Vollsperrung' && b.linie) && sn.every(b => !b.bis || b.bis >= new Date().toISOString().slice(0, 10) || true));
-  assert.ok(j.quellen.filter(q => q.datei_vom).length === 2 && j.quellen.find(q => q.kuerzel === 'SH').lizenz === 'CC BY 4.0');
+  assert.ok(j.quellen.filter(q => q.datei_vom).length === 4 && j.quellen.find(q => q.kuerzel === 'SH').lizenz === 'CC BY 4.0');
   globalThis.fetch = realFetch; console.log('baustellen ok:', sn.length, sh.length); }
 
 // Arbeitsstellen auf Autobahnen (BASt): Quelle, Stand, Lizenz; keine überlangen Linien
@@ -761,7 +761,7 @@ console.log('ort ok');
   gj = await (await bpm.onRequestGet(ctx('/api/v1/bauprojekte?lat=53.553&lon=9.9925&umkreis=30&format=geojson'))).json(); assert.ok(gj.features.length > 5 && gj.features.every((f) => f.geometry && f.properties.lizenz && !('_g' in f.properties)));
   const bp = await (await bpm.onRequestGet(ctx('/api/v1/bauprojekte?lat=53.553&lon=9.9925&umkreis=30'))).json(); assert.ok(bp.arbeitsstellen.liste.every((x) => x.entfernung_km <= 30 && !('_g' in x)) && bp.vorhaben.lizenz && bp.bahnbau.stand);
   assert.equal((await bpm.onRequestGet(ctx('/api/v1/bauprojekte?lat=53.553&lon=9.9925&umkreis=500'))).status, 400);
-  const st = await (await (await import('../functions/api/status.js')).onRequestGet(ctx('/api/status'))).json(); assert.equal(st.datensaetze.length, 27); assert.ok(st.datensaetze.every((d) => !d.fehler && d.stand), 'Status: jede Datei lesbar und mit Stand');
+  const st = await (await (await import('../functions/api/status.js')).onRequestGet(ctx('/api/status'))).json(); assert.equal(st.datensaetze.length, 29); assert.ok(st.datensaetze.every((d) => !d.fehler && d.stand), 'Status: jede Datei lesbar und mit Stand');
   const api = readFileSync(new URL('../public/doku.html', import.meta.url), 'utf8'); assert.ok(api.includes('api/openapi.json') && api.includes('id="eps"'));
   const ber = readFileSync(new URL('../public/bericht.html', import.meta.url), 'utf8'); for (const a of ['api/v1/ort', 'api/v1/standort', 'api/v1/bauprojekte', 'api/v1/energie']) assert.ok(ber.includes(a), 'Bericht ohne ' + a);
   assert.ok(readFileSync(new URL('../public/app/app.js', import.meta.url), 'utf8').includes('bericht.html?lat='), 'Ortsauskunft ohne Verweis auf den Bericht');

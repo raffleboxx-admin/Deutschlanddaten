@@ -7,6 +7,8 @@ export const DATENSAETZE = [
   { id: 'arbeitsstellen', name: 'Arbeitsstellen auf Autobahnen', datei: '/data/arbeitsstellen.json', takt_tage: 0.5, quelle: 'arbeitsstellen' },
   { id: 'sperrungen_sn', name: 'Sperrungen in Sachsen', datei: '/data/sperrungen_sn.json', takt_tage: 0.5, quelle: 'baustellen' },
   { id: 'baustellen_sh', name: 'Baustellen in Schleswig-Holstein', datei: '/data/baustellen_sh.json', takt_tage: 0.5, quelle: 'baustellen' },
+  { id: 'baustellen_muc', name: 'Baustellen in München', datei: '/data/baustellen_muc.json', takt_tage: 0.5, quelle: 'baustellen' },
+  { id: 'baustellen_in', name: 'Baustellen in Ingolstadt', datei: '/data/baustellen_in.json', takt_tage: 0.5, quelle: 'baustellen' },
   { id: 'energieanlagen', name: 'Energieanlagen ab 100 kW', datei: '/data/energie/meta.json', takt_tage: 7, quelle: 'energieanlagen' },
   { id: 'haltestellen', name: 'Haltestellen und Abfahrten', datei: '/data/haltestellen/meta.json', takt_tage: 7, quelle: 'haltestellen' },
   { id: 'bahnbau', name: 'Bahnstrecken im Bau', datei: '/data/bahnbau.json', takt_tage: 7, quelle: 'bahnbau' },
