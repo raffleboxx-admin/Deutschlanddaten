@@ -26,6 +26,7 @@ export const DATENSAETZE = [
   { id: 'gitter100', name: 'Zensus 2022 im 100-m-Gitter', datei: '/data/gitter100/meta.json', takt_tage: null, quelle: 'gitter100' },
   { id: 'umfeld', name: 'Einrichtungen im Umfeld (OpenStreetMap)', datei: '/data/umfeld/meta.json', takt_tage: 120, quelle: 'umfeld' },
   { id: 'zaehlstellen', name: 'Dauerzählstellen der BASt (Verkehrsstärken)', datei: '/data/zaehlstellen.json', takt_tage: 200, quelle: 'zaehlstellen' },
+  { id: 'ueberflutung', name: 'Überflutungstiefen der Hochwassergefahrenkarten (20-m-Raster)', datei: '/data/ueberflutung/meta.json', takt_tage: 200, quelle: 'ueberflutungstiefen' },
   { id: 'kostra', name: 'Bemessungsregen KOSTRA-DWD-2020', datei: '/data/kostra/meta.json', takt_tage: null, quelle: 'bemessungsregen' },
   { id: 'anfahrt', name: 'Beschränkungen für Lkw (OpenStreetMap)', datei: '/data/anfahrt/meta.json', takt_tage: 240, quelle: 'anfahrt' },
   { id: 'baeume', name: 'Straßenbäume Hamburg', datei: '/data/baeume/meta.json', takt_tage: 400, quelle: 'baeume' },
