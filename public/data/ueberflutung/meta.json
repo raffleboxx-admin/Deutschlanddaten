@@ -1,0 +1,34 @@
+{
+ "quelle": "WasserBLIcK/BfG & Zuständige Behörden der Länder, Überflutungstiefen-DE (Hochwasserrisikomanagement-RL 3. Zyklus 2022-2027)",
+ "lizenz": "GeoNutzV",
+ "abruf": "2026-12-12",
+ "stand": "2026-07-03",
+ "stand_je_land": {
+  "DEHH": "2026-07-03",
+  "DEHB": "2026-07-03",
+  "DEBB": "2026-03-09",
+  "DEBE": "2026-03-09",
+  "DEBW": "2026-07-03",
+  "DEBY": "2026-03-09",
+  "DEHE": "2026-03-09",
+  "DEMV": "2026-07-03",
+  "DENI": "2026-03-09",
+  "DENW": "2026-07-03",
+  "DERP": "2026-07-03",
+  "DESH": "2026-07-03",
+  "DESL": "2026-07-03",
+  "DESN": "2026-07-03",
+  "DEST": "2026-07-03",
+  "DETH": "2026-07-03"
+ },
+ "zelle_m": 20,
+ "block_m": 20000,
+ "crs": "EPSG:3035",
+ "szenarien": [
+  "H",
+  "M",
+  "L"
+ ],
+ "bloecke": 950,
+ "bytes": 168562225
+}

@@ -333,6 +333,16 @@ console.log('ort ok');
     assert.ok(b.vorhanden && b.rasterfeld === 83144 && b.lizenz === 'CC BY 4.0' && b.stufen.length === 3 && b.stufen[0].dauer_min === 15, 'KOSTRA Hamburg');
     assert.deepEqual(b.stufen[0].werte[0], { wiederkehrzeit_a: 1, hoehe_mm: 8.3, spende_l_s_ha: 92.2, unsicherheit_prozent: 13 }); assert.deepEqual(b.stufen[0].werte[4], { wiederkehrzeit_a: 100, hoehe_mm: 23, spende_l_s_ha: 255.6, unsicherheit_prozent: 22 });
     b = await ko.bemessungsregenAusAssets(ctx('/api/v1/standort'), 6.5, 54.5); assert.ok(b.vorhanden === false && b.quelle && !b.stufen, 'KOSTRA auf See'); }
+  { const uf = await import('../lib/ueberflutung.js'); // Blockdatei: je Szenario 1000 Zeilen, je Zeile Zahl der Läufe, dann (Anfang, Länge, Klasse)
+    const teile = []; for (let s = 0; s < 3; s++) for (let z = 0; z < 1000; z++) { if (z === 7 && s > 0) { const b = new DataView(new ArrayBuffer(7)); b.setUint16(0, 1, true); b.setUint16(2, 100, true); b.setUint16(4, 5, true); b.setUint8(6, s === 1 ? 12 : 34); teile.push(new Uint8Array(b.buffer)); } else teile.push(new Uint8Array(2)); }
+    const buf = new Uint8Array(teile.reduce((n, t) => n + t.length, 0)); let o = 0; for (const t of teile) { buf.set(t, o); o += t.length; }
+    assert.deepEqual(uf.klassenAusBlock(buf.buffer, 7, 102), [0, 12, 34]); assert.deepEqual(uf.klassenAusBlock(buf.buffer, 7, 105), [0, 0, 0]); assert.deepEqual(uf.klassenAusBlock(buf.buffer, 8, 102), [0, 0, 0]);
+    assert.deepEqual(uf.deuten(34), { tiefe: '2 bis 4 m', gebiet: 'hochwassergeschütztes Gebiet (überflutet nur bei Versagen oder Überströmen des Schutzes)', klasse: 34 }); assert.equal(uf.deuten(16).tiefe, '0,5 bis 2 m'); assert.equal(uf.deuten(0), null);
+    assert.throws(() => uf.klassenAusBlock(new ArrayBuffer(10), 999, 0));
+    const u = await uf.ueberflutungAusAssets(ctx('/api/v1/standort'), 6.5, 54.5); assert.ok(u.betroffen === false && u.szenarien.length === 3 && u.lizenz === 'GeoNutzV' && /WasserBLIcK/.test(u.quelle), 'Überflutung auf See');
+    const pa = await uf.ueberflutungAusAssets(ctx('/api/v1/standort'), 13.4740, 48.5745); assert.ok(pa.betroffen && pa.szenarien[1].tiefe === 'über 4 m' && pa.szenarien[1].gebiet === 'Überflutungsgebiet', 'Passau, Dreiflüsseeck: HQ100 über 4 m');
+    const br = await uf.ueberflutungAusAssets(ctx('/api/v1/standort'), 10.6150, 51.7990); assert.equal(br.betroffen, false, 'Brocken');
+    const wb = await uf.ueberflutungAusAssets(ctx('/api/v1/standort'), 10.0050, 53.4990); assert.ok(!wb.szenarien[1].tiefe && wb.szenarien[2].tiefe && /geschützt/.test(wb.szenarien[2].gebiet), 'Wilhelmsburg: nur Extremfall, hochwassergeschützt'); }
   { const vz = await import('../functions/api/v1/zaehlstellen.js');
     let r = await vz.onRequestGet(ctx('/api/v1/zaehlstellen?lat=53.5094&lon=10.0550')), j = await r.json();
     assert.ok(j.jahr === 2025 && j.lizenz === 'CC BY 4.0' && j.zaehlstellen[0].strasse === 'A 1' && j.zaehlstellen[0].entfernung_km < 0.2 && j.zaehlstellen[0].dtv_kfz === 110877 && j.zaehlstellen[0].richtungen.length === 2 && /Baustelle/.test(j.zaehlstellen[0].anmerkung), 'Zählstelle AD HH-Südost');
@@ -443,7 +453,7 @@ console.log('ort ok');
   const { readFileSync, existsSync } = await import('node:fs');
   for (const s of ['quellen', 'impressum', 'datenschutz', 'ueber', 'bau']) assert.ok(existsSync(new URL(`../public/${s}.html`, import.meta.url)), s + '.html fehlt');
   const idx = ['index.html', 'app/app.js', 'app/hilfen.js', 'app/karte.css'].map((f) => readFileSync(new URL('../public/' + f, import.meta.url), 'utf8')).join('\n'); assert.ok(!/fonts\.googleapis|unpkg\.com|cdnjs\.cloudflare/.test(idx), 'keine Schriften oder Bibliotheken von Dritten');
-  const q = readFileSync(new URL('../public/quellen.html', import.meta.url), 'utf8'); for (const a of ['vergabe', 'bauwetter', 'bemessungsregen', 'satzungen', 'waermeplanung', 'wasserrecht', 'bodenkarte', 'bohrungen', 'altlasten', 'grundwasser', 'zaehlstellen', 'georisiko', 'haltestellen', 'unfaelle', 'baugrund', 'hochwassergefahr', 'schutzgebiete', 'wasserschutz', 'starkregen', 'gelaendehoehe', 'radon', 'bebauungsplan', 'flurstueck', 'denkmal', 'anfahrt', 'baupreise', 'baustoffpreise', 'baumarkt', 'baugenehmigungen', 'energieanlagen', 'leitungen']) assert.ok(q.includes(`id="${a}"`), 'Anker ' + a);
+  const q = readFileSync(new URL('../public/quellen.html', import.meta.url), 'utf8'); for (const a of ['vergabe', 'bauwetter', 'bemessungsregen', 'satzungen', 'waermeplanung', 'wasserrecht', 'bodenkarte', 'bohrungen', 'altlasten', 'grundwasser', 'zaehlstellen', 'georisiko', 'ueberflutungstiefen', 'haltestellen', 'unfaelle', 'baugrund', 'hochwassergefahr', 'schutzgebiete', 'wasserschutz', 'starkregen', 'gelaendehoehe', 'radon', 'bebauungsplan', 'flurstueck', 'denkmal', 'anfahrt', 'baupreise', 'baustoffpreise', 'baumarkt', 'baugenehmigungen', 'energieanlagen', 'leitungen']) assert.ok(q.includes(`id="${a}"`), 'Anker ' + a);
   console.log('gewerke/feed/seiten ok:', alle.ausschreibungen.anzahl, 'offen,', el.ausschreibungen.anzahl, 'Elektro,', alle.vorinformationen.anzahl, 'angekündigt'); }
 
 
@@ -868,7 +878,7 @@ console.log('ort ok');
   gj = await (await bpm.onRequestGet(ctx('/api/v1/bauprojekte?lat=53.553&lon=9.9925&umkreis=30&format=geojson'))).json(); assert.ok(gj.features.length > 5 && gj.features.every((f) => f.geometry && f.properties.lizenz && !('_g' in f.properties)));
   const bp = await (await bpm.onRequestGet(ctx('/api/v1/bauprojekte?lat=53.553&lon=9.9925&umkreis=30'))).json(); assert.ok(bp.arbeitsstellen.liste.every((x) => x.entfernung_km <= 30 && !('_g' in x)) && bp.vorhaben.lizenz && bp.bahnbau.stand);
   assert.equal((await bpm.onRequestGet(ctx('/api/v1/bauprojekte?lat=53.553&lon=9.9925&umkreis=500'))).status, 400);
-  const st = await (await (await import('../functions/api/status.js')).onRequestGet(ctx('/api/status'))).json(); assert.equal(st.datensaetze.length, 30); assert.ok(st.datensaetze.every((d) => !d.fehler && d.stand), 'Status: jede Datei lesbar und mit Stand');
+  const st = await (await (await import('../functions/api/status.js')).onRequestGet(ctx('/api/status'))).json(); assert.equal(st.datensaetze.length, 31); assert.ok(st.datensaetze.every((d) => !d.fehler && d.stand), 'Status: jede Datei lesbar und mit Stand');
   const api = readFileSync(new URL('../public/doku.html', import.meta.url), 'utf8'); assert.ok(api.includes('api/openapi.json') && api.includes('id="eps"'));
   const ber = readFileSync(new URL('../public/bericht.html', import.meta.url), 'utf8'); for (const a of ['api/v1/ort', 'api/v1/standort', 'api/v1/bauprojekte', 'api/v1/energie']) assert.ok(ber.includes(a), 'Bericht ohne ' + a);
   assert.ok(readFileSync(new URL('../public/app/app.js', import.meta.url), 'utf8').includes('bericht.html?lat='), 'Ortsauskunft ohne Verweis auf den Bericht');

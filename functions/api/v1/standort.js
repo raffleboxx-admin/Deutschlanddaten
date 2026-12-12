@@ -1,6 +1,7 @@
 // GET /api/v1/standort?lat=53.55&lon=9.99  ->  Standort-Check für die Baustelle: Geologie, Boden, Grundwasserleiter (BGR), Hochwassergefahrenflächen (BfG) und Schutzgebiete (BfN) am Punkt, Baugenehmigungen im Kreis
 import { json, coords, asset, kreisAt } from '../../../lib/core.js';
 import { bemessungsregenAusAssets } from '../../../lib/kostra.js';
+import { ueberflutungAusAssets } from '../../../lib/ueberflutung.js';
 
 const BGR = 'https://services.bgr.de/wms/', BFG = 'https://geoportal.bafg.de/arcgis1/services/INSPIRE/NZ/MapServer/WmsServer';
 const BUEK_LAYER = Array.from({ length: 57 }, (_, i) => i).join(',');
@@ -69,7 +70,7 @@ export async function onRequestGet(ctx) {
   if (c.error) return json({ error: c.error }, 400, 0);
   const lon = Number(c.lon.toFixed(4)), lat = Number(c.lat.toFixed(4)), nutz = 'GeoNutzV (Geodatennutzungsverordnung des Bundes)';
   const jahr = new Date().getFullYear(); let ags = null; try { ags = kreisAt(await asset(ctx, '/data/kreise_geo.json'), c.lon, c.lat); } catch (e) {}
-  const [geo, hyd, bod, hw, sg, ws, bg, sr, gel, rad, bm, reg] = await Promise.all([
+  const [geo, hyd, bod, hw, sg, ws, bg, sr, gel, rad, bm, reg, ut] = await Promise.all([
     versuch(async () => { const f = await bgr('geologie/guek250/', lon, lat, '1,4,7'), g = f.find((x) => /Genese/.test(x._layer)) || {}, p = f.find((x) => /Petrographie/.test(x._layer)) || {}, s = f.find((x) => /Stratigraphie/.test(x._layer)) || {};
       return { einheit: w(g.Legendentext), entstehung: w(g.Petrogenese), gestein: w(p['Petrographie - kurz']) || w(p.Legendentext), alter: w(s.Legendentext), massstab: '1:250.000', quelle: 'GÜK250, © BGR und Staatliche Geologische Dienste', lizenz: nutz }; }, 'Der Dienst der BGR antwortet gerade nicht.'),
     versuch(async () => { const f = (await bgr('grundwasser/huek250/', lon, lat, '1'))[0] || {};
@@ -78,7 +79,7 @@ export async function onRequestGet(ctx) {
     versuch(async () => { const f = (await bgr('boden/buek200/', lon, lat, BUEK_LAYER))[0] || {};
       return { bodeneinheit: w(f.Legendentext), kartenblatt: w(f._layer), profil: w(f.Profile) && String(f.Profile).replace(/&amp;/g, '&'), massstab: '1:200.000', quelle: 'BÜK200, © BGR und Staatliche Geologische Dienste', lizenz: nutz }; }, 'Der Dienst der BGR antwortet gerade nicht.'),
     versuch(async () => { const r = await fetch(gfi(BFG, lon, lat, 'NZ.HazardArea', 'text/xml'), { cf: { cacheTtlByStatus: { '200-299': 86400, '300-599': 0 }, cacheEverything: true } }); if (!r.ok) throw new Error('BfG ' + r.status);
-      return { ...hochwasserAusXml(await r.text()), hinweis: 'Gefahrenflächen nach der Hochwasserrisikomanagement-Richtlinie, von den Ländern gemeldet. Nicht überall flächendeckend; keine Wassertiefen. Liegt der Punkt in keiner Fläche, heißt das nicht, dass kein Risiko besteht.',
+      return { ...hochwasserAusXml(await r.text()), hinweis: 'Gefahrenflächen nach der Hochwasserrisikomanagement-Richtlinie, von den Ländern gemeldet. Nicht überall flächendeckend; Wassertiefen stehen im Block ueberflutungstiefe. Liegt der Punkt in keiner Fläche, heißt das nicht, dass kein Risiko besteht.',
         quelle: 'WasserBLIcK/BfG; zuständige Behörden der Länder', lizenz: nutz }; }, 'Der Dienst der BfG antwortet gerade nicht.'),
     versuch(async () => { const r = await fetch(gfi(BFN, lon, lat, Object.keys(SCHUTZ).join(','), 'application/geo+json').replace('FEATURE_COUNT=10', 'FEATURE_COUNT=30'), { headers: { 'user-agent': 'opendata-client' }, cf: { cacheTtlByStatus: { '200-299': 86400, '300-599': 0 }, cacheEverything: true } }); if (!r.ok) throw new Error('BfN ' + r.status);
       const j = await r.json(); if (!Array.isArray(j.features)) throw new Error('unerwartete Antwort');
@@ -113,13 +114,14 @@ export async function onRequestGet(ctx) {
         bauland: l ? { jahr: M.bauland.jahr, ...satz(M.bauland.felder, l), kleine_fallzahl: l[0] != null && l[0] < 10, deutschland: satz(M.bauland.felder, M.bauland.deutschland), hinweis: M.bauland.hinweis } : null,
         quelle: M.quelle, stand: M.stand, lizenz: M.lizenz }; }, 'Die Kreiswerte zum Baumarkt sind gerade nicht lesbar.'),
     versuch(() => bemessungsregenAusAssets(ctx, c.lon, c.lat), 'Die Tabelle des Bemessungsregens ist gerade nicht lesbar.'),
+    versuch(() => ueberflutungAusAssets(ctx, c.lon, c.lat), 'Die Datei der Überflutungstiefen ist gerade nicht lesbar.'),
   ]);
   // antwortet ein fremder Dienst gerade nicht, wird die Antwort nur kurz zwischengespeichert
   const luecke = [geo, hyd, bod, hw, sg, ws, sr, gel, rad].some((b) => b && b.fehler);
   return json({
     anfrage: { lat: c.lat, lon: c.lon }, gilt_fuer: 'Punkt, in Übersichtskarten 1:200.000 bis 1:250.000',
     hinweis: 'Übersichtskarten zeigen, womit in der Gegend zu rechnen ist. Sie ersetzen kein Baugrundgutachten und sagen nichts über das einzelne Grundstück.',
-    geologie: geo, grundwasserleiter: hyd, boden: bod, hochwassergefahr: hw, schutzgebiete: sg, wasserschutz: ws, starkregen: sr, bemessungsregen: reg, gelaende: gel, radon: rad, baugenehmigungen: bg, baumarkt: bm,
+    geologie: geo, grundwasserleiter: hyd, boden: bod, hochwassergefahr: hw, ueberflutungstiefe: ut, schutzgebiete: sg, wasserschutz: ws, starkregen: sr, bemessungsregen: reg, gelaende: gel, radon: rad, baugenehmigungen: bg, baumarkt: bm,
     nicht_enthalten: 'Schnee-, Wind- und Erdbebenzonen: Die Tabellen des DIBt und die Zonenkarte nach DIN sind nicht zur Weiterverwendung freigegeben. Erdbebenzonen für Rheinland-Pfalz und die Erdbebengefährdung in Nordrhein-Westfalen stehen in /api/v1/georisiko.',
   }, 200, luecke ? 300 : 86400);
 }

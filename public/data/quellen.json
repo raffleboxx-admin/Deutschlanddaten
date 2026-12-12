@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle.",
- "anzahl": 66,
+ "anzahl": 67,
  "quellen": [
   {
    "id": "vergabe",
@@ -44,7 +44,18 @@
    "lizenz": "GeoNutzV (Geodatennutzungsverordnung des Bundes)",
    "stand": "Kartendienst der BfG, Abruf bei jeder Anfrage",
    "verarbeitung": "Abfrage am gewählten Punkt: liegt er in einer Fläche, und für welches Szenario (häufig, mittel, selten oder extrem; Fluss oder Küste).",
-   "grenzen": "Nicht überall flächendeckend, keine Wassertiefen. Liegt ein Punkt in keiner Fläche, heißt das nicht, dass kein Risiko besteht. Flächen hinter Deichen können als Gefahrenfläche des seltenen Szenarios gemeldet sein."
+   "grenzen": "Nicht überall flächendeckend; Wassertiefen stehen unter Wassertiefen bei Hochwasser. Liegt ein Punkt in keiner Fläche, heißt das nicht, dass kein Risiko besteht. Flächen hinter Deichen können als Gefahrenfläche des seltenen Szenarios gemeldet sein."
+  },
+  {
+   "id": "ueberflutungstiefen",
+   "titel": "Wassertiefen bei Hochwasser",
+   "gruppe": "Für Bauunternehmen",
+   "url": "https://geoportal.bafg.de/download/opendata/ueberflutungstiefen-2025/servicefeed.xml",
+   "herausgeber": "WasserBLIcK/BfG & Zuständige Behörden der Länder: Bundesanstalt für Gewässerkunde, „Überflutungstiefen-DE (Hochwasserrisikomanagement-RL 3. Zyklus 2022-2027)“, Daten der Wasserwirtschaftsverwaltungen der Länder",
+   "lizenz": "GeoNutzV (laut Lieferung; GovData nennt CC BY 4.0)",
+   "stand": "Lieferungen der Länder vom März und Juli 2026 (Datum je Land in /data/ueberflutung/meta.json); abgerufen am 12. Dezember 2026, wird von Hand erneuert",
+   "verarbeitung": "Die Flächen der drei Szenarien (häufig, mittel = HQ100, selten/extrem; Fluss- und Küstenhochwasser zusammen) werden in ein Raster von 20 m in ETRS89-LAEA (EPSG:3035) übertragen; überlappen Flächen, gilt die größere Tiefe. Übernommen werden die Tiefenklassen der Lieferung (bis 0,5 m, 0,5 bis 1 m, 1 bis 2 m, 2 bis 4 m, über 4 m; in Teilen Sachsens 0,5 bis 2 m und über 2 m) und die Art des Gebiets (Überflutungsgebiet, nachrichtliches Überflutungsgebiet, hochwassergeschütztes Gebiet). Abgefragt wird die Rasterzelle, in der der Punkt liegt.",
+   "grenzen": "Die Karten haben meist den Maßstab 1:25.000 und eignen sich laut BfG nicht für flurstücksgenaue Auswertungen; durch das Raster kann sich eine Grenze um bis zu 20 m verschieben. Kartiert sind nur Gewässer mit signifikantem Hochwasserrisiko, Starkregen ist nicht enthalten. Das Saarland berechnet kein häufiges Szenario. Die Lieferung entspricht nicht unbedingt dem aktuellen Stand der Länder; in Sachsen gelten in weiten Bereichen noch ältere Gefahrenkarten. Verbindlich sind die Karten des Landes und festgesetzte Überschwemmungsgebiete."
   },
   {
    "id": "schutzgebiete",
