@@ -14,7 +14,7 @@ Aufgenommen werden Bekanntmachungen der Art Bauleistung (mainProcurementCategory
 (Dienstleistungen mit CPV 71: Architektur- und Ingenieurbüros), Feld art = bau oder planung.
 Feld schwelle: eu (Rechtsgrundlage ist eine EU-Richtlinie), national (VOB/A, UVgO und andere) oder leer (im Export nicht angegeben).
 """
-import datetime, io, json, pathlib, re, sys, urllib.error, urllib.request, zipfile
+import time, datetime, io, json, pathlib, re, sys, urllib.error, urllib.request, zipfile
 
 API = 'https://oeffentlichevergabe.de/api/notice-exports?pubDay={}&format={}'
 NUTS = 'https://gisco-services.ec.europa.eu/distribution/v2/nuts/geojson/NUTS_LB_2021_4326_LEVL_3.geojson'
@@ -63,6 +63,7 @@ def hole(url, versuche=3):
         except Exception:
             if i == versuche - 1:
                 raise
+        time.sleep(20 * (i + 1))  # der Dienst antwortet zeitweise nicht (Zeitüberschreitung am 12.12.2026)
 
 
 def kurz(s, n):
@@ -154,7 +155,11 @@ def main():
     for tag in fenster:
         if tag in da:
             continue
-        erg = tag_laden(tag, punkte, plz)
+        try:
+            erg = tag_laden(tag, punkte, plz)
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
+            print(tag, 'nicht erreichbar, beim nächsten Lauf erneut:', e, flush=True)
+            continue
         if erg is None:
             continue                      # Tag (noch) nicht veröffentlicht; beim nächsten Lauf erneut versuchen
         aus += erg[0]; zu += erg[1]; vor += erg[2]; da.add(tag)
