@@ -588,13 +588,15 @@ async function loadSz(my,pt){let d=null;try{const r=await fetch('api/v1/satzunge
   h+='<p class="src" style="margin-top:6px">Quelle: '+esc(d.quelle)+', '+esc(d.lizenz)+' · <a href="quellen.html#satzungen">Einzelheiten</a></p>';
   $('#szg').innerHTML=h}
 async function loadWr(my,pt){let d=null;try{const r=await fetch('api/v1/wasserrecht?lat='+pt.lat.toFixed(5)+'&lon='+pt.lon.toFixed(5));if(r.ok)d=await r.json()}catch(e){}if(my!==oseq||!$('#wsr')||!d||!d.abgedeckt)return;
-  const ok=s=>/^https?:\/\/[^\s"<>]+$/.test(s||'')?esc(s):'';let h='<h3>Wasserschutzzone und Überschwemmungsgebiet</h3>';
-  h+=d.gebiete.length?'<ul class="read">'+d.gebiete.map(g=>'<li><b>'+esc(g.art)+(g.zone?', Zone '+esc(g.zone):'')+'</b> „'+esc(g.name)+'“'+(g.status?' · '+esc(g.status):'')+(g.datum?' · '+esc(g.datum):'')+(ok(g.verweis)?' · <a href="'+ok(g.verweis)+'" target="_blank" rel="noopener">Verordnung ↗</a>':'')+'</li>').join('')+'</ul>':'<p class="plain">Der Punkt liegt in keinem der geprüften Gebiete.</p>';
+  // Länder, die nur Wassertiefen liefern (Rheinland-Pfalz, Saarland): kein Satz über Schutzgebiete
+  const nurT=!d.geprueft.some(g=>/schutz|Überschwemm/.test(g));
+  const ok=s=>/^https?:\/\/[^\s"<>]+$/.test(s||'')?esc(s):'';let h='<h3>'+(nurT?'Wassertiefen bei Hochwasser':'Wasserschutzzone und Überschwemmungsgebiet')+'</h3>';
+  h+=nurT?'':d.gebiete.length?'<ul class="read">'+d.gebiete.map(g=>'<li><b>'+esc(g.art)+(g.zone?', Zone '+esc(g.zone):'')+'</b> „'+esc(g.name)+'“'+(g.status?' · '+esc(g.status):'')+(g.datum?' · '+esc(g.datum):'')+(ok(g.verweis)?' · <a href="'+ok(g.verweis)+'" target="_blank" rel="noopener">Verordnung ↗</a>':'')+'</li>').join('')+'</ul>':'<p class="plain">Der Punkt liegt in keinem der geprüften Gebiete.</p>';
   const wl=(d.wassertiefen||[]).length?'<ul class="read">'+d.wassertiefen.map(x=>'<li>'+esc(x.szenario)+': <b>'+esc(x.tiefe)+'</b>'+(x.gewaesser?' · '+esc(x.gewaesser):'')+(x.klassengrenze?' · Punkt an einer Klassengrenze':'')+(x.ermittelt?' · ermittelt '+esc(x.ermittelt):'')+'</li>').join('')+'</ul>':d.wassertiefen?'<p class="plain">Die Karte des Landes nennt an diesem Punkt keine Wassertiefe.</p>':'';
   // Wassertiefen des Landes stehen beim bundesweiten Block „Wassertiefe bei Hochwasser“ (Standort-Check), sonst hier
-  const wt=$('#wtland');if(wl&&wt)wt.innerHTML='<p class="plain" style="margin-top:8px">Dazu die Hochwassergefahrenkarte des Landes ('+esc(d.land)+', <a href="quellen.html#wasserrecht">Quelle</a>); weichen die Angaben ab, gilt die Karte des Landes:</p>'+wl;
-  else if(wl)h+='<p class="plain" style="margin-top:8px">Wassertiefen laut Hochwassergefahrenkarte des Landes am Punkt:</p>'+wl;
-  h+='<p class="src">Geprüft: '+esc(d.geprueft.join(', '))+'.'+(d.ausgefallen.length?' Gerade nicht erreichbar: '+esc(d.ausgefallen.join(', '))+'.':'')+(d.luecke?' '+esc(d.luecke):'')+' '+esc(d.hinweis)+'</p><p class="src" style="margin-top:6px">Quelle: '+esc(d.quelle)+', '+esc(d.lizenz)+' · <a href="quellen.html#wasserrecht">Einzelheiten</a></p>';
+  const wt=$('#wtland');if(wl&&wt){wt.innerHTML='<p class="plain" style="margin-top:8px">Dazu die Hochwassergefahrenkarte des Landes ('+esc(d.land)+', <a href="quellen.html#wasserrecht">Quelle</a>); weichen die Angaben ab, gilt die Karte des Landes:</p>'+wl;if(nurT)return}
+  else if(wl)h+=nurT?wl:'<p class="plain" style="margin-top:8px">Wassertiefen laut Hochwassergefahrenkarte des Landes am Punkt:</p>'+wl;
+  h+='<p class="src">Geprüft: '+esc(d.geprueft.join(', '))+'.'+(d.ausgefallen.length?' Gerade nicht erreichbar: '+esc(d.ausgefallen.join(', '))+'.':'')+(d.luecke?' '+esc(d.luecke):'')+(nurT?'':' '+esc(d.hinweis))+'</p><p class="src" style="margin-top:6px">Quelle: '+esc(d.quelle)+', '+esc(d.lizenz)+' · <a href="quellen.html#wasserrecht">Einzelheiten</a></p>';
   $('#wsr').innerHTML=h}
 async function loadBod(my,pt){let d=null;try{const r=await fetch('api/v1/boden?lat='+pt.lat.toFixed(5)+'&lon='+pt.lon.toFixed(5));if(r.ok)d=await r.json()}catch(e){}if(my!==oseq||!$('#bod')||!d||!d.abgedeckt)return;
   let h='<h3>Bodenkarte des Landes</h3>';
