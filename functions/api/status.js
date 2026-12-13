@@ -36,6 +36,8 @@ export const DATENSAETZE = [
   { id: 'kostra', name: 'Bemessungsregen KOSTRA-DWD-2020', datei: '/data/kostra/meta.json', takt_tage: null, quelle: 'bemessungsregen' },
   { id: 'anfahrt', name: 'Beschränkungen für Lkw (OpenStreetMap)', datei: '/data/anfahrt/meta.json', takt_tage: 240, quelle: 'anfahrt' },
   { id: 'baeume', name: 'Straßenbäume Hamburg', datei: '/data/baeume/meta.json', takt_tage: 400, quelle: 'baeume' },
+  { id: 'baeume-berlin', name: 'Straßenbäume Berlin', datei: '/data/baeume/berlin/meta.json', takt_tage: 400, quelle: 'baeume' },
+  { id: 'baeume-leipzig', name: 'Bäume Leipzig', datei: '/data/baeume/leipzig/meta.json', takt_tage: 400, quelle: 'baeume' },
   { id: 'fahrplan', name: 'Bahnen Hamburg nach Soll-Fahrplan', datei: '/hh/fahrplan.json', takt_tage: 120, quelle: 'fahrplan' },
   { id: 'strassenlaerm', name: 'Straßenlärm Hamburg (Lärmkarte 2022)', datei: '/data/laerm_hh/meta.json', takt_tage: null, quelle: 'strassenlaerm' },
   { id: 'hamburg', name: 'Gebäude Hamburg mit Dachformen', datei: '/tiles/hh/meta.json', takt_tage: 500, quelle: 'hamburg' },
