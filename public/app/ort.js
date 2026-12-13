@@ -224,6 +224,15 @@ function kzListe(){const el=$('#kzl');if(!el||!KZ)return;const q=($('#kzq').valu
   el.innerHTML=(n?'':'<p class="plain">Keine Kennzahl passt.</p>')+zeig.map(k=>'<details class="kz"><summary><b>'+esc(k.name)+'</b><em>'+esc(k.beschreibung||'')+'</em><span>'+[G&&k.gemeinde?'Gemeinde '+kzw(k.gemeinde.wert)+(k.kreis?'':' ('+k.gemeinde.jahr+')'):'',k.kreis?'Kreis '+kzw(k.kreis.wert)+' ('+k.kreis.jahr+')':'',k.bund?'Bund '+kzw(k.bund.wert):''].filter(Boolean).join(' · ')+'</span></summary>'+
     '<ul class="read">'+(k.gemeinde?'<li>Gemeinde, '+k.gemeinde.jahr+': '+kzw(k.gemeinde.wert)+'</li>':'')+(k.kreis_frueher&&k.kreis&&k.kreis_frueher.jahr!==k.kreis.jahr?'<li>Kreis: '+k.kreis_frueher.jahr+' '+kzw(k.kreis_frueher.wert)+' → '+k.kreis.jahr+' '+kzw(k.kreis.wert)+'</li>':'')+(k.land?'<li>Land, '+k.land.jahr+': '+kzw(k.land.wert)+'</li>':'')+(k.bund?'<li>Bund, '+k.bund.jahr+': '+kzw(k.bund.wert)+'</li>':'')+'</ul>'+
     '<p class="src" style="margin-top:4px">Grundlage: '+esc(k.grundlage||'Laufende Raumbeobachtung des BBSR')+'. Zeitreihe: <code>/api/v1/kennzahlen?kreis='+esc(KZ.kreis)+'&amp;kuerzel='+esc(k.kuerzel)+'</code></p></details>').join('')+(n>60?'<p class="src">'+fmt(n)+' Treffer, die ersten 60 stehen hier. Suche oder Thema grenzt ein.</p>':'')}
+// Gebäude, Heizung, Baujahr (Zensus 2022, 100-m-Gitter): nur die Umgebung aus 3 x 3 Zellen, weil einzelne Zellen stark geheimhaltungsverändert sind
+let gbPt=null;
+async function loadGb(my,pt){const el=$('#gbb');if(!el||gbPt===pt)return;gbPt=pt;let d=null;try{const r=await fetch('api/v1/gebaeude?lat='+pt.lat.toFixed(5)+'&lon='+pt.lon.toFixed(5));if(r.ok)d=await r.json()}catch(e){}
+  if(my!==kern.seq()||!$('#gbb'))return;if(!d){el.innerHTML='<p class="note">Die Gebäudedaten sind gerade nicht erreichbar.</p>';gbPt=null;return}
+  const u=d.umgebung;if(!u.werte){el.innerHTML='<p class="plain">Im Umkreis von rund 150 m stehen laut Zensus 2022 keine Gebäude mit Wohnraum, oder die Zahlen sind geheim gehalten.</p><p class="src"><a href="quellen.html#gebaeude100" style="color:var(--glow)">Quelle und Grenzen</a></p>';return}
+  const tab=w=>'<h4 class="gbh">'+esc(w.name)+'</h4>'+(w.verteilung.length?'<ul class="gbl">'+w.verteilung.slice(0,4).map(v=>'<li><span>'+esc(v.name)+'</span><b>'+String(v.anteil_prozent).replace('.',',')+' %</b><i style="width:'+Math.max(2,v.anteil_prozent)+'%"></i></li>').join('')+'</ul>':'<p class="src">Keine Angabe (geheim gehalten).</p>');
+  el.innerHTML='<p class="plain">Rund '+fmt(u.werte.heizungsart.gebaeude)+' Gebäude mit Wohnraum im Quadrat von 300 m um den Punkt (Zensus 2022). Anteile an den genannten Gebäuden; über ein einzelnes Haus sagen die Zahlen nichts.</p>'+
+    ['energietraeger','heizungsart','baujahr','gebaeudetyp'].map(k=>tab(u.werte[k])).join('')+
+    '<p class="src">Quelle: Zensus 2022, Statistische Ämter des Bundes und der Länder, dl-de/by-2-0. Zur Geheimhaltung leicht veränderte Zahlen, Stand Mai 2022. <a href="quellen.html#gebaeude100" style="color:var(--glow)">Quelle und Grenzen</a> · Daten: <code>/api/v1/gebaeude</code></p>'}
 async function loadKz(my,pt){const el=$('#kzb');if(!el||kzPt===pt)return;kzPt=pt;let d=null;try{const r=await fetch('api/v1/kennzahlen?lat='+pt.lat.toFixed(5)+'&lon='+pt.lon.toFixed(5)+'&reihe=nein');if(r.ok)d=await r.json()}catch(e){}
   if(my!==kern.seq()||!$('#kzb'))return;if(!d){el.innerHTML='<p class="note">Die Kennzahlen sind gerade nicht erreichbar.</p>';kzPt=null;return}KZ=d;
   const th=[...new Set(d.kennzahlen.map(k=>k.thema))];
@@ -232,5 +241,5 @@ async function loadKz(my,pt){const el=$('#kzb');if(!el||kzPt===pt)return;kzPt=pt
     '<p class="src">Quelle: '+esc(d.quelle)+', '+esc(d.lizenz)+', <a href="https://www.bbsr.bund.de" rel="noopener" style="color:var(--glow)">www.bbsr.bund.de</a>. '+esc(d.veraenderung)+' '+esc(d.hinweis)+' <a href="quellen.html#inkar" style="color:var(--glow)">Stand und Grenzen</a></p>';
   $('#kzq').oninput=kzListe;$('#kzt').onchange=kzListe;kzListe()}
 function setzeOrt(o){OG=o.gemeinde||null;OW=o.wirtschaft||null;OL=o.laden||null;OB=o.bahn||null}
-return {loadBau,loadLB,loadUnf,loadKz,setzeOrt};
+return {loadBau,loadLB,loadUnf,loadKz,loadGb,setzeOrt};
 }

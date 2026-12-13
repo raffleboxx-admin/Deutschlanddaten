@@ -1,0 +1,295 @@
+{
+ "quelle": "Statistische Ämter des Bundes und der Länder, Zensus 2022, Gitterdaten 100 m: Gebäude mit Wohnraum nach überwiegender Heizungsart, Energieträger der Heizung, Baujahr (Mikrozensus-Klassen) und Gebäudetyp",
+ "stand": "Stichtag 15. Mai 2022 (veröffentlicht 2024, Fassung vom 08.07.2025)",
+ "lizenz": "Datenlizenz Deutschland – Namensnennung – Version 2.0 (dl-de/by-2-0)",
+ "herkunft": "https://www.destatis.de/static/DE/zensus/gitterdaten/",
+ "hinweis": "Anzahl der Gebäude mit Wohnraum je Gitterzelle von 100 m Seitenlänge (ETRS89-LAEA, EPSG:3035). Zur Geheimhaltung sind die Zahlen nach der Cell-Key-Methode leicht verändert; deshalb weichen Summen ab, und „0“ kann auch „auf null geändert“ heißen. Zellen ohne Gebäude mit Wohnraum fehlen. Energieträger und Heizungsart: der, mit dem der größte Teil der Wohnfläche beheizt wird. Sagt nichts über ein einzelnes Gebäude. Die Anteile beziehen sich auf die Summe der genannten Merkmale, damit sie zusammen 100 % ergeben; „gebaeude“ ist die veröffentlichte Gesamtzahl.",
+ "raster": {
+  "x0": 4031000,
+  "y0": 2689000,
+  "zelle_m": 100,
+  "block": 100
+ },
+ "tabellen": [
+  {
+   "id": "heizungsart",
+   "name": "Überwiegende Heizungsart"
+  },
+  {
+   "id": "energietraeger",
+   "name": "Energieträger der Heizung"
+  },
+  {
+   "id": "baujahr",
+   "name": "Baujahr"
+  },
+  {
+   "id": "gebaeudetyp",
+   "name": "Gebäudetyp"
+  }
+ ],
+ "spalten": [
+  {
+   "nr": 0,
+   "tabelle": "heizungsart",
+   "merkmal": "Insgesamt_Heizungsart",
+   "name": "Gebäude insgesamt",
+   "insgesamt": true
+  },
+  {
+   "nr": 1,
+   "tabelle": "heizungsart",
+   "merkmal": "Fernheizung",
+   "name": "Fernheizung",
+   "insgesamt": false
+  },
+  {
+   "nr": 2,
+   "tabelle": "heizungsart",
+   "merkmal": "Etagenheizung",
+   "name": "Etagenheizung",
+   "insgesamt": false
+  },
+  {
+   "nr": 3,
+   "tabelle": "heizungsart",
+   "merkmal": "Blockheizung",
+   "name": "Blockheizung",
+   "insgesamt": false
+  },
+  {
+   "nr": 4,
+   "tabelle": "heizungsart",
+   "merkmal": "Zentralheizung",
+   "name": "Zentralheizung",
+   "insgesamt": false
+  },
+  {
+   "nr": 5,
+   "tabelle": "heizungsart",
+   "merkmal": "Einzel_Mehrraumoefen",
+   "name": "Einzel- oder Mehrraumöfen",
+   "insgesamt": false
+  },
+  {
+   "nr": 6,
+   "tabelle": "heizungsart",
+   "merkmal": "keine_Heizung",
+   "name": "keine Heizung",
+   "insgesamt": false
+  },
+  {
+   "nr": 7,
+   "tabelle": "energietraeger",
+   "merkmal": "Insgesamt_Energietraeger",
+   "name": "Gebäude insgesamt",
+   "insgesamt": true
+  },
+  {
+   "nr": 8,
+   "tabelle": "energietraeger",
+   "merkmal": "Gas",
+   "name": "Gas",
+   "insgesamt": false
+  },
+  {
+   "nr": 9,
+   "tabelle": "energietraeger",
+   "merkmal": "Heizoel",
+   "name": "Heizöl",
+   "insgesamt": false
+  },
+  {
+   "nr": 10,
+   "tabelle": "energietraeger",
+   "merkmal": "Holz_Holzpellets",
+   "name": "Holz, Holzpellets",
+   "insgesamt": false
+  },
+  {
+   "nr": 11,
+   "tabelle": "energietraeger",
+   "merkmal": "Biomasse_Biogas",
+   "name": "Biomasse (ohne Holz), Biogas",
+   "insgesamt": false
+  },
+  {
+   "nr": 12,
+   "tabelle": "energietraeger",
+   "merkmal": "Solar_Geothermie_Waermepumpen",
+   "name": "Solar-/Geothermie, Wärmepumpen",
+   "insgesamt": false
+  },
+  {
+   "nr": 13,
+   "tabelle": "energietraeger",
+   "merkmal": "Strom",
+   "name": "Strom (ohne Wärmepumpen)",
+   "insgesamt": false
+  },
+  {
+   "nr": 14,
+   "tabelle": "energietraeger",
+   "merkmal": "Kohle",
+   "name": "Kohle",
+   "insgesamt": false
+  },
+  {
+   "nr": 15,
+   "tabelle": "energietraeger",
+   "merkmal": "Fernwaerme",
+   "name": "Fernwärme",
+   "insgesamt": false
+  },
+  {
+   "nr": 16,
+   "tabelle": "energietraeger",
+   "merkmal": "kein_Energietraeger",
+   "name": "kein Energieträger",
+   "insgesamt": false
+  },
+  {
+   "nr": 17,
+   "tabelle": "baujahr",
+   "merkmal": "Insgesamt_Gebaeude",
+   "name": "Gebäude insgesamt",
+   "insgesamt": true
+  },
+  {
+   "nr": 18,
+   "tabelle": "baujahr",
+   "merkmal": "Vor1919",
+   "name": "vor 1919",
+   "insgesamt": false
+  },
+  {
+   "nr": 19,
+   "tabelle": "baujahr",
+   "merkmal": "a1919bis1948",
+   "name": "1919 bis 1948",
+   "insgesamt": false
+  },
+  {
+   "nr": 20,
+   "tabelle": "baujahr",
+   "merkmal": "a1949bis1978",
+   "name": "1949 bis 1978",
+   "insgesamt": false
+  },
+  {
+   "nr": 21,
+   "tabelle": "baujahr",
+   "merkmal": "a1979bis1990",
+   "name": "1979 bis 1990",
+   "insgesamt": false
+  },
+  {
+   "nr": 22,
+   "tabelle": "baujahr",
+   "merkmal": "a1991bis2000",
+   "name": "1991 bis 2000",
+   "insgesamt": false
+  },
+  {
+   "nr": 23,
+   "tabelle": "baujahr",
+   "merkmal": "a2001bis2010",
+   "name": "2001 bis 2010",
+   "insgesamt": false
+  },
+  {
+   "nr": 24,
+   "tabelle": "baujahr",
+   "merkmal": "a2011bis2019",
+   "name": "2011 bis 2019",
+   "insgesamt": false
+  },
+  {
+   "nr": 25,
+   "tabelle": "baujahr",
+   "merkmal": "a2020undspaeter",
+   "name": "2020 und später",
+   "insgesamt": false
+  },
+  {
+   "nr": 26,
+   "tabelle": "gebaeudetyp",
+   "merkmal": "Insgesamt_Gebaeude",
+   "name": "Gebäude insgesamt",
+   "insgesamt": true
+  },
+  {
+   "nr": 27,
+   "tabelle": "gebaeudetyp",
+   "merkmal": "FreiEFH",
+   "name": "freistehendes Einfamilienhaus",
+   "insgesamt": false
+  },
+  {
+   "nr": 28,
+   "tabelle": "gebaeudetyp",
+   "merkmal": "EFH_DHH",
+   "name": "Einfamilienhaus als Doppelhaushälfte",
+   "insgesamt": false
+  },
+  {
+   "nr": 29,
+   "tabelle": "gebaeudetyp",
+   "merkmal": "EFH_Reihenhaus",
+   "name": "Einfamilienhaus als Reihenhaus",
+   "insgesamt": false
+  },
+  {
+   "nr": 30,
+   "tabelle": "gebaeudetyp",
+   "merkmal": "Freist_ZFH",
+   "name": "freistehendes Zweifamilienhaus",
+   "insgesamt": false
+  },
+  {
+   "nr": 31,
+   "tabelle": "gebaeudetyp",
+   "merkmal": "ZFH_DHH",
+   "name": "Zweifamilienhaus als Doppelhaushälfte",
+   "insgesamt": false
+  },
+  {
+   "nr": 32,
+   "tabelle": "gebaeudetyp",
+   "merkmal": "ZFH_Reihenhaus",
+   "name": "Zweifamilienhaus als Reihenhaus",
+   "insgesamt": false
+  },
+  {
+   "nr": 33,
+   "tabelle": "gebaeudetyp",
+   "merkmal": "MFH_3bis6Wohnungen",
+   "name": "Mehrfamilienhaus, 3 bis 6 Wohnungen",
+   "insgesamt": false
+  },
+  {
+   "nr": 34,
+   "tabelle": "gebaeudetyp",
+   "merkmal": "MFH_7bis12Wohnungen",
+   "name": "Mehrfamilienhaus, 7 bis 12 Wohnungen",
+   "insgesamt": false
+  },
+  {
+   "nr": 35,
+   "tabelle": "gebaeudetyp",
+   "merkmal": "MFH_13undmehrWohnungen",
+   "name": "Mehrfamilienhaus, 13 und mehr Wohnungen",
+   "insgesamt": false
+  },
+  {
+   "nr": 36,
+   "tabelle": "gebaeudetyp",
+   "merkmal": "AndererGebaeudetyp",
+   "name": "anderer Gebäudetyp",
+   "insgesamt": false
+  }
+ ],
+ "bloecke": 3812,
+ "zellen": 2371676,
+ "format": "gzip; je Zelle uint16 Zellnummer, uint8 Anzahl, je Eintrag uint8 Spalte und uint8 Wert (255: dann uint16)"
+}

@@ -54,7 +54,7 @@ Nicht nutzbar: Autobahn-API (keine Lizenz; GeoNutzV nur am App-Eintrag – bei d
 | Regionalstatistik: Pkw nach Kraftstoff/E-Autos, Tourismus, Pflegeplätze, Kinderbetreuung, Schulen, Wohngeld, Flächennutzung | `regionalstatistik.de/genesisws/downloader/…` | dl-de/by-2-0 | neue Kreisebenen | klein | ja |
 | Schulverzeichnis Berlin | WFS `gdi.berlin.de/services/wfs/schulen` | dl-de/zero-2-0 | amtliche Schulen | klein | ja |
 
-Nicht nutzbar oder offen: INKAR (keine formale Lizenz, TLS-Fehler), BA-Statistik (eigene Bedingungen, keine stabilen Dateien), Handels-/Unternehmensregister (Personennamen), Immobilienrichtwerte Niedersachsen (Lizenz widersprüchlich), Einzel-Insolvenzbekanntmachungen (nicht zur Weiterverwendung freigegeben).
+Seit 13. Dezember 2026 eingebunden: INKAR (`v1/kennzahlen`; die Nutzungshinweise des BBSR nennen dl-de/by-2-0, der Download-Server hat keinen TLS-Fehler) und aus den weiteren Zensus-Gittern Heizungsart, Energieträger, Baujahr und Gebäudetyp (`v1/gebaeude`). Nicht nutzbar oder offen: BA-Statistik (eigene Bedingungen, keine stabilen Dateien), Handels-/Unternehmensregister (Personennamen), Immobilienrichtwerte Niedersachsen (Lizenz widersprüchlich), Einzel-Insolvenzbekanntmachungen (nicht zur Weiterverwendung freigegeben).
 
 ## Energie und 3D-Stadt
 

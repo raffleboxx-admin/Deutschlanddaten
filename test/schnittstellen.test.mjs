@@ -75,7 +75,7 @@ const ort = await import('../functions/api/v1/ort.js');
     assert.deepEqual(paketFuer('/data/umfeld/t/10_11.json'), { paket: '/data/umfeld/t/pack-3_3.bin', name: '10_11.json' }); assert.equal(paketFuer('/data/umfeld/meta.json'), null);
     assert.equal(paketFuer('/data/gemeinden/02000.json').paket, '/data/gemeinden/pack-020.bin');
     console.log('buendel ok:', pakete, 'Pakete'); }
-  const st = await (await (await import('../functions/api/status.js')).onRequestGet(ctx('/api/status'))).json(); assert.equal(st.datensaetze.length, 35); assert.ok(st.datensaetze.every((d) => !d.fehler && d.stand), 'Status: jede Datei lesbar und mit Stand');
+  const st = await (await (await import('../functions/api/status.js')).onRequestGet(ctx('/api/status'))).json(); assert.equal(st.datensaetze.length, 36); assert.ok(st.datensaetze.every((d) => !d.fehler && d.stand), 'Status: jede Datei lesbar und mit Stand');
   const api = readFileSync(new URL('../public/doku.html', import.meta.url), 'utf8'); assert.ok(api.includes('api/openapi.json') && api.includes('id="eps"'));
   const ber = readFileSync(new URL('../public/bericht.html', import.meta.url), 'utf8'); for (const a of ['api/v1/ort', 'api/v1/standort', 'api/v1/bauprojekte', 'api/v1/energie']) assert.ok(ber.includes(a), 'Bericht ohne ' + a);
   assert.ok(readFileSync(new URL('../public/app/app.js', import.meta.url), 'utf8').includes('bericht.html?lat='), 'Ortsauskunft ohne Verweis auf den Bericht');
@@ -161,3 +161,14 @@ const ort = await import('../functions/api/v1/ort.js');
   assert.equal((await hol('?lat=95&lon=10'))[0], 400);
   console.log('kennzahlen ok');
 }
+
+// Gebäude im 100-m-Gitter (Zensus 2022): Umgebung in Braunschweig, Anteile ergeben 100 %, Meer ohne Daten, Fehler
+{ const gb = await import('../functions/api/v1/gebaeude.js'), hol = async (q) => { const r = await gb.onRequestGet(ctx('/api/v1/gebaeude' + q)); return [r.status, await r.json()]; };
+  let [s, j] = await hol('?lat=52.2689&lon=10.5268');
+  assert.equal(s, 200); assert.equal(j.zelle.id, 'CRS3035RES100mN3240000E4356900'); assert.equal(j.zelle.werte.baujahr.verteilung[0].merkmal, 'a1949bis1978', 'Zelle wie in der Originaldatei');
+  assert.equal(j.umgebung.zellen_mit_gebaeuden, 8); assert.equal(j.umgebung.werte.heizungsart.gebaeude, 64);
+  for (const w of Object.values(j.umgebung.werte)) { const p = w.verteilung.reduce((a, v) => a + v.anteil_prozent, 0); assert.ok(Math.abs(p - 100) < 0.5, w.name + ' ' + p); }
+  assert.ok(j.lizenz.includes('dl-de/by-2-0') && j.quelle.includes('Zensus 2022'));
+  [s, j] = await hol('?lat=54.5&lon=7.0'); assert.equal(s, 200); assert.equal(j.zelle.in_den_daten, false); assert.equal(j.umgebung.zellen_mit_gebaeuden, 0);
+  assert.equal((await hol('?lat=95&lon=7'))[0], 400);
+  console.log('gebaeude ok'); }
