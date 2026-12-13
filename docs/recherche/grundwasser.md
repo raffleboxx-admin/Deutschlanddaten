@@ -34,7 +34,7 @@ Eingebunden in `v1/boden`:
 - Sachsen: `https://luis.sachsen.de/arcgis/services/boden/bk50/MapServer/WMSServer`, Ebene `1` (dl-de/by-2-0 laut Dienst). Texte `LEG_TXT`, `LBA_TXT`, `SME_TXT` in Umschrift ohne Umlaute; `GWS`, `VNG` sind Schlüssel ohne Legende und bleiben weg.
 - Bayern: `https://www.lfu.bayern.de/gdi/wms/boden/uebk25`, Ebene `kartiereinheiten_uebk25` (CC BY 4.0, Namensnennung „Datenquelle: Bayerisches Landesamt für Umwelt, www.lfu.bayern.de“). Nur der Text der Kartiereinheit; Städte als „Bebaute Flächen“.
 
-Nicht nutzbar: Niedersachsen (LBEG, Genehmigung), Baden-Württemberg (LGRB, keine offene Lizenz). Brandenburg (`inspire.brandenburg.de/services/boart_wms` leitet um) und die übrigen Länder sind noch nicht geprüft.
+Nicht nutzbar: Niedersachsen (LBEG, Genehmigung), Baden-Württemberg (LGRB, keine offene Lizenz; Nachtrag 13. Dezember 2026: die hydrogeologische Karte HK50 des LGRB steht unter dl-de/by-2-0, siehe `luecken-2026-12.md`). Brandenburg (`inspire.brandenburg.de/services/boart_wms` leitet um) und die übrigen Länder sind noch nicht geprüft.
 
 Ebenfalls gesehen: Geothermie-Dienst NRW (`https://www.wms.nrw.de/gd/GT`, frei mit Quellenhinweis, aber ohne benannte Lizenz in den Fähigkeiten); nicht eingebaut.
 

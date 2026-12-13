@@ -72,7 +72,7 @@ Nicht nutzbar oder offen: INKAR (keine formale Lizenz, TLS-Fehler), BA-Statistik
 | Baumkataster Berlin, Köln, Leipzig | WFS der Städte | dl-de/zero bzw. dl-de/by | Bäume wie Hamburg | klein | ja |
 | Hamburg Stadtmöblierung (WC mit Trinkbrunnen, Spielplätze, Grün) | OGC-API | dl-de/by bzw. dl-de/zero | Nahumfeld | klein | ja |
 
-Nicht nutzbar: Hausumringe/Hauskoordinaten des BKG (nur an Behörden), Wasserstoff-Kernnetz (nur Bild), LGRB-BW (other-closed), Solar-Kataster Hessen (Lizenz ohne Text), Baumdaten Bonn/Düsseldorf (closed), Netzbetreiber je Ort (nichts Offenes).
+Nicht nutzbar: Hausumringe/Hauskoordinaten des BKG (nur an Behörden), Wasserstoff-Kernnetz (nur Bild), LGRB-BW nur für einzelne kostenpflichtige Reihen (ISONG, BSK, Bergbauberechtigungen; die Kartenwerke selbst stehen laut Metadaten unter dl-de/by-2-0, siehe Nachsuche), Solar-Kataster Hessen (Lizenz ohne Text), Baumdaten Bonn/Düsseldorf (closed), Netzbetreiber je Ort (nichts Offenes).
 
 ## Länderdienste: neue Funde für bestehende Lücken (erste Suche)
 
@@ -92,4 +92,52 @@ Weiter nicht nutzbar: Bodenrichtwerte BW (kommerziell ausgeschlossen), SL (Stand
 
 ## Länderdienste: gezielte Nachsuche je Land
 
-(wird nach Abschluss der drei Nachsuchen ergänzt)
+Drei Nachsuchen (Nord: SH, HH, HB, NI, MV; Ost: BE, BB, SN, ST, TH; Süd/West: BW, BY, HE, RP, SL, NW) in GDI-DE-Katalog, Landesgeoportalen, GovData, Open.NRW, opengeodata.nrw und ArcGIS-Verzeichnissen der Länder. „Punkt ja“ heißt: Abfrage am Ort selbst gemacht und Antwort gesehen.
+
+### Nutzbar
+
+| Thema | Land | Dienst | Lizenz | Punkt | Folge |
+|---|---|---|---|---|---|
+| Georisiko (Rutschung, Steinschlag, Setzung, Verkarstung) | BW | WMS `services.lgrb-bw.de/ms/lgrb_geola_ing` (`geola_ing_*`, `geola_geo_karst`) | dl-de/by-2-0, „Datenquelle: Regierungspräsidium Freiburg - LGRB“ | ja (Stuttgart: kompressible Lockergesteine, Sulfatverkarstung) | `v1/georisiko`; antwortet erst bei Ausschnitt ≥ 0,02° |
+| Bohrungen (Geologiedatengesetz) | RP | WFS `mapserver.lgb-rlp.de/cgi-bin/mc_geoldg`, `ms:Nachweisdaten` | dl-de/by-2-0 | ja (Mainz: Zweck, Endteufe, Verfahren) | `v1/bohrungen` |
+| Straßenlärm 2022 | SL | Datei (ZIP, Lärmpegel MRoad L_Den) bzw. OGC-API `geoportal.saarland.de/spatial-objects/398` | CC BY 4.0 | ja (Saarbrücken 55–59 dB(A)) | als Raster wie Hamburg, Dienst zu langsam (15–25 s) |
+| Straßenlärm 2022 | BY | WMS `lfu.bayern.de/gdi/wms/laerm/hauptverkehrsstrassen`, `…/ballungsraeume` | CC BY 4.0 | ja (München 64,8 dB(A)), am 13.12. stabil | vor Einbau über mehrere Tage prüfen (Streuung am 10.12.) |
+| Bodenkarte BK50, Hydrogeologie HK50 | BW | WMS `services.lgrb-bw.de/ms/lgrb_geola_bod`, `…/lgrb_geola_hyd` | dl-de/by-2-0 | ja | `v1/boden` |
+| Archäologische Kulturdenkmale | BW | WFS `owsproxy.lgl-bw.de/owsproxy/wfs/WFS_LAD_Archaeologische_Kulturdenkmale_BW` | dl-de/by-2-0 | ja (Heidelberg 30 Treffer) | `v1/denkmal` mit `nur_bodendenkmale` wie BB |
+| Bodenübersichtskarte BÜK100, Versickerung, Staunässe | SL | WMS `geoportal.saarland.de/arcgis/services/Internet/Boden_Internet/MapServer/WMSServer` | CC BY 4.0 | ja | `v1/boden` |
+| Grundwasser-Flurabstand an Bohrpunkten | RP | WMS `mapserver.lgb-rlp.de/cgi-bin/mc_wlf`, `gwfa` (`GWRUHE2`) | dl-de/by-2-0 | ja (Mainz 4) | Einheit nicht belegt, erst klären |
+| Erdwärme-Ampel | SL | WMS `…/Internet/Geothermie/MapServer/WMSServer` | CC BY 4.0 | ja | `v1/waerme` |
+| Hydrogeologie dHK100 (artesisch, Deckschichten) | BY | WMS `lfu.bayern.de/gdi/wms/geologie/hk100` | CC BY 4.0 | ja (Ingolstadt) | kein Flurabstand |
+| Bebauungspläne Landkreis Amberg-Sulzbach | BY | WFS `gis.amberg-sulzbach.de/geoserver/geltungsbereiche/ows` (783 Pläne) | CC BY 4.0 | Abruf ja | Register `STAEDTE` |
+| Wasserschutz- und Überschwemmungsgebiete | TH | `geoproxy.geoportal-th.de/geoproxy/services/WSG_HQSG` (`wsg_hqsg`), `…/UESG` (`uesg`) | CC BY 4.0 | ja | `v1/wasserrecht` |
+| Bebauungspläne (XPlanung) | ST | `xplan2.geodatenportal.sachsen-anhalt.de/xplansyn-wfs/services/xplansynwfs` | dl-de/zero-2-0 (Metadaten) | ja (Halle) | Bestand im Aufbau |
+| Bodenkarte BGK100 | TH | `geoproxy.geoportal-th.de/geoproxy/services/bodengeologie` (`bgk100`) | CC BY 4.0 | ja | `v1/boden` |
+| Bodendaten LAGB (MMK) | ST | ArcGIS `LAGB_Bodendaten_B1_OpenData/MapServer`, Ebene 331 | CC BY 4.0 | ja | VBK50 (341/342) klären |
+| Ingenieurgeologische Karte | BE | WMS `gdi.berlin.de/services/wms/ua_ingenieurgeologkarte_2017` | dl-de/zero-2-0 | ja | nur Teilgebiete |
+| Bodenübersichtskarte BÜK300, Konzeptbodenkarte (WCS `kbk_wcs`) | BB | `inspire.brandenburg.de/services/bokarten_wms` (`grundk_buek300`) | dl-de/by-2-0 | ja | erklärt leere BK50 (nur Blatt Potsdam) |
+| Ingenieurgeologische Karte IGK50 (Baugrund) | NI | `nibis.lbeg.de/net3/public/ogc.ashx?NodeId=193`, Ebene L152 | CC BY 4.0 | ja | `v1/boden` bzw. `v1/georisiko` |
+| Grundwasseroberfläche HK50 | NI | wie oben, Ebene L159 | CC BY 4.0 | ja | Höhe in m NN, kein Flurabstand |
+| Bodenkarte BK50 | SH | `umweltgeodienste.schleswig-holstein.de/WMS_BodenkundlicheKarten` (`BK50_Karte`) | CC BY 4.0 | ja | `v1/boden` |
+| Archäologische Denkmale | SH | CSV (Flächen) | CC0 | Datei | Baudenkmale nur als Adressliste (CC BY 4.0) |
+| Bodenrichtwerte 2026 | HH | GML-Datei im Transparenzportal, OGC-API `uek_normierte_bodenrichtwerte` | dl-de/by-2-0 | ja | Ergänzung zum bestehenden Abruf |
+| Baudenkmale, Straßenlärm 2022 | Rostock | WFS der Stadt | CC0 | ja | einzelne Stadt |
+| Geologische Karte 1:5.000, Bodenformen | HH | Dienste der Urban Data Platform | dl-de/by-2-0 | ja | Baugrund Hamburg |
+
+### Zur Entscheidung
+
+- Denkmäler Sachsen: `cardomap3.idu.de/lfds/public/ogc.ashx?PKGID=5` (L1–L3, mit Name, Datierung, Flurstück; geprüft an der Frauenkirche) unter **CC BY 3.0 DE**. Verlangt wie CC BY 4.0 nur Namensnennung, steht aber nicht auf der Liste der zugelassenen Lizenzen.
+- Denkmalatlas Niedersachsen: Metadaten CC BY 4.0, Schnittstelle CC BY-SA – widersprüchlich, erst klären.
+- Bremen: „CC-BY“ ohne Versionsangabe.
+- Bebauungspläne Landkreis Regensburg: GovData CC0, GDI-DE CC BY-ND.
+
+### Gesucht, nichts Offenes gefunden
+
+- Altlasten: in allen Ländern (Herne `geodaten.herne.de/geoserver/altlasten` CC0/dl-de/zero, aber weiter in Wartung; Bochum ohne Datei).
+- Grundwasserflurabstand: HE, SL, BW, NW (NW nur als eigene Rechnung aus Grundwassergleichen und DGM möglich), ST (nur mit Anmeldung); BB als 273-MB-Datei (dl-de/by-2-0).
+- Bodenrichtwerte: BY, SL (Einbindung untersagt), SH, HB.
+- Bebauungspläne: SL (Rechte bei den Gemeinden), SN (ohne Lizenz); Nürnberg trotz CC BY 4.0 „Service not found“.
+- Georisiken und Bohrungen HE: nur private Nutzung bzw. ohne Lizenz.
+- Wasserschutzgebiete NW (Gewinnzweck nur mit Genehmigung; offen nur geplante Gebiete), BW (LUBW-Nutzungsvereinbarung).
+- Denkmäler ST (NC-ND), MV (LUNG CC BY-SA 3.0).
+- Überschwemmungsgebiete ST (eigene Bedingungen); Bohrungen BW, SL (nur Landesnetz).
+- Straßenlärm 2022: RP (im Katalog nur 2012 und 2017), SH (ungeprüft).
