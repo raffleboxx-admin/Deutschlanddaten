@@ -8,8 +8,7 @@ Lädt die ZIP-Dateien von destatis.de (falls noch nicht vorhanden) und schreibt 
   b/<bx>_<by>.bin    Blöcke von 32 x 32 Zellen mit allen Feldern hintereinander (für die Schnittstelle)
 Kodierung je Zelle: 0 = kein Wert veröffentlicht; sonst (Wert * faktor + 1), Bit 15 = Aussagewert eingeschränkt (KLAMMERN).
 """
-import pathlib
-import csv, gzip, io, json, os, struct, sys, urllib.request, zipfile
+import csv, gzip, io, json, os, pathlib, struct, sys, urllib.request, zipfile
 from array import array
 
 BASIS = 'https://www.destatis.de/static/DE/zensus/gitterdaten/'

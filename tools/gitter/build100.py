@@ -9,8 +9,7 @@ Nutzt dieselben ZIP-Dateien von destatis.de wie tools/gitter/build.py (lädt sie
 Kodierung je Wert wie im 1-km-Gitter: 0 = kein Wert veröffentlicht; sonst (Wert * faktor + 1), Bit 15 = Aussagewert
 eingeschränkt (KLAMMERN). Alle Zahlen Little Endian. Das Raster ist ETRS89-LAEA (EPSG:3035).
 """
-import pathlib
-import collections, csv, io, json, os, shutil, struct, sys, urllib.request, zipfile
+import collections, csv, io, json, os, pathlib, shutil, struct, sys, urllib.request, zipfile
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

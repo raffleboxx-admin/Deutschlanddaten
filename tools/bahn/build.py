@@ -13,10 +13,11 @@ Ein Block hat vier Listen, Koordinaten als ganze Zahlen in 1e-5 Grad relativ zur
   h  Bahnhöfe und Haltepunkte in Betrieb [x, y, bezeichnung, art]
 strom, gleise, sicherung, strassenart, kreuzungsart, art sind Stellen in den Tabellen von meta.json.
 """
-import datetime, io, re, json, math, pathlib, sqlite3, struct, sys, tempfile, urllib.request, zipfile
+import datetime, io, re, json, math, pathlib, sqlite3, sys, tempfile, urllib.request, zipfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
-from bahnbau.build import URL, utm32  # noqa: E402
+from bahnbau.build import URL  # noqa: E402
+from gemeinsam.geo import gpkg_teile as geometrie, utm32, vereinfache  # noqa: E402
 
 ZIEL = pathlib.Path(__file__).resolve().parents[2] / 'public' / 'data' / 'bahn'
 KANTE, X0, Y0 = 1.0, 5.0, 47.0
@@ -24,49 +25,10 @@ KANTE, X0, Y0 = 1.0, 5.0, 47.0
 STRASSE = ('Straße', 'Autobahn', 'Fahrverkehr', 'KFZ-Verkehr', 'Rad-/Fußweg')
 
 
-def geometrie(blob):
-    """GeoPackage-Geometrie -> Liste von Linien in UTM 32 (Punkte als Liste mit einer Linie aus einem Punkt)."""
-    assert blob[:2] == b'GP'
-    env = (blob[3] >> 1) & 7
-    pos = 8 + {0: 0, 1: 32, 2: 48, 3: 48, 4: 64}[env]
-
-    def lese(pos):
-        bo = '<' if blob[pos] == 1 else '>'
-        typ, = struct.unpack_from(bo + 'I', blob, pos + 1); pos += 5
-        dim = 2 + (1 if typ // 1000 in (1, 2) else 0) + (2 if typ // 1000 == 3 else 0)
-        if typ % 1000 == 1:
-            return [[struct.unpack_from(bo + 'dd', blob, pos)]], pos + 8 * dim
-        if typ % 1000 == 2:
-            n, = struct.unpack_from(bo + 'I', blob, pos); pos += 4
-            return [[struct.unpack_from(bo + 'dd', blob, pos + i * 8 * dim) for i in range(n)]], pos + n * 8 * dim
-        if typ % 1000 in (4, 5, 11):
-            n, = struct.unpack_from(bo + 'I', blob, pos); pos += 4; out = []
-            for _ in range(n):
-                teil, pos = lese(pos); out += teil
-            return out, pos
-        raise ValueError('Geometrietyp %d wird nicht unterstützt' % typ)
-    return lese(pos)[0]
 
 
-def vereinfache(pts, tol=5.0):
-    """Douglas-Peucker in Metern (UTM)."""
-    if len(pts) < 3:
-        return pts
-    keep = [False] * len(pts); keep[0] = keep[-1] = True; stapel = [(0, len(pts) - 1)]
-    while stapel:
-        a, b = stapel.pop(); (ax, ay), (bx, by) = pts[a], pts[b]; dx, dy = bx - ax, by - ay; ll = dx * dx + dy * dy
-        best, bi = -1, -1
-        for i in range(a + 1, b):
-            px, py = pts[i]
-            if ll == 0:
-                d = math.hypot(px - ax, py - ay)
-            else:
-                t = max(0, min(1, ((px - ax) * dx + (py - ay) * dy) / ll)); d = math.hypot(px - ax - t * dx, py - ay - t * dy)
-            if d > best:
-                best, bi = d, i
-        if best > tol:
-            keep[bi] = True; stapel += [(a, bi), (bi, b)]
-    return [p for p, k in zip(pts, keep) if k]
+
+
 
 
 class Tabelle(list):
@@ -86,7 +48,6 @@ def rel(lon, lat, k):
 
 
 def main():
-    assert abs(utm32(500000, 5538630.70)[1] - 50) < 1e-4
     if len(sys.argv) > 1:
         z = zipfile.ZipFile(sys.argv[1])
     else:
@@ -109,7 +70,7 @@ def main():
             gl = gl if gl in ('eingleisig', 'zweigleisig') else None
             vk = int(v.split()[0]) if v and v.endswith(' km/h') else None
             for linie in geometrie(g):
-                ll = [utm32(x, y) for x, y in vereinfache(linie)]
+                ll = [utm32(x, y) for x, y in vereinfache(linie, 5.0)]
                 for k in sorted({block(*p) for p in ll}):
                     flach = []
                     for p in ll:

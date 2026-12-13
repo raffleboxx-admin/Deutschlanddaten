@@ -10,27 +10,16 @@ Schreibt die Ebene „alter“ in public/data/kreise.json und ihre Beschreibung 
 Die Werte stehen unverändert da (eine Nachkommastelle). Bis 10. Dezember 2026 war die Ebene aus dem
 1-km-Gitter des Zensus 2022 hochgerechnet.
 """
-import json, pathlib, re, sys, time, urllib.request
+import json, pathlib, re, sys
 
-URL = 'https://www.regionalstatistik.de/genesisws/downloader/00/tables/12411-07-01-4_00.csv'
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+from gemeinsam.regionalstatistik import hole  # noqa: E402
+
 DATEN = pathlib.Path(__file__).resolve().parents[2] / 'public' / 'data'
 
 
-def lade():
-    for versuch in range(6):  # der Dienst antwortet zeitweise mit 503 oder einer HTML-Seite
-        try:
-            with urllib.request.urlopen(urllib.request.Request(URL, headers={'User-Agent': 'opendata-client'}), timeout=180) as r:
-                text = r.read().decode('cp1252')
-            if text.startswith('Tabelle: 12411-07-01-4'):
-                return text
-        except Exception as e:
-            print('  Abruf fehlgeschlagen, neuer Versuch:', e, file=sys.stderr)
-        time.sleep(5 + 5 * versuch)
-    raise SystemExit('Tabelle nicht ladbar')
-
-
 def main():
-    text = pathlib.Path(sys.argv[1]).read_text(encoding='cp1252') if len(sys.argv) > 1 else lade()
+    text = pathlib.Path(sys.argv[1]).read_text(encoding='cp1252') if len(sys.argv) > 1 else hole('12411-07-01-4')
     assert 'Durchschnittsalter der Bevölkerung' in text and 'Datenlizenz Deutschland' in text
     tabelle_vom = re.search(r'Stand: ([0-9.]+)', text)[1]
     je, tage = {}, set()
