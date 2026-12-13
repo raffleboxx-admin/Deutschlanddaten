@@ -2,16 +2,17 @@
 
 Ausgelagert aus `CLAUDE.md` am 13. Dezember 2026, Text unverändert. Nach jeder Änderung in diesem Bereich hier fortschreiben.
 
-- `public/data/`: `ebenen.json` (24 Ebenen mit Metadaten), `kreise.json` (Werte je Kreis), `kreise_geo.json`.
+- `public/data/`: `ebenen.json` (26 Ebenen mit Metadaten), `kreise.json` (Werte je Kreis), `kreise_geo.json`.
 - `public/data/gitter/`: Zensus-2022-Gitter 1 km (Einwohner, Miete, Leerstand, Eigentümerquote, Alter), erzeugt mit
   `python3 tools/gitter/build.py` direkt aus den Dateien von destatis.de (lauffähig, lädt selbst). Karte: Rasterbild ab Zoom 9,2
   für Miete, Leerstand, Alter; Klick zeigt die Zelle. Rechenkern in `lib/gitter.js`.
 - `public/data/gitter100/`: dieselben fünf Felder im 100-m-Gitter (seit 10. Dezember 2026; `python3 tools/gitter/build100.py [Ordner mit den ZIPs]`, 3,1 Millionen Zellen in 3.821 dünn besetzten Blöcken von 10 km, 44 MB). `zelle100()` in `lib/gitter.js`; Block `zelle_100m` in `v1/gitter`, `nachbarschaft_100m` in `v1/ort`. Die Seite zeigt daraus nur Einwohner, Miete und Leerstand, mit dem Hinweis, dass die Zahl die Zelle beschreibt und nicht ein Haus; keine Kartenebene.
+- Kartenebenen der Gruppe Wirtschaft (seit 13. Dezember 2026, Wunsch des Nutzers): `insolvenzen` (beantragte Unternehmensinsolvenzen je 1.000 Niederlassungen, `v = [Wert, Anträge, null]`) und `arbeitslos` (Arbeitslosenquote); schreibt `tools/wirtschaft/build.py` am Ende über `kartenebenen()` (allein: `--nur-karte`), also wöchentlich im Workflow. Sachsen-Anhalt meldet keine Kreiswerte der Insolvenzen. Einzelne Insolvenzbekanntmachungen werden bewusst nicht übernommen (nicht zur Weiterverwendung freigegeben, Personennamen bei Selbständigen).
 
 ## Bekannte Mängel in den Daten
 
 
-- Die 24 Ebenen gelten je Kreis (400 Einheiten). Feiner sind nur die fünf Zensus-Felder im 1-km- und im 100-m-Gitter.
+- Die 26 Ebenen gelten je Kreis (400 Einheiten). Feiner sind nur die fünf Zensus-Felder im 1-km- und im 100-m-Gitter.
 - Kriminalität kommt seit 10. Dezember 2026 direkt vom BKA (`tools/kriminalitaet/build.py`, Kreistabelle T01 der PKS 2025 und 2019 als Excel; bka.de bricht Downloads ab, das Skript setzt fort). Die frühere Aufbereitung Dritter stimmte für 2025 in allen 400 Kreisen und 15 Delikten mit dem Original überein, für 2019 in 397.
 - Einkommen je Kreis (seit 10. Dezember 2026): verfügbares Einkommen je Einwohner 2024 aus den Volkswirtschaftlichen Gesamtrechnungen der Länder (`tools/einkommen/build.py`, Arbeitsmappe vom Statistikportal, Adresse mit Monat und Berechnungsstand im Pfad, jährlich von Hand erneuern; Verbreitung mit Quellenangabe gestattet). Ebene `einkommen` in der Gruppe Wohnen, Feld `kuerzel` an der Ebene steuert das Quellenkürzel auf der Seite. Die Tabelle der Regionalstatistik (82411-01-03-4) endet 2021 und wird deshalb nicht genutzt.
 - Die Kreissummen der Unfälle zählt `tools/unfaelle/build.py` seit 10. Dezember 2026 selbst aus den Unfallorten 2024 (identisch mit den früheren Werten).
