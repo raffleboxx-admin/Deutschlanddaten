@@ -26,3 +26,18 @@ Der zweite Hamburger Dienst `geodienste.hamburg.de/HH_WMS_Denkmal_public` (Arch�
 WFS `www.wfs.nrw.de/wfs/denkmal` (Ebenen `denkmal_flaechen` 33.872, `denkmal_punkte` 68.848, `denkmal_linien` 832; nur GML). Lizenz dl-de/zero-2-0 laut Metadatensatz „Listen der Denkmäler nach dem Denkmalschutzgesetz NRW“ im Katalog des Landes (CSW `apps.geoportal.nrw.de/csw/service`), dort auch der Vermerk „Datenbestand im Aufbau“. Abdeckung geprüft mit je 600 m um das Zentrum: Soest 430, Aachen 460, Bonn 342 Einträge; Köln, Düsseldorf, Dortmund, Münster, Paderborn null. Deshalb zwei Schritte in `nrw()`: Punkt (Flächen ± 3 m, Adresspunkte ± 20 m), ohne Treffer die Zahl im Umkreis von 1 km; null ergibt `erfasst: false`. Große Bauten mit entferntem Adresspunkt (Aachener Dom, Bonner Münster) werden am Punkt nicht gefunden; die Umkreiszahl steht dann dabei. Der WMS desselben Dienstes lieferte bei GetFeatureInfo durchweg leere Antworten und wird nicht genutzt.
 
 Niedersachsen: Der Dienst des Denkmalatlas verweist auf CC BY-SA 4.0; das steht nicht auf der Liste der hier genutzten Lizenzen und bleibt draußen.
+
+## Nachtrag 13. Dezember 2026: weitere Länder eingebunden
+
+Auf Wunsch des Nutzers („bau alles ein, was du als Problem klassifiziert hast“) erneut geprüft und eingebunden:
+
+| Land | Dienst | Lizenz | Ergebnis |
+|---|---|---|---|
+| Baden-Württemberg | WFS `owsproxy.lgl-bw.de/owsproxy/wfs/WFS_LAD_Kulturdenkmale_Bau_Kunstdenkmalpflege` und `…/WFS_LAD_Archaeologische_Kulturdenkmale_BW`, je zwei Typen | dl-de/by-2-0 laut AccessConstraints (GovData führt „other-closed“; der Dienst ist genauer) | eingebunden; BBOX vergleicht nur Rechtecke, deshalb `CQL_FILTER=DWITHIN(geom,POINT(x y),3,meters)` in EPSG:25832; Heiliggeistkirche Heidelberg geprüft |
+| Saarland | ArcGIS-WFS `Internet/Denkmalschutz` | CC BY 4.0 (früherer Prüfstand; GetCapabilities: „keine Bedingungen“) | eingebunden; BBOX wirkt nur in EPSG:4326 (Breite, Länge), in EPSG:25832 immer leer, daher der frühere Befund „kein Treffer“; Ludwigskirche geprüft |
+| Bremen | WFS `geodienste.bremen.de/wfs_kulturdenkmale` (nur GML) | „CC-BY“ ohne Version | eingebunden, Lizenz so benannt; Feld `d_4100` (Personen) wird nicht übernommen |
+| Niedersachsen | OGC API `geodatendienste.denkmalatlas.niedersachsen.de/xtraserver-webapi/denkmale/v1`, Sammlung `protectedsite` | CC BY-SA 4.0 laut API | eingebunden mit Hinweis auf die Weitergabe unter gleicher Lizenz; antwortet etwa jedes zweite Mal mit 404, unbekannte Zusätze in der Adresse mit 400 oder 404, deshalb bis zu vier Versuche mit wechselndem `limit` |
+| Sachsen-Anhalt | ArcGIS-REST `LDA/denkmale_public` (nicht `denkmale_udb`) | CC BY-NC-ND 3.0 DE laut Nutzungsbedingungen des LDA | eingebunden als Klasse „nur nicht kommerziell“, Angaben unverändert |
+| Rostock (Stadt) | WFS `geo.sv.rostock.de/geodienste/baudenkmale_denkmalbereiche/wfs` | CC0 1.0 | eingebunden (`STAEDTE`); je Abfrage nur ein Typ, Koordinaten als [Breite, Länge], Punkt in Fläche selbst geprüft |
+| Sachsen | `cardomap3.idu.de/lfds/public/ogc.ashx?PKGID=5` | keine Angabe („Fees: none“, Metadaten „Bedingungen unbekannt“) | technisch nutzbar, ohne belegte Lizenz nicht eingebunden |
+| Schleswig-Holstein | „Geodaten Denkmalliste SH“ (GeoJSON, 17.852 Flächen, EPSG:25832) | CC BY 4.0 | neu gefunden; als Datei aufzubereiten |
