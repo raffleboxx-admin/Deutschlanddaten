@@ -704,7 +704,8 @@ ebSchalter();window.karte=()=>map; // für Prüfungen von außen
 $('#legend').onclick=()=>$('#legend').classList.toggle('zu');if(SMALL)$('#legend').classList.add('zu');
 $('#zeb').onclick=()=>{const m=$('#ebm');m.hidden=!m.hidden;$('#zeb').setAttribute('aria-expanded',!m.hidden)};
 document.addEventListener('click',e=>{if(!e.target.closest('#ebm')&&e.target.id!=='zeb'&&!$('#ebm').hidden){$('#ebm').hidden=true;$('#zeb').setAttribute('aria-expanded',false)}});
-setInterval(()=>{const sb=document.querySelector('.sunbar');if(sb)sb.style.display=ready&&map.getZoom()>=12?'':'none'},800);document.querySelector('.sunbar').style.display='none';
+let SONNE=false;try{SONNE=localStorage.getItem('sonneAn')==='1'}catch(e){}$('#zsun').setAttribute('aria-pressed',SONNE);$('#zsun').onclick=()=>{SONNE=!SONNE;$('#zsun').setAttribute('aria-pressed',SONNE);try{localStorage.setItem('sonneAn',SONNE?'1':'0')}catch(e){}};
+setInterval(()=>{const sb=document.querySelector('.sunbar');if(sb)sb.style.display=SONNE&&ready&&map.getZoom()>=12?'':'none'},800);document.querySelector('.sunbar').style.display='none';
 const EMB=new URLSearchParams(location.search).has('einbetten');if(EMB){appEl.classList.add('emb');const l=document.getElementById('embl');l.href=location.pathname+location.hash;addEventListener('hashchange',()=>{l.href=location.pathname+location.hash})}
 setLive('warn'); if(fromHash())stopOrbit();else if(EMB)heroZu();else heroAuf(); addEventListener('hashchange',fromHash);
 })();
