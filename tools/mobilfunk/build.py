@@ -12,6 +12,7 @@ Ablage: je 20-km-Block (ETRS89/UTM32, EPSG:25832) eine Datei b/<Ost/20km>_<Nord/
 Paare aus Lauflänge (uint16) und Wert (uint16), zeilenweise von Süd nach Nord, je Zeile von West nach Ost.
 Wert = 2G | 4G << 3 | 5G SA << 6 | 5G << 9 (je 0 bis 7 Netzbetreiber); 65535 = Zelle nicht in den Daten.
 """
+import pathlib
 import array, datetime, io, json, os, re, struct, sys, tempfile, urllib.request, zipfile
 
 STAND = '202607'
@@ -90,3 +91,6 @@ def main():
 
 if __name__ == '__main__':
     main()
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+    from gemeinsam.buendel import buendeln  # viele kleine Blöcke zu Paketen, siehe lib/dateien.js
+    buendeln()

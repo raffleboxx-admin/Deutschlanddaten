@@ -11,6 +11,7 @@ Ablage: je 20-km-Block (ETRS89/UTM32, EPSG:25832) eine Datei b/<Ost/20km>_<Nord/
 Aufbau: n Zellen; zuerst n aufsteigende Zellnummern (uint16, little endian, Zeile*200+Spalte im Block),
 dann je Zelle len(FELDER) Bytes: Anteil in Prozent, gerundet, 255 = keine Angabe.
 """
+import pathlib
 import datetime, io, json, os, re, sqlite3, struct, sys, tempfile, urllib.request, zipfile
 from collections import defaultdict
 
@@ -99,3 +100,6 @@ def main():
 
 if __name__ == '__main__':
     main()
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+    from gemeinsam.buendel import buendeln  # viele kleine Blöcke zu Paketen, siehe lib/dateien.js
+    buendeln()

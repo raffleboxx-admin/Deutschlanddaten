@@ -119,7 +119,7 @@ r = await gitter.onRequestGet(ctx('/api/v1/gitter?lat=1&lon=1')); assert.equal(r
   const z = berlin.zelle_100m; assert.ok(z && !z.fehler, '100-m-Block fehlt'); assert.match(z.zelle.id, /^CRS3035RES100mN\d+E\d+$/); assert.ok(z.quelle && z.stand && z.lizenz);
   const { zelle100 } = await import('../lib/gitter.js'), { readFileSync: lies, existsSync: da } = await import('node:fs');
   const m100 = JSON.parse(lies(new URL('../public/data/gitter100/meta.json', import.meta.url)));
-  const lade = async (p) => { const u = new URL('../public' + p, import.meta.url); if (!da(u)) return null; const b = lies(u); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength); };
+  const { datei } = await import('../lib/dateien.js'), lade = async (p) => { const r = await datei(ctx('/api/v1/gitter'), p); return r.ok ? r.arrayBuffer() : null; };
   // Zelle CRS3035RES100mN2704400E4340800 der Originaldatei: Leerstand „–“ (genau null)
   const inv = (x, y) => { let lo = [5, 47], hi = [16, 56]; const { laea: L } = { laea }; let lon = 10, lat = 51; for (let i = 0; i < 60; i++) { const [px, py] = L(lon, lat); lon += (x - px) / 70000; lat += (y - py) / 111000; } return [lon, lat]; };
   const [lo1, la1] = inv(4340850, 2704450), a = await zelle100(m100, lo1, la1, lade);
@@ -898,6 +898,14 @@ console.log('ort ok');
     const p = await (await wi.onRequestGet(ctx('/api/v1/wirtschaft?lat=53.55&lon=10.0'))).json(); assert.equal(p.ags, '02000');
     assert.equal((await wi.onRequestGet(ctx('/api/v1/wirtschaft?kreis=99999'))).status, 404); assert.equal((await wi.onRequestGet(ctx('/api/v1/wirtschaft?kreis=x'))).status, 400);
     console.log('wirtschaft ok: Köln Quote', k.arbeitsmarkt.quote_prozent, '% · Saldo', k.beschaeftigte.saldo, '· Insolvenzen', k.insolvenzen.unternehmen); }
+  { // Bündel: in den gebündelten Ordnern liegen nur Pakete, jedes lesbar (lib/dateien.js, tools/gemeinsam/buendel.py)
+    const { BUENDEL, paketLesen, paketFuer } = await import('../lib/dateien.js'), fs = await import('node:fs'); let pakete = 0;
+    for (const ordner of Object.keys(BUENDEL)) { const d = new URL('../public' + ordner, import.meta.url);
+      for (const f of fs.readdirSync(d)) { if (fs.statSync(new URL(f, d)).isDirectory()) continue; assert.ok(/^pack-[\d_]+\.bin$/.test(f) || !paketFuer(ordner + f), 'lose Datei in gebündeltem Ordner: ' + ordner + f);
+        if (f.startsWith('pack-')) { const b = fs.readFileSync(new URL(f, d)); assert.ok(paketLesen(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength)), f); pakete++; } } }
+    assert.deepEqual(paketFuer('/data/umfeld/t/10_11.json'), { paket: '/data/umfeld/t/pack-3_3.bin', name: '10_11.json' }); assert.equal(paketFuer('/data/umfeld/meta.json'), null);
+    assert.equal(paketFuer('/data/gemeinden/02000.json').paket, '/data/gemeinden/pack-020.bin');
+    console.log('buendel ok:', pakete, 'Pakete'); }
   const st = await (await (await import('../functions/api/status.js')).onRequestGet(ctx('/api/status'))).json(); assert.equal(st.datensaetze.length, 34); assert.ok(st.datensaetze.every((d) => !d.fehler && d.stand), 'Status: jede Datei lesbar und mit Stand');
   const api = readFileSync(new URL('../public/doku.html', import.meta.url), 'utf8'); assert.ok(api.includes('api/openapi.json') && api.includes('id="eps"'));
   const ber = readFileSync(new URL('../public/bericht.html', import.meta.url), 'utf8'); for (const a of ['api/v1/ort', 'api/v1/standort', 'api/v1/bauprojekte', 'api/v1/energie']) assert.ok(ber.includes(a), 'Bericht ohne ' + a);
@@ -920,7 +928,7 @@ console.log('ort ok');
   for (const [d, a] of [['app/app.js', 'api/v1/bodenrichtwert'], ['app/app.js', 'api/v1/laerm'], ['bericht', 'api/v1/bodenrichtwert'], ['bericht', 'api/v1/laerm'], ['quellen', 'id="bodenrichtwerte"'], ['quellen', 'id="schienenlaerm"'], ['datenschutz', 'Eisenbahn-Bundesamt']]) assert.ok(readFileSync(new URL(`../public/${d.includes('.') ? d : d + '.html'}`, import.meta.url), 'utf8').includes(a), d + ' ohne ' + a);
   // Breitband: Zellen aus der Originaldatei (Kennung und Werte am 9. Dezember 2026 abgelesen)
   const bbm = await import('../functions/api/v1/breitband.js'), bbw = async (lon, lat) => (await bbm.onRequestGet(ctx(`/api/v1/breitband?lat=${lat}&lon=${lon}`))).json();
-  const { breitbandZelle } = await import('../lib/breitband.js'), bmeta = JSON.parse(readFileSync(new URL('../public/data/breitband/meta.json', import.meta.url), 'utf8')), blade = async (p) => { try { const b = readFileSync(new URL('../public' + p, import.meta.url)); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength); } catch (e) { return null; } };
+  const { breitbandZelle } = await import('../lib/breitband.js'), bmeta = JSON.parse(readFileSync(new URL('../public/data/breitband/meta.json', import.meta.url), 'utf8')), blade = async (p) => { const r = await (await import('../lib/dateien.js')).datei(ctx('/api/v1/breitband'), p); return r.ok ? r.arrayBuffer() : null; };
   for (const [id, soll] of [['100mN59346E5670', [100, 100, 100, 100, 100, 33]], ['100mN53415E6872', [100, 100, 100, 0, 100, 0]], ['100mN56360E3615', [100, 100, 21, 0, 33, 0]], ['100mN56469E9054', [100, 100, 0, 0, null, null]]]) {
     const [, ny, ex] = /N(\d+)E(\d+)/.exec(id).map(Number), R = bmeta.raster, buf = await blade(`/data/breitband/b/${Math.floor(ex / R.block)}_${Math.floor(ny / R.block)}.bin`), k = bmeta.felder.length, n = buf.byteLength / (2 + k), dv = new DataView(buf);
     let pos = -1; for (let i = 0; i < n; i++) if (dv.getUint16(2 * i, true) === (ny % R.block) * R.block + (ex % R.block)) pos = i;

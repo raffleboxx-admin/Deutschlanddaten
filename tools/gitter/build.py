@@ -8,6 +8,7 @@ Lädt die ZIP-Dateien von destatis.de (falls noch nicht vorhanden) und schreibt 
   b/<bx>_<by>.bin    Blöcke von 32 x 32 Zellen mit allen Feldern hintereinander (für die Schnittstelle)
 Kodierung je Zelle: 0 = kein Wert veröffentlicht; sonst (Wert * faktor + 1), Bit 15 = Aussagewert eingeschränkt (KLAMMERN).
 """
+import pathlib
 import csv, gzip, io, json, os, struct, sys, urllib.request, zipfile
 from array import array
 
@@ -61,3 +62,6 @@ def main():
 
 if __name__ == '__main__':
     main()
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+    from gemeinsam.buendel import buendeln  # viele kleine Blöcke zu Paketen, siehe lib/dateien.js
+    buendeln()

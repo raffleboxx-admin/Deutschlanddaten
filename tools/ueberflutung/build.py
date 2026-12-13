@@ -20,6 +20,7 @@ Ablage: je Block von 20 km eine Datei b/<Ost/20km>_<Nord/20km>.bin. Aufbau: für
 Zeile (1000 Zeilen, Nord nach Süd) uint16 Zahl der Läufe, dann je Lauf uint16 Anfangsspalte, uint16 Länge,
 uint8 Klasse (little endian). Dazu meta.json.
 """
+import pathlib
 import datetime, json, os, shutil, struct, subprocess, sys, tempfile, time, urllib.request, zipfile, email.utils
 
 os.environ.setdefault('OGR_ORGANIZE_POLYGONS', 'ONLY_CCW')  # Esri-Ringe: Löcher gegen den Uhrzeigersinn; viel schneller
@@ -244,3 +245,6 @@ def main():
 
 if __name__ == '__main__':
     main()
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+    from gemeinsam.buendel import buendeln  # viele kleine Blöcke zu Paketen, siehe lib/dateien.js
+    buendeln()
