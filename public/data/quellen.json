@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle.",
- "anzahl": 68,
+ "anzahl": 69,
  "quellen": [
   {
    "id": "vergabe",
@@ -455,6 +455,17 @@
    "stand": "30. Juni 2026; die Bundesnetzagentur veröffentlicht halbjährlich",
    "verarbeitung": "Aus der Datei mit 3,6 Millionen Gitterzellen von 100 m übernimmt die Seite sechs Werte je Zelle: Anteil der Haushalte mit mindestens 50, 100 und 1.000 Mbit/s, Anteil mit Glasfaser bis ins Haus oder in die Wohnung, und dieselben zwei Gigabit-Werte für Gewerbestandorte. Anteile sind auf ganze Prozent gerundet.",
    "grenzen": "Die Werte beruhen auf Meldungen der Netzbetreiber, nicht auf Messungen. Verfügbar heißt, dass ein Anschluss bestellt werden könnte, nicht, dass er gelegt ist. Der Wert gilt für die Zelle, nicht für ein einzelnes Haus; verbindlich ist die Auskunft des Anbieters."
+  },
+  {
+   "id": "ladesaeulen",
+   "titel": "Öffentliche Ladesäulen",
+   "gruppe": "An der Adresse",
+   "url": "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/E-Mobilitaet/start.html",
+   "herausgeber": "Bundesnetzagentur.de, Ladesäulenregister",
+   "lizenz": "CC BY 4.0",
+   "stand": "Datei vom 08.12.2026 (rund 120.000 Ladeeinrichtungen an rund 76.000 Standorten); die Bundesnetzagentur erneuert sie laufend, wöchentlich neu abgerufen",
+   "verarbeitung": "Ladeeinrichtungen mit gleicher Koordinate sind zu einem Standort zusammengefasst (Ladepunkte addiert, höchste Leistung, alle Steckertypen). Betreiber und Anzeigename werden nicht übernommen, weil darunter Personennamen sein können. Entfernungen in Luftlinie.",
+   "grenzen": "Nur Betreiber, die das Anzeigeverfahren abgeschlossen haben; die tatsächliche Zahl ist größer. Adresse und Koordinate meldet der Betreiber, sie passen nicht immer zusammen. Ob eine Säule frei oder in Betrieb ist, steht nicht im Register. Lkw-Ladepunkte nach dem Megawatt Charging System gibt es bisher nur an wenigen Standorten."
   },
   {
    "id": "wirtschaft",
