@@ -4,6 +4,7 @@
 import { json, coords, asset, kreisAt, profile } from '../../../lib/core.js';
 import { zelleAusAssets, zelle100AusAssets } from '../../../lib/gitter.js';
 import { gemeindeAusAssets } from '../../../lib/gemeinde.js';
+import { wirtschaftNachKreis } from '../../../lib/wirtschaft.js';
 import { breitbandAusAssets, mobilfunkAusAssets } from '../../../lib/breitband.js';
 import * as wetter from '../live/wetter.js';
 import * as warnungen from '../live/warnungen.js';
@@ -75,6 +76,7 @@ export async function onRequestGet(ctx) {
     hinweis: 'Sachangaben zum Ort aus offenen amtlichen Quellen. Keine Gesamtbewertung, keine Aussage über Bewohner, keine Auskunft zur Versicherbarkeit. Die Koordinate wird nicht gespeichert.',
     kreis: { ags: p.ags, name: p.name, typ: p.typ, land: p.land, einwohner: p.einwohner },
     gemeinde: GM,
+    wirtschaft: await wirtschaftNachKreis(ctx, ags).catch(() => ({ fehler: 'Wirtschaftsdaten nicht erreichbar.' })),
     jetzt,
     nachbarschaft_1km: G,
     nachbarschaft_100m: await zelle100AusAssets(ctx, c.lon, c.lat).catch(() => ({ fehler: 'Gitterdaten nicht erreichbar.' })),
