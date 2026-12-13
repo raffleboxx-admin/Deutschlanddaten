@@ -63,6 +63,10 @@ jobs:
           python3 tools/wirtschaft/build.py || echo "Wirtschaft: Abruf gescheitert, die alte Datei bleibt"
           python3 tools/ladesaeulen/build.py || echo "Ladesäulen: Abruf gescheitert, die alten Dateien bleiben"
           if [ -n "$fehler" ]; then echo "Gescheitert:$fehler"; exit 1; fi
+      - name: Abdeckung je Land prüfen (montags, gegen die Produktion)
+        continue-on-error: true
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '43 3 * * 1'
+        run: node tools/pruefung/abdeckung.mjs || echo "Einzelne Dienste haben nicht geantwortet; sie stehen als ✗ in der Tabelle"
       - name: Prüfen
         run: npm test
       - name: Zurückschreiben, wenn sich etwas geändert hat
@@ -70,7 +74,7 @@ jobs:
           if git diff --quiet -- public/data; then echo "Keine Änderung."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data
+          git add public/data docs/analyse/abdeckung-tabelle.md
           git commit -m "Daten erneuert: $(date -u +%Y-%m-%d)"
           git push origin HEAD:main
       - name: Ausfälle melden

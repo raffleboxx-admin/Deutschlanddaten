@@ -160,3 +160,21 @@ assert.equal(j.jetzt.hochwasser.pegel, 'Nah'); assert.ok(j.jetzt.hochwasser.entf
 r = await ort.onRequestGet(ctx('/api/v1/ort?lat=1&lon=1')); assert.equal(r.status, 400);
 globalThis.fetch = realFetch;
 console.log('ort ok');
+
+// Prüfschritt Abdeckung: jedes Thema eines Blickwinkels ist ein geprüftes Thema, jedes Land hat zwei Orte, die Bewertung ordnet richtig ein
+{
+  const A = await import('../tools/pruefung/abdeckung.mjs'), ids = new Set(A.THEMEN.map((t) => t[0]));
+  for (const b of A.BLICKWINKEL) for (const t of b[3]) assert.ok(ids.has(t), 'Blickwinkel ' + b[0] + ' nennt unbekanntes Thema ' + t);
+  const je = {}; for (const o of A.ORTE) je[o[1]] = (je[o[1]] || 0) + 1;
+  assert.equal(Object.keys(je).length, 16); assert.ok(Object.values(je).every((n) => n === 2));
+  const brw = A.THEMEN.find((t) => t[0] === 'bodenrichtwert')[4];
+  assert.deepEqual(brw({ abgedeckt: false, grund: 'x' }), ['fehlt', 'x']);
+  assert.equal(brw({ abgedeckt: false, nur_nicht_kommerziell: [{}] })[0], 'nk');
+  assert.equal(brw({ abgedeckt: true, werte: [] })[0], 'leer');
+  const e = A.ORTE.flatMap((o) => A.THEMEN.map((t) => ({ land: o[1], ort: o[2], thema: t[0], status: t[0] === 'baeume' && o[1] !== 'HH' ? 'fehlt' : 'ja', text: '' })));
+  assert.match(A.tabelle(e), /\| Straßenbäume \| – \| ✓ \|/);
+  const ew = Object.fromEntries(A.ORTE.map((o) => [o[1], 1e6]));
+  assert.match(A.blickwinkel(e, ew), /\| 1 \| Straßenbäume \| 30 von 32 \| SH, NI.* \| 15,0 \| Mieter und Umziehende \| 15 \|/);
+  assert.ok(A.einwohnerJeLand().NW > 17e6);
+  console.log('abdeckung ok');
+}
