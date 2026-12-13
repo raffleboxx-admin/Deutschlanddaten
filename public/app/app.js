@@ -19,7 +19,7 @@ const val={hz:(k,l)=>{const v=k.v[l];return v[0]==null?null:(byId[l].art==='wert
   aq:(k,l)=>{const v=k.v[l];return !byId[l].aq||v[0]==null||v[0]<MIN?null:v[1]/v[0]*100}};
 const EST=new Set(meta.geschaetzt_2019||[]), small=(k,l)=>byId[l].art!=='wert'&&k.v[l][0]!=null&&k.v[l][0]<MIN, est=(k,l)=>!!byId[l].trend&&EST.has(k.ags);
 const isW=l=>l.art==='wert', bundHz=l=>isW(l)?l.bund:bund.v[l.id][0]/bund.pop*1e5;
-const fv=(l,v)=>isW(l)?v.toLocaleString('de-DE',{minimumFractionDigits:l.dez,maximumFractionDigits:l.dez}):(v<10?f1.format(v):fmt(v));
+const fv=(l,v)=>v==null||!isFinite(v)?'–':isW(l)?v.toLocaleString('de-DE',{minimumFractionDigits:l.dez,maximumFractionDigits:l.dez}):(v<10?f1.format(v):fmt(v));
 const unitLine=l=>isW(l)?l.einheit+', '+(l.kuerzel||'Zensus')+' '+l.jahr:l.wort+' je 100.000 Einwohner, '+l.jahr, suffix=l=>isW(l)?' '+l.einheit:' je 100.000';
 const bund={pop:d3.sum(K,k=>k.pop),pop19:d3.sum(K,k=>k.pop19),v:{}};
 L.forEach(l=>bund.v[l.id]=[0,1,2].map(i=>d3.sum(K,k=>k.v[l.id][i]||0)));

@@ -1,4 +1,4 @@
-// GET /api/v1/wasserrecht?lat=51.017&lon=13.853  ->  Wasserschutzgebiet mit Schutzzone und festgesetztes Überschwemmungsgebiet am Punkt aus dem Dienst des Landes (elf Länder); Wasserschutzgebiete NRW nur mit &nutzung=nichtkommerziell
+// GET /api/v1/wasserrecht?lat=51.017&lon=13.853  ->  Wasserschutzgebiet mit Schutzzone und festgesetztes Überschwemmungsgebiet am Punkt aus dem Dienst des Landes (zwölf Länder); Wasserschutzgebiete NRW nur mit &nutzung=nichtkommerziell
 import { json, coords, nkBestaetigt } from '../../../lib/core.js';
 import { wasserrechtAm, LAENDER } from '../../../lib/wasserrecht.js';
 
