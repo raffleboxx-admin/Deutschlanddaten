@@ -1,4 +1,4 @@
-// GET /api/v1/bodenrichtwert?lat=52.52&lon=13.405  ->  Bodenrichtwerte der Zone am Punkt aus dem offenen Dienst des Landes (acht Länder; sonst abgedeckt: false mit Grund)
+// GET /api/v1/bodenrichtwert?lat=52.52&lon=13.405  ->  Bodenrichtwerte der Zone am Punkt aus dem offenen Dienst des Landes (zehn Länder; sonst abgedeckt: false mit Grund)
 import { json, coords, asset, kreisAt } from '../../../lib/core.js';
 import { bodenrichtwertAm } from '../../../lib/bodenrichtwert.js';
 
