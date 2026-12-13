@@ -27,6 +27,7 @@ export const DATENSAETZE = [
   { id: 'inkar', name: 'INKAR-Kennzahlen des BBSR je Kreis und Gemeinde', datei: '/data/inkar/meta.json', takt_tage: 400, quelle: 'inkar' },
   { id: 'gemeinden', name: 'Gemeinden: Grenzen und Kennzahlen', datei: '/data/gemeinden/meta.json', takt_tage: 400, quelle: 'gemeinden' },
   { id: 'gitter', name: 'Zensus 2022 im 1-km-Gitter', datei: '/data/gitter/meta.json', takt_tage: null, quelle: 'gitter' },
+  { id: 'gebaeude100', name: 'Zensus 2022: Gebäude im 100-m-Gitter', datei: '/data/gebaeude100/meta.json', takt_tage: null, quelle: 'gebaeude100' },
   { id: 'gitter100', name: 'Zensus 2022 im 100-m-Gitter', datei: '/data/gitter100/meta.json', takt_tage: null, quelle: 'gitter100' },
   { id: 'umfeld', name: 'Einrichtungen im Umfeld (OpenStreetMap)', datei: '/data/umfeld/meta.json', takt_tage: 120, quelle: 'umfeld' },
   { id: 'zaehlstellen', name: 'Dauerzählstellen der BASt (Verkehrsstärken)', datei: '/data/zaehlstellen.json', takt_tage: 200, quelle: 'zaehlstellen' },

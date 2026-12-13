@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle. Quellen mit nutzung \"nur nicht kommerziell\" dürfen nur nicht kommerziell genutzt werden (Bedingung in nutzungsbedingung); die Schnittstelle gibt sie nur mit nutzung=nichtkommerziell aus.",
- "anzahl": 76,
+ "anzahl": 77,
  "quellen": [
   {
    "id": "vergabe",
@@ -536,6 +536,18 @@
    "stand": "Stichtag 15. Mai 2022",
    "verarbeitung": "Einwohner, Miete, Leerstand, Eigentümerquote und Alter je Gitterzelle von 100 Metern Seitenlänge, direkt aus den Dateien der Statistischen Ämter (3,1 Millionen Zellen).",
    "grenzen": "In einer so kleinen Zelle stehen oft nur wenige Gebäude. Kleine Werte sind durch das Geheimhaltungsverfahren der Statistik verändert, viele Zellen fehlen ganz oder sind als unsicher gekennzeichnet (bei der Eigentümerquote mehr als zwei Drittel). Die Zahl beschreibt die Zelle, nicht ein einzelnes Haus und nicht seine Bewohner. Mieten sind Bestandsmieten von 2022.",
+   "nutzung": "offen"
+  },
+  {
+   "id": "gebaeude100",
+   "titel": "Gebäude, Heizung und Baujahr im 100-m-Gitter",
+   "gruppe": "An der Adresse",
+   "url": "https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Zensus2022/_inhalt.html",
+   "herausgeber": "Statistische Ämter des Bundes und der Länder, Zensus 2022, Gitterdaten",
+   "lizenz": "Datenlizenz Deutschland – Namensnennung – Version 2.0 (dl-de/by-2-0)",
+   "stand": "Stichtag 15. Mai 2022; Datensätze in der Fassung vom 8. Juli 2025",
+   "verarbeitung": "Vier Tabellen zu Gebäuden mit Wohnraum je 100-m-Zelle: überwiegende Heizungsart, Energieträger der Heizung, Baujahr in Mikrozensus-Klassen, Gebäudetyp und Größe. Gespeichert sind nur Zahlen ungleich null, in Blöcken von 10 km. Die Schnittstelle zählt die Zelle am Punkt und die Umgebung aus 3 x 3 Zellen (300 m x 300 m) zusammen und rechnet Anteile an der Summe der Merkmale (nicht an der veröffentlichten Gesamtzahl, weil jede Zahl für sich verändert ist und die Anteile sonst nicht 100 % ergäben).",
+   "grenzen": "Zur Geheimhaltung sind die Zahlen nach der Cell-Key-Methode leicht verändert; Summen weichen deshalb ab, und „null“ kann „auf null geändert“ heißen. Energieträger und Heizungsart sind die, mit denen der größte Teil der Wohnfläche beheizt wird. Stand 2022: Heizungswechsel seither fehlen. Die Zahlen beschreiben die Zelle, nicht ein einzelnes Gebäude; sie ersetzen keinen Energieausweis und keine Auskunft des Schornsteinfegers.",
    "nutzung": "offen"
   },
   {
