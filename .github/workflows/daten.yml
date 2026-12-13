@@ -21,9 +21,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      # Jede Quelle für sich: Fällt eine aus, bleibt ihre alte Datei, die übrigen werden trotzdem gespeichert.
+      # Der letzte Schritt meldet den Ausfall dann als Fehler (bis 12.12.2026 brach eine Zeitüberschreitung alles ab).
       - name: Arbeitsstellen auf Autobahnen (BASt)
+        id: arbeitsstellen
+        continue-on-error: true
         run: python3 tools/arbeitsstellen/build.py
       - name: Öffentliche Bauaufträge (Bekanntmachungsservice des Bundes)
+        id: vergabe
+        continue-on-error: true
         run: python3 tools/vergabe/build.py
       - name: Sperrungen in Sachsen, Baustellen in Schleswig-Holstein, München und Ingolstadt
         run: |
@@ -32,17 +38,18 @@ jobs:
           python3 tools/baustellen_muc/build.py || echo "München: Abruf gescheitert, die alte Datei bleibt"
           python3 tools/baustellen_in/build.py || echo "Ingolstadt: Abruf gescheitert, die alte Datei bleibt"
       - name: Bahnstrecken im Bau, Vorhaben des Bundes, Haltestellen
+        id: woechentlich
+        continue-on-error: true
         if: github.event_name == 'workflow_dispatch' || github.event.schedule == '43 3 * * 1'
         run: |
-          python3 tools/bahnbau/build.py
-          python3 tools/bahn/build.py
-          python3 tools/vorhaben/build.py
-          python3 tools/haltestellen/build.py
-          python3 tools/baugenehmigungen/build.py
+          fehler=""
+          for s in bahnbau bahn vorhaben haltestellen baugenehmigungen energieanlagen; do
+            python3 tools/$s/build.py || { echo "$s: gescheitert, die alte Datei bleibt"; fehler="$fehler $s"; }
+          done
           python3 tools/baumarkt/build.py || echo "Baumarkt: Abruf gescheitert, die alte Datei bleibt"
           python3 tools/wirtschaft/build.py || echo "Wirtschaft: Abruf gescheitert, die alte Datei bleibt"
           python3 tools/ladesaeulen/build.py || echo "Ladesäulen: Abruf gescheitert, die alten Dateien bleiben"
-          python3 tools/energieanlagen/build.py
+          if [ -n "$fehler" ]; then echo "Gescheitert:$fehler"; exit 1; fi
       - name: Prüfen
         run: npm test
       - name: Zurückschreiben, wenn sich etwas geändert hat
@@ -53,3 +60,9 @@ jobs:
           git add public/data
           git commit -m "Daten erneuert: $(date -u +%Y-%m-%d)"
           git push origin HEAD:main
+      - name: Ausfälle melden
+        if: steps.arbeitsstellen.outcome == 'failure' || steps.vergabe.outcome == 'failure' || steps.woechentlich.outcome == 'failure'
+        run: |
+          echo "Gescheitert: arbeitsstellen=${{ steps.arbeitsstellen.outcome }} vergabe=${{ steps.vergabe.outcome }} woechentlich=${{ steps.woechentlich.outcome }}"
+          echo "Die übrigen Daten sind gespeichert; für die gescheiterten gilt weiter die alte Datei (Alter in /api/status)."
+          exit 1

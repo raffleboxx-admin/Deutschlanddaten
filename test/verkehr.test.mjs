@@ -101,6 +101,10 @@ import { ctx } from './hilfe.mjs';
   assert.equal((await un.onRequestGet(ctx('/api/v1/unfaelle?lat=52.5219&lon=13.4132&radius=5000'))).status, 400);
   const o = await (await (await import('../functions/api/v1/ort.js')).onRequestGet(ctx('/api/v1/ort?lat=52.5219&lon=13.4132'))).json();
   assert.equal(o.unfaelle.anzahl, j.anzahl); assert.ok(!('punkte' in o.unfaelle));
+  // Vollständigkeit des Atlas im Kreis des Punkts (Berlin, 2025: 13.280 von 14.161)
+  assert.deepEqual([j.vollstaendigkeit.kreis, j.vollstaendigkeit.amtlich, j.vollstaendigkeit.im_unfallatlas, j.vollstaendigkeit.anteil_pct, j.vollstaendigkeit.jahr], ['11000', 14161, 13280, 93.8, 2025]);
+  assert.equal(o.unfaelle.vollstaendigkeit.amtlich, 14161);
+  const bs = await (await un.onRequestGet(ctx('/api/v1/unfaelle?lat=52.2647&lon=10.5236'))).json(); assert.ok(bs.vollstaendigkeit.kreis === '03101' && bs.vollstaendigkeit.anteil_pct < 60 && bs.vollstaendigkeit.land.name === 'Niedersachsen', 'Braunschweig: Atlas mit rund der Hälfte');
   console.log('unfaelle ok:', j.anzahl, 'in 300 m,', gross.anzahl, 'in 1000 m'); }
 
 // Haltestellen im Umkreis (DELFI über gtfs.de): sortiert nach Entfernung, Summen stimmen, Quelle und Lizenz genannt

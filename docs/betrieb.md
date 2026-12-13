@@ -23,6 +23,10 @@ Offen:
 4. UBA-Luftdaten: v3 wird am 1. Februar 2027 abgeschaltet, die Seite nutzt v4. Ob die Zeiten im Sommer MEZ oder MESZ
    sind, ist offen (Code rechnet durchgehend mit MEZ).
 
+## Datenabgleich (`.github/workflows/daten.yml`)
+
+Seit 13. Dezember 2026 läuft jede Quelle für sich (`continue-on-error`, im wöchentlichen Schritt je Skript): Fällt eine aus, bleibt ihre alte Datei, die übrigen werden geprüft und gespeichert, und der letzte Schritt „Ausfälle melden“ lässt den Lauf trotzdem rot werden. Anlass: Vom 10. bis 12. Dezember 2026 scheiterten fünf Läufe nacheinander an einer Zeitüberschreitung beim Bekanntmachungsservice, und jedes Mal ging auch das schon Erneuerte (Baustellen, Arbeitsstellen) verloren. Das Alter jeder Datei steht in `/api/status`.
+
 ## Reihenfolge, die sich anbietet
 
 1. Deployen und die Liste "Nie geprüft" abarbeiten.

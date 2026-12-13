@@ -28,7 +28,7 @@ from gemeinsam.buendel import lesen  # noqa: E402
 BEREICHE = {
     'Einkommen und Arbeit': [('einkommen_eur', 1, 'Verfügbares Einkommen je Einwohner (2024)'), ('arbeitslos_pct', -1, 'Arbeitslosenquote (2025)')],
     'Wohnkosten': [('mietlast_pct', -1, 'Kaltmiete für 40 m² im Jahr in % des verfügbaren Einkommens je Einwohner (Miete Zensus 2022)')],
-    'Sicherheit': [('straftaten_je_100k', -1, 'Straftaten je 100.000 Einwohner (PKS 2025, Tatort)'), ('unfaelle_personen_je_100k', -1, 'Verkehrsunfälle mit Personenschaden je 100.000 Einwohner (2024)')],
+    'Sicherheit': [('straftaten_je_100k', -1, 'Straftaten je 100.000 Einwohner (PKS 2025, Tatort)'), ('unfaelle_personen_je_100k', -1, 'Verkehrsunfälle mit Personenschaden je 100.000 Einwohner (2025)')],
     'Nahversorgung': [(f'nah_{a}_pct', 1, f'Einwohneranteil mit {n} im eigenen oder angrenzenden Quadratkilometer (OSM)') for a, n in
                       [('supermarkt', 'Supermarkt'), ('apotheke', 'Apotheke'), ('arzt', 'Arztpraxis'), ('kita', 'Kita'), ('schule', 'Schule')]],
     'Nahverkehr': [('oepnv_pct', 1, 'Einwohneranteil in Quadratkilometern mit mindestens 100 Abfahrten am Werktag (Soll-Fahrplan Dezember 2026)')],
