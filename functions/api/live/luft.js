@@ -6,7 +6,8 @@ const H = 3600e3;
 const STOFF = { 1: 'pm10', 3: 'o3', 4: 'so2', 5: 'no2', 9: 'pm25' };
 export const KLASSEN = ['sehr gut', 'gut', 'mäßig', 'schlecht', 'sehr schlecht'];
 
-/** Abfragefenster der letzten vier Messstunden. Das UBA rechnet in MEZ und zählt Stunden 1 bis 24 nach ihrem Ende. */
+/** Abfragefenster der letzten vier Messstunden. Das UBA rechnet ganzjährig in MEZ (auch im Sommer, geprüft an den Umstellungstagen 2026, docs/betrieb.md)
+ *  und zählt Stunden 1 bis 24 nach ihrem Ende. */
 export function fenster(jetzt) {
   const ende = Math.floor((jetzt + H) / H) * H; // Uhr in MEZ, als UTC gerechnet
   const f = (t) => { const h = new Date(t).getUTCHours(); return h === 0 ? { d: new Date(t - H).toISOString().slice(0, 10), h: 24 } : { d: new Date(t).toISOString().slice(0, 10), h }; };

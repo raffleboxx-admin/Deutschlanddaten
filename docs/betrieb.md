@@ -20,8 +20,9 @@ Offen:
 2. Adresssuche (Photon) im Browser prüfen; aus der Cloud-Sitzung nicht erreichbar.
 3. Open Infrastructure Map: umgestellt auf die aktuellen Kacheln `map/power` und `map/telecoms`. Der Dienst ist das
    Projekt einer Einzelperson ohne zugesagte Verfügbarkeit; dauerhaft wären eigene Kacheln aus OSM.
-4. UBA-Luftdaten: v3 wird am 1. Februar 2027 abgeschaltet, die Seite nutzt v4. Ob die Zeiten im Sommer MEZ oder MESZ
-   sind, ist offen (Code rechnet durchgehend mit MEZ).
+4. UBA-Luftdaten: v3 wird am 1. Februar 2027 abgeschaltet, die Seite nutzt v4. Die Zeiten sind ganzjährig MEZ
+   (geprüft am 13. Dezember 2026: Station DEBE010, NO₂-Stundenwerte am 29. März und 25. Oktober 2026 je genau 24 Stunden,
+   am 29. März mit der Stunde ab 02:00, die es in Ortszeit nicht gibt); der Code rechnet richtig durchgehend mit MEZ.
 
 ## Datenabgleich (`.github/workflows/daten.yml`)
 
@@ -61,7 +62,7 @@ Kosten: Workers AI rechnet in „Neurons“ ab und hat ein freies Tageskontingen
 4. Daten aus Originalquellen: BKA (PKS-Kreistabellen), unfallatlas.statistikportal.de (Punktdaten mit
    Koordinaten, also adressgenau nutzbar), Transparenzportal Hamburg (LoD2, Baumkataster, hvv GTFS).
 5. Fehlende Themen (erledigt: Bodenrichtwerte in acht Ländern, Einkommen je Kreis, Schulen und Ärzte aus OSM, Schienenlärm, Hochwasser, Luft,
-   Breitband; offen: Kaufpreise, Straßenlärm, amtliche Schul- und Arztverzeichnisse). Für Hamburg: Wasser als 3D (Bahnen fahren nach Soll-Fahrplan; Straßenbäume sind als flache Kronen eingebunden; für Körper fehlt die Höhe).
+   Breitband; seit 13. Dezember 2026 Immobilienrichtwerte NRW (`v1/immobilienrichtwert`) und Straßenlärm in zehn Ländern; offen: Kaufpreise außerhalb NRW (kein offener Dienst gefunden), amtliche Schul- und Arztverzeichnisse). Für Hamburg: Wasser als 3D (Bahnen fahren nach Soll-Fahrplan; Straßenbäume sind als flache Kronen eingebunden; für Körper fehlt die Höhe).
 6. Echte Schatten und Dachformen brauchen eine eigene 3D-Ebene (three.js als MapLibre-Custom-Layer);
    ein funktionierender Ansatz mit Sonnenstand und Schattenwurf liegt in `tools/pipeline/hamburg_ausschnitt.py`
    (Datenaufbereitung) und wurde als eigenständige three.js-Seite gebaut.
