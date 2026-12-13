@@ -12,6 +12,7 @@ Ablage: je Kreis eine Datei <AGS des Kreises>.json mit den Gemeinden. Grenzen in
 ganze Meter, vereinfacht (Douglas-Peucker, 30 m): g = Liste von Flächen, jede Fläche eine Liste von Ringen,
 jeder Ring [x0, y0, x1, y1, ...]; der erste Ring ist der äußere.
 """
+import pathlib
 import datetime, io, json, os, re, sqlite3, struct, sys, tempfile, urllib.request, zipfile
 from collections import defaultdict
 
@@ -217,3 +218,6 @@ def main():
 
 if __name__ == '__main__':
     main()
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+    from gemeinsam.buendel import buendeln  # viele kleine Blöcke zu Paketen, siehe lib/dateien.js
+    buendeln()

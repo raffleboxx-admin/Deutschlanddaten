@@ -93,3 +93,6 @@ def main():
 
 if __name__ == '__main__':
     main()
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+    from gemeinsam.buendel import buendeln  # viele kleine Blöcke zu Paketen, siehe lib/dateien.js
+    buendeln()

@@ -16,6 +16,7 @@ Schreibt:
                                    dx, dy in 1/100.000 Grad ab der Südwestecke des Blocks, Art als Nummer in meta.json, 0 = keine Angabe
   public/data/baeume/meta.json     Quelle, Stand, Lizenz, Artenliste, Blockliste
 """
+import pathlib
 import sys
 sys.dont_write_bytecode = True
 import os, json, math, shutil, datetime, collections, urllib.request, urllib.parse
@@ -140,3 +141,6 @@ def main():
 
 if __name__ == '__main__':
     main()
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+    from gemeinsam.buendel import buendeln  # viele kleine Blöcke zu Paketen, siehe lib/dateien.js
+    buendeln()

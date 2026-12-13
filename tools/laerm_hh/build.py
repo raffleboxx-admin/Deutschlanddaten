@@ -19,6 +19,7 @@ Schreibt nach public/data/laerm_hh/:
                   je Zelle: untere vier Bits Klasse LDEN, obere vier Bits Klasse LNight, 0 = unter der Kartierschwelle. Leere Blöcke fehlen.
   meta.json       Quelle, Stand, Lizenz, Klassen, Blockliste
 """
+import pathlib
 import sys
 sys.dont_write_bytecode = True
 import os, json, shutil, hashlib, datetime, tempfile, urllib.request
@@ -123,3 +124,6 @@ def main():
 
 if __name__ == '__main__':
     main()
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+    from gemeinsam.buendel import buendeln  # viele kleine Blöcke zu Paketen, siehe lib/dateien.js
+    buendeln()
