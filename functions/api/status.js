@@ -24,6 +24,7 @@ export const DATENSAETZE = [
   { id: 'bohrungen_gbl', name: 'Bohrpunkte der BGR (sechs Länder)', datei: '/data/bohrungen/meta.json', takt_tage: 200, quelle: 'bohrungen' },
   { id: 'breitband', name: 'Breitbandatlas im 100-m-Gitter', datei: '/data/breitband/meta.json', takt_tage: 200, quelle: 'breitband' },
   { id: 'mobilfunk', name: 'Mobilfunk-Monitoring im 100-m-Gitter', datei: '/data/mobilfunk/meta.json', takt_tage: 120, quelle: 'mobilfunk' },
+  { id: 'inkar', name: 'INKAR-Kennzahlen des BBSR je Kreis und Gemeinde', datei: '/data/inkar/meta.json', takt_tage: 400, quelle: 'inkar' },
   { id: 'gemeinden', name: 'Gemeinden: Grenzen und Kennzahlen', datei: '/data/gemeinden/meta.json', takt_tage: 400, quelle: 'gemeinden' },
   { id: 'gitter', name: 'Zensus 2022 im 1-km-Gitter', datei: '/data/gitter/meta.json', takt_tage: null, quelle: 'gitter' },
   { id: 'gitter100', name: 'Zensus 2022 im 100-m-Gitter', datei: '/data/gitter100/meta.json', takt_tage: null, quelle: 'gitter100' },

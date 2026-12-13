@@ -28,7 +28,9 @@ Punkt 5 und 6 des Urteils galten am 9. Dezember 2026. Seither:
 - Herkunft: Kriminalität kommt direkt vom BKA, Wohnen aus der Regionaltabelle des Zensus, Alter, Arbeit und Wirtschaft aus der Regionalstatistik, Unfälle je Kreis aus der amtlichen Tabelle 46241-01-04-4 (bis 13. Dezember 2026 aus den Atlaspunkten mit nur rund 92 %, in Niedersachsen 76 %). Keine Kreisebene stützt sich mehr auf Aufbereitungen Dritter.
 - Feinheit: Zensus im 1-km- und 100-m-Gitter, Unfälle als Einzelpunkte im Umkreis der Adresse (mit Angabe, wie viel der Atlas im Kreis enthält), dazu Landesdienste am Punkt (Bebauungsplan, Lärm, Denkmal, Grundwasser und andere, siehe `docs/bau.md`).
 - Dauerbetrieb: täglicher Abgleich mit `/api/status`; seit 13. Dezember 2026 legt der Ausfall einer Quelle den Abgleich der übrigen nicht mehr lahm.
-- Weiter schwächer als die Ämter: Tiefe (INKAR, Regionalatlas: Hunderte Kennzahlen und Zeitreihen; das Projekt führt 26 Kreisebenen, Vergleichsjahr nur bei der Kriminalität) und die fehlenden Betreiberangaben.
+- Tiefe: seit 13. Dezember 2026 `v1/kennzahlen` mit INKAR des BBSR, 470 Kennzahlen (Kreise mit Zeitreihen, teils ab 1995; 225 davon auch für 10.978 Gemeinden), mit Beschreibung, Berechnung und amtlicher Grundlage je Kennzahl; in der Ortsauskunft als „Mehr Zahlen zu Gemeinde und Kreis“. Ausgelassen sind 41 Kennzahlen, deren Grundlage ein Unternehmen oder Verband ist.
+- Ausschreibungen gegenüber den Bezahldiensten: seit 13. Dezember 2026 zusätzlich die nationalen Ausschreibungen der Vergabeplattformen in Nordrhein-Westfalen (vergabe.NRW, dl-de/zero-2-0), beim ersten Lauf 224 Bekanntmachungen, die nicht im Bekanntmachungsservice standen. Außerhalb Nordrhein-Westfalens bleibt der Abstand: Die Bezahldienste lesen Hunderte Portale und Gemeindeseiten, für die es keine offene Lizenz gibt.
+- Weiter schwächer als die Ämter: die Ämter bleiben Originalquelle und haben ihren Dauerbetrieb gesichert; das Projekt verweist an jeder Zahl auf sie. Betreiberangaben gelten nach Entscheidung des Nutzers (13. Dezember 2026) nicht als Mangel.
 
 ## Die 8 nächsten Angebote
 

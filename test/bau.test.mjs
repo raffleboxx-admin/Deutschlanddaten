@@ -84,3 +84,32 @@ import { ctx } from './hilfe.mjs';
   assert.ok(j.geplant.every((a) => a.status === 'in Planung')); assert.equal(j.in_planung, Object.values(j.je_energietraeger).reduce((s, e) => s + e.in_planung, 0));
   assert.equal((await en.onRequestGet(ctx('/api/v1/energie?lat=53.55&lon=9.99&umkreis=90'))).status, 400);
   console.log('energie ok:', meta.anzahl, 'Punkte,', j.anzahl, 'im Umkreis von 10 km um Hamburg,', j.in_planung, 'in Planung'); }
+
+// vergabe.NRW: nationale Bekanntmachung (XML der Plattformen) → Eintrag; Kontaktdaten werden nicht übernommen; Verweis auf die Plattform, wenn die Bekanntmachung keinen nennt
+{ const { spawnSync } = await import('node:child_process');
+  const py = `
+import sys, json; sys.path.insert(0, 'tools/vergabe'); import nrw
+def x(regel, typ, label, frist='<RECEIPT_TENDER><YEAR>2027</YEAR><MONTH>1</MONTH><DAY>12</DAY><HOUR>10</HOUR><MIN>30</MIN></RECEIPT_TENDER>', url='<URL_PARTICIPATION>https://www.vergabe-westfalen.de/VMPSatellite/notice/X1</URL_PARTICIPATION>', wurzel='NOTICE_NAT'):
+    return ('<%s><CONTRACTING_BODY><ADDRESS_CONTRACTING_BODY><OFFICIALNAME>Stadt Bielefeld</OFFICIALNAME><TOWN>Bielefeld</TOWN><POSTAL_CODE>33602</POSTAL_CODE><E_MAIL>person@example.org</E_MAIL><CONTACT_POINT>Frau Muster</CONTACT_POINT></ADDRESS_CONTRACTING_BODY><ADDRESS_TENDERS_REQUEST>%s</ADDRESS_TENDERS_REQUEST></CONTRACTING_BODY><OBJECT_CONTRACT><TITLE>Neubau Kita, Rohbau</TITLE><CPV_CODES><CPV_CODE>45210000</CPV_CODE></CPV_CODES><PLACE_OF_FULLFILMENT><MAINPLACE><TOWN>Bielefeld</TOWN><POSTAL_CODE>33607</POSTAL_CODE></MAINPLACE></PLACE_OF_FULLFILMENT></OBJECT_CONTRACT><PROCEDURE><CONTRACTING_RULE>%s</CONTRACTING_RULE><TYPE_OF_TENDER>%s</TYPE_OF_TENDER><PROCEDURE_TYPE_LABEL>%s</PROCEDURE_TYPE_LABEL><PUBLICATION_ID>ABC</PUBLICATION_ID>%s</PROCEDURE></%s>' % (wurzel, url, regel, typ, label, frist, wurzel)).encode()
+plz = {'33602': 1, '33607': 1}
+b = lambda r: nrw.bekanntmachung(r, 'Vergabemarktplatz Westfalen', plz, {}, '2026-12-13')
+print(json.dumps([b(x('VOB', 'WORKS', 'Öffentliche Ausschreibung')), b(x('VOB', 'WORKS', 'Ex ante Veröffentlichung', frist='', url='')), b(x('VgV', 'WORKS', 'Öffentliche Ausschreibung')),
+  b(x('VOB', 'SUPPLIES', 'Öffentliche Ausschreibung')), b(x('VOB', 'WORKS', 'Öffentliche Ausschreibung', frist='<RECEIPT_TENDER><YEAR>2026</YEAR><MONTH>12</MONTH><DAY>1</DAY></RECEIPT_TENDER>')),
+  b(x('VOB', 'WORKS', 'Öffentliche Ausschreibung', wurzel='F02_2014')), b(b'<!DOCTYPE x [<!ENTITY a "b">]><NOTICE_NAT/>')]))
+`;
+  const r = spawnSync('python3', ['-I', '-c', py], { cwd: new URL('..', import.meta.url), encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr); const [a, e, ...rest] = JSON.parse(r.stdout);
+  assert.deepEqual([a.id, a.plz, a.frist, a.art, a.schwelle, a.land, a.verfahren, a.vergaberegel, a.herkunft, a.link], ['nrw-ABC', '33607', '2027-01-12T10:30', 'bau', 'national', 'A', 'Öffentliche Ausschreibung', 'VOB/A', 'nrw', 'https://www.vergabe-westfalen.de/VMPSatellite/notice/X1']);
+  assert.ok(!JSON.stringify(a).includes('example.org') && !JSON.stringify(a).includes('Muster'), 'keine Kontaktdaten');
+  assert.deepEqual([e.verfahren, e.frist, e.link], ['Beabsichtigte Beschränkte Ausschreibung', null, null]);
+  assert.deepEqual(rest, [null, null, null, null, null], 'VgV, Lieferungen, abgelaufene Frist, EU-Formular und DOCTYPE fallen weg');
+  const vg = await import('../lib/vergabe.js');
+  const d = { orte: { '33607': [8.55, 52.02, 'Bielefeld', 'Bielefeld'] }, kreise: {}, tage: ['2026-12-13'], zuschlaege: [], vorinformationen: [], quellen_zusatz: [{ name: 'vergabe.NRW' }],
+    ausschreibungen: [{ ...a, tag: '2026-12-13' }, { ...e, tag: '2026-12-13', plattform: 'Vergabemarktplatz Westfalen' }] };
+  const l = vg.vergabeImUmkreis(d, 8.55, 52.02, 20, 40, new Date('2026-12-13T12:00:00Z')).ausschreibungen.liste, z = vg.vergabeImUmkreis(d, 8.55, 52.02, 20, 40, new Date('2026-12-13T12:00:00Z'));
+  assert.deepEqual(l.map((x) => [x.link, x.link_fuehrt_zu.split(';')[0], x.quelle]), [['https://www.vergabe-westfalen.de/VMPSatellite/notice/X1', 'Bekanntmachung', 'Vergabemarktplatz Westfalen (vergabe.NRW)'], ['https://www.vergabe-westfalen.de/', 'Startseite der Vergabeplattform', 'Vergabemarktplatz Westfalen (vergabe.NRW)']]);
+  assert.equal(l[1].beabsichtigt, true); assert.deepEqual(z.quellen_zusatz, [{ name: 'vergabe.NRW' }]);
+  const echt = JSON.parse((await import('node:fs')).readFileSync(new URL('../public/data/vergabe.json', import.meta.url), 'utf8'));
+  assert.ok(echt.quellen_zusatz?.[0]?.lizenz === 'dl-de/zero-2-0' && echt.ausschreibungen.some((x) => x.herkunft === 'nrw'), 'vergabe.json enthält die NRW-Einträge mit Lizenz');
+  for (const x of echt.ausschreibungen.filter((x) => x.herkunft === 'nrw')) assert.ok(vg.PLATTFORM_SEITE[x.plattform], x.plattform);
+}

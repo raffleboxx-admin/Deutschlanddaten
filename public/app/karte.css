@@ -144,3 +144,7 @@ details.fold>summary::before{content:'▸ ';color:var(--mute)}details.fold[open]
 .nkb{margin:14px 0 0;padding:10px 12px;border:1px solid #6b5a1e;border-radius:10px;background:#1a1708}.nkb .plain{margin:0}
 .nkja{display:block;width:100%;min-height:44px;margin:10px 0 0;padding:8px 12px;border:1px solid #c9a227;border-radius:9px;background:#2a2410;color:#f2d675;font-weight:600}
 .nknein{min-height:44px;padding:0 4px;border:0;background:none;color:var(--mute);text-decoration:underline;font-size:12px}
+
+/* Mehr Zahlen (INKAR) */
+.kzf{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.kzf input,.kzf select{flex:1 1 180px;min-width:0;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:14px}.kzf select option{color:#111}
+details.kz{border-top:1px solid var(--line)}details.kz>summary{cursor:pointer;list-style:none;padding:10px 0;min-height:44px;box-sizing:border-box}details.kz>summary b{display:block;font-size:13.5px;font-weight:600;color:var(--ink)}details.kz>summary em{display:block;font-style:normal;font-size:12px;color:var(--dim);margin-top:2px}details.kz>summary span{display:block;font-size:12.5px;color:var(--mute);margin-top:3px}details.kz[open]>summary b{color:var(--glow)}
