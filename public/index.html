@@ -17,7 +17,7 @@
   <h1 class="brand">Deutschland <span>Digital Twin</span> <small>Was ist an deiner Adresse los?</small></h1>
   <div class="search" role="combobox" aria-expanded="false" aria-owns="hits" aria-haspopup="listbox">
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#98a1bd" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
-    <input id="q" type="search" autocomplete="off" spellcheck="false" aria-label="Adresse, Postleitzahl oder Ort suchen" aria-controls="hits" placeholder="Adresse, PLZ oder Ort, z. B. Marienplatz 1 München">
+    <input id="q" type="search" autocomplete="off" spellcheck="false" aria-label="Adresse, Ort oder Frage suchen, zum Beispiel Schulen in Leipzig" aria-controls="hits" placeholder="Adresse, Ort oder Frage, z. B. Schulen in Leipzig">
     <ul class="hits" id="hits" role="listbox"></ul>
   </div>
   <nav class="meta"><a href="bau.html">Für den Bau</a><a href="quellen.html">Quellen</a><a href="doku.html">API</a><a href="blog.html">Blog</a><a href="wuensche.html">Wünsche</a><a href="ueber.html">Über</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
@@ -26,8 +26,9 @@
 <section class="stage" aria-label="Karte">
   <div id="hero" hidden>
     <h2>Was ist an deiner Adresse los?</h2>
-    <p>Adresse eingeben, Antwort bekommen. Aus offenen amtlichen Daten, ohne Anmeldung.</p>
+    <p>Adresse oder Frage eingeben, Antwort bekommen. Aus offenen amtlichen Daten, ohne Anmeldung.</p>
     <div id="hsearch" style="display:contents"></div>
+    <div id="hlauf" class="lauf" aria-label="Beispiele für Suchen, antippen zum Ausprobieren"></div>
     <div class="row"><button class="chip" id="hgeo">📍 Meinen Standort verwenden</button><button class="chip" data-ex="9.9925,53.5530,Hamburg · Jungfernstieg">Hamburg, Jungfernstieg</button><button class="chip" data-ex="13.4132,52.5219,Berlin · Alexanderplatz">Berlin, Alexanderplatz</button><button class="chip" data-ex="6.9583,50.9413,Köln · Dom">Köln, Dom</button><button class="chip" data-ex="9.1800,48.7785,Stuttgart · Schlossplatz">Stuttgart, Schlossplatz</button></div>
     <div class="fuer"><span><b>Vor Ort:</b> Warnungen, Regen, Hochwasser, Luft, Mieten</span><span><b>Für den Bau:</b> Bauwetter, Ausschreibungen, Untergrund, geplante Anlagen</span></div>
     <small id="hmsg">Adresse und Standort werden nur für diese Abfrage verwendet und nicht gespeichert.</small>

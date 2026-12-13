@@ -12,3 +12,6 @@ pages_build_output_dir = "public"
 # [[kv_namespaces]]
 # binding = "WUENSCHE"
 # id = "<ID des KV-Namensraums>"
+# Sprachmodell für die Suche (functions/api/v1/suche.js, Workers AI); ohne Bindung versteht die Suche Fragen nur mit festen Regeln:
+# [ai]
+# binding = "AI"
