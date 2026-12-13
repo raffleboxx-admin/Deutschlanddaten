@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle. Quellen mit nutzung \"nur nicht kommerziell\" dürfen nur nicht kommerziell genutzt werden (Bedingung in nutzungsbedingung); die Schnittstelle gibt sie nur mit nutzung=nichtkommerziell aus.",
- "anzahl": 83,
+ "anzahl": 84,
  "quellen": [
   {
    "id": "vergabe",
@@ -776,6 +776,18 @@
    "stand": "Laufend gepflegter Dienst; abgefragt wird bei jeder Anfrage, die Antwort wird einen Tag zwischengespeichert",
    "verarbeitung": "Im Umkreis von 1.500 Metern wird die nächste Strecke des Netzes gesucht und mit Straßenname, Wegeart und Entfernung in Luftlinie genannt.",
    "grenzen": "Nur Hamburg. Die Zusammenstellung unterstützt Anträge auf Ausnahmegenehmigung (VEMAGS); sie ersetzt weder die Genehmigung noch die Prüfung des Fahrwegs. Der Weg von der Strecke bis zur Baustelle ist nicht geprüft.",
+   "nutzung": "offen"
+  },
+  {
+   "id": "lkwparken",
+   "titel": "Lkw-Parkplätze an Bundesautobahnen",
+   "gruppe": "An der Adresse",
+   "url": "https://mobilithek.info/offers/110000000002465001",
+   "herausgeber": "Lkw-Parken BAB Deutschland (Bundesministerium für Verkehr): „Statische Daten zum LKW-Parken auf Autobahnen“, DATEX-II-Datei über die Mobilithek",
+   "lizenz": "GeoNutzV (Verordnung zur Festlegung der Nutzungsbestimmungen für die Bereitstellung von Geodaten des Bundes; Quellenvermerk Pflicht)",
+   "stand": "Datei vom 25. Februar 2026; neu gelesen von Hand, sobald eine neue Datei erscheint (python3 tools/lkwparken/build.py)",
+   "verarbeitung": "2.555 Rastanlagen und Parkplätze mit Lage, Autobahn, Fahrtrichtung, Zahl der Lkw-Stellplätze und Ausstattung (WC, Dusche, Tankstelle, Raststätte und andere); 57 Einträge der Datei ohne Lage bleiben weg. Genannt werden die drei nächsten im Umkreis von 50 km Luftlinie.",
+   "grenzen": "Nur Anlagen an Bundesautobahnen, keine Autohöfe und keine Parkplätze abseits der Autobahn. Bei einem Teil der Einträge fehlen Autobahn, Fahrtrichtung oder Stellplatzzahl. Luftlinie, nicht Fahrweg; keine Auskunft über freie Plätze.",
    "nutzung": "offen"
   },
   {

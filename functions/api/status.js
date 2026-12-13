@@ -36,6 +36,7 @@ export const DATENSAETZE = [
   { id: 'ueberflutung', name: 'Überflutungstiefen der Hochwassergefahrenkarten (20-m-Raster)', datei: '/data/ueberflutung/meta.json', takt_tage: 200, quelle: 'ueberflutungstiefen' },
   { id: 'kostra', name: 'Bemessungsregen KOSTRA-DWD-2020', datei: '/data/kostra/meta.json', takt_tage: null, quelle: 'bemessungsregen' },
   { id: 'anfahrt', name: 'Beschränkungen für Lkw (OpenStreetMap)', datei: '/data/anfahrt/meta.json', takt_tage: 240, quelle: 'anfahrt' },
+  { id: 'lkwparken', name: 'Lkw-Parkplätze an Bundesautobahnen', datei: '/data/lkwparken.json', takt_tage: 200, quelle: 'lkwparken' },
   { id: 'baeume', name: 'Straßenbäume Hamburg', datei: '/data/baeume/meta.json', takt_tage: 400, quelle: 'baeume' },
   { id: 'waerme-wuppertal', name: 'Wärmeplanung Wuppertal', datei: '/data/waerme/wuppertal.json', takt_tage: 400, quelle: 'waermeplanung' },
   { id: 'grundwasser-bb', name: 'Grundwasserflurabstand Brandenburg', datei: '/data/grundwasser/bb/meta.json', takt_tage: 1500, quelle: 'grundwasser' },
