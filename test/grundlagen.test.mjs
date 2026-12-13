@@ -1,0 +1,158 @@
+// node test/grundlagen.test.mjs  (npm test führt alle Dateien aus): Punkt, Kreis, Live-Dienste, Kennzeichnung, Gitter, Radar, Ortsauskunft
+import assert from 'node:assert/strict';
+import * as punkt from '../functions/api/v1/punkt.js';
+import * as kreis from '../functions/api/v1/kreis/[ags].js';
+import * as wetter from '../functions/api/live/wetter.js';
+import * as pegel from '../functions/api/live/pegel.js';
+import { ctx } from './hilfe.mjs';
+
+let r = await punkt.onRequestGet(ctx('/api/v1/punkt?lat=53.5511&lon=9.9937')); let j = await r.json();
+assert.equal(j.ags, '02000'); assert.equal(j.name, 'Hamburg'); assert.ok(j.module.length >= 20);
+const miete = j.module.find((m) => m.module === 'miete'); assert.equal(miete.unit, '€ je m²'); assert.ok(miete.value > 5 && miete.value < 15);
+console.log('punkt Hamburg ok:', j.module.length, 'Module, Miete', miete.value, '| Straftaten', j.module[0].value, j.module[0].unit);
+r = await punkt.onRequestGet(ctx('/api/v1/punkt?lat=48.137&lon=11.575')); j = await r.json(); assert.equal(j.ags, '09162'); console.log('punkt München ok:', j.name);
+r = await punkt.onRequestGet(ctx('/api/v1/punkt?lat=40&lon=2')); assert.equal(r.status, 400);
+r = await punkt.onRequestGet(ctx('/api/v1/punkt')); assert.equal(r.status, 400);
+r = await kreis.onRequestGet(ctx('/api/v1/kreis/11000', { ags: '11000' })); j = await r.json(); assert.equal(j.name, 'Berlin');
+r = await kreis.onRequestGet(ctx('/api/v1/kreis/abc', { ags: 'abc' })); assert.equal(r.status, 400);
+r = await kreis.onRequestGet(ctx('/api/v1/kreis/99999', { ags: '99999' })); assert.equal(r.status, 404);
+console.log('kreis ok');
+
+const realFetch = globalThis.fetch;
+globalThis.fetch = async (u) => String(u).includes('brightsky')
+  ? new Response(JSON.stringify({ weather: { temperature: 4.2, wind_speed_10: 14, precipitation_60: 0.3, condition: 'rain', timestamp: '2026-12-08T15:00:00+00:00' }, sources: [{ station_name: 'Hamburg-Fuhlsbüttel', distance: 8200 }] }))
+  : new Response(JSON.stringify([{ longname: 'HAMBURG ST. PAULI', water: { longname: 'ELBE' }, latitude: 53.5456, longitude: 9.97, timeseries: [{ shortname: 'W', unit: 'cm', currentMeasurement: { value: 512, timestamp: '2026-12-08T16:00:00+01:00', stateMnwMhw: 'normal' } }] }, { longname: 'OHNE WERT', timeseries: [] }]));
+r = await wetter.onRequestGet(ctx('/api/live/wetter?lat=53.55&lon=9.99')); j = await r.json(); assert.equal(j.temperatur, 4.2); assert.equal(j.zustand, 'Regen');
+r = await pegel.onRequestGet(ctx('/api/live/pegel')); j = await r.json(); assert.equal(j.anzahl, 1); assert.equal(j.pegel[0].wert, 512);
+globalThis.fetch = async () => { throw new Error('offline'); };
+r = await wetter.onRequestGet(ctx('/api/live/wetter?lat=53.55&lon=9.99')); assert.equal(r.status, 502);
+globalThis.fetch = realFetch;
+console.log('live ok (mit Platzhaltern)');
+
+// Kleine Fallzahlen und geschätzte Vergleichswerte sind gekennzeichnet
+r = await kreis.onRequestGet(ctx('/api/v1/kreis/16061', { ags: '16061' })); j = await r.json();
+const mitTrend = j.module.filter((m) => m.veraenderung_seit_2019_prozent != null);
+assert.ok(mitTrend.length > 0 && mitTrend.every((m) => m.vergleich_2019_geschaetzt === true && m.hinweis_trend));
+assert.ok(j.module.filter((m) => m.faelle != null).every((m) => (m.faelle < 20) === (m.kleine_fallzahl === true)));
+r = await kreis.onRequestGet(ctx('/api/v1/kreis/02000', { ags: '02000' })); j = await r.json();
+assert.ok(j.module.every((m) => !m.vergleich_2019_geschaetzt && !m.kleine_fallzahl));
+// Kriminalität aus den Kreistabellen des BKA: Stichproben gegen das Original (PKS 2025 V1.1, PKS 2019 V1.0)
+{ const { readFileSync } = await import('node:fs'); const kk = JSON.parse(readFileSync(new URL('../public/data/kreise.json', import.meta.url))), mm = JSON.parse(readFileSync(new URL('../public/data/ebenen.json', import.meta.url))), K = (a) => kk.find((x) => x.ags === a);
+  assert.deepEqual(K('01001').v.gesamt, [8637, 5576, 8335]); assert.equal(K('01001').pop, 96326);
+  assert.deepEqual(K('16063').v.gesamt, [7406, 4863, 7231], 'Wartburgkreis 2019 = Wartburgkreis + Eisenach'); assert.equal(K('16063').pop19, 165395);
+  // Wohnen aus der Regionaltabelle des Zensus: Stichproben gegen das Original; Unfälle 2024 gegen die Zeilenzahl der Originaldatei
+  assert.equal(K('09162').v.miete[0], 12.89); assert.equal(K('08111').v.einkommen[0], 35035); assert.equal(mm.ebenen.find((e) => e.id === 'einkommen').bund, 30069); assert.equal(mm.ebenen.length, 24); assert.ok(mm.ebenen.find((e) => e.id === 'einkommen').lizenz.includes('Quellenangabe')); assert.equal(K('11000').v.leerstand[0], 1.97); assert.equal(K('01001').v.fernwaerme[0], 92.982); assert.equal(mm.ebenen.find((e) => e.id === 'leerstand').bund, 4.33);
+  assert.equal(kk.reduce((s, k) => s + k.v.unfall[0], 0), 268519);
+  assert.deepEqual(mm.geschaetzt_2019, ['16061', '16064']); assert.equal(mm.pks.berichtsjahr, 2025); assert.ok(/V1\.1/.test(mm.pks.version) && !/pksR|INKAR/.test(mm.quelle));
+  assert.ok(kk.every((k) => k.pop > 30000 && k.pop19 > 30000 && k.v.gesamt.every(Number.isInteger) && k.v.gesamt[1] <= k.v.gesamt[0]));
+  const by = await (await kreis.onRequestGet(ctx('/api/v1/kreis/09472', { ags: '09472' }))).json(); assert.ok(by.module.every((m) => !m.vergleich_2019_geschaetzt)); }
+console.log('kennzeichnung ok');
+
+// Wetterwarnungen je Kreis (mit Platzhalter für Bright Sky)
+const warnungen = await import('../functions/api/live/warnungen.js');
+assert.equal(warnungen.kreisVonZelle(807338014), '07338'); assert.equal(warnungen.kreisVonZelle(702000106), '02000'); assert.equal(warnungen.kreisVonZelle(501000001), null);
+globalThis.fetch = async () => new Response(JSON.stringify({ alerts: [
+  { status: 'actual', severity: 'severe', event_de: 'GLATTEIS', headline_de: 'Amtliche UNWETTERWARNUNG vor GLATTEIS', onset: '2026-12-09T06:00:00+00:00', expires: '2026-12-09T13:00:00+00:00', warn_cell_ids: [807338014, 807338011, 702000106] },
+  { status: 'actual', severity: 'minor', event_de: 'FROST', headline_de: 'Amtliche WARNUNG vor FROST', onset: '2026-12-09T00:00:00+00:00', expires: '2026-12-09T09:00:00+00:00', warn_cell_ids: [807338014] },
+  { status: 'test', severity: 'extreme', event_de: 'TEST', warn_cell_ids: [811000000] },
+] }));
+r = await warnungen.onRequestGet(); j = await r.json();
+assert.equal(j.anzahl_kreise, 2); assert.equal(j.kreise['07338'].stufe, 3); assert.equal(j.kreise['07338'].warnungen.length, 2); assert.equal(j.kreise['02000'].warnungen[0].ereignis, 'GLATTEIS'); assert.ok(!j.kreise['11000']);
+globalThis.fetch = realFetch;
+console.log('warnungen ok (mit Platzhalter)');
+
+// Strommix (mit Platzhalter für SMARD): jüngste vollständige Viertelstunde, MWh je Viertelstunde mal vier
+const strom = await import('../functions/api/live/strom.js');
+assert.equal(strom.juengste([new Map([[1, 5], [2, 6], [3, null]]), new Map([[1, 1], [2, null], [3, null]]), null]), 1);
+globalThis.fetch = async (u) => {
+  u = String(u);
+  if (u.includes('index_quarterhour')) return new Response(JSON.stringify({ timestamps: [100, 200] }));
+  if (u.includes('_200.json')) return new Response(JSON.stringify({ series: [[201, null], [202, null]] }));
+  if (u.includes('/1227/')) return new Response('', { status: 404 });
+  const wert = u.includes('/410/') ? 13000 : u.includes('/4067/') ? 5000 : 500;
+  return new Response(JSON.stringify({ series: [[101, wert], [102, u.includes('/410/') ? null : wert], [103, null]] }));
+};
+r = await strom.onRequestGet(); j = await r.json();
+assert.equal(r.status, 200); assert.equal(j.zeit, new Date(101).toISOString()); assert.equal(j.netzlast_mw, 52000); assert.equal(j.traeger[0].name, 'Wind an Land'); assert.equal(j.traeger[0].mw, 20000);
+assert.equal(j.traeger.length, 10); assert.deepEqual(j.fehlend, ['Sonstige Konventionelle']); assert.equal(j.erzeugung_mw, 20000 + 9 * 2000);
+globalThis.fetch = realFetch;
+console.log('strom ok (mit Platzhalter)');
+
+// Luftqualität (mit Platzhalter für das Umweltbundesamt)
+const luft = await import('../functions/api/live/luft.js');
+assert.equal(luft.fenster(Date.UTC(2026, 11, 9, 5, 41)), 'date_from=2026-12-09&time_from=3&date_to=2026-12-09&time_to=6');
+assert.equal(luft.fenster(Date.UTC(2026, 11, 8, 23, 10)), 'date_from=2026-12-08&time_from=21&date_to=2026-12-08&time_to=24');
+assert.equal(luft.fenster(Date.UTC(2026, 11, 9, 0, 10)), 'date_from=2026-12-08&time_from=22&date_to=2026-12-09&time_to=1');
+globalThis.fetch = async (u) => String(u).includes('/stations/')
+  ? new Response(JSON.stringify({ data: { 784: ['784', 'DEHH008', 'Hamburg Sternschanze', 'Hamburg', '', '1984-03-01', null, '9.9679', '53.5641', '6', '1', '1', 'HH', 'Hamburg', 'städtisches Gebiet', 'städtisch', 'Hintergrund', 'Dänenweg', '', '20357'] } }))
+  : new Response(JSON.stringify({ data: { 784: { '2026-12-09 03:00:00': ['2026-12-09 04:00:00', 0, 0, [5, 9, 0, '0.9']], '2026-12-09 04:00:00': ['2026-12-09 05:00:00', 1, 0, [9, 2, 0, '0.4'], [5, 28, 1, '1.895']] }, 999: { '2026-12-09 04:00:00': ['2026-12-09 05:00:00', 2, 1, [1, 30, 2, '2.1']] } } }));
+r = await luft.onRequestGet(); j = await r.json();
+assert.equal(j.anzahl, 1); assert.equal(j.stationen[0].id, 'DEHH008'); assert.equal(j.stationen[0].index, 1); assert.equal(j.stationen[0].klasse, 'gut'); assert.equal(j.stationen[0].werte.no2, 28); assert.equal(j.stationen[0].stunde_ab, '2026-12-09T03:00:00.000Z'); assert.equal(j.stationen[0].lon, 9.9679);
+globalThis.fetch = realFetch;
+console.log('luft ok (mit Platzhalter)');
+
+// Hochwasserlage (mit Platzhalter für das Hochwasserportal)
+const hochwasser = await import('../functions/api/live/hochwasser.js');
+globalThis.fetch = async () => new Response(JSON.stringify({ updated: '2026-12-09T06:52:47+01:00', features: [
+  { id: 'BB_503050', geometry: { type: 'Point', coordinates: [11.7594, 52.9855] }, properties: { name: 'Wittenberge', water: 'Elbe', timestamp: '2026-12-09 06:30:00', lhpClass: 2, stateId: 'DE-BB', stationLink: 'https://example.test/p' } },
+  { id: 'X_1', geometry: { type: 'Point', coordinates: [10, 50] }, properties: { name: 'Ohne Daten', lhpClass: -1 } },
+] }));
+r = await hochwasser.onRequestGet(); j = await r.json();
+assert.equal(j.anzahl, 1); assert.equal(j.ohne_daten, 1); assert.equal(j.pegel[0].klasse, 2); assert.equal(j.pegel[0].klassenname, 'mittleres Hochwasser'); assert.equal(j.pegel[0].land, 'BB'); assert.equal(j.pegel[0].lat, 52.9855);
+globalThis.fetch = realFetch;
+console.log('hochwasser ok (mit Platzhalter)');
+
+// Zensus-Gitter: Projektion gegen das Rechenbeispiel der EPSG (Guidance Note 7-2) und echte Zellen
+const { laea } = await import('../lib/gitter.js');
+const gitter = await import('../functions/api/v1/gitter.js');
+let [gx, gy] = laea(5, 50); assert.ok(Math.abs(gx - 3962799.45) < 0.01 && Math.abs(gy - 2999718.85) < 0.01, 'LAEA ' + gx + ' ' + gy);
+[gx, gy] = laea(10, 52); assert.ok(Math.abs(gx - 4321000) < 1e-6 && Math.abs(gy - 3210000) < 1e-6);
+r = await gitter.onRequestGet(ctx('/api/v1/gitter?lat=52.5219&lon=13.4132')); j = await r.json();
+assert.match(j.zelle.id, /^CRS3035RES1000mN\d{7}E\d{7}$/); assert.ok(j.werte.einwohner.wert > 3000, 'Berlin Mitte dicht besiedelt'); assert.ok(j.werte.miete.wert > 5 && j.werte.miete.wert < 25); assert.ok(j.lizenz.includes('dl-de/by-2-0')); assert.ok(j.stand.includes('2022'));
+const berlin = j;
+r = await gitter.onRequestGet(ctx('/api/v1/gitter?lat=54.2&lon=7.6')); j = await r.json(); assert.equal(j.werte.einwohner.wert, null); // Nordsee
+r = await gitter.onRequestGet(ctx('/api/v1/gitter?lat=1&lon=1')); assert.equal(r.status, 400);
+{ // 100-m-Gitter: Zelle liegt in der 1-km-Zelle, Werte gegen die Originaldatei geprüft (tools/gitter/build100.py)
+  const z = berlin.zelle_100m; assert.ok(z && !z.fehler, '100-m-Block fehlt'); assert.match(z.zelle.id, /^CRS3035RES100mN\d+E\d+$/); assert.ok(z.quelle && z.stand && z.lizenz);
+  const { zelle100 } = await import('../lib/gitter.js'), { readFileSync: lies, existsSync: da } = await import('node:fs');
+  const m100 = JSON.parse(lies(new URL('../public/data/gitter100/meta.json', import.meta.url)));
+  const { datei } = await import('../lib/dateien.js'), lade = async (p) => { const r = await datei(ctx('/api/v1/gitter'), p); return r.ok ? r.arrayBuffer() : null; };
+  // Zelle CRS3035RES100mN2704400E4340800 der Originaldatei: Leerstand „–“ (genau null)
+  const inv = (x, y) => { let lo = [5, 47], hi = [16, 56]; const { laea: L } = { laea }; let lon = 10, lat = 51; for (let i = 0; i < 60; i++) { const [px, py] = L(lon, lat); lon += (x - px) / 70000; lat += (y - py) / 111000; } return [lon, lat]; };
+  const [lo1, la1] = inv(4340850, 2704450), a = await zelle100(m100, lo1, la1, lade);
+  assert.equal(a.zelle.id, 'CRS3035RES100mN2704400E4340800'); assert.equal(a.in_den_daten, true); assert.equal(a.werte.leerstand.wert, 0);
+  const nordsee = await zelle100(m100, 7.6, 54.2, lade); assert.equal(nordsee.in_den_daten, false); assert.ok(nordsee.hinweis_zelle);
+  assert.equal(m100.zellen, 3128834);
+  console.log('gitter100 ok:', z.zelle.id, z.in_den_daten ? 'Einwohner ' + z.werte.einwohner.wert : 'nichts veröffentlicht');
+}
+r = await punkt.onRequestGet(ctx('/api/v1/punkt?lat=52.5219&lon=13.4132')); j = await r.json(); assert.equal(j.gitter_1km.zelle.id, berlin.zelle.id);
+console.log('gitter ok:', berlin.zelle.id, 'Einwohner', berlin.werte.einwohner.wert, 'Miete', berlin.werte.miete.wert);
+
+// Regenradar (mit Platzhalter für Bright Sky)
+const radar = await import('../functions/api/live/radar.js');
+const rz = (t, s, v) => ({ timestamp: t, source: 'RADARCOMP::RV::' + s, precipitation_5: v });
+const { deflateSync } = await import('node:zlib'); const z16 = (v) => deflateSync(Buffer.from(new Uint16Array([v]).buffer)).toString('base64');
+globalThis.fetch = async (u) => new Response(JSON.stringify({ radar: String(u).includes('distance=0')
+  ? [rz('2026-12-09T07:20:00+00:00', '2026-12-09T07:20:00+00:00', z16(25)), rz('2026-12-09T07:25:00+00:00', '2026-12-09T07:20:00+00:00', z16(0))]
+  : [rz('2026-12-09T07:15:00+00:00', '2026-12-09T07:15:00+00:00', 'ALT'), rz('2026-12-09T07:20:00+00:00', '2026-12-09T07:20:00+00:00', 'NEU'), rz('2026-12-09T07:25:00+00:00', '2026-12-09T07:20:00+00:00', 'PROGNOSE')] }));
+r = await radar.onRequestGet(ctx('/api/live/radar')); j = await r.json(); assert.equal(j.daten, 'NEU'); assert.equal(j.zeit, '2026-12-09T07:20:00+00:00'); assert.equal(j.lizenz, 'CC BY 4.0');
+r = await radar.onRequestGet(ctx('/api/live/radar?lat=52.52&lon=13.41')); j = await r.json(); assert.equal(j.reihe[0].mm_je_stunde, 3); assert.equal(j.reihe[0].art, 'Messung'); assert.equal(j.reihe[1].art, 'Vorhersage');
+r = await radar.onRequestGet(ctx('/api/live/radar?lat=1&lon=1')); assert.equal(r.status, 400);
+globalThis.fetch = realFetch;
+console.log('radar ok (mit Platzhalter)');
+
+// Ortsauskunft: bündelt die anderen Schnittstellen (Live-Dienste hier nicht erreichbar gestellt)
+const ort = await import('../functions/api/v1/ort.js');
+globalThis.fetch = async () => { throw new Error('offline'); };
+r = await ort.onRequestGet(ctx('/api/v1/ort?lat=52.5219&lon=13.4132')); j = await r.json();
+assert.equal(j.kreis.ags, '11000'); assert.equal(j.kreis.name, 'Berlin'); assert.ok(j.nachbarschaft_1km.werte.einwohner.wert > 3000); assert.ok(j.kreiswerte.module.length >= 20);
+for (const k of ['wetter', 'warnungen', 'niederschlag', 'luft', 'hochwasser']) assert.ok(j.jetzt[k].fehler, k + ' meldet Ausfall statt eines Werts');
+assert.equal(j.starkregen.lizenz, 'dl-de/by-2-0'); assert.ok(!('score' in j) && !('note' in j));
+globalThis.fetch = async (u) => { u = String(u);
+  if (u.includes('hochwasserzentralen')) return new Response(JSON.stringify({ updated: 'x', features: [{ id: 'A', geometry: { coordinates: [13.4, 52.5] }, properties: { name: 'Nah', water: 'Spree', lhpClass: 1, stateId: 'DE-BE' } }, { id: 'B', geometry: { coordinates: [9, 48] }, properties: { name: 'Fern', lhpClass: 0 } }] }));
+  throw new Error('offline'); };
+r = await ort.onRequestGet(ctx('/api/v1/ort?lat=52.5219&lon=13.4132')); j = await r.json();
+assert.equal(j.jetzt.hochwasser.pegel, 'Nah'); assert.ok(j.jetzt.hochwasser.entfernung_km < 5); assert.equal(j.jetzt.hochwasser.lizenz, 'CC BY 4.0');
+r = await ort.onRequestGet(ctx('/api/v1/ort?lat=1&lon=1')); assert.equal(r.status, 400);
+globalThis.fetch = realFetch;
+console.log('ort ok');
