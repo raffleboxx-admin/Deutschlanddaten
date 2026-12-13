@@ -883,6 +883,12 @@ console.log('ort ok');
   gj = await (await bpm.onRequestGet(ctx('/api/v1/bauprojekte?lat=53.553&lon=9.9925&umkreis=30&format=geojson'))).json(); assert.ok(gj.features.length > 5 && gj.features.every((f) => f.geometry && f.properties.lizenz && !('_g' in f.properties)));
   const bp = await (await bpm.onRequestGet(ctx('/api/v1/bauprojekte?lat=53.553&lon=9.9925&umkreis=30'))).json(); assert.ok(bp.arbeitsstellen.liste.every((x) => x.entfernung_km <= 30 && !('_g' in x)) && bp.vorhaben.lizenz && bp.bahnbau.stand);
   assert.equal((await bpm.onRequestGet(ctx('/api/v1/bauprojekte?lat=53.553&lon=9.9925&umkreis=500'))).status, 400);
+  { const ba = await import('../functions/api/v1/bahn.js');
+    const h = await (await ba.onRequestGet(ctx('/api/v1/bahn?lat=53.5511&lon=9.9937'))).json(); assert.ok(h.naechste_strecke && h.naechste_strecke.entfernung_m < 300 && h.naechste_bahnhoefe[0].name === 'Hamburg Jungfernstieg' && h.lizenz === 'CC BY 4.0', 'bahn Hamburg');
+    assert.ok(h.bruecken_ueber_strassen.naechste.some((b) => b.bezeichnung === 'EÜ An der Alster' && b.streckennummern.length === 3), 'Brücke je Strecke zusammengefasst');
+    const w = await (await ba.onRequestGet(ctx('/api/v1/bahn?lat=52.3&lon=9.6&radius=3000'))).json(); assert.ok(w.bahnuebergaenge.anzahl === 6 && w.bahnuebergaenge.naechste.some((u) => u.streckennummern.length === 2) && w.naechste_bahnhoefe[0].name === 'Lemmie', 'bahn Weetzen');
+    assert.equal((await ba.onRequestGet(ctx('/api/v1/bahn?lat=53.551&lon=9.993&radius=9000'))).status, 400);
+    console.log('bahn ok: Hamburg nächste Strecke', h.naechste_strecke.streckennummer, 'in', h.naechste_strecke.entfernung_m, 'm; Weetzen', w.bahnuebergaenge.anzahl, 'Bahnübergänge'); }
   { const la = await import('../functions/api/v1/laden.js');
     const h = await (await la.onRequestGet(ctx('/api/v1/laden?lat=53.551&lon=9.993'))).json(); assert.ok(h.standorte_im_umkreis > 10 && h.naechste.length === 5 && h.naechste[0].entfernung_m <= h.naechste[4].entfernung_m && h.naechste_ab_150_kw.max_kw >= 150 && h.lizenz === 'CC BY 4.0' && !('betreiber' in h.naechste[0]), 'laden Hamburg');
     assert.equal((await la.onRequestGet(ctx('/api/v1/laden?lat=53.551&lon=9.993&radius=9000'))).status, 400);
@@ -892,7 +898,7 @@ console.log('ort ok');
     const p = await (await wi.onRequestGet(ctx('/api/v1/wirtschaft?lat=53.55&lon=10.0'))).json(); assert.equal(p.ags, '02000');
     assert.equal((await wi.onRequestGet(ctx('/api/v1/wirtschaft?kreis=99999'))).status, 404); assert.equal((await wi.onRequestGet(ctx('/api/v1/wirtschaft?kreis=x'))).status, 400);
     console.log('wirtschaft ok: Köln Quote', k.arbeitsmarkt.quote_prozent, '% · Saldo', k.beschaeftigte.saldo, '· Insolvenzen', k.insolvenzen.unternehmen); }
-  const st = await (await (await import('../functions/api/status.js')).onRequestGet(ctx('/api/status'))).json(); assert.equal(st.datensaetze.length, 33); assert.ok(st.datensaetze.every((d) => !d.fehler && d.stand), 'Status: jede Datei lesbar und mit Stand');
+  const st = await (await (await import('../functions/api/status.js')).onRequestGet(ctx('/api/status'))).json(); assert.equal(st.datensaetze.length, 34); assert.ok(st.datensaetze.every((d) => !d.fehler && d.stand), 'Status: jede Datei lesbar und mit Stand');
   const api = readFileSync(new URL('../public/doku.html', import.meta.url), 'utf8'); assert.ok(api.includes('api/openapi.json') && api.includes('id="eps"'));
   const ber = readFileSync(new URL('../public/bericht.html', import.meta.url), 'utf8'); for (const a of ['api/v1/ort', 'api/v1/standort', 'api/v1/bauprojekte', 'api/v1/energie']) assert.ok(ber.includes(a), 'Bericht ohne ' + a);
   assert.ok(readFileSync(new URL('../public/app/app.js', import.meta.url), 'utf8').includes('bericht.html?lat='), 'Ortsauskunft ohne Verweis auf den Bericht');
