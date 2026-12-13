@@ -1,0 +1,86 @@
+// node test/bau.test.mjs  (npm test führt alle Dateien aus): Bauwetter, Vergabe, Energieanlagen
+import assert from 'node:assert/strict';
+import { ctx } from './hilfe.mjs';
+
+// Bauwetter: Auswertung der Arbeitszeit mit festen Schwellen
+{ const bw = await import('../functions/api/live/bauwetter.js');
+  const st = (tag, h, t, p, g) => ({ timestamp: `${tag}T${String(h).padStart(2, '0')}:00:00+01:00`, temperature: t, precipitation: p, wind_gust_speed: g, wind_speed: g / 2 });
+  const stunden = []; for (let h = 0; h < 24; h++) { stunden.push(st('2026-12-10', h, h < 6 ? -2 : 3, 0, 20)); stunden.push(st('2026-12-11', h, 8, 1, 80)); stunden.push(st('2026-12-09', h, 10, 0, 10)); }
+  const t = bw.auswerten(stunden, '2026-12-10');
+  assert.equal(t.length, 2); assert.equal(t[0].tag, '2026-12-10'); assert.equal(t[0].wochentag, 'Donnerstag'); assert.equal(t[0].stunden_arbeitszeit, 12);
+  assert.deepEqual(t[0].merkmale, ['kalt', 'nachtfrost']); assert.equal(t[0].temperatur_min, 3); assert.equal(t[0].temperatur_min_ganzer_tag, -2);
+  assert.deepEqual(t[1].merkmale, ['regen', 'sturm']); assert.equal(t[1].niederschlag_mm, 12); assert.equal(t[1].stunden_mit_niederschlag, 12);
+  // Rückblick: Zeitraumprüfung, Auswertung vergangener Tage, Zählung, CSV (Bright Sky nachgestellt)
+  const rb = await import('../functions/api/v1/wetterrueckblick.js');
+  assert.deepEqual(rb.zeitraum(null, null, '2026-12-10'), { von: '2026-11-10', bis: '2026-12-09', tage: 30 });
+  assert.ok(rb.zeitraum('2026-12-01', '2026-12-10', '2026-12-10').error.includes('gestern')); assert.ok(rb.zeitraum('2026-01-01', '2026-06-01', '2026-12-10').error.includes('92'));
+  assert.ok(rb.zeitraum('2026-02-30', '2026-03-02', '2026-12-10').error); assert.ok(rb.zeitraum('2026-03-05', '2026-03-02', '2026-12-10').error); assert.ok(rb.zeitraum('2009-12-01', '2009-12-05', '2026-12-10').error);
+  const alt = bw.auswerten(stunden, '2026-12-09', 92, '2026-12-10'); assert.equal(alt.length, 2); assert.equal(alt[0].tag, '2026-12-09');
+  const zs = rb.zusammenfassen([{ tag: '2026-12-04', merkmale: ['frost'] }, { tag: '2026-12-05', merkmale: ['regen', 'sturm'] }, { tag: '2026-12-07', merkmale: ['kalt'], lueckenhaft: true }]);
+  assert.deepEqual([zs.tage, zs.werktage_mo_bis_fr, zs.je_merkmal.frost, zs.je_merkmal.regen.werktage_mo_bis_fr, zs.tage_mit_frost_regen_oder_sturm, zs.tage_mit_luecken], [3, 2, { tage: 1, werktage_mo_bis_fr: 1 }, 0, { tage: 2, werktage_mo_bis_fr: 1 }, 1]);
+  { const echt = globalThis.fetch; let gerufen = '';
+    globalThis.fetch = async (u) => { gerufen = String(u); const w = []; for (let h = 0; h < 24; h++) { w.push(st('2026-11-03', h, -1, 0, 20)); if (h < 10) w.push(st('2026-11-04', h, 6, 2, 30)); } return new Response(JSON.stringify({ weather: w, sources: [{ station_name: 'Teststation', dwd_station_id: '00001', distance: 4200, height: 11, observation_type: 'historical' }] })); };
+    try {
+      let r = await rb.onRequestGet(ctx('/api/v1/wetterrueckblick?lat=53.55&lon=9.99&von=2026-11-03&bis=2026-11-04')), j = await r.json();
+      assert.equal(r.status, 200); assert.ok(gerufen.includes('date=2026-11-03') && gerufen.includes('last_date=2026-11-05') && gerufen.includes('lat=53.55'));
+      assert.deepEqual(j.tage.map((x) => [x.tag, x.merkmale.join(), x.lueckenhaft]), [['2026-11-03', 'frost', false], ['2026-11-04', 'regen', true]]);
+      assert.ok(j.zusammenfassung.je_merkmal.frost.tage === 1 && j.stationen[0].name === 'Teststation' && j.stationen[0].art === 'geprüfte Messung' && j.lizenz === 'CC BY 4.0' && /nicht auf der Baustelle/.test(j.hinweis));
+      r = await rb.onRequestGet(ctx('/api/v1/wetterrueckblick?lat=53.55&lon=9.99&von=2026-11-03&bis=2026-11-04&format=csv')); const csv = await r.text();
+      assert.ok(r.headers.get('content-type').startsWith('text/csv') && csv.includes('2026-11-03') && csv.includes('# quelle: Deutscher Wetterdienst') && csv.includes('Teststation'));
+      assert.equal((await rb.onRequestGet(ctx('/api/v1/wetterrueckblick?lat=53.55&lon=9.99&von=2030-01-01&bis=2030-01-02'))).status, 400);
+    } finally { globalThis.fetch = echt; } }
+  // Fristen-Kalender
+  const fr = await import('../functions/api/v1/feed/fristen.js');
+  assert.deepEqual(fr.fristZeilen('2026-12-18T10:00:00+01:00'), ['DTSTART;TZID=Europe/Berlin:20261218T093000', 'DTEND;TZID=Europe/Berlin:20261218T100000']);
+  assert.deepEqual(fr.fristZeilen('2026-12-31'), ['DTSTART;VALUE=DATE:20261231', 'DTEND;VALUE=DATE:20270101']); assert.equal(fr.fristZeilen(null), null); assert.deepEqual(fr.fristZeilen('2026-12-18T00:10')[0], 'DTSTART;TZID=Europe/Berlin:20261218T000000');
+  { const r = await fr.onRequestGet(ctx('/api/v1/feed/fristen?lat=53.55&lon=9.99&umkreis=100')), ics = await r.text();
+    assert.equal(r.status, 200); assert.ok(r.headers.get('content-type').startsWith('text/calendar') && ics.startsWith('BEGIN:VCALENDAR') && ics.trimEnd().endsWith('END:VCALENDAR') && ics.includes('BEGIN:VTIMEZONE'));
+    const n = (ics.match(/BEGIN:VEVENT/g) || []).length; assert.equal(n, (ics.match(/END:VEVENT/g) || []).length); assert.equal(String(n), r.headers.get('x-eintraege')); assert.ok(n > 0 && ics.split('\r\n').every((z) => z.length <= 75), 'Zeilen gefaltet');
+    assert.equal(new Set(ics.match(/UID:[^\r]+/g)).size, n, 'UID eindeutig');
+    assert.equal((await fr.onRequestGet(ctx('/api/v1/feed/fristen?lat=53.55&lon=9.99&gewerk=gibtsnicht'))).status, 400);
+    console.log('wetterrueckblick/fristen ok:', n, 'Fristen im Kalender'); }
+  console.log('bauwetter ok'); }
+
+// Öffentliche Bauaufträge im Umkreis: Auswahl nach Kreis, offen nach Frist, Quelle und Lizenz genannt
+{ const vg = await import('../lib/vergabe.js'); const api = await import('../functions/api/v1/vergabe.js'); const { readFileSync } = await import('node:fs');
+  const d = { hinweis: 'h', quelle: 'q', stand: 's', lizenz: 'CC0', tage: ['2026-12-01', '2026-12-08'], kreise: { DE600: [9.99, 53.55, 'Hamburg'], DE212: [11.57, 48.14, 'München'] },
+    ausschreibungen: [{ id: 'a', tag: '2026-12-01', titel: 'Offen', nuts: 'DE600', frist: '2026-12-20T10:00' }, { id: 'b', tag: '2026-12-01', titel: 'Abgelaufen', nuts: 'DE600', frist: '2026-12-05' },
+      { id: 'c', tag: '2026-12-08', titel: 'Ohne Frist', nuts: 'DE600' }, { id: 'e', tag: '2026-10-01', titel: 'Alt ohne Frist', nuts: 'DE600' }, { id: 'f', tag: '2026-12-08', titel: 'Fern', nuts: 'DE212', frist: '2026-12-30' }, { id: 'g', tag: '2026-12-08', titel: 'Ohne Kreis', nuts: null, frist: '2026-12-30' }],
+    zuschlaege: [{ id: 'z', tag: '2026-12-08', titel: 'Vergeben', nuts: 'DE600', auftragnehmer: ['Bau GmbH'], wert: 1000 }, { id: 'y', tag: '2026-12-08', titel: 'Fern vergeben', nuts: 'DE212', auftragnehmer: [] }] };
+  const r = vg.vergabeImUmkreis(d, 9.99, 53.55, 50, 40, new Date('2026-12-09T12:00:00Z'));
+  assert.deepEqual(r.ausschreibungen.liste.map(x => x.titel), ['Offen', 'Ohne Frist']); assert.equal(vg.vergabeImUmkreis(d, 9.99, 53.55, 50, 40, new Date('2026-12-20T09:30:00Z')).ausschreibungen.liste.some(x => x.titel === 'Offen'), false, 'Frist 10 Uhr Ortszeit ist um 10:30 Uhr abgelaufen'); assert.equal(r.ausschreibungen.neu_seit_7_tagen, 1); assert.equal(r.bundesweit.ausschreibungen_offen, 4); assert.equal(r.bundesweit.ohne_kreisangabe, 1);
+  assert.equal(r.zuschlaege.anzahl, 1); assert.equal(r.zuschlaege.summe_wert_eur, 1000); assert.ok(r.ausschreibungen.liste[0].link.endsWith('noticeId=a')); assert.equal(r.lizenz, 'CC0');
+  const echt = JSON.parse(readFileSync(new URL('../public/data/vergabe.json', import.meta.url), 'utf8'));
+  assert.equal(echt.lizenz, 'CC0'); assert.ok(echt.ausschreibungen.length > 500 && echt.zuschlaege.length > 500); assert.ok(echt.ausschreibungen.every(x => x.id && x.tag && x.titel)); assert.ok(echt.ausschreibungen.filter(x => x.unterlagen).every(x => /^https?:\/\//.test(x.unterlagen)));
+  const j = await (await api.onRequestGet(ctx('/api/v1/vergabe?lat=53.55&lon=9.99'))).json(); assert.equal(j.umkreis_km, 50); assert.ok(j.quelle && j.stand && j.hinweis); assert.ok(j.ausschreibungen.liste.every(x => x.entfernung_km <= 50));
+  assert.equal((await api.onRequestGet(ctx('/api/v1/vergabe?lat=53.55&lon=9.99&umkreis=900'))).status, 400);
+  console.log('vergabe ok:', echt.ausschreibungen.length, 'Ausschreibungen,', echt.zuschlaege.length, 'Zuschläge'); }
+
+// Gewerke, Vorinformationen, Marktübersicht, Feed und Kalender
+{ const vg = await import('../lib/vergabe.js'); const api = await import('../functions/api/v1/vergabe.js'); const feed = await import('../functions/api/v1/feed/vergabe.js');
+  assert.equal(vg.gewerk({ cpv: '45311000', titel: 'x' }), 'elektro'); assert.equal(vg.gewerk({ cpv: '45234100', titel: 'x' }), 'gleis'); assert.equal(vg.gewerk({ cpv: '45233120', titel: 'x' }), 'tiefbau');
+  assert.equal(vg.gewerk({ cpv: '45000000', titel: 'Neubau Kita, Los 7 Trockenbauarbeiten' }), 'ausbau'); assert.equal(vg.gewerk({ cpv: '45000000', titel: 'Vorhaben' }), 'sonstiges');
+  const alle = await (await api.onRequestGet(ctx('/api/v1/vergabe?lat=53.55&lon=9.99'))).json(), el = await (await api.onRequestGet(ctx('/api/v1/vergabe?lat=53.55&lon=9.99&gewerk=elektro'))).json();
+  assert.equal(Object.entries(alle.gewerke).reduce((s, [k, g]) => s + (k === 'planung' ? 0 : g.offen), 0), alle.ausschreibungen.anzahl); assert.equal(el.ausschreibungen.anzahl, alle.gewerke.elektro.offen); assert.ok(el.ausschreibungen.liste.every(x => x.gewerk === 'elektro'));
+  assert.ok(Array.isArray(alle.markt.auftragnehmer) && alle.markt.auftragnehmer.length <= 8 && alle.markt.hinweis); assert.ok('anzahl' in alle.vorinformationen);
+  assert.equal((await api.onRequestGet(ctx('/api/v1/vergabe?lat=53.55&lon=9.99&gewerk=unsinn'))).status, 400);
+  const f = await feed.onRequestGet(ctx('/api/v1/feed/vergabe?lat=53.55&lon=9.99&gewerk=elektro')), xml = await f.text();
+  assert.equal(f.status, 200); assert.ok(/atom\+xml/.test(f.headers.get('content-type'))); assert.ok(xml.startsWith('<?xml') && xml.includes('<entry>') && xml.includes('CC0')); assert.ok(!/&(?!amp;|lt;|gt;|quot;|apos;)/.test(xml), 'Feed ist sauber maskiert');
+  const { readFileSync, existsSync } = await import('node:fs');
+  for (const s of ['quellen', 'impressum', 'datenschutz', 'ueber', 'bau']) assert.ok(existsSync(new URL(`../public/${s}.html`, import.meta.url)), s + '.html fehlt');
+  const idx = ['index.html', 'app/app.js', 'app/ort.js', 'app/hilfen.js', 'app/karte.css'].map((f) => readFileSync(new URL('../public/' + f, import.meta.url), 'utf8')).join('\n'); assert.ok(!/fonts\.googleapis|unpkg\.com|cdnjs\.cloudflare/.test(idx), 'keine Schriften oder Bibliotheken von Dritten');
+  const q = readFileSync(new URL('../public/quellen.html', import.meta.url), 'utf8'); for (const a of ['vergabe', 'bauwetter', 'bemessungsregen', 'satzungen', 'waermeplanung', 'wasserrecht', 'bodenkarte', 'bohrungen', 'altlasten', 'grundwasser', 'zaehlstellen', 'georisiko', 'ueberflutungstiefen', 'haltestellen', 'unfaelle', 'baugrund', 'hochwassergefahr', 'schutzgebiete', 'wasserschutz', 'starkregen', 'gelaendehoehe', 'radon', 'bebauungsplan', 'flurstueck', 'denkmal', 'anfahrt', 'baupreise', 'baustoffpreise', 'baumarkt', 'baugenehmigungen', 'energieanlagen', 'leitungen']) assert.ok(q.includes(`id="${a}"`), 'Anker ' + a);
+  console.log('gewerke/feed/seiten ok:', alle.ausschreibungen.anzahl, 'offen,', el.ausschreibungen.anzahl, 'Elektro,', alle.vorinformationen.anzahl, 'angekündigt'); }
+
+
+// Energieanlagen aus dem Marktstammdatenregister: Umkreisabfrage und Zählung je Kreis
+{ const en = await import('../functions/api/v1/energie.js'); const { readFileSync } = await import('node:fs');
+  const meta = JSON.parse(readFileSync(new URL('../public/data/energie/meta.json', import.meta.url), 'utf8'));
+  assert.ok(meta.anzahl > 100000 && meta.lizenz === 'dl-de/by-2-0' && meta.quelle && meta.stand); assert.equal(Object.keys(meta.solar_je_kreis).length, 400);
+  assert.ok(Object.values(meta.solar_je_kreis).every((v) => v[0] > 0 && v[1] <= v[0]), 'jeder Kreis hat Solaranlagen');
+  let r = await en.onRequestGet(ctx('/api/v1/energie?lat=53.55&lon=9.99&umkreis=10')), j = await r.json();
+  assert.equal(r.status, 200); assert.ok(j.anzahl > 10 && j.solar_im_kreis.ags === '02000' && j.solar_im_kreis.solaranlagen_in_betrieb > 20000);
+  assert.ok(j.anlagen.every((a, i, l) => a.entfernung_km <= 10 && a.leistung_kw >= 100 && a.status === 'in Betrieb' && (!i || l[i - 1].entfernung_km <= a.entfernung_km)));
+  assert.ok(j.geplant.every((a) => a.status === 'in Planung')); assert.equal(j.in_planung, Object.values(j.je_energietraeger).reduce((s, e) => s + e.in_planung, 0));
+  assert.equal((await en.onRequestGet(ctx('/api/v1/energie?lat=53.55&lon=9.99&umkreis=90'))).status, 400);
+  console.log('energie ok:', meta.anzahl, 'Punkte,', j.anzahl, 'im Umkreis von 10 km um Hamburg,', j.in_planung, 'in Planung'); }

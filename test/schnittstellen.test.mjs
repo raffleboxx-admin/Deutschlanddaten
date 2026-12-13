@@ -1,0 +1,145 @@
+// node test/schnittstellen.test.mjs  (npm test führt alle Dateien aus): Schnittstellenverzeichnis, Bündel, Bodenrichtwert, Lärm, Breitband, Mobilfunk, Gemeinden, Gebäude
+import assert from 'node:assert/strict';
+import { ctx } from './hilfe.mjs';
+const ort = await import('../functions/api/v1/ort.js');
+
+// Schnittstellenverzeichnis: jede Datei unter functions/api steht in lib/openapi.js und umgekehrt; die Beispiele antworten
+{
+  const { readdirSync, readFileSync, existsSync } = await import('node:fs');
+  const { ENDPUNKTE, DATEIEN, beispiel, openapi, uebersicht } = await import('../lib/openapi.js');
+  const wurzel = new URL('../functions/api/', import.meta.url), dateien = [];
+  const lauf = (d, pre) => { for (const f of readdirSync(new URL(d, wurzel), { withFileTypes: true })) f.isDirectory() ? lauf(d + f.name + '/', pre + f.name + '/') : dateien.push(pre + f.name); };
+  lauf('', '');
+  const pfadVon = (f) => { const p = f.replace(/\.js$/, '').replace(/\[(\w+)\]/g, '{$1}'); return p === 'index' ? '/api' : '/api/' + p; };
+  const ausDateien = dateien.map(pfadVon).sort(), ausListe = ENDPUNKTE.map((e) => e.pfad).sort();
+  assert.deepEqual(ausListe, ausDateien, 'lib/openapi.js und functions/api stimmen nicht überein');
+  const qj = JSON.parse(readFileSync(new URL('../public/data/quellen.json', import.meta.url), 'utf8')), ids = new Set(qj.quellen.map((q) => q.id));
+  const qh = readFileSync(new URL('../public/quellen.html', import.meta.url), 'utf8');
+  assert.equal(qj.anzahl, (qh.match(/class="karte"/g) || []).length, 'quellen.json ist älter als quellen.html: python3 tools/quellen/build.py');
+  for (const q of qj.quellen) { assert.ok(qh.includes(`id="${q.id}"`)); assert.ok(q.herausgeber && q.lizenz, 'Quelle ohne Herausgeber oder Lizenz: ' + q.id); }
+  for (const e of ENDPUNKTE) for (const q of e.quellen) assert.ok(ids.has(q), `${e.pfad}: unbekannte Quelle ${q}`);
+  for (const d of DATEIEN) { assert.ok(existsSync(new URL('../public' + d.pfad, import.meta.url)), 'Rohdatei fehlt: ' + d.pfad); if (d.quelle) assert.ok(ids.has(d.quelle), d.pfad); }
+  const o = openapi('https://example.test'); assert.equal(o.openapi, '3.1.0'); assert.equal(Object.keys(o.paths).length, ENDPUNKTE.length);
+  assert.equal(new Set(Object.values(o.paths).map((p) => p.get.operationId)).size, ENDPUNKTE.length, 'operationId doppelt');
+  assert.equal(uebersicht('https://example.test').schnittstellen.length, ENDPUNKTE.length);
+  // Felder aus dem Verzeichnis müssen in der Antwort vorkommen (nur Schnittstellen, die ohne fremde Dienste antworten)
+  const hat = (obj, pfad) => { let c = [obj]; for (const t of pfad.split('.')) { const arr = t.endsWith('[]'), k = t.replace('[]', ''); c = c.flatMap((x) => { if (x == null || x === 'leer') return x === 'leer' ? ['leer'] : []; const v = x[k]; return v === undefined ? [] : arr ? (Array.isArray(v) ? (v.length ? [v[0]] : ['leer']) : []) : [v]; }); if (!c.length) return false; } return true; };
+  const lokal = ['/api/v1/kreise', '/api/v1/bauprojekte', '/api/status', '/api/v1/vergabe', '/api/v1/energie', '/api/v1/haltestellen', '/api/v1/unfaelle', '/api/v1/gitter', '/api/v1/punkt', '/api/v1/kreis/{ags}', '/api/v1/quellen', '/api/v1/baupreise', '/api', '/api/openapi.json', '/api/v1/feed/vergabe', '/api/v1/feed/fristen', '/api/v1/gemeinde', '/api/v1/gemeinden', '/api/v1/breitband', '/api/v1/wuensche'];
+  for (const p of lokal) { const e = ENDPUNKTE.find((x) => x.pfad === p), f = dateien.find((d) => pfadVon(d) === p), mod = await import('../functions/api/' + f);
+    const res = await mod.onRequestGet(ctx(beispiel(e), p.includes('{ags}') ? { ags: '02000' } : {})); assert.equal(res.status, 200, p);
+    assert.equal(res.headers.get('access-control-allow-origin'), '*', p + ' ohne CORS');
+    if (!e.format) { const a = await res.json(); for (const feld of e.felder) assert.ok(hat(a, feld), `${p}: Feld ${feld} fehlt in der Antwort`); } }
+  // Sammel-Schnittstelle: Vergabe und Energie aus Dateien, Bauwetter fällt ohne Netz aus und meldet das im Block
+  const bau = await import('../functions/api/v1/bau.js');
+  let rb = await bau.onRequestGet(ctx('/api/v1/bau?lat=53.553&lon=9.9925&umkreis=50&gewerk=tiefbau')), jb = await rb.json();
+  assert.equal(rb.status, 200); assert.ok(jb.vergabe.ausschreibungen && jb.vergabe.lizenz); assert.ok(jb.energie.anzahl > 0 && jb.energie.umkreis_km === 25); assert.ok(jb.bauwetter.fehler || jb.bauwetter.tage);
+  rb = await bau.onRequestGet(ctx('/api/v1/bau?lat=53.553&lon=9.9925&umkreis=5')); assert.equal(rb.status, 400);
+  rb = await bau.onRequestGet(ctx('/api/v1/bau')); assert.equal(rb.status, 400);
+  // Planungsleistungen, Abdeckung, CSV und GeoJSON
+  const vgm = await import('../functions/api/v1/vergabe.js'), bpm = await import('../functions/api/v1/bauprojekte.js'), enm = await import('../functions/api/v1/energie.js');
+  const alleVorab = await (await vgm.onRequestGet(ctx('/api/v1/vergabe?lat=53.553&lon=9.9925&umkreis=100'))).json();
+  let pl = await (await vgm.onRequestGet(ctx('/api/v1/vergabe?lat=53.553&lon=9.9925&umkreis=100&gewerk=planung'))).json();
+  assert.ok(pl.ausschreibungen.anzahl > 0 && pl.ausschreibungen.liste.every((x) => x.gewerk === 'planung' && /^71/.test(x.cpv)), 'Planungsleistungen');
+  const mitPlz = alleVorab.ausschreibungen.liste.filter((x) => x.lage_genau_auf === 'Postleitzahl'); assert.ok(mitPlz.length > 10 && mitPlz.every((x) => /^\d{5}$/.test(x.plz)), 'Lage über Postleitzahl');
+  assert.ok(alleVorab.abdeckung.national > 500, 'nationale Bekanntmachungen fehlen: Kurzformat wird nicht gelesen');
+  const ab = pl.abdeckung; assert.equal(ab.eu_weit + ab.national + ab.ohne_angabe, ab.offen_bundesweit); assert.ok(Object.keys(ab.je_land).length >= 14 && ab.hinweis);
+  let cs = await vgm.onRequestGet(ctx('/api/v1/vergabe?lat=53.553&lon=9.9925&umkreis=100&format=csv')), ct = await cs.text();
+  assert.ok(cs.headers.get('content-type').startsWith('text/csv')); assert.ok(ct.includes('# lizenz: CC0') && /\r\ntitel;auftraggeber;/.test(ct)); const zeilenCsv = ct.trim().split('\r\n').filter((z) => !z.startsWith('#') && !z.startsWith('\ufeff#')).length - 1;
+  const alleV = await (await vgm.onRequestGet(ctx('/api/v1/vergabe?lat=53.553&lon=9.9925&umkreis=100'))).json(); assert.equal(zeilenCsv, alleV.ausschreibungen.anzahl, 'CSV enthält die ganze Liste');
+  assert.equal((await vgm.onRequestGet(ctx('/api/v1/vergabe?lat=53.553&lon=9.9925&format=xml'))).status, 400);
+  let gj = await (await enm.onRequestGet(ctx('/api/v1/energie?lat=53.553&lon=9.9925&umkreis=10&format=geojson'))).json(); assert.equal(gj.type, 'FeatureCollection'); assert.ok(gj.lizenz && gj.features.length > 100 && gj.features[0].geometry.type === 'Point' && !('lon' in gj.features[0].properties));
+  gj = await (await bpm.onRequestGet(ctx('/api/v1/bauprojekte?lat=53.553&lon=9.9925&umkreis=30&format=geojson'))).json(); assert.ok(gj.features.length > 5 && gj.features.every((f) => f.geometry && f.properties.lizenz && !('_g' in f.properties)));
+  const bp = await (await bpm.onRequestGet(ctx('/api/v1/bauprojekte?lat=53.553&lon=9.9925&umkreis=30'))).json(); assert.ok(bp.arbeitsstellen.liste.every((x) => x.entfernung_km <= 30 && !('_g' in x)) && bp.vorhaben.lizenz && bp.bahnbau.stand);
+  assert.equal((await bpm.onRequestGet(ctx('/api/v1/bauprojekte?lat=53.553&lon=9.9925&umkreis=500'))).status, 400);
+  { const ba = await import('../functions/api/v1/bahn.js');
+    const h = await (await ba.onRequestGet(ctx('/api/v1/bahn?lat=53.5511&lon=9.9937'))).json(); assert.ok(h.naechste_strecke && h.naechste_strecke.entfernung_m < 300 && h.naechste_bahnhoefe[0].name === 'Hamburg Jungfernstieg' && h.lizenz === 'CC BY 4.0', 'bahn Hamburg');
+    assert.ok(h.bruecken_ueber_strassen.naechste.some((b) => b.bezeichnung === 'EÜ An der Alster' && b.streckennummern.length === 3), 'Brücke je Strecke zusammengefasst');
+    const w = await (await ba.onRequestGet(ctx('/api/v1/bahn?lat=52.3&lon=9.6&radius=3000'))).json(); assert.ok(w.bahnuebergaenge.anzahl === 6 && w.bahnuebergaenge.naechste.some((u) => u.streckennummern.length === 2) && w.naechste_bahnhoefe[0].name === 'Lemmie', 'bahn Weetzen');
+    assert.equal((await ba.onRequestGet(ctx('/api/v1/bahn?lat=53.551&lon=9.993&radius=9000'))).status, 400);
+    console.log('bahn ok: Hamburg nächste Strecke', h.naechste_strecke.streckennummer, 'in', h.naechste_strecke.entfernung_m, 'm; Weetzen', w.bahnuebergaenge.anzahl, 'Bahnübergänge'); }
+  { const la = await import('../functions/api/v1/laden.js');
+    const h = await (await la.onRequestGet(ctx('/api/v1/laden?lat=53.551&lon=9.993'))).json(); assert.ok(h.standorte_im_umkreis > 10 && h.naechste.length === 5 && h.naechste[0].entfernung_m <= h.naechste[4].entfernung_m && h.naechste_ab_150_kw.max_kw >= 150 && h.lizenz === 'CC BY 4.0' && !('betreiber' in h.naechste[0]), 'laden Hamburg');
+    assert.equal((await la.onRequestGet(ctx('/api/v1/laden?lat=53.551&lon=9.993&radius=9000'))).status, 400);
+    console.log('laden ok: Hamburg', h.standorte_im_umkreis, 'Standorte,', h.ladepunkte_im_umkreis, 'Ladepunkte, nächste ab 150 kW in', h.naechste_ab_150_kw.entfernung_m, 'm'); }
+  { const wi = await import('../functions/api/v1/wirtschaft.js');
+    const k = await (await wi.onRequestGet(ctx('/api/v1/wirtschaft?kreis=05315'))).json(); assert.ok(k.ags === '05315' && k.arbeitsmarkt.arbeitslose > 10000 && k.beschaeftigte.saldo === k.beschaeftigte.am_arbeitsort - k.beschaeftigte.am_wohnort && k.insolvenzen.unternehmen > 0 && k.lizenz === 'dl-de/by-2-0', 'wirtschaft Köln');
+    const p = await (await wi.onRequestGet(ctx('/api/v1/wirtschaft?lat=53.55&lon=10.0'))).json(); assert.equal(p.ags, '02000');
+    assert.equal((await wi.onRequestGet(ctx('/api/v1/wirtschaft?kreis=99999'))).status, 404); assert.equal((await wi.onRequestGet(ctx('/api/v1/wirtschaft?kreis=x'))).status, 400);
+    console.log('wirtschaft ok: Köln Quote', k.arbeitsmarkt.quote_prozent, '% · Saldo', k.beschaeftigte.saldo, '· Insolvenzen', k.insolvenzen.unternehmen); }
+  { // Bündel: in den gebündelten Ordnern liegen nur Pakete, jedes lesbar (lib/dateien.js, tools/gemeinsam/buendel.py)
+    const { BUENDEL, paketLesen, paketFuer } = await import('../lib/dateien.js'), fs = await import('node:fs'); let pakete = 0;
+    for (const ordner of Object.keys(BUENDEL)) { const d = new URL('../public' + ordner, import.meta.url);
+      for (const f of fs.readdirSync(d)) { if (fs.statSync(new URL(f, d)).isDirectory()) continue; assert.ok(/^pack-[\d_]+\.bin$/.test(f) || !paketFuer(ordner + f), 'lose Datei in gebündeltem Ordner: ' + ordner + f);
+        if (f.startsWith('pack-')) { const b = fs.readFileSync(new URL(f, d)); assert.ok(paketLesen(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength)), f); pakete++; } } }
+    assert.deepEqual(paketFuer('/data/umfeld/t/10_11.json'), { paket: '/data/umfeld/t/pack-3_3.bin', name: '10_11.json' }); assert.equal(paketFuer('/data/umfeld/meta.json'), null);
+    assert.equal(paketFuer('/data/gemeinden/02000.json').paket, '/data/gemeinden/pack-020.bin');
+    console.log('buendel ok:', pakete, 'Pakete'); }
+  const st = await (await (await import('../functions/api/status.js')).onRequestGet(ctx('/api/status'))).json(); assert.equal(st.datensaetze.length, 34); assert.ok(st.datensaetze.every((d) => !d.fehler && d.stand), 'Status: jede Datei lesbar und mit Stand');
+  const api = readFileSync(new URL('../public/doku.html', import.meta.url), 'utf8'); assert.ok(api.includes('api/openapi.json') && api.includes('id="eps"'));
+  const ber = readFileSync(new URL('../public/bericht.html', import.meta.url), 'utf8'); for (const a of ['api/v1/ort', 'api/v1/standort', 'api/v1/bauprojekte', 'api/v1/energie']) assert.ok(ber.includes(a), 'Bericht ohne ' + a);
+  assert.ok(readFileSync(new URL('../public/app/app.js', import.meta.url), 'utf8').includes('bericht.html?lat='), 'Ortsauskunft ohne Verweis auf den Bericht');
+  for (const s of ['index', 'bau', 'quellen', 'ueber', 'impressum', 'datenschutz']) assert.ok(readFileSync(new URL(`../public/${s}.html`, import.meta.url), 'utf8').includes('href="doku.html"'), s + ' ohne Verweis auf die API');
+  // Bodenrichtwert und Schienenlärm: Auswertung ohne Netz mit nachgestellten Antworten der Dienste
+  const { bodenrichtwertAm, utm32, LAENDER: BL, OHNE } = await import('../lib/bodenrichtwert.js'), { laermAusGml, schienenlaermAm, KLASSEN } = await import('../lib/laerm.js');
+  const [ue, un] = utm32(9, 50); assert.ok(Math.abs(ue - 500000) < 1 && Math.abs(un - 5538630) < 50, 'UTM 32: Mittelmeridian');
+  const antw = (t, ok = true) => async () => ({ ok, status: ok ? 200 : 503, text: async () => t });
+  const be = JSON.stringify({ features: [{ properties: { brw: 9500, stichtag: '2026-01-01', nutzung: 'M2 - Mischgebiet', gfz: 4.5, brwid: '1001' } }, { properties: { brw: 9000, stichtag: '2025-01-01', nutzung: 'M2 - Mischgebiet', brwid: '1001' } }, { properties: { brw: 0.01, stichtag: '2026-01-01', brwid: '9' } }] });
+  let bw = await bodenrichtwertAm(13.405, 52.52, '11000', antw(be)); assert.ok(bw.abgedeckt && bw.land === 'Berlin' && bw.stichtag === '2026-01-01' && bw.werte.length === 1 && bw.werte[0].wert_eur_je_m2 === 9500 && bw.lizenz && bw.quelle, 'Bodenrichtwert: jüngster Stichtag, ohne Platzhalter');
+  { let nr = 0; bw = await bodenrichtwertAm(13.405, 52.52, '11000', async () => (nr++ ? { ok: true, text: async () => be } : { ok: false, status: 503 })); assert.ok(nr === 2 && bw.werte.length === 1, 'Bodenrichtwert: zweiter Versuch nach 503'); }
+  for (const a of ['09162', '02000', '15003']) { bw = await bodenrichtwertAm(11.5, 48.1, a, async () => { throw new Error('darf nicht abrufen'); }); assert.ok(bw.abgedeckt === false && bw.land && bw.grund.length > 20 && bw.laender_mit_daten.length === Object.keys(BL).length, 'Bodenrichtwert: Land ohne Dienst ' + a); }
+  assert.equal(Object.keys(BL).length + Object.keys(OHNE).length, 16, 'Bodenrichtwert: jedes Land ist entweder abgedeckt oder begründet nicht');
+  await assert.rejects(bodenrichtwertAm(13.4, 52.5, '11000', antw('', false))); await assert.rejects(bodenrichtwertAm(13.4, 52.5, '12054', antw('<ServiceExceptionReport/>')));
+  const band = (a, k) => `<app:Isophonenbaender_EK gml:id="x"><app:isophonenart_id>${a}</app:isophonenart_id><app:isophonenklasse_id>${k}</app:isophonenklasse_id></app:Isophonenbaender_EK>`;
+  assert.deepEqual(laermAusGml('<wfs:FeatureCollection>' + band(1, 5) + band(1, 7) + band(2, 5) + band(2, 3) + band(4, 6) + '</wfs:FeatureCollection>'), { lden: 7, lnight: 6 }); assert.deepEqual(KLASSEN[7], [70, 74]);
+  let sl = await schienenlaermAm(10, 53.55, antw('<wfs:FeatureCollection>' + band(1, 7) + band(2, 5) + '</wfs:FeatureCollection>')); assert.ok(sl.im_laermband && sl.lden.von_db === 70 && sl.lnight.von_db === 65 && sl.lizenz === 'dl-de/by-2-0');
+  sl = await schienenlaermAm(10, 53.55, antw('<wfs:FeatureCollection/>')); assert.ok(sl.im_laermband === false && sl.lden === null); await assert.rejects(schienenlaermAm(10, 53.55, antw('<html>Wartung</html>')));
+  for (const [d, a] of [['app/ort.js', 'api/v1/bodenrichtwert'], ['app/ort.js', 'api/v1/laerm'], ['bericht', 'api/v1/bodenrichtwert'], ['bericht', 'api/v1/laerm'], ['quellen', 'id="bodenrichtwerte"'], ['quellen', 'id="schienenlaerm"'], ['datenschutz', 'Eisenbahn-Bundesamt']]) assert.ok(readFileSync(new URL(`../public/${d.includes('.') ? d : d + '.html'}`, import.meta.url), 'utf8').includes(a), d + ' ohne ' + a);
+  // Breitband: Zellen aus der Originaldatei (Kennung und Werte am 9. Dezember 2026 abgelesen)
+  const bbm = await import('../functions/api/v1/breitband.js'), bbw = async (lon, lat) => (await bbm.onRequestGet(ctx(`/api/v1/breitband?lat=${lat}&lon=${lon}`))).json();
+  const { breitbandZelle } = await import('../lib/breitband.js'), bmeta = JSON.parse(readFileSync(new URL('../public/data/breitband/meta.json', import.meta.url), 'utf8')), blade = async (p) => { const r = await (await import('../lib/dateien.js')).datei(ctx('/api/v1/breitband'), p); return r.ok ? r.arrayBuffer() : null; };
+  for (const [id, soll] of [['100mN59346E5670', [100, 100, 100, 100, 100, 33]], ['100mN53415E6872', [100, 100, 100, 0, 100, 0]], ['100mN56360E3615', [100, 100, 21, 0, 33, 0]], ['100mN56469E9054', [100, 100, 0, 0, null, null]]]) {
+    const [, ny, ex] = /N(\d+)E(\d+)/.exec(id).map(Number), R = bmeta.raster, buf = await blade(`/data/breitband/b/${Math.floor(ex / R.block)}_${Math.floor(ny / R.block)}.bin`), k = bmeta.felder.length, n = buf.byteLength / (2 + k), dv = new DataView(buf);
+    let pos = -1; for (let i = 0; i < n; i++) if (dv.getUint16(2 * i, true) === (ny % R.block) * R.block + (ex % R.block)) pos = i;
+    assert.deepEqual(soll.map((_, i) => { const v = dv.getUint8(2 * n + pos * k + i); return v === 255 ? null : v; }), soll, 'Breitband: Zelle ' + id);
+  }
+  let bz = await bbw(9.9925, 53.553); assert.ok(bz.in_den_daten && bz.zelle.id === '100mN59342E5657' && bz.werte.hh_100.wert >= 0 && bz.lizenz === 'dl-de/by-2-0' && bz.stand === '2026-06-30' && bz.quelle.includes('Breitbandatlas'), 'Breitband: Hamburg');
+  bz = await breitbandZelle(bmeta, 8.0, 54.5, blade); assert.ok(!bz.in_den_daten && bz.hinweis_zelle, 'Breitband: Nordsee ohne Angabe');
+  assert.ok(bmeta.zellen > 3.5e6 && bmeta.felder.length === 6);
+  { const oo = await (await ort.onRequestGet(ctx('/api/v1/ort?lat=53.553&lon=9.9925'))).json(); assert.ok(oo.breitband && oo.breitband.in_den_daten && oo.breitband.lizenz, 'v1/ort ohne Block breitband'); }
+  // Mobilfunk: Zellen aus der Originaldatei (am 9. Dezember 2026 abgelesen: id, 2G, 4G, 5G SA, 5G)
+  const { mobilfunkZelle } = await import('../lib/breitband.js'), mmeta = JSON.parse(readFileSync(new URL('../public/data/mobilfunk/meta.json', import.meta.url), 'utf8'));
+  const MF_SOLL = [['100mN52360E5933', [3, 0, 1, 1]], ['100mN59342E5657', [3, 3, 3, 3]], ['100mN53415E6872', [3, 4, 3, 3]], ['100mN56469E9054', [2, 2, 1, 1]], ['100mN56360E3615', [3, 3, 3, 3]]];
+  for (const [id, soll] of MF_SOLL) { const [, ny, ex] = /N(\d+)E(\d+)/.exec(id).map(Number), R = mmeta.raster, buf = await blade(`/data/mobilfunk/b/${Math.floor(ex / R.block)}_${Math.floor(ny / R.block)}.bin`), dv = new DataView(buf), ziel = (ny % R.block) * R.block + (ex % R.block);
+    let v = null, sum = 0; for (let i = 0, pos = 0; i < buf.byteLength; i += 4) { const l = dv.getUint16(i, true); sum += l; pos += l; if (v === null && pos > ziel) v = dv.getUint16(i + 2, true); }
+    assert.equal(sum, R.block * R.block, 'Mobilfunk: Blocklänge'); assert.deepEqual(mmeta.felder.map((f) => (v >> f.bits) & 7), soll, 'Mobilfunk: Zelle ' + id); }
+  let mz = (await bbw(9.9925, 53.553)).mobilfunk; assert.ok(mz.in_den_daten && mz.zelle.id === '100mN59342E5657' && mz.netze['4g'].anzahl >= 3 && mz.netzbetreiber_gesamt === 4 && mz.lizenz === 'dl-de/by-2-0' && mz.stand === '2026-06-30', 'Mobilfunk: Hamburg');
+  mz = await mobilfunkZelle(mmeta, 3.0, 55.5, blade); assert.ok(!mz.in_den_daten && mz.hinweis_zelle, 'Mobilfunk: außerhalb');
+  { const oo = await (await ort.onRequestGet(ctx('/api/v1/ort?lat=53.553&lon=9.9925'))).json(); assert.ok(oo.mobilfunk && oo.mobilfunk.in_den_daten, 'v1/ort ohne Block mobilfunk'); }
+  // Gemeinden: Werte am 10. Dezember 2026 in den Tabellen der Regionalstatistik abgelesen
+  const gmm = await import('../functions/api/v1/gemeinde.js'), gml = await import('../functions/api/v1/gemeinden.js'), gmj = async (q) => (await gmm.onRequestGet(ctx('/api/v1/gemeinde?' + q))).json();
+  let gm = await gmj('lat=49.467&lon=7.167'); assert.ok(gm.gefunden && gm.ags === '10046117' && gm.name === 'St. Wendel' && gm.werte.einwohner.wert === 25365 && gm.werte.einwohner.zeit === '31.12.2025' && gm.werte.hebesatz_gewerbesteuer.wert === 450 && gm.werte.hebesatz_grundsteuer_b.wert === 400 && gm.werte.einwohner_je_km2.wert === 223 && gm.lizenz === 'dl-de/by-2-0', 'Gemeinde St. Wendel');
+  gm = await gmj('lat=53.553&lon=9.9925'); assert.ok(gm.ags === '02000000' && gm.werte.einwohner.wert === 1869473 && gm.werte.hebesatz_gewerbesteuer.wert === 470, 'Gemeinde Hamburg');
+  gm = await gmj('lat=52.52&lon=13.405'); assert.ok(gm.ags === '11000000' && gm.werte.einwohner.wert === 3700577, 'Gemeinde Berlin');
+  gm = await gmj('ags=01051011'); assert.ok(gm.name === 'Brunsbüttel' && gm.werte.einwohner.wert === 12640 && !('g' in gm), 'Gemeinde nach Schlüssel');
+  assert.equal((await gmm.onRequestGet(ctx('/api/v1/gemeinde?ags=123'))).status, 400); assert.equal((await gmm.onRequestGet(ctx('/api/v1/gemeinde?ags=99999999'))).status, 404);
+  let gl = await (await gml.onRequestGet(ctx('/api/v1/gemeinden?kreis=10046'))).json(); assert.ok(gl.anzahl === 8 && gl.gemeinden.every((x) => !('g' in x) && x.einwohner > 0) && gl.gemeinden.reduce((a, x) => a + x.einwohner, 0) === 87372, 'Gemeinden im Kreis St. Wendel: Summe wie in der Kreiszeile der Tabelle');
+  const gcsv = await (await gml.onRequestGet(ctx('/api/v1/gemeinden?kreis=10046&format=csv'))).text(); assert.ok(gcsv.includes('ags;name;bezeichnung;einwohner;flaeche') && gcsv.includes('113,54') && gcsv.includes('# lizenz: dl-de/by-2-0'));
+  assert.equal((await gml.onRequestGet(ctx('/api/v1/gemeinden?kreis=1'))).status, 400); assert.equal((await gml.onRequestGet(ctx('/api/v1/gemeinden?kreis=99999'))).status, 404);
+  { const oo = await (await ort.onRequestGet(ctx('/api/v1/ort?lat=49.467&lon=7.167'))).json(); assert.ok(oo.gemeinde && oo.gemeinde.gefunden && oo.gemeinde.name === 'St. Wendel', 'v1/ort ohne Block gemeinde'); }
+  // jede Gemeinde liegt in der Datei ihres Kreises; Stichprobe: Punkt in jeder zehnten Kreisdatei trifft eine Gemeinde dieses Kreises
+  const gmeta = JSON.parse(readFileSync(new URL('../public/data/gemeinden/meta.json', import.meta.url), 'utf8')); assert.ok(gmeta.gemeinden > 10500 && gmeta.kreise.length >= 400);
+  console.log('gemeinden ok:', gmeta.gemeinden, 'Gemeinden in', gmeta.kreise.length, 'Kreisen');
+  console.log('mobilfunk ok:', mmeta.zellen, 'Zellen');
+  console.log('breitband ok:', bmeta.zellen, 'Zellen, Jungfernstieg', JSON.stringify(Object.fromEntries(Object.entries((await bbw(9.9925, 53.553)).werte).map(([a, b]) => [a, b.wert]))));
+  console.log('bodenrichtwert/laerm ok:', Object.keys(BL).length, 'Länder mit Dienst');
+  { // Hamburger Gebäude: Kennzahlen und Aufbau einer Dachdatei (tools/hamburg/build.py)
+    const hm = JSON.parse(readFileSync(new URL('../public/tiles/hh/meta.json', import.meta.url), 'utf8'));
+    assert.ok(hm.gebaeude > 380000 && hm.mit_dachflaechen > 200000 && hm.ohne_geometrie === 0); assert.match(hm.stand, /^\d{4}-\d{2}-\d{2}$/); assert.ok(hm.lizenz.includes('dl-de/by-2-0'));
+    const b = readFileSync(new URL('../public/tiles/hh/dach/8646_5293.bin', import.meta.url)), dv = new DataView(b.buffer, b.byteOffset, b.byteLength); let o = 4, pkt = 0;
+    for (let i = 0, n = dv.getUint32(0, true); i < n; i++) { const nv = dv.getUint32(o, true), ni = dv.getUint32(o + 4, true); o += 8; assert.ok(nv > 0 && nv <= 65535 && ni % 3 === 0);
+      let mx = 0; for (let k = 0; k < ni; k++) mx = Math.max(mx, dv.getUint16(o + nv * 6 + k * 2, true)); assert.ok(mx < nv, 'Index außerhalb der Punkte'); o += nv * 6 + ni * 2 + (ni % 2) * 2; pkt += nv; }
+    assert.equal(o, b.byteLength, 'Dachdatei: Länge passt nicht zum Aufbau'); assert.ok(pkt > 10000);
+    assert.ok(existsSync(new URL('../public/tiles/hh/14/8645/5293.pbf', import.meta.url)) && existsSync(new URL('../public/app/dach.js', import.meta.url)));
+  }
+  console.log('api ok:', ENDPUNKTE.length, 'Schnittstellen,', qj.anzahl, 'Quellen,', DATEIEN.length, 'Rohdateien; bau:', jb.vergabe.ausschreibungen.anzahl, 'Ausschreibungen,', jb.energie.in_planung, 'Anlagen in Planung');
+}

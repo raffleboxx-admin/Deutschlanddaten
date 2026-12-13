@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "wrangler pages dev public",
     "deploy": "wrangler pages deploy public --project-name lagebild",
-    "test": "node test/functions.test.mjs"
+    "test": "node --test --test-reporter=spec test/*.test.mjs"
   },
   "devDependencies": { "wrangler": "^4" }
 }
