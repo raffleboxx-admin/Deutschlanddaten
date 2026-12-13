@@ -16,6 +16,9 @@ Feld schwelle: eu (Rechtsgrundlage ist eine EU-Richtlinie), national (VOB/A, UVg
 """
 import time, datetime, io, json, pathlib, re, sys, urllib.error, urllib.request, zipfile
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import nrw  # noqa: E402  nationale Ausschreibungen der Plattformen in NRW
+
 API = 'https://oeffentlichevergabe.de/api/notice-exports?pubDay={}&format={}'
 NUTS = 'https://gisco-services.ec.europa.eu/distribution/v2/nuts/geojson/NUTS_LB_2021_4326_LEVL_3.geojson'
 ZIEL = pathlib.Path(__file__).resolve().parents[2] / 'public' / 'data' / 'vergabe.json'
@@ -149,7 +152,7 @@ def main():
     alt = json.loads(ZIEL.read_text(encoding='utf-8')) if ZIEL.exists() and '--neu' not in sys.argv else {}
     fenster = [(heute - datetime.timedelta(days=i)).isoformat() for i in range(1, TAGE + 1)]
     da = set(alt.get('tage', [])) & set(fenster) if alt.get('fassung') == 4 else set()
-    aus = [x for x in alt.get('ausschreibungen', []) if x['tag'] in da]
+    aus = [x for x in alt.get('ausschreibungen', []) if x['tag'] in da and x.get('herkunft') != 'nrw']
     zu = [x for x in alt.get('zuschlaege', []) if x['tag'] in da]
     vor = [x for x in alt.get('vorinformationen', []) if x['tag'] in da]
     for tag in fenster:
@@ -168,7 +171,23 @@ def main():
     juengste = {}
     for x in sorted(aus, key=lambda x: (x['tag'], x['id'])):
         juengste[x.get('verfahren_id') or x['id']] = x
-    aus = sorted(juengste.values(), key=lambda x: (x['tag'], x['id']), reverse=True)
+    aus = list(juengste.values())
+    # Ergänzung: nationale Ausschreibungen der Plattformen in NRW (tools/vergabe/nrw.py), ohne die schon im Bekanntmachungsservice stehenden
+    ort_plz = {}
+    for k in sorted(plz):
+        ort_plz.setdefault(plz[k][2].lower(), k)
+    alt_nrw = [x for x in alt.get('ausschreibungen', []) if x.get('herkunft') == 'nrw']
+    try:
+        nrw_aus, nrw_je, nrw_fehler = nrw.laden(plz, ort_plz, heute.isoformat(), {x['id']: x['tag'] for x in alt_nrw})
+    except Exception as e:
+        print('vergabe.NRW gescheitert, die alten Einträge bleiben:', e, flush=True)
+        nrw_aus, nrw_je, nrw_fehler = [], {}, [n for n, _ in nrw.PLATTFORMEN]
+    nrw_aus += [x for x in alt_nrw if x.get('plattform') in nrw_fehler and (not x.get('frist') or x['frist'][:10] >= heute.isoformat())]
+    schluessel = lambda x: (re.sub(r'\W', '', (x.get('titel') or '').lower())[:50], x.get('plz'))
+    im_bund = {schluessel(x) for x in aus}
+    nrw_neu = [x for x in nrw_aus if schluessel(x) not in im_bund]
+    print('vergabe.NRW:', len(nrw_aus), 'Einträge,', len(nrw_aus) - len(nrw_neu), 'schon im Bekanntmachungsservice', flush=True)
+    aus = sorted(aus + nrw_neu, key=lambda x: (x['tag'], x['id']), reverse=True)
     zu = sorted({x['id']: x for x in zu}.values(), key=lambda x: (x['tag'], x['id']), reverse=True)
     vor = sorted({x['id']: x for x in vor}.values(), key=lambda x: (x['tag'], x['id']), reverse=True)
     # leere Felder weglassen, die Datei wird bei jeder Anfrage gelesen
@@ -180,12 +199,15 @@ def main():
         'stand': 'Veröffentlichungen vom ' + '.'.join(reversed(min(da).split('-'))) + ' bis ' + '.'.join(reversed(max(da).split('-'))) if da else None,
         'abruf': heute.isoformat(), 'fassung': 4,
         'hinweis': 'Nur Bekanntmachungen über Bauleistungen und Planungsleistungen (Architektur- und Ingenieurbüros), die öffentliche Auftraggeber an den Bekanntmachungsservice gemeldet haben; EU-weite Verfahren '
-                   'vollständig, nationale Verfahren unterhalb der Schwellenwerte nur, soweit die Vergabeplattform des Auftraggebers dorthin meldet. Die Lage ist der Ort oder Kreis des Erfüllungsorts, nicht die Baustelle. '
+                   'vollständig, nationale Verfahren unterhalb der Schwellenwerte nur, soweit die Vergabeplattform des Auftraggebers dorthin meldet; '
+                   'für Nordrhein-Westfalen ergänzt um die offenen Daten der Vergabeplattformen des Landes (vergabe.NRW). Die Lage ist der Ort oder Kreis des Erfüllungsorts, nicht die Baustelle. '
                    'Maßgeblich sind allein die Bekanntmachung und die Vergabeunterlagen beim Auftraggeber; Fristen dort prüfen.',
         'lage': 'Mittelpunkt des Postleitzahlgebiets des Erfüllungsorts (GeoNames, CC BY 4.0), sonst Punkt der Kreis-Beschriftung (NUTS 3, Eurostat/GISCO, © EuroGeographics)',
         'orte': {k: plz[k] for k in sorted({x['plz'] for x in aus + zu + vor if x.get('plz')})},
         'tage': sorted(da), 'kreise': {k: v for k, v in punkte.items() if k in benutzt},
         'ausschreibungen': aus, 'zuschlaege': zu, 'vorinformationen': vor,
+        'quellen_zusatz': [{**nrw.QUELLE, 'eintraege': len(nrw_neu), 'je_plattform': nrw_je, 'nicht_erreicht': nrw_fehler,
+                            'hinweis': 'Ohne Veröffentlichungsdatum in den Daten; veroeffentlicht ist der Tag, an dem die Bekanntmachung hier zum ersten Mal stand. Nennt die Bekanntmachung keine Postleitzahl des Erfüllungsorts, gilt die des Auftraggebers am selben Ort oder die erste Postleitzahl des Orts.'}],
     }
     ZIEL.write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     print(len(aus), 'Ausschreibungen,', len(zu), 'Zuschläge,', len(vor), 'Vorinformationen,', len(da), 'Tage,', ZIEL.stat().st_size // 1024, 'KB;',

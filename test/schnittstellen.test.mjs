@@ -75,7 +75,7 @@ const ort = await import('../functions/api/v1/ort.js');
     assert.deepEqual(paketFuer('/data/umfeld/t/10_11.json'), { paket: '/data/umfeld/t/pack-3_3.bin', name: '10_11.json' }); assert.equal(paketFuer('/data/umfeld/meta.json'), null);
     assert.equal(paketFuer('/data/gemeinden/02000.json').paket, '/data/gemeinden/pack-020.bin');
     console.log('buendel ok:', pakete, 'Pakete'); }
-  const st = await (await (await import('../functions/api/status.js')).onRequestGet(ctx('/api/status'))).json(); assert.equal(st.datensaetze.length, 34); assert.ok(st.datensaetze.every((d) => !d.fehler && d.stand), 'Status: jede Datei lesbar und mit Stand');
+  const st = await (await (await import('../functions/api/status.js')).onRequestGet(ctx('/api/status'))).json(); assert.equal(st.datensaetze.length, 35); assert.ok(st.datensaetze.every((d) => !d.fehler && d.stand), 'Status: jede Datei lesbar und mit Stand');
   const api = readFileSync(new URL('../public/doku.html', import.meta.url), 'utf8'); assert.ok(api.includes('api/openapi.json') && api.includes('id="eps"'));
   const ber = readFileSync(new URL('../public/bericht.html', import.meta.url), 'utf8'); for (const a of ['api/v1/ort', 'api/v1/standort', 'api/v1/bauprojekte', 'api/v1/energie']) assert.ok(ber.includes(a), 'Bericht ohne ' + a);
   assert.ok(readFileSync(new URL('../public/app/app.js', import.meta.url), 'utf8').includes('bericht.html?lat='), 'Ortsauskunft ohne Verweis auf den Bericht');
@@ -146,4 +146,18 @@ const ort = await import('../functions/api/v1/ort.js');
     assert.ok(existsSync(new URL('../public/tiles/hh/14/8645/5293.pbf', import.meta.url)) && existsSync(new URL('../public/app/dach.js', import.meta.url)));
   }
   console.log('api ok:', ENDPUNKTE.length, 'Schnittstellen,', qj.anzahl, 'Quellen,', DATEIEN.length, 'Rohdateien; bau:', jb.vergabe.ausschreibungen.anzahl, 'Ausschreibungen,', jb.energie.in_planung, 'Anlagen in Planung');
+}
+
+// Kennzahlen aus INKAR (BBSR): Verzeichnis, Werte am Punkt, Auswahl, Fehler
+{ const kz = await import('../functions/api/v1/kennzahlen.js'), hol = async (q) => { const r = await kz.onRequestGet(ctx('/api/v1/kennzahlen' + q)); return [r.status, await r.json()]; };
+  let [s, j] = await hol('');
+  assert.equal(s, 200); assert.ok(j.anzahl > 400 && j.kennzahlen.every((e) => e.kuerzel && e.name && Array.isArray(e.jahre_kreis)), 'Verzeichnis'); assert.ok(j.quelle.startsWith('BBSR Bonn') && j.lizenz && j.veraenderung, 'Namensnennung und Hinweis auf Veränderung');
+  assert.ok(j.ausgelassen.kuerzel.length > 30 && !j.kennzahlen.some((e) => j.ausgelassen.kuerzel.includes(e.kuerzel)) && !j.kennzahlen.some((e) => /nexiga|infas|creditreform|immodaten/i.test(e.grundlage || '')), 'Kennzahlen privater Anbieter fehlen');
+  [s, j] = await hol('?lat=52.2689&lon=10.5268&suche=Pendler');
+  assert.equal(s, 200); assert.equal(j.gemeinde.ags, '03101000'); assert.equal(j.kreis, '03101'); assert.ok(j.kennzahlen.length > 0 && j.kennzahlen.every((e) => /pendler/i.test(e.name + ' ' + (e.beschreibung || ''))), 'Suche wirkt');
+  assert.ok(j.kennzahlen.some((e) => e.kreis && typeof e.kreis.wert === 'number' && e.bund), 'Kreiswert und Bund');
+  [s, j] = await hol('?kreis=02000&reihe=nein'); assert.equal(s, 200); assert.ok(j.kennzahlen.length > 400 && j.kennzahlen.every((e) => !e.reihe_kreis), 'ohne Reihe');
+  assert.equal((await hol('?kreis=2000'))[0], 400); assert.equal((await hol('?gemeinde=0310100'))[0], 400); assert.equal((await hol('?kreis=99999'))[0], 404); assert.equal((await hol('?kuerzel=gibtsnicht'))[0], 400);
+  assert.equal((await hol('?lat=95&lon=10'))[0], 400);
+  console.log('kennzahlen ok');
 }

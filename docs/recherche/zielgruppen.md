@@ -8,7 +8,7 @@ Kennungen: **[A]** Seite heute gelesen, **[S]** nur Suchtreffer, **[D]** Drittqu
 
 1. Die realistischsten weiteren Nutzer sind **Ausbau-Handwerk mit öffentlichen Aufträgen**, **kleine Planungs- und Ingenieurbüros**, **Lokal- und Datenjournalisten** sowie **Entwickler** kleiner ConTech-/PropTech-Produkte. Hauskäufer sind die größte Gruppe, aber nur als Zweitverwertung. [E]
 2. Das stärkste Argument ist der Preis: Ausschreibungsdienste kosten rund 700 bis 2.000 Euro netto im Jahr, mit Jahresbindung. Das größte Hindernis ist die Abdeckung: Die eigene API sagt, es seien „vor allem EU-weite Verfahren, kleinere Aufträge fehlen oft“ [T]. Genau die kleinen Lose braucht das Handwerk.
-3. Vor jeder Zielgruppenarbeit steht das Vertrauen: `betreiber.json` ist live vollständig leer (kein Name, keine Anschrift, kein Kontakt) [T]. Firmen, Redaktionen und Kommunen binden so etwas nicht ein.
+3. Betreiberangaben: Der Nutzer hält sie für unerheblich (13. Dezember 2026); sie sind kein Hindernis dieser Liste mehr. `betreiber.json` bleibt leer, bis er Angaben liefert. Vertrauen schaffen stattdessen Quelle, Stand und Lizenz an jeder Zahl, der offene Code und `/api/status`.
 4. Nicht lohnend: Versicherer, Wind-/Solar-Projektierer, Schwertransport, Glasfaser-Netzbetreiber, Makler-Bewertung. Dort fehlen die entscheidenden, nicht offenen Daten.
 
 ## 1. Zielgruppen
@@ -54,8 +54,7 @@ Kennungen: **[A]** Seite heute gelesen, **[S]** nur Suchtreffer, **[D]** Drittqu
 
 ## 3. Was verbessert werden müsste
 
-**Vertrauen (für alle Gruppen zuerst)**
-- Betreiberangaben ausfüllen. Die Impressumspflicht nach § 5 DDG greift bei geschäftsmäßigen, also nachhaltig für die Öffentlichkeit bereitgestellten Angeboten auch ohne Gewinnabsicht (IHK- und Kanzleiratgeber [S]; kein Rechtsrat).
+**Vertrauen**
 - Eigene Domain statt `pages.dev`, Statusseite, Änderungsprotokoll der API, Stand je Datensatz sichtbar.
 - Vergabe-Abdeckung in Zahlen offenlegen (Anteil Oberschwelle und Unterschwelle, je Land), statt nur „fehlen oft“.
 
@@ -89,7 +88,7 @@ Kennungen: **[A]** Seite heute gelesen, **[S]** nur Suchtreffer, **[D]** Drittqu
 |---|---|---|---|---|---|
 | 1 | **Ausbau-Handwerk und kleine Tiefbauer mit öffentlichen Aufträgen** | hoch | mittel (Kammern, Innungen, Fachpresse) | mittel | Preisabstand zu 700 bis 2.000 € im Jahr ist real und die Funktion ist da. Steht und fällt mit Unterschwellen-Abdeckung und E-Mail. |
 | 2 | **Kleine Planungs- und Ingenieurbüros** | mittel | gut (dieselben Kanäle) | gering | CPV 71 ergänzen, Standort-Check als PDF. |
-| 3 | **Lokal- und Datenjournalismus** | mittel | gut (CORRECTIV.Lokal, über 2.000 Mitglieder [S]) | gering | Kein Geld, aber Reichweite, Verlinkung und Qualitätskontrolle. Braucht CSV, Gemeindeebene und benannten Betreiber. |
+| 3 | **Lokal- und Datenjournalismus** | mittel | gut (CORRECTIV.Lokal, über 2.000 Mitglieder [S]) | gering | Kein Geld, aber Reichweite, Verlinkung und Qualitätskontrolle. Braucht CSV und Gemeindeebene (seit 13. Dezember 2026: `v1/kennzahlen` mit INKAR für rund 11.000 Gemeinden). |
 | 4 | **Entwickler kleiner ConTech-/PropTech-Produkte** | mittel | mittel (bund.dev-Umfeld, GitHub) | gering bis mittel | Die API ist das am wenigsten umkämpfte Stück. Braucht Bedingungen und Stabilität; ohne Finanzierung droht das Ende wie bei Datenguide. |
 | 5 | **Privatleute beim Hauskauf oder Umzug** | hoch | schwer (nur über Suchmaschinen) | hoch | Größte Gruppe, aber Lärm, Bodenrichtwert und Breitband fehlen, Nutzung einmalig. |
 
@@ -118,9 +117,11 @@ Aus Abschnitt 3 ist umgesetzt:
 | Breitband und Mobilfunk | `v1/breitband`: Festnetz im 100-m-Gitter, Block `mobilfunk` mit der Zahl der Netzbetreiber je Technik |
 | Kreiswerte als Tabelle | `v1/kreise?format=csv` |
 
-Betreiberangaben stehen seit 10. Dezember 2026 in `betreiber.json` (raffleboxx GmbH). Weiter offen, weil es ohne den Betreiber nicht geht: eigene Domain und E-Mail-Benachrichtigung (das Speichern der Adressen ist erlaubt, es fehlt eine Absender-Domain).
+Weiter offen: eigene Domain und E-Mail-Benachrichtigung (das Speichern der Adressen ist erlaubt, es fehlt eine Absender-Domain).
 
-Weiter offen, weil die Daten fehlen oder nicht frei sind: Unterschwellen-Vergaben, die nur auf Gemeindeseiten stehen; private Bauvorhaben; Wärmeplan-Gebiete bundesweit; Schnee-, Wind- und Erdbebenzonen; Straßenlärm (Lizenz); Bodenrichtwerte in acht Ländern.
+Seit 13. Dezember 2026 ergänzt: nationale Ausschreibungen der sechs Vergabeplattformen in Nordrhein-Westfalen (vergabe.NRW, offene Lizenz; beim ersten Lauf 425 offene Bau- und Planungsbekanntmachungen, davon 224 nicht im Bekanntmachungsservice); kein anderes Land bietet seine Vergabedaten offen an.
+
+Weiter offen, weil die Daten fehlen oder nicht frei sind: Unterschwellen-Vergaben außerhalb Nordrhein-Westfalens, die nur auf Plattformen ohne Meldung an den Bund oder auf Gemeindeseiten stehen; private Bauvorhaben; Wärmeplan-Gebiete bundesweit; Schnee-, Wind- und Erdbebenzonen; Straßenlärm (Lizenz); Bodenrichtwerte in acht Ländern.
 
 Gemeindeebene seit 10. Dezember 2026: `v1/gemeinde` und `v1/gemeinden` (CSV je Kreis). Zeitreihen je Gemeinde fehlen weiter: Der Tabellenabruf ohne Anmeldung liefert für Einwohner, Wohnungen, Beschäftigte und Hebesätze nur das jüngste Jahr.
 

@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle. Quellen mit nutzung \"nur nicht kommerziell\" dürfen nur nicht kommerziell genutzt werden (Bedingung in nutzungsbedingung); die Schnittstelle gibt sie nur mit nutzung=nichtkommerziell aus.",
- "anzahl": 74,
+ "anzahl": 76,
  "quellen": [
   {
    "id": "vergabe",
@@ -11,7 +11,19 @@
    "lizenz": "CC0",
    "stand": "Zweimal täglich; die letzten 60 Veröffentlichungstage",
    "verarbeitung": "Aus den Tagesexporten bleiben Bekanntmachungen der Art Bauleistung und Planungsleistungen für Architektur- und Ingenieurbüros (Dienstleistungen mit CPV 71). Ob ein Verfahren EU-weit oder national ist, stammt aus der Rechtsgrundlage im eForms-XML. Die Angebotsfrist stammt aus dem eForms-XML, die Lage aus der Postleitzahl des Erfüllungsorts (Mittelpunkte: GeoNames, geonames.org, CC BY 4.0), sonst aus dem NUTS-3-Code (Punkte: Eurostat/GISCO, © EuroGeographics). Nationale Bekanntmachungen kommen in einem Kurzformat ohne Auftragsart; sie werden nach den CPV-Abteilungen 45 (Bau) und 71 (Planung) zugeordnet. Gewerke ordnet die Seite nach CPV-Code zu, bei allgemeinem Code nach Stichwort im Titel.",
-   "grenzen": "Lage auf das Postleitzahlgebiet genau, ohne Postleitzahl nur auf den Kreis. Unter den nationalen Bekanntmachungen sind Vorabinformationen über beabsichtigte Beschränkte Ausschreibungen (§ 20 Abs. 4 VOB/A); sie sind als „Beschränkt, vorab angekündigt“ gekennzeichnet, weil dort der Auftraggeber ausgewählte Unternehmen auffordert. Die eigenen Portale der Länder und Plattformbetreiber wurden im Dezember 2026 geprüft: keines bietet einen Abruf mit offener Lizenz, einige untersagen ihn ausdrücklich. Aufträge unterhalb der EU-Schwellen sind enthalten, aber unvollständig, weil nur ein Teil der Vergabeplattformen an den Dienst meldet: Am 9. Dezember 2026 waren von 5.551 offenen Bekanntmachungen 3.023 EU-weit, 2.474 national und 54 ohne Angabe; wie viele nationale fehlen, ist nicht bekannt. Die aktuellen Zahlen je Land stehen im Feld abdeckung der Schnittstelle. Fehlt die Frist, gilt eine Ausschreibung 21 Tage als offen. Die Marktübersicht zählt nur gemeldete Zuschläge und sagt nichts über Marktanteile. Maßgeblich ist immer die Bekanntmachung beim Auftraggeber.",
+   "grenzen": "Lage auf das Postleitzahlgebiet genau, ohne Postleitzahl nur auf den Kreis. Unter den nationalen Bekanntmachungen sind Vorabinformationen über beabsichtigte Beschränkte Ausschreibungen (§ 20 Abs. 4 VOB/A); sie sind als „Beschränkt, vorab angekündigt“ gekennzeichnet, weil dort der Auftraggeber ausgewählte Unternehmen auffordert. Die eigenen Portale der Länder und Plattformbetreiber wurden im Dezember 2026 geprüft: außer den Plattformen in Nordrhein-Westfalen (eigene Karte unten) bietet keines einen Abruf mit offener Lizenz, einige untersagen ihn ausdrücklich. Aufträge unterhalb der EU-Schwellen sind enthalten, aber unvollständig, weil nur ein Teil der Vergabeplattformen an den Dienst meldet: Am 9. Dezember 2026 waren von 5.551 offenen Bekanntmachungen 3.023 EU-weit, 2.474 national und 54 ohne Angabe; wie viele nationale fehlen, ist nicht bekannt. Die aktuellen Zahlen je Land stehen im Feld abdeckung der Schnittstelle. Fehlt die Frist, gilt eine Ausschreibung 21 Tage als offen. Die Marktübersicht zählt nur gemeldete Zuschläge und sagt nichts über Marktanteile. Maßgeblich ist immer die Bekanntmachung beim Auftraggeber.",
+   "nutzung": "offen"
+  },
+  {
+   "id": "vergabe-nrw",
+   "titel": "Öffentliche Bauaufträge in Nordrhein-Westfalen (vergabe.NRW)",
+   "gruppe": "Für Bauunternehmen",
+   "url": "https://www.govdata.de/suche/daten/ausschreibungen-vergabemarktplatz-nrw94044",
+   "herausgeber": "Ministerium der Finanzen des Landes Nordrhein-Westfalen; Daten der sechs Vergabeplattformen im Land (vergabe.NRW, Metropole Ruhr, Rheinland, BLB NRW, Westfalen, Wirtschaftsregion Aachen)",
+   "lizenz": "Datenlizenz Deutschland – Zero – Version 2.0 (dl-de/zero-2-0)",
+   "stand": "Täglich; die offenen Bekanntmachungen zum Abrufzeitpunkt",
+   "verarbeitung": "Aus den XML-Dateien bleiben nur nationale Bekanntmachungen (Vergaberegel VOB/A, UVgO oder sonstige) über Bauleistungen und Planungsleistungen (CPV 71): Öffentliche Ausschreibungen und Verfahren mit öffentlichem Teilnahmewettbewerb mit Angebotsfrist sowie Vorabinformationen (ex ante); Vorabinformationen nach VOB/A erscheinen als „Beschränkt, vorab angekündigt“. EU-weite Verfahren kommen weiter aus dem Bekanntmachungsservice. Steht dieselbe Bekanntmachung auch dort (gleicher Titel, gleiche Postleitzahl), bleibt nur der Eintrag des Bekanntmachungsservice. Ansprechpartner, Telefonnummern und E-Mail-Adressen werden nicht übernommen. Lage aus der Postleitzahl des Erfüllungsorts, sonst des Auftraggebers am selben Ort, sonst der ersten Postleitzahl des Orts (GeoNames).",
+   "grenzen": "Die Daten nennen kein Veröffentlichungsdatum; als veröffentlicht gilt der Tag, an dem die Bekanntmachung hier zuerst stand. Zuschläge sind nicht enthalten. Vorabinformationen nennen oft keine eigene Adresse; der Verweis führt dann zur Startseite der Plattform, dort nach dem Titel suchen. Ist eine Plattform beim Abruf nicht erreichbar, bleiben ihre noch offenen Einträge vom Vortag stehen; welche Plattformen fehlten, steht im Feld quellen_zusatz der Schnittstelle. Auftraggeber, die nicht über diese Plattformen ausschreiben, fehlen. Nur Nordrhein-Westfalen: Kein anderes Land stellt seine Vergabedaten im Dezember 2026 unter offener Lizenz bereit.",
    "nutzung": "offen"
   },
   {
@@ -572,6 +584,18 @@
    "stand": "Tabellen 13211-02-05-4 (Arbeitslose, Jahresdurchschnitt 2025), 13111-01-03-4 und 13111-02-02-4 (Beschäftigte am Arbeits- und Wohnort, 30.06.2025), 52111-02-01-4 (Niederlassungen 2024), 52311-01-04-4 (Gewerbeanzeigen 2025), 52411-02-01-4 und 52411-01-01-4 (beantragte Insolvenzen 2025); jede Tabelle liefert ohne Anmeldung nur den jüngsten Stand. Wöchentlich neu abgerufen.",
    "verarbeitung": "Werte je Kreis wie geliefert; der Pendlersaldo ist die Differenz der Beschäftigten am Arbeitsort und am Wohnort. Kartenebenen (Gruppe Wirtschaft): beantragte Unternehmensinsolvenzen je 1.000 Niederlassungen (Insolvenzen des jüngsten Jahres geteilt durch die Niederlassungen laut Unternehmensregister, deren Stand ein Jahr älter ist) und Arbeitslosenquote. Einzelne Insolvenzbekanntmachungen (insolvenzbekanntmachungen.de) werden nicht übernommen: Sie sind nicht zur Weiterverwendung freigegeben und nennen bei Selbständigen Personen.",
    "grenzen": "Gilt für den ganzen Kreis, nicht für den Ort. Beschäftigte nur sozialversicherungspflichtig, ohne Beamte und Selbständige; der Saldo ist deshalb kein vollständiger Pendlersaldo. Insolvenzen nach dem Sitz des Schuldners; Unternehmen mit Sitz anderswo fehlen im Kreis ihrer Baustelle. Insolvenzen im Baugewerbe gibt die Regionalstatistik je Kreis nicht aus. Fehlende Werte sind geheim zu halten oder nicht gemeldet. Keine Rangliste.",
+   "nutzung": "offen"
+  },
+  {
+   "id": "inkar",
+   "titel": "Kennzahlen je Kreis und Gemeinde (INKAR)",
+   "gruppe": "An der Adresse",
+   "url": "https://www.bbsr.bund.de",
+   "herausgeber": "BBSR Bonn 2025: INKAR – Indikatoren und Karten zur Raum- und Stadtentwicklung, Bundesinstitut für Bau-, Stadt- und Raumforschung im BBR · www.inkar.de; die Werte stammen aus der Laufenden Raumbeobachtung des BBSR, die amtliche Grundlage nennt jede Kennzahl (Statistische Ämter, Bundesagentur für Arbeit, BKA und andere)",
+   "lizenz": "dl-de/by-2-0 laut Nutzungshinweisen des BBSR: Quellvermerk „BBSR Bonn [Jahr]“, auf Websites mit Verweis auf www.bbsr.bund.de, Veränderungen kenntlich machen",
+   "stand": "INKAR 2025, veröffentlicht am 15.08.2025; Zeitreihen teils ab 1995, meist bis 2022 oder 2023; Gebietsstand 31.12.2023",
+   "verarbeitung": "Verändert durch dieses Projekt: aus dem Gesamtdownload je Kreis (alle Jahre) und je Gemeinde (jüngster Wert) ausgezogen (tools/inkar/build.py), Werte unverändert. Weggelassen sind Kennzahlen, deren Grundlage ein Unternehmen oder Verband ist (Nexiga, infas 360, IDN ImmoDaten, Hacon, Creditreform, Kassenärztliche Bundesvereinigung, Institut für Ressourcenmanagement Gießen), weil nicht belegt ist, dass die Lizenz des BBSR für sie gilt.",
+   "grenzen": "Werte gelten für den ganzen Kreis oder die ganze Gemeinde. Viele Kennzahlen enden 2022 oder 2023; neuere Werte einzelner Themen (Unfälle, Arbeitslosigkeit, Kriminalität) stehen in den eigenen Ebenen der Seite. Gemeinden, die nach dem 31.12.2023 fusioniert sind, haben keine Werte.",
    "nutzung": "offen"
   },
   {
