@@ -36,6 +36,7 @@ export const DATENSAETZE = [
   { id: 'kostra', name: 'Bemessungsregen KOSTRA-DWD-2020', datei: '/data/kostra/meta.json', takt_tage: null, quelle: 'bemessungsregen' },
   { id: 'anfahrt', name: 'Beschränkungen für Lkw (OpenStreetMap)', datei: '/data/anfahrt/meta.json', takt_tage: 240, quelle: 'anfahrt' },
   { id: 'baeume', name: 'Straßenbäume Hamburg', datei: '/data/baeume/meta.json', takt_tage: 400, quelle: 'baeume' },
+  { id: 'waerme-wuppertal', name: 'Wärmeplanung Wuppertal', datei: '/data/waerme/wuppertal.json', takt_tage: 400, quelle: 'waermeplanung' },
   { id: 'grundwasser-bb', name: 'Grundwasserflurabstand Brandenburg', datei: '/data/grundwasser/bb/meta.json', takt_tage: 1500, quelle: 'grundwasser' },
   { id: 'baeume-berlin', name: 'Straßenbäume Berlin', datei: '/data/baeume/berlin/meta.json', takt_tage: 400, quelle: 'baeume' },
   { id: 'baeume-leipzig', name: 'Bäume Leipzig', datei: '/data/baeume/leipzig/meta.json', takt_tage: 400, quelle: 'baeume' },
