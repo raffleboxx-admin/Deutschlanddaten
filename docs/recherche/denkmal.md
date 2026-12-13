@@ -40,4 +40,4 @@ Auf Wunsch des Nutzers („bau alles ein, was du als Problem klassifiziert hast�
 | Sachsen-Anhalt | ArcGIS-REST `LDA/denkmale_public` (nicht `denkmale_udb`) | CC BY-NC-ND 3.0 DE laut Nutzungsbedingungen des LDA | eingebunden als Klasse „nur nicht kommerziell“, Angaben unverändert |
 | Rostock (Stadt) | WFS `geo.sv.rostock.de/geodienste/baudenkmale_denkmalbereiche/wfs` | CC0 1.0 | eingebunden (`STAEDTE`); je Abfrage nur ein Typ, Koordinaten als [Breite, Länge], Punkt in Fläche selbst geprüft |
 | Sachsen | `cardomap3.idu.de/lfds/public/ogc.ashx?PKGID=5` | keine Angabe („Fees: none“, Metadaten „Bedingungen unbekannt“) | technisch nutzbar, ohne belegte Lizenz nicht eingebunden |
-| Schleswig-Holstein | „Geodaten Denkmalliste SH“ (GeoJSON, 17.852 Flächen, EPSG:25832) | CC BY 4.0 | neu gefunden; als Datei aufzubereiten |
+| Schleswig-Holstein | „Geodaten Denkmalliste SH“ (GeoJSON, 17.852 Flächen, EPSG:25832, 37 MB) | CC BY 4.0 | eingebunden (1.79.0) als Datei: `tools/denkmal_sh/build.py <geojson>` schreibt Blöcke von 0,05 Grad nach `public/data/denkmal/sh/b/` (gebündelt, 8 MB); Lübeck fehlt in der Landesliste (eigene Denkmalbehörde) und meldet abgedeckt: false |
