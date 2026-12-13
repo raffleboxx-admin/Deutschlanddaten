@@ -88,7 +88,7 @@ Nicht nutzbar: Hausumringe/Hauskoordinaten des BKG (nur an Behörden), Wassersto
 | Bergbau | SL | WMS `…/Internet/Bergbau_Internet/MapServer/WmsServer` | CC BY 4.0 | ja | in `v1/georisiko` |
 | Straßenlärm | RP | WMS `map-umgebungslaerm.rlp-umwelt.de` | dl-de/by-2-0 | nur Runde 2017 | eher nicht |
 
-Weiter nicht nutzbar: Bodenrichtwerte BW (kommerziell ausgeschlossen), SL (Stand 2018 ohne Lizenz), SH (nur Grundsteuerwerte); Denkmal BY (CC BY-ND); Wasserschutz MV (CC BY-SA), BW (Nutzungsvereinbarung); Bebauungspläne SL, Nordhessen (keine Lizenz); Flurstücke BY (kostenpflichtig); Altlasten Herne (Wartung).
+Weiter nicht nutzbar: Bodenrichtwerte BW (kommerziell ausgeschlossen; nachgeprüft am 13. Dezember 2026: der WMS des LGL verlangt eine Anmeldung, der ArcGIS-Dienst von gis.nrw.de antwortet mit 403, der Bodenrichtwert-WMS der Stadt Freiburg erlaubt laut Nutzungsbedingungen nur Ansehen und Einbinden ohne Weiterverarbeitung; auch als „nur nicht kommerziell“ deshalb nicht zulässig), SL (Stand 2018 ohne Lizenz), SH (nur Grundsteuerwerte); Denkmal BY (CC BY-ND); Wasserschutz MV (CC BY-SA), BW (Nutzungsvereinbarung); Bebauungspläne SL, Nordhessen (keine Lizenz); Flurstücke BY (kostenpflichtig); Altlasten Herne (Wartung).
 
 ## Länderdienste: gezielte Nachsuche je Land
 
@@ -101,7 +101,7 @@ Drei Nachsuchen (Nord: SH, HH, HB, NI, MV; Ost: BE, BB, SN, ST, TH; Süd/West: B
 | Georisiko (Rutschung, Steinschlag, Setzung, Verkarstung) | BW | WMS `services.lgrb-bw.de/ms/lgrb_geola_ing` (`geola_ing_*`, `geola_geo_karst`) | dl-de/by-2-0, „Datenquelle: Regierungspräsidium Freiburg - LGRB“ | ja (Stuttgart: kompressible Lockergesteine, Sulfatverkarstung) | `v1/georisiko`; antwortet erst bei Ausschnitt ≥ 0,02° |
 | Bohrungen (Geologiedatengesetz) | RP | WFS `mapserver.lgb-rlp.de/cgi-bin/mc_geoldg`, `ms:Nachweisdaten` | dl-de/by-2-0 | ja (Mainz: Zweck, Endteufe, Verfahren) | `v1/bohrungen` |
 | Straßenlärm 2022 | SL | Datei (ZIP, Lärmpegel MRoad L_Den) bzw. OGC-API `geoportal.saarland.de/spatial-objects/398` | CC BY 4.0 | ja (Saarbrücken 55–59 dB(A)) | als Raster wie Hamburg, Dienst zu langsam (15–25 s) |
-| Straßenlärm 2022 | BY | WMS `lfu.bayern.de/gdi/wms/laerm/hauptverkehrsstrassen`, `…/ballungsraeume` | CC BY 4.0 | ja (München 64,8 dB(A)), am 13.12. stabil | vor Einbau über mehrere Tage prüfen (Streuung am 10.12.) |
+| Straßenlärm 2022 | BY | WMS `lfu.bayern.de/gdi/wms/laerm/hauptverkehrsstrassen`, `…/ballungsraeume` | CC BY 4.0 | ja (München 64,8 dB(A)), am 13.12. stabil | eingebaut am 13.12. in `v1/laerm` |
 | Bodenkarte BK50, Hydrogeologie HK50 | BW | WMS `services.lgrb-bw.de/ms/lgrb_geola_bod`, `…/lgrb_geola_hyd` | dl-de/by-2-0 | ja | `v1/boden` |
 | Archäologische Kulturdenkmale | BW | WFS `owsproxy.lgl-bw.de/owsproxy/wfs/WFS_LAD_Archaeologische_Kulturdenkmale_BW` | dl-de/by-2-0 | ja (Heidelberg 30 Treffer) | `v1/denkmal` mit `nur_bodendenkmale` wie BB |
 | Bodenübersichtskarte BÜK100, Versickerung, Staunässe | SL | WMS `geoportal.saarland.de/arcgis/services/Internet/Boden_Internet/MapServer/WMSServer` | CC BY 4.0 | ja | `v1/boden` |
