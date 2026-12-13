@@ -1,5 +1,6 @@
 // GET /api/v1/feed/vergabe?lat=53.55&lon=9.99&umkreis=50&gewerk=elektro  ->  offene Bauausschreibungen im Umkreis als Atom-Feed (für Feedreader und Outlook; nichts wird gespeichert)
-import { coords, asset } from '../../../../lib/core.js';
+import { coords } from '../../../../lib/core.js';
+import { vergabeDaten } from '../../../../lib/vergabedb.js';
 import { vergabeImUmkreis, UMKREIS_STANDARD_KM, UMKREIS_MIN_KM, UMKREIS_MAX_KM, GEWERKE, GEWERK_SONST } from '../../../../lib/vergabe.js';
 
 const x = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c])).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '');
@@ -12,7 +13,7 @@ export async function onRequestGet(ctx) {
   if (!Number.isFinite(km) || km < UMKREIS_MIN_KM || km > UMKREIS_MAX_KM) return text('Parameter umkreis: Zahl in Kilometern.', 400);
   const g = (url.searchParams.get('gewerk') || '').split(',').map((s) => s.trim()).filter(Boolean);
   if (g.some((k) => !(k in GEWERKE) && k !== GEWERK_SONST)) return text('Parameter gewerk unbekannt.', 400);
-  let v; try { v = vergabeImUmkreis(await asset(ctx, '/data/vergabe.json'), c.lon, c.lat, Math.round(km), 200, new Date(), g.length ? g : null, url.searchParams.get('q')); } catch (e) { return text('Die Vergabedaten sind gerade nicht verfügbar.', 502); }
+  let v; try { v = vergabeImUmkreis(await vergabeDaten(ctx, c.lon, c.lat, Math.round(km)), c.lon, c.lat, Math.round(km), 200, new Date(), g.length ? g : null, url.searchParams.get('q')); } catch (e) { return text('Die Vergabedaten sind gerade nicht verfügbar.', 502); }
   const liste = [...v.ausschreibungen.liste].sort((a, b) => (a.veroeffentlicht < b.veroeffentlicht ? 1 : -1)).slice(0, 60);
   const titel = 'Bauausschreibungen im Umkreis von ' + v.umkreis_km + ' km' + (g.length ? ' · ' + g.map((k) => (GEWERKE[k] || { name: 'Sonstige' }).name).join(', ') : '') + (v.suche ? ' · „' + v.suche.join(' ') + '“' : '');
   const eintrag = (a) => `<entry><id>${x(a.link)}</id><title>${x(a.titel)}</title><link href="${x(a.link)}"/><updated>${x(a.veroeffentlicht)}T06:00:00Z</updated><summary>${x([a.auftraggeber, a.kreis + ' (' + a.entfernung_km + ' km)', a.frist ? 'Frist ' + a.frist.replace('T', ' ') : null, a.unterlagen ? 'Unterlagen: ' + a.unterlagen : null].filter(Boolean).join(' · '))}</summary></entry>`;

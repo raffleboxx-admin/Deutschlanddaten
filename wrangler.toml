@@ -1,3 +1,14 @@
 name = "lagebild"
 compatibility_date = "2026-11-01"
 pages_build_output_dir = "public"
+
+# Bindungen, sobald im Cloudflare-Konto angelegt (laut Cloudflare-Doku ist diese Datei für Pages dann maßgeblich; Bindungen deshalb hier eintragen).
+# Vergabe aus D1 (lib/vergabedb.js; Befüllung durch den Workflow „Daten erneuern“ mit tools/vergabe/d1.mjs):
+# [[d1_databases]]
+# binding = "VERGABE_DB"
+# database_name = "deutschlanddaten-vergabe"
+# database_id = "<ID aus: npx wrangler d1 create deutschlanddaten-vergabe>"
+# Wünsche (lib/wuensche.js):
+# [[kv_namespaces]]
+# binding = "WUENSCHE"
+# id = "<ID des KV-Namensraums>"

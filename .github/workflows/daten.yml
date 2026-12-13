@@ -11,6 +11,9 @@ concurrency: daten
 jobs:
   erneuern:
     runs-on: ubuntu-latest
+    env:
+      # Vergabe in D1 nur, wenn Token und Name der Datenbank hinterlegt sind (Geheimnisse CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID; Variable VERGABE_D1_NAME)
+      MIT_D1: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && vars.VERGABE_D1_NAME != '' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,6 +34,16 @@ jobs:
         id: vergabe
         continue-on-error: true
         run: python3 tools/vergabe/build.py
+      - name: Öffentliche Bauaufträge in die Datenbank (D1)
+        id: vergabe_d1
+        if: env.MIT_D1 == 'true' && steps.vergabe.outcome == 'success'
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          node tools/vergabe/d1.mjs > "$RUNNER_TEMP/vergabe-d1.sql"
+          npx --yes wrangler@4 d1 execute "${{ vars.VERGABE_D1_NAME }}" --remote --yes --file "$RUNNER_TEMP/vergabe-d1.sql"
       - name: Sperrungen in Sachsen, Baustellen in Schleswig-Holstein, München und Ingolstadt
         run: |
           python3 tools/sperrungen_sn/build.py || echo "Sachsen: Abruf gescheitert, die alte Datei bleibt"
@@ -61,8 +74,8 @@ jobs:
           git commit -m "Daten erneuert: $(date -u +%Y-%m-%d)"
           git push origin HEAD:main
       - name: Ausfälle melden
-        if: steps.arbeitsstellen.outcome == 'failure' || steps.vergabe.outcome == 'failure' || steps.woechentlich.outcome == 'failure'
+        if: steps.arbeitsstellen.outcome == 'failure' || steps.vergabe.outcome == 'failure' || steps.vergabe_d1.outcome == 'failure' || steps.woechentlich.outcome == 'failure'
         run: |
-          echo "Gescheitert: arbeitsstellen=${{ steps.arbeitsstellen.outcome }} vergabe=${{ steps.vergabe.outcome }} woechentlich=${{ steps.woechentlich.outcome }}"
+          echo "Gescheitert: arbeitsstellen=${{ steps.arbeitsstellen.outcome }} vergabe=${{ steps.vergabe.outcome }} vergabe_d1=${{ steps.vergabe_d1.outcome }} woechentlich=${{ steps.woechentlich.outcome }}"
           echo "Die übrigen Daten sind gespeichert; für die gescheiterten gilt weiter die alte Datei (Alter in /api/status)."
           exit 1

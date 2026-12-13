@@ -27,6 +27,20 @@ Offen:
 
 Seit 13. Dezember 2026 läuft jede Quelle für sich (`continue-on-error`, im wöchentlichen Schritt je Skript): Fällt eine aus, bleibt ihre alte Datei, die übrigen werden geprüft und gespeichert, und der letzte Schritt „Ausfälle melden“ lässt den Lauf trotzdem rot werden. Anlass: Vom 10. bis 12. Dezember 2026 scheiterten fünf Läufe nacheinander an einer Zeitüberschreitung beim Bekanntmachungsservice, und jedes Mal ging auch das schon Erneuerte (Baustellen, Arbeitsstellen) verloren. Das Alter jeder Datei steht in `/api/status`.
 
+## Vergabe in D1 einrichten (vorbereitet am 13. Dezember 2026)
+
+Code und Workflow sind fertig; ohne Einrichtung liest alles weiter aus `public/data/vergabe.json` (Feld `speicher: "datei"`). Die Sitzung darf bei Cloudflare nichts anlegen, deshalb richtet der Nutzer ein:
+
+1. Datenbank anlegen: `npx wrangler d1 create deutschlanddaten-vergabe` (oder im Dashboard unter Storage & Databases, D1). Die ausgegebene `database_id` notieren.
+2. In `wrangler.toml` den vorbereiteten Block `[[d1_databases]]` einkommentieren und die `database_id` eintragen (Bindung `VERGABE_DB`). Laut Cloudflare-Doku ist die Datei für Pages maßgeblich; eine Bindung nur im Dashboard reicht dann nicht.
+3. API-Token anlegen (Cloudflare, My Profile, API Tokens) mit dem Recht „D1: Edit“ für das Konto.
+4. Im GitHub-Repo unter Settings, Secrets and variables, Actions: Geheimnisse `CLOUDFLARE_API_TOKEN` und `CLOUDFLARE_ACCOUNT_ID`, Variable `VERGABE_D1_NAME` = `deutschlanddaten-vergabe`.
+5. Ab dem nächsten Lauf von „Daten erneuern“ füllt der Schritt „Öffentliche Bauaufträge in die Datenbank (D1)“ die Datenbank (`tools/vergabe/d1.mjs`, legt Tabellen selbst an). Prüfen: `/api/v1/vergabe?lat=51.51&lon=7.47` meldet `speicher: "d1"`.
+
+Kosten im freien Kontingent (Stand Cloudflare-Doku 13. Dezember 2026: 5 Mio. gelesene, 100.000 geschriebene Zeilen am Tag, 500 MB je Datenbank): Der erste Import schreibt rund 21.000 Zeilen plus Index; danach nur neue und geänderte Einträge (ein unveränderter Import schreibt höchstens drei Zeilen, geprüft in `test/bau.test.mjs`). Eine Abfrage liest nur die Zeilen der Breitenbänder im Umkreis. Wächst die Datenbank über Jahre, alte Ausschreibungen löschen (Zuschläge sind der Wert der Historie).
+
+Danach möglich (nicht gebaut): `vergabe.json` nicht mehr ins Repo schreiben, Tagesstände nach R2 (siehe `docs/recherche/speicher-datenbank.md`), Auswertungen über längere Zeiträume.
+
 ## Reihenfolge, die sich anbietet
 
 1. Deployen und die Liste "Nie geprüft" abarbeiten.
