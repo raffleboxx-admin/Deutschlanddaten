@@ -426,6 +426,13 @@ import { ctx } from './hilfe.mjs';
       const ip = (t, schritt, art) => qu(8.65, 50.258, 0.001, { officialTitle: t, validFrom: '1977-06-16', planTypeName: { href: 'https://registry.gdi-de.org/codelist/de.xleitstelle.inspire_plu/PlanTypeNameValue/' + art }, processStepGeneral: { href: 'http://inspire.ec.europa.eu/codelist/ProcessStepGeneralValue/' + schritt } });
       b = await pl.bebauungsplanAm(ctx('/api/v1/bebauungsplan'), 8.65, 50.258, async (u) => { assert.ok(/org\.11\..*plu:SpatialPlan/.test(u)); return fc(ip('Gewerbegebiet Mitte', 'legalForce', '6_Bebauungsplan'), ip('Neu', 'elaboration', '6_Bebauungsplan'), ip('Stellplätze', 'legalForce', '8_SonstigeRaumbezogenePlanwerke')); });
       assert.ok(b.land === 'Hochtaunuskreis' && b.anzahl === 2 && b.plaene.every((p) => p.in_kraft_seit === '1977-06-16') && b.plaene.some((p) => p.art === 'Bebauungsplan') && b.plaene.some((p) => /^Sonstige/.test(p.art)), 'Bebauungsplan Hochtaunus');
+      // Gemeinde mit eigenem Dienst (achtstelliger Schlüssel, Maintal 06435019); Nachbargemeinde ohne Dienst fragt nichts ab; leere Antwort ohne features
+      b = await pl.bebauungsplanAm(ctx('/api/v1/bebauungsplan'), 8.801, 50.1456, async (u) => { assert.ok(/org\.55\..*plu:SpatialPlan/.test(u)); return new Response('{"type":"FeatureCollection"}'); });
+      assert.ok(b.land === 'Stadt Maintal' && b.abgedeckt && b.anzahl === 0 && b.lizenz === 'dl-de/by-2-0', 'Bebauungsplan Maintal');
+      b = await pl.bebauungsplanAm(ctx('/api/v1/bebauungsplan'), 9.19, 50.20, async () => { throw new Error('darf nicht abfragen'); });
+      assert.ok(b.abgedeckt === false && /Maintal/.test(b.grund), 'Main-Kinzig ohne Dienst');
+      b = await pl.bebauungsplanAm(ctx('/api/v1/bebauungsplan'), 8.917, 50.133, async (u) => { assert.ok(/org\.59\./.test(u)); return new Response('{"type":"FeatureCollection"}'); });
+      assert.equal(b.land, 'Stadt Hanau');
       // Amberg-Sulzbach: Codes und Datum JJJJMMTT, nur Rechtskraft (4000)
       b = await pl.bebauungsplanAm(ctx('/api/v1/bebauungsplan'), 11.7383, 49.5029, async (u) => { assert.ok(/amberg-sulzbach\.de.*PROPERTYNAME=name/.test(u)); return new Response(JSON.stringify({ features: [{ properties: { name: 'Brauhausgasse', stadt: 'Sulzbach-Rosenberg', planart: '2000', rechtssta: '4000', inkrafttre: '19900219', scanurl: 'https://gis.amberg-sulzbach.de/a.pdf' } }, { properties: { name: 'Entwurf', rechtssta: '3000' } }] })); });
       assert.ok(b.land === 'Landkreis Amberg-Sulzbach' && b.anzahl === 1 && b.plaene[0].art === 'Qualifizierter Bebauungsplan' && b.plaene[0].in_kraft_seit === '1990-02-19' && b.lizenz === 'CC BY 4.0' && b.quelle === 'Quelle Landkreis Amberg-Sulzbach', 'Bebauungsplan Amberg-Sulzbach');
