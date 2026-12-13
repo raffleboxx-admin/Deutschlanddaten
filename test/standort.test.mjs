@@ -312,6 +312,9 @@ import { ctx } from './hilfe.mjs';
       assert.deepEqual(dk.rostockAusJson(hro, 12.139, 54.0895, false).map((d) => [d.art, d.name]), [['Baudenkmal', 'St.-Marien-Kirche, Bei der Marienkirche 3']]);
       const r = await dk.denkmalAm(ctx('/api/v1/denkmal'), 12.139, 54.0895, async (u) => new Response(/baudenkmale$|baudenkmale&/.test(u) ? hro : '{"type":"FeatureCollection","features":[]}'));
       assert.ok(r.land === 'Mecklenburg-Vorpommern' && r.stadt === 'Rostock' && r.in_denkmal && r.lizenz === 'CC0 1.0');
+      const blk = [['Baudenkmal', 'Kirche', 'Markt 1', 'Musterdorf', '7', [[[0, 0, 100, 0, 100, 100, 0, 100, 0, 0]]]], ['Gründenkmal', 'Park', null, null, '8', [[[200, 200, 300, 200, 300, 300, 200, 200]]]]];
+      assert.deepEqual(dk.shImBlock(blk, 50, 50).map((d) => [d.art, d.name, d.nummer]), [['Baudenkmal', 'Kirche, Markt 1, Musterdorf', '7']]); assert.equal(dk.shImBlock(blk, 150, 50).length, 0);
+      const lb = await dk.denkmalAm(ctx('/api/v1/denkmal'), 10.6797, 53.8663, kein); assert.ok(lb.abgedeckt === false && /Lübeck/.test(lb.grund));
       const mv = await dk.denkmalAm(ctx('/api/v1/denkmal'), 11.41, 53.63, kein); assert.ok(mv.abgedeckt === false && /Rostock/.test(mv.grund)); }
     b = await dk.denkmalAm(ctx('/api/v1/denkmal'), 8.6821, 50.1104, async (u) => { assert.ok(u.startsWith('https://geodienste.denkx.de/')); return new Response(JSON.stringify({ features: [{ properties: { inspireID: 'A', siteDesignation: 'baudenkmal', siteName: 'x_y_z' } }, { properties: { inspireID: 'A', siteDesignation: 'baudenkmal', siteName: 'x_y_z' } }] })); });
     assert.ok(b.abgedeckt && b.in_denkmal && b.anzahl === 1 && b.lizenz === 'dl-de/by-2-0' && /Umgebungsschutz/.test(b.hinweis));
