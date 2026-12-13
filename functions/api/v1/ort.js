@@ -6,6 +6,7 @@ import { zelleAusAssets, zelle100AusAssets } from '../../../lib/gitter.js';
 import { gemeindeAusAssets } from '../../../lib/gemeinde.js';
 import { wirtschaftNachKreis } from '../../../lib/wirtschaft.js';
 import { ladenAusAssets } from '../../../lib/laden.js';
+import { bahnAusAssets } from '../../../lib/bahn.js';
 import { breitbandAusAssets, mobilfunkAusAssets } from '../../../lib/breitband.js';
 import * as wetter from '../live/wetter.js';
 import * as warnungen from '../live/warnungen.js';
@@ -78,6 +79,7 @@ export async function onRequestGet(ctx) {
     kreis: { ags: p.ags, name: p.name, typ: p.typ, land: p.land, einwohner: p.einwohner },
     gemeinde: GM,
     laden: await ladenAusAssets(ctx, c.lon, c.lat).catch(() => ({ fehler: 'Ladesäulendaten nicht erreichbar.' })),
+    bahn: await bahnAusAssets(ctx, c.lon, c.lat).catch(() => ({ fehler: 'Bahndaten nicht erreichbar.' })),
     wirtschaft: await wirtschaftNachKreis(ctx, ags).catch(() => ({ fehler: 'Wirtschaftsdaten nicht erreichbar.' })),
     jetzt,
     nachbarschaft_1km: G,

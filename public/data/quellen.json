@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle.",
- "anzahl": 69,
+ "anzahl": 70,
  "quellen": [
   {
    "id": "vergabe",
@@ -455,6 +455,17 @@
    "stand": "30. Juni 2026; die Bundesnetzagentur veröffentlicht halbjährlich",
    "verarbeitung": "Aus der Datei mit 3,6 Millionen Gitterzellen von 100 m übernimmt die Seite sechs Werte je Zelle: Anteil der Haushalte mit mindestens 50, 100 und 1.000 Mbit/s, Anteil mit Glasfaser bis ins Haus oder in die Wohnung, und dieselben zwei Gigabit-Werte für Gewerbestandorte. Anteile sind auf ganze Prozent gerundet.",
    "grenzen": "Die Werte beruhen auf Meldungen der Netzbetreiber, nicht auf Messungen. Verfügbar heißt, dass ein Anschluss bestellt werden könnte, nicht, dass er gelegt ist. Der Wert gilt für die Zelle, nicht für ein einzelnes Haus; verbindlich ist die Auskunft des Anbieters."
+  },
+  {
+   "id": "bahn",
+   "titel": "Bahnstrecken, Bahnübergänge, Eisenbahnbrücken und Bahnhöfe",
+   "gruppe": "An der Adresse",
+   "url": "https://mobilithek.info/offers/922109165921083392",
+   "herausgeber": "DB InfraGO AG, Infrastrukturdaten (Modul 1), bezogen über die Mobilithek",
+   "lizenz": "CC BY 4.0",
+   "stand": "Datei vom 04.12.2026 (Datenstand November 2026); wöchentlich neu abgerufen",
+   "verarbeitung": "Aus dem GeoPackage werden das Streckennetz (ohne das Gegenrichtungsgleis zweigleisiger Abschnitte, Linien auf 5 m vereinfacht), alle 14.928 Bahnübergänge, die Eisenbahnbrücken über Straßen, Wege und Autobahnen (rund 15.000 von 36.500; Brücken über Gewässer und Gleise bleiben weg, gespeichert wird die Mitte des Bauwerks) und die Bahnhöfe und Haltepunkte in Betrieb übernommen und von UTM 32 nach geografischen Koordinaten umgerechnet. Dieselbe Brücke oder derselbe Übergang an mehreren Strecken (gleicher Name oder gleiche Sicherung, höchstens 60 m auseinander) steht einmal da. Entfernungen in Luftlinie.",
+   "grenzen": "Nur Strecken der DB InfraGO; Straßen-, Stadt- und U-Bahnen und Strecken anderer Eisenbahnen fehlen. Die Brückenliste nennt keine Durchfahrtshöhe. Ob an einem Bahnhof Personenzüge halten, steht nicht in der Quelle; Bahnhöfe sind auch Betriebsbahnhöfe. Höchstgeschwindigkeit nur, wo die Quelle sie in km/h angibt. Arbeiten in Gleisnähe stimmt man mit dem Betreiber ab; diese Liste ersetzt keine Auskunft der DB InfraGO."
   },
   {
    "id": "ladesaeulen",
