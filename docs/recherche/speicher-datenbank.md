@@ -1,6 +1,6 @@
 # Speicher und Datenbank: Lohnt R2, D1 oder eine Graphdatenbank?
 
-Stand 13. Dezember 2026, auf Frage des Nutzers. Nur Analyse, nichts eingerichtet: Die Sitzung darf bei Cloudflare nichts anlegen.
+Stand 13. Dezember 2026, auf Frage des Nutzers. Die Umstellung der Vergabe auf D1 ist seit demselben Tag im Code vorbereitet (`lib/vergabedb.js`, `tools/vergabe/d1.mjs`); eingerichtet ist noch nichts, Anleitung in `docs/betrieb.md`.
 
 ## Heutiger Aufbau
 

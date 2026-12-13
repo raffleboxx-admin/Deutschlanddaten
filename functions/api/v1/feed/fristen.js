@@ -1,5 +1,6 @@
 // GET /api/v1/feed/fristen?lat=53.55&lon=9.99&umkreis=50&gewerk=elektro  ->  Abgabefristen der offenen Bauausschreibungen im Umkreis als Kalender (iCalendar). Zum Abonnieren; nichts wird gespeichert.
-import { coords, asset } from '../../../../lib/core.js';
+import { coords } from '../../../../lib/core.js';
+import { vergabeDaten } from '../../../../lib/vergabedb.js';
 import { vergabeImUmkreis, UMKREIS_STANDARD_KM, UMKREIS_MIN_KM, UMKREIS_MAX_KM, GEWERKE, GEWERK_SONST } from '../../../../lib/vergabe.js';
 
 const esc = (s) => String(s ?? '').replace(/\\/g, '\\\\').replace(/[,;]/g, (c) => '\\' + c).replace(/\r?\n/g, '\\n');
@@ -24,7 +25,7 @@ export async function onRequestGet(ctx) {
   const g = (url.searchParams.get('gewerk') || '').split(',').map((s) => s.trim()).filter(Boolean);
   if (g.some((k) => !(k in GEWERKE) && k !== GEWERK_SONST)) return text('Parameter gewerk unbekannt.', 400);
   const jetzt = new Date();
-  let v; try { v = vergabeImUmkreis(await asset(ctx, '/data/vergabe.json'), c.lon, c.lat, Math.round(km), 200, jetzt, g.length ? g : null, url.searchParams.get('q')); } catch (e) { return text('Die Vergabedaten sind gerade nicht verfügbar.', 502); }
+  let v; try { v = vergabeImUmkreis(await vergabeDaten(ctx, c.lon, c.lat, Math.round(km), jetzt), c.lon, c.lat, Math.round(km), 200, jetzt, g.length ? g : null, url.searchParams.get('q')); } catch (e) { return text('Die Vergabedaten sind gerade nicht verfügbar.', 502); }
   const stempel = jetzt.toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
   const name = 'Abgabefristen Bau, ' + v.umkreis_km + ' km' + (g.length ? ', ' + g.map((k) => (GEWERKE[k] || { name: 'Sonstige' }).name).join(', ') : '');
   const z = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Deutschland Digital Twin//Abgabefristen//DE', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:' + esc(name), 'X-WR-TIMEZONE:Europe/Berlin', 'REFRESH-INTERVAL;VALUE=DURATION:PT6H', 'X-PUBLISHED-TTL:PT6H',

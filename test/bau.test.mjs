@@ -113,3 +113,39 @@ print(json.dumps([b(x('VOB', 'WORKS', 'Öffentliche Ausschreibung')), b(x('VOB',
   assert.ok(echt.quellen_zusatz?.[0]?.lizenz === 'dl-de/zero-2-0' && echt.ausschreibungen.some((x) => x.herkunft === 'nrw'), 'vergabe.json enthält die NRW-Einträge mit Lizenz');
   for (const x of echt.ausschreibungen.filter((x) => x.herkunft === 'nrw')) assert.ok(vg.PLATTFORM_SEITE[x.plattform], x.plattform);
 }
+
+// Vergabe aus D1: Import (tools/vergabe/d1.mjs) in SQLite, Abfrage über lib/vergabedb.js liefert dasselbe wie die Datei; Zuschläge bleiben über das Fenster hinaus
+{ const { DatabaseSync } = await import('node:sqlite'), { importSql } = await import('../tools/vergabe/d1.mjs'), vdb = await import('../lib/vergabedb.js'), vg = await import('../lib/vergabe.js');
+  const fs = await import('node:fs'), echt = JSON.parse(fs.readFileSync(new URL('../public/data/vergabe.json', import.meta.url), 'utf8'));
+  const sqlite = new DatabaseSync(':memory:'), geschrieben = () => sqlite.prepare('SELECT total_changes() AS n').get().n;
+  const D1 = { prepare: (sql) => { const st = sqlite.prepare(sql); const mit = (a) => ({ all: async () => ({ results: st.all(...a) }), first: async () => st.get(...a) }); return { ...mit([]), bind: (...a) => mit(a) }; }, batch: async (l) => Promise.all(l.map((s) => s.all())) };
+  const jetzt = new Date(Date.parse(echt.tage[echt.tage.length - 1] + 'T12:00:00Z') + 864e5);
+  sqlite.exec(importSql(echt, jetzt)); const n1 = geschrieben();
+  sqlite.exec(importSql(echt, jetzt)); assert.ok(geschrieben() - n1 <= 3, 'zweiter Import ohne Änderung schreibt nur meta, nicht ' + (geschrieben() - n1));
+  const ctxDb = { env: { VERGABE_DB: D1 } }, ctxDatei = (await import('./hilfe.mjs')).ctx('/');
+  for (const [lon, lat, km] of [[9.99, 53.55, 50], [7.4653, 51.5136, 30], [11.58, 48.14, 200], [13.4, 52.52, 10]]) {
+    const a = vg.vergabeImUmkreis(await vdb.vergabeDaten(ctxDb, lon, lat, km, jetzt), lon, lat, km, 5000, jetzt), b = vg.vergabeImUmkreis(await vdb.vergabeDaten(ctxDatei, lon, lat, km, jetzt), lon, lat, km, 5000, jetzt);
+    assert.equal(a.speicher, 'd1'); assert.equal(b.speicher, 'datei');
+    assert.deepEqual(a.ausschreibungen.liste.map((x) => x.link + x.entfernung_km), b.ausschreibungen.liste.map((x) => x.link + x.entfernung_km), 'Ausschreibungen gleich bei ' + lat);
+    assert.deepEqual([a.zuschlaege.anzahl, a.vorinformationen.anzahl, a.abdeckung, a.bundesweit, a.markt], [b.zuschlaege.anzahl, b.vorinformationen.anzahl, b.abdeckung, b.bundesweit, b.markt], 'Zahlen gleich bei ' + lat);
+  }
+  // Nächster Lauf: eine Ausschreibung fehlt in der Quelle, das Fenster rückt weiter; der alte Zuschlag bleibt mit seit abrufbar
+  const weg = echt.ausschreibungen.find((x) => x.plz && echt.orte[x.plz] && x.frist && x.frist > jetzt.toISOString()), alt = echt.zuschlaege.find((x) => x.tag === echt.tage[0] && x.plz && echt.orte[x.plz]);
+  const neu = { ...echt, tage: [...echt.tage.slice(1), '2099-01-01'].slice(0, -1), ausschreibungen: echt.ausschreibungen.filter((x) => x !== weg), zuschlaege: echt.zuschlaege.filter((x) => x.tag !== echt.tage[0]) };
+  sqlite.exec(importSql(neu, jetzt));
+  const [wl, wb] = echt.orte[weg.plz], r = vg.vergabeImUmkreis(await vdb.vergabeDaten(ctxDb, wl, wb, 10, jetzt), wl, wb, 10, 5000, jetzt);
+  assert.ok(!r.ausschreibungen.liste.some((x) => x.titel === weg.titel && x.plz === weg.plz) || echt.ausschreibungen.filter((x) => x.titel === weg.titel).length > 1, 'aus der Quelle verschwundene Ausschreibung fehlt');
+  const [zl, zb] = echt.orte[alt.plz], h = await vdb.vergabeDaten(ctxDb, zl, zb, 10, jetzt, echt.tage[0]), hz = vg.vergabeImUmkreis(h, zl, zb, 10, 5000, jetzt);
+  assert.ok(h.zuschlaege.some((x) => x.id === alt.id), 'Zuschlag aus dem alten Fenster bleibt'); assert.equal(hz.zuschlaege.zeitraum.von, echt.tage[0]);
+  assert.equal(vdb.seitPruefen('2026-02-30'), null); assert.equal(vdb.seitPruefen('2026-02-03'), '2026-02-03');
+  // Ohne Bindung oder bei Fehler: Datei
+  assert.equal((await vdb.vergabeDaten({ ...ctxDatei, env: { ...ctxDatei.env, VERGABE_DB: { prepare: () => { throw new Error('weg'); } } } }, 10, 51, 50, jetzt)).speicher, 'datei');
+  console.log('vergabe d1 ok');
+}
+
+// v1/vergabe: Parameter seit und Felder speicher, zuschlaege.zeitraum (ohne Datenbank: Datei)
+{ const vm = await import('../functions/api/v1/vergabe.js'), h = async (q) => { const r = await vm.onRequestGet(ctx('/api/v1/vergabe?lat=53.553&lon=9.9925&umkreis=50' + q)); return [r.status, await r.json()]; };
+  const [s0, j0] = await h(''), [s1, j1] = await h('&seit=2099-01-01');
+  assert.equal(s0, 200); assert.equal(j0.speicher, 'datei'); assert.ok(j0.zuschlaege.zeitraum.von && j0.zuschlaege.zeitraum.bis >= j0.zuschlaege.zeitraum.von);
+  assert.equal(s1, 200); assert.equal(j1.zuschlaege.anzahl, 0); assert.equal((await h('&seit=2026-02-30'))[0], 400); assert.equal((await h('&seit=gestern'))[0], 400);
+  console.log('vergabe seit ok'); }
