@@ -139,3 +139,8 @@ details.fold>summary::before{content:'▸ ';color:var(--mute)}details.fold[open]
 .src{margin:18px 0 0;font-size:12px;line-height:1.5;color:var(--dim)}.src code{font:400 11.5px var(--mono);color:var(--mute)}
 .share{margin:16px 0 0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:none;font-size:13px;color:var(--mute)}
 @media (max-width:900px){.file{border-left:0;border-top:1px solid var(--line);padding:20px 16px 28px}.big{font-size:68px}}
+/* Klasse „nur nicht kommerziell“: Marke, Hinweisblock mit Bestätigung */
+.nkm{display:inline-block;font:600 11px var(--body);padding:1px 7px;border-radius:10px;border:1px solid #c9a227;color:#e0bb3e;vertical-align:1px;white-space:nowrap}
+.nkb{margin:14px 0 0;padding:10px 12px;border:1px solid #6b5a1e;border-radius:10px;background:#1a1708}.nkb .plain{margin:0}
+.nkja{display:block;width:100%;min-height:44px;margin:10px 0 0;padding:8px 12px;border:1px solid #c9a227;border-radius:9px;background:#2a2410;color:#f2d675;font-weight:600}
+.nknein{min-height:44px;padding:0 4px;border:0;background:none;color:var(--mute);text-decoration:underline;font-size:12px}

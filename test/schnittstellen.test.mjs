@@ -15,7 +15,8 @@ const ort = await import('../functions/api/v1/ort.js');
   assert.deepEqual(ausListe, ausDateien, 'lib/openapi.js und functions/api stimmen nicht überein');
   const qj = JSON.parse(readFileSync(new URL('../public/data/quellen.json', import.meta.url), 'utf8')), ids = new Set(qj.quellen.map((q) => q.id));
   const qh = readFileSync(new URL('../public/quellen.html', import.meta.url), 'utf8');
-  assert.equal(qj.anzahl, (qh.match(/class="karte"/g) || []).length, 'quellen.json ist älter als quellen.html: python3 tools/quellen/build.py');
+  assert.equal(qj.anzahl, (qh.match(/class="karte[ "]/g) || []).length, 'quellen.json ist älter als quellen.html: python3 tools/quellen/build.py');
+  for (const q of qj.quellen) assert.ok(q.nutzung === "offen" || (q.nutzung === "nur nicht kommerziell" && q.nutzungsbedingung), `${q.id}: Klasse der Nutzung fehlt`); assert.ok(qj.quellen.some((q) => q.nutzung === "nur nicht kommerziell"));
   for (const q of qj.quellen) { assert.ok(qh.includes(`id="${q.id}"`)); assert.ok(q.herausgeber && q.lizenz, 'Quelle ohne Herausgeber oder Lizenz: ' + q.id); }
   for (const e of ENDPUNKTE) for (const q of e.quellen) assert.ok(ids.has(q), `${e.pfad}: unbekannte Quelle ${q}`);
   for (const d of DATEIEN) { assert.ok(existsSync(new URL('../public' + d.pfad, import.meta.url)), 'Rohdatei fehlt: ' + d.pfad); if (d.quelle) assert.ok(ids.has(d.quelle), d.pfad); }

@@ -1,6 +1,6 @@
 {
- "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle.",
- "anzahl": 70,
+ "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle. Quellen mit nutzung \"nur nicht kommerziell\" dürfen nur nicht kommerziell genutzt werden (Bedingung in nutzungsbedingung); die Schnittstelle gibt sie nur mit nutzung=nichtkommerziell aus.",
+ "anzahl": 71,
  "quellen": [
   {
    "id": "vergabe",
@@ -11,7 +11,8 @@
    "lizenz": "CC0",
    "stand": "Zweimal täglich; die letzten 60 Veröffentlichungstage",
    "verarbeitung": "Aus den Tagesexporten bleiben Bekanntmachungen der Art Bauleistung und Planungsleistungen für Architektur- und Ingenieurbüros (Dienstleistungen mit CPV 71). Ob ein Verfahren EU-weit oder national ist, stammt aus der Rechtsgrundlage im eForms-XML. Die Angebotsfrist stammt aus dem eForms-XML, die Lage aus der Postleitzahl des Erfüllungsorts (Mittelpunkte: GeoNames, geonames.org, CC BY 4.0), sonst aus dem NUTS-3-Code (Punkte: Eurostat/GISCO, © EuroGeographics). Nationale Bekanntmachungen kommen in einem Kurzformat ohne Auftragsart; sie werden nach den CPV-Abteilungen 45 (Bau) und 71 (Planung) zugeordnet. Gewerke ordnet die Seite nach CPV-Code zu, bei allgemeinem Code nach Stichwort im Titel.",
-   "grenzen": "Lage auf das Postleitzahlgebiet genau, ohne Postleitzahl nur auf den Kreis. Unter den nationalen Bekanntmachungen sind Vorabinformationen über beabsichtigte Beschränkte Ausschreibungen (§ 20 Abs. 4 VOB/A); sie sind als „Beschränkt, vorab angekündigt“ gekennzeichnet, weil dort der Auftraggeber ausgewählte Unternehmen auffordert. Die eigenen Portale der Länder und Plattformbetreiber wurden im Dezember 2026 geprüft: keines bietet einen Abruf mit offener Lizenz, einige untersagen ihn ausdrücklich. Aufträge unterhalb der EU-Schwellen sind enthalten, aber unvollständig, weil nur ein Teil der Vergabeplattformen an den Dienst meldet: Am 9. Dezember 2026 waren von 5.551 offenen Bekanntmachungen 3.023 EU-weit, 2.474 national und 54 ohne Angabe; wie viele nationale fehlen, ist nicht bekannt. Die aktuellen Zahlen je Land stehen im Feld abdeckung der Schnittstelle. Fehlt die Frist, gilt eine Ausschreibung 21 Tage als offen. Die Marktübersicht zählt nur gemeldete Zuschläge und sagt nichts über Marktanteile. Maßgeblich ist immer die Bekanntmachung beim Auftraggeber."
+   "grenzen": "Lage auf das Postleitzahlgebiet genau, ohne Postleitzahl nur auf den Kreis. Unter den nationalen Bekanntmachungen sind Vorabinformationen über beabsichtigte Beschränkte Ausschreibungen (§ 20 Abs. 4 VOB/A); sie sind als „Beschränkt, vorab angekündigt“ gekennzeichnet, weil dort der Auftraggeber ausgewählte Unternehmen auffordert. Die eigenen Portale der Länder und Plattformbetreiber wurden im Dezember 2026 geprüft: keines bietet einen Abruf mit offener Lizenz, einige untersagen ihn ausdrücklich. Aufträge unterhalb der EU-Schwellen sind enthalten, aber unvollständig, weil nur ein Teil der Vergabeplattformen an den Dienst meldet: Am 9. Dezember 2026 waren von 5.551 offenen Bekanntmachungen 3.023 EU-weit, 2.474 national und 54 ohne Angabe; wie viele nationale fehlen, ist nicht bekannt. Die aktuellen Zahlen je Land stehen im Feld abdeckung der Schnittstelle. Fehlt die Frist, gilt eine Ausschreibung 21 Tage als offen. Die Marktübersicht zählt nur gemeldete Zuschläge und sagt nichts über Marktanteile. Maßgeblich ist immer die Bekanntmachung beim Auftraggeber.",
+   "nutzung": "offen"
   },
   {
    "id": "bauwetter",
@@ -22,7 +23,8 @@
    "lizenz": "CC BY 4.0",
    "stand": "Halbstündlich; sieben Tage voraus. Wetter-Rückblick: Stationsmessungen ab 2010 bis gestern",
    "verarbeitung": "Ausgewertet wird die Arbeitszeit von 6 bis 18 Uhr. Feste Schwellen: Frost unter 0 °C, kalt unter +5 °C (Grenze für Beton- und Mauerarbeiten nach DIN EN 13670 mit DIN 1045-3), viel Regen ab 5 mm, starke Böen ab 50 km/h, Sturmböen ab 72 km/h.",
-   "grenzen": "Vorhersage für den nächsten Vorhersagepunkt des DWD, kein Messwert an der Baustelle. Grenzwerte für Kran, Gerüst und Hebebühne stehen in der Betriebsanleitung. Der Wetter-Rückblick (v1/wetterrueckblick) wertet mit denselben Schwellen die Messungen der nächstgelegenen DWD-Stationen aus und nennt Station und Entfernung; je Messgröße kann es eine andere Station sein. Regen und Böen können wenige Kilometer weiter anders gewesen sein. Tage mit fehlenden Stunden oder Messgrößen sind als lückenhaft gekennzeichnet. Die Zählung ist keine rechtliche Bewertung; für Streitfälle erstellt der Deutsche Wetterdienst amtliche Gutachten."
+   "grenzen": "Vorhersage für den nächsten Vorhersagepunkt des DWD, kein Messwert an der Baustelle. Grenzwerte für Kran, Gerüst und Hebebühne stehen in der Betriebsanleitung. Der Wetter-Rückblick (v1/wetterrueckblick) wertet mit denselben Schwellen die Messungen der nächstgelegenen DWD-Stationen aus und nennt Station und Entfernung; je Messgröße kann es eine andere Station sein. Regen und Böen können wenige Kilometer weiter anders gewesen sein. Tage mit fehlenden Stunden oder Messgrößen sind als lückenhaft gekennzeichnet. Die Zählung ist keine rechtliche Bewertung; für Streitfälle erstellt der Deutsche Wetterdienst amtliche Gutachten.",
+   "nutzung": "offen"
   },
   {
    "id": "baugrund",
@@ -33,7 +35,8 @@
    "lizenz": "GeoNutzV (Geodatennutzungsverordnung des Bundes), Quellenvermerk: © BGR, Hannover, und Staatliche Geologische Dienste",
    "stand": "Kartendienste der BGR, Abruf bei jeder Anfrage",
    "verarbeitung": "Abfrage des Kartendienstes am gewählten Punkt; die Koordinate wird auf rund zehn Meter gerundet übergeben.",
-   "grenzen": "Übersichtskarten: Sie zeigen, womit in der Gegend zu rechnen ist, nicht den Aufbau unter einem einzelnen Grundstück. Kein Grundwasserstand, keine Tragfähigkeit, keine Altlasten. Ersetzt kein Baugrundgutachten. Schnee-, Wind- und Erdbebenzonen fehlen, weil die Tabellen des DIBt und die Zonenkarte nach DIN nicht zur Weiterverwendung freigegeben sind."
+   "grenzen": "Übersichtskarten: Sie zeigen, womit in der Gegend zu rechnen ist, nicht den Aufbau unter einem einzelnen Grundstück. Kein Grundwasserstand, keine Tragfähigkeit, keine Altlasten. Ersetzt kein Baugrundgutachten. Schnee-, Wind- und Erdbebenzonen fehlen, weil die Tabellen des DIBt und die Zonenkarte nach DIN nicht zur Weiterverwendung freigegeben sind.",
+   "nutzung": "offen"
   },
   {
    "id": "hochwassergefahr",
@@ -44,7 +47,8 @@
    "lizenz": "GeoNutzV (Geodatennutzungsverordnung des Bundes)",
    "stand": "Kartendienst der BfG, Abruf bei jeder Anfrage",
    "verarbeitung": "Abfrage am gewählten Punkt: liegt er in einer Fläche, und für welches Szenario (häufig, mittel, selten oder extrem; Fluss oder Küste).",
-   "grenzen": "Nicht überall flächendeckend; Wassertiefen stehen unter Wassertiefen bei Hochwasser. Liegt ein Punkt in keiner Fläche, heißt das nicht, dass kein Risiko besteht. Flächen hinter Deichen können als Gefahrenfläche des seltenen Szenarios gemeldet sein."
+   "grenzen": "Nicht überall flächendeckend; Wassertiefen stehen unter Wassertiefen bei Hochwasser. Liegt ein Punkt in keiner Fläche, heißt das nicht, dass kein Risiko besteht. Flächen hinter Deichen können als Gefahrenfläche des seltenen Szenarios gemeldet sein.",
+   "nutzung": "offen"
   },
   {
    "id": "ueberflutungstiefen",
@@ -55,7 +59,8 @@
    "lizenz": "GeoNutzV (laut Lieferung; GovData nennt CC BY 4.0)",
    "stand": "Lieferungen der Länder vom März und Juli 2026 (Datum je Land in /data/ueberflutung/meta.json); abgerufen am 12. Dezember 2026, wird von Hand erneuert",
    "verarbeitung": "Die Flächen der drei Szenarien (häufig, mittel = HQ100, selten/extrem; Fluss- und Küstenhochwasser zusammen) werden in ein Raster von 20 m in ETRS89-LAEA (EPSG:3035) übertragen; überlappen Flächen, gilt die größere Tiefe. Übernommen werden die Tiefenklassen der Lieferung (bis 0,5 m, 0,5 bis 1 m, 1 bis 2 m, 2 bis 4 m, über 4 m; in Teilen Sachsens 0,5 bis 2 m und über 2 m) und die Art des Gebiets (Überflutungsgebiet, nachrichtliches Überflutungsgebiet, hochwassergeschütztes Gebiet). Abgefragt wird die Rasterzelle, in der der Punkt liegt.",
-   "grenzen": "Die Karten haben meist den Maßstab 1:25.000 und eignen sich laut BfG nicht für flurstücksgenaue Auswertungen; durch das Raster kann sich eine Grenze um bis zu 20 m verschieben. Kartiert sind nur Gewässer mit signifikantem Hochwasserrisiko, Starkregen ist nicht enthalten. Das Saarland berechnet kein häufiges Szenario. Die Lieferung entspricht nicht unbedingt dem aktuellen Stand der Länder; in Sachsen gelten in weiten Bereichen noch ältere Gefahrenkarten. Verbindlich sind die Karten des Landes und festgesetzte Überschwemmungsgebiete."
+   "grenzen": "Die Karten haben meist den Maßstab 1:25.000 und eignen sich laut BfG nicht für flurstücksgenaue Auswertungen; durch das Raster kann sich eine Grenze um bis zu 20 m verschieben. Kartiert sind nur Gewässer mit signifikantem Hochwasserrisiko, Starkregen ist nicht enthalten. Das Saarland berechnet kein häufiges Szenario. Die Lieferung entspricht nicht unbedingt dem aktuellen Stand der Länder; in Sachsen gelten in weiten Bereichen noch ältere Gefahrenkarten. Verbindlich sind die Karten des Landes und festgesetzte Überschwemmungsgebiete.",
+   "nutzung": "offen"
   },
   {
    "id": "schutzgebiete",
@@ -66,7 +71,8 @@
    "lizenz": "GeoNutzV (Geodatennutzungsverordnung des Bundes)",
    "stand": "Laufend gepflegter Dienst; die Länder melden mit unterschiedlichem Stand",
    "verarbeitung": "Bei jeder Anfrage fragt der Server dieser Seite den Kartendienst am Punkt ab: Naturschutzgebiete, Nationalparke, Nationale Naturmonumente, FFH- und Vogelschutzgebiete (Natura 2000), Biosphärenreservate, Landschaftsschutzgebiete und Naturparke. Art und Name des Gebiets werden übernommen; die Antwort wird einen Tag zwischengespeichert.",
-   "grenzen": "Der Dienst nennt selbst die Einschränkung „Nicht für Planungszwecke geeignet“. Maßgeblich sind Verordnung und Karte der zuständigen Naturschutzbehörde. Nicht enthalten: gesetzlich geschützte Biotope, Denkmalschutz, Bodenschutz, Bebauungspläne."
+   "grenzen": "Der Dienst nennt selbst die Einschränkung „Nicht für Planungszwecke geeignet“. Maßgeblich sind Verordnung und Karte der zuständigen Naturschutzbehörde. Nicht enthalten: gesetzlich geschützte Biotope, Denkmalschutz, Bodenschutz, Bebauungspläne.",
+   "nutzung": "offen"
   },
   {
    "id": "denkmal",
@@ -77,7 +83,8 @@
    "lizenz": "dl-de/by-2-0 (Hamburg, Hessen, Brandenburg), dl-de/zero-2-0 (Berlin, Nordrhein-Westfalen)",
    "stand": "Laufend gepflegte Dienste; abgefragt wird bei jeder Anfrage, die Antwort wird einen Tag zwischengespeichert",
    "verarbeitung": "Am Punkt wird die Denkmalkarte abgefragt: Baudenkmale, Ensembles und Gesamtanlagen, Gartendenkmale, in Berlin und Hessen auch Bodendenkmale, in Hamburg die Welterbe-Zonen. Übernommen werden Art, Name oder Nummer, Bauzeit und der Verweis auf den Eintrag der Behörde.",
-   "grenzen": "Die Abfrage erfasst den Punkt und wenige Meter darum; ein Treffer kann auch das Nachbargebäude sein. Umgebungsschutz und noch nicht kartierte Denkmäler zeigt die Karte nicht. In Hamburg kommen Bodendenkmäler, Grabungsschutzgebiete und archäologische Erwartungs- und Vorbehaltsflächen aus einem zweiten Dienst (Archäologisches Museum Hamburg, dl-de/by-2-0); Erwartungs- und Vorbehaltsflächen sind kein Denkmalschutz. Berlin nennt nur Nummer und Art. Die Liste Nordrhein-Westfalens ist laut Land im Aufbau und führt viele Gemeinden, darunter Großstädte wie Köln, Düsseldorf, Dortmund und Münster, noch nicht; steht im Umkreis von 1 km kein Eintrag, schreibt die Seite „noch keine Einträge“ statt „kein Denkmal“. Viele Denkmäler sind dort nur als Adresspunkt erfasst und werden im Abstand bis 20 m gefunden. In Brandenburg sind nur Bodendenkmale und Grabungsschutzgebiete eingebunden (Nummer des Bodendenkmals, kein Name); Baudenkmale führt der offene Dienst nur für einen Teil des Landes, sie fehlen deshalb. Laut Landesamt ist die Karte keine rechtsverbindliche Grundlage. Die übrigen elf Länder fehlen: Bayern veröffentlicht unter CC BY-ND, Bremen und Sachsen-Anhalt unter „CC-BY“ ohne Version, in Niedersachsen widersprechen sich Datensatz und Dienst, Brandenburg führt Baudenkmale nur für einen Teil des Landes, Schleswig-Holstein ohne Koordinaten, für die anderen wurde kein offener Dienst gefunden. Verbindlich sind die Denkmalliste und die Auskunft der Denkmalschutzbehörde."
+   "grenzen": "Die Abfrage erfasst den Punkt und wenige Meter darum; ein Treffer kann auch das Nachbargebäude sein. Umgebungsschutz und noch nicht kartierte Denkmäler zeigt die Karte nicht. In Hamburg kommen Bodendenkmäler, Grabungsschutzgebiete und archäologische Erwartungs- und Vorbehaltsflächen aus einem zweiten Dienst (Archäologisches Museum Hamburg, dl-de/by-2-0); Erwartungs- und Vorbehaltsflächen sind kein Denkmalschutz. Berlin nennt nur Nummer und Art. Die Liste Nordrhein-Westfalens ist laut Land im Aufbau und führt viele Gemeinden, darunter Großstädte wie Köln, Düsseldorf, Dortmund und Münster, noch nicht; steht im Umkreis von 1 km kein Eintrag, schreibt die Seite „noch keine Einträge“ statt „kein Denkmal“. Viele Denkmäler sind dort nur als Adresspunkt erfasst und werden im Abstand bis 20 m gefunden. In Brandenburg sind nur Bodendenkmale und Grabungsschutzgebiete eingebunden (Nummer des Bodendenkmals, kein Name); Baudenkmale führt der offene Dienst nur für einen Teil des Landes, sie fehlen deshalb. Laut Landesamt ist die Karte keine rechtsverbindliche Grundlage. Die übrigen elf Länder fehlen: Bayern veröffentlicht unter CC BY-ND, Bremen und Sachsen-Anhalt unter „CC-BY“ ohne Version, in Niedersachsen widersprechen sich Datensatz und Dienst, Brandenburg führt Baudenkmale nur für einen Teil des Landes, Schleswig-Holstein ohne Koordinaten, für die anderen wurde kein offener Dienst gefunden. Verbindlich sind die Denkmalliste und die Auskunft der Denkmalschutzbehörde.",
+   "nutzung": "offen"
   },
   {
    "id": "zaehlstellen",
@@ -88,7 +95,8 @@
    "lizenz": "CC BY 4.0",
    "stand": "Jahreswerte 2025; erscheint jährlich, wird von Hand erneuert",
    "verarbeitung": "Aus der Jahresdatei werden je Zählstelle Lage, Straße, der durchschnittliche tägliche Verkehr aller Kraftfahrzeuge und des Schwerverkehrs (Montag bis Sonntag), der Werktagswert, die Spitzenstunde je Richtung, die Veränderung zum Vorjahr und die Anmerkungen der BASt unverändert übernommen. Die Entfernung zum Ort ist Luftlinie.",
-   "grenzen": "1.592 von 2.362 Zählstellen haben für 2025 einen Jahreswert; die übrigen fehlen. Gezählt wird nur an Autobahnen und Bundesstraßen, und der Wert gilt für den Querschnitt an der Zählstelle, nicht für die ganze Straße. Anmerkungen wie „Baustelle zeitweise“ oder „Datenprobleme“ stehen am Eintrag."
+   "grenzen": "1.592 von 2.362 Zählstellen haben für 2025 einen Jahreswert; die übrigen fehlen. Gezählt wird nur an Autobahnen und Bundesstraßen, und der Wert gilt für den Querschnitt an der Zählstelle, nicht für die ganze Straße. Anmerkungen wie „Baustelle zeitweise“ oder „Datenprobleme“ stehen am Eintrag.",
+   "nutzung": "offen"
   },
   {
    "id": "waermeplanung",
@@ -98,7 +106,8 @@
    "lizenz": "dl-de/by-2-0 (Hamburg; die Eignungsprüfung dl-de/zero-2-0), dl-de/zero-2-0 (Berlin, Köln), CC BY 4.0 (Bayern, Niedersachsen, Sachsen-Anhalt; dort laut Metadaten der Datensätze)",
    "stand": "Laufend gepflegte Dienste; abgefragt wird bei jeder Anfrage, die Antwort wird einen Tag zwischengespeichert. Hamburg aktualisiert die Angaben zu den Wärmenetzen laut Dienst mindestens einmal im Jahr.",
    "verarbeitung": "Am Punkt werden die Einstufung des Gebiets und ihre Erläuterung übernommen, dazu Name, Betreiber und Kennwerte vorhandener Wärmenetze (Hamburg) oder der Netzbetreiber (Berlin). Köln: die Werte der Baublock-Fläche, in der der Punkt liegt, wörtlich aus dem Dienst. Die Betreiber sind die von der Stadt als Ansprechpartner für Anschlussanfragen veröffentlichten Unternehmen. Sachsen-Anhalt: ob der Punkt in einer Fläche liegt, in der Erdwärmesonden bis 200 m laut Landesamt nicht möglich sind oder Einschränkungen bekannt sind; liegt er in keiner, steht „keine Einschränkung verzeichnet“.",
-   "grenzen": "Für Bayern, Niedersachsen und Sachsen-Anhalt ist keine Wärmeplanung eingebunden, nur die Karten der Landesämter zur oberflächennahen Geothermie; die Karte Sachsen-Anhalts dient laut Landesamt einer ersten Orientierung und nennt keinen Grund der Einschränkung; sie sind Übersichten (Niedersachsen 1:500.000 bei den Nutzungsbedingungen), über eine Anlage entscheidet die Wasserbehörde. Die Karten zur Wärmeleitfähigkeit des LBEG antworten am Punkt nicht und fehlen. Nur Hamburg, Berlin und Köln. Die Einstufung ist Planungsstand und begründet keinen Anspruch auf einen Anschluss; in Hamburg ist die Wärmeplanung noch nicht abgeschlossen. Die Angaben zu den Netzen sind laut Stadt nur so vollständig, wie die Unternehmen sie freigegeben haben. Straßen- und Freiflächen haben in Berlin und Köln keine Einstufung. Die Kölner Werte je Stützjahr sind Ergebnisse des Zielszenarios, keine Festlegung. Moers (2 MB als Datei) und Hamm (Bedeutung der Prioritäten nicht belegt) sind geprüft und nicht eingebunden."
+   "grenzen": "Für Bayern, Niedersachsen und Sachsen-Anhalt ist keine Wärmeplanung eingebunden, nur die Karten der Landesämter zur oberflächennahen Geothermie; die Karte Sachsen-Anhalts dient laut Landesamt einer ersten Orientierung und nennt keinen Grund der Einschränkung; sie sind Übersichten (Niedersachsen 1:500.000 bei den Nutzungsbedingungen), über eine Anlage entscheidet die Wasserbehörde. Die Karten zur Wärmeleitfähigkeit des LBEG antworten am Punkt nicht und fehlen. Nur Hamburg, Berlin und Köln. Die Einstufung ist Planungsstand und begründet keinen Anspruch auf einen Anschluss; in Hamburg ist die Wärmeplanung noch nicht abgeschlossen. Die Angaben zu den Netzen sind laut Stadt nur so vollständig, wie die Unternehmen sie freigegeben haben. Straßen- und Freiflächen haben in Berlin und Köln keine Einstufung. Die Kölner Werte je Stützjahr sind Ergebnisse des Zielszenarios, keine Festlegung. Moers (2 MB als Datei) und Hamm (Bedeutung der Prioritäten nicht belegt) sind geprüft und nicht eingebunden.",
+   "nutzung": "offen"
   },
   {
    "id": "satzungen",
@@ -109,7 +118,8 @@
    "lizenz": "dl-de/zero-2-0 (Berlin, Köln), dl-de/by-2-0 (Hamburg, Frankfurt am Main, Trier), CC0 1.0 (Rostock)",
    "stand": "Laufend gepflegte Dienste; abgefragt wird bei jeder Anfrage, die Antwort wird einen Tag zwischengespeichert",
    "verarbeitung": "Am Punkt werden Art, Name und Datum des Gebiets übernommen. Berlin: Aufgrabeverbote im Umkreis von 150 Metern, nach Abstand zum Straßenabschnitt sortiert, mit betroffener Fläche (Fahrbahn, Gehweg, Radweg) und dem Datum, an dem das Verbot endet. Frankfurt am Main: Zone der Stellplatzsatzung am Punkt mit dem Satz, auf den die Herstellungspflicht beschränkt ist. Köln: gültige soziale Erhaltungssatzungen mit Link zur Seite der Stadt und die Reduktionsfläche der Stellplatzsatzung mit dem Prozentsatz, um den die notwendigen Stellplätze wegen des ÖPNV-Angebots sinken. Rostock: Liegt der Punkt in einer durch Teilaufhebungssatzung aufgehobenen Fläche, gilt er nicht mehr als im Gebiet. Die Stadt wird über die Gemeindegrenze erkannt, weil die Kreisgrenzen der Seite vereinfacht sind.",
-   "grenzen": "Nur Berlin, Hamburg, Frankfurt am Main, Köln, Rostock und Trier; in Frankfurt nur Erhaltungssatzungen (in Kraft und im Verfahren) und die Stellplatzsatzung, keine Sanierungsgebiete; in Köln nur soziale Erhaltungssatzungen und die Stellplatzsatzung (die Sanierungsgebiete des Kölner Flächennutzungsplans nennen keinen Stand und sind deshalb nicht eingebunden); in Rostock und Trier nur Sanierungsgebiete. Die Freiburger Stellplatzsatzung steht nur unter den Nutzungsbedingungen des städtischen Geoportals und ist deshalb nicht eingebunden; die Chemnitzer Erhaltungssatzungen waren nicht abrufbar. Aufgehobene Gebiete und Satzungen in Vorbereitung fehlen (Hamburg: Soziale Erhaltungsverordnungen in Aufstellung sind dabei). Aufgrabeverbote sind laut Dienst eine erste Information nach Meldung der Bezirke, ohne genaue Lage und Ausdehnung. Ob ein Vorhaben eine Genehmigung braucht, steht in der Satzung; Auskunft gibt das Bezirksamt oder das Bauamt der Stadt."
+   "grenzen": "Nur Berlin, Hamburg, Frankfurt am Main, Köln, Rostock und Trier; in Frankfurt nur Erhaltungssatzungen (in Kraft und im Verfahren) und die Stellplatzsatzung, keine Sanierungsgebiete; in Köln nur soziale Erhaltungssatzungen und die Stellplatzsatzung (die Sanierungsgebiete des Kölner Flächennutzungsplans nennen keinen Stand und sind deshalb nicht eingebunden); in Rostock und Trier nur Sanierungsgebiete. Die Freiburger Stellplatzsatzung steht nur unter den Nutzungsbedingungen des städtischen Geoportals und ist deshalb nicht eingebunden; die Chemnitzer Erhaltungssatzungen waren nicht abrufbar. Aufgehobene Gebiete und Satzungen in Vorbereitung fehlen (Hamburg: Soziale Erhaltungsverordnungen in Aufstellung sind dabei). Aufgrabeverbote sind laut Dienst eine erste Information nach Meldung der Bezirke, ohne genaue Lage und Ausdehnung. Ob ein Vorhaben eine Genehmigung braucht, steht in der Satzung; Auskunft gibt das Bezirksamt oder das Bauamt der Stadt.",
+   "nutzung": "offen"
   },
   {
    "id": "wasserrecht",
@@ -120,7 +130,21 @@
    "lizenz": "dl-de/by-2-0 (Hamburg, Sachsen, Nordrhein-Westfalen, Niedersachsen, Brandenburg), dl-de/zero-2-0 (Berlin), CC BY 4.0 (Hessen, Bayern, Schleswig-Holstein, Rheinland-Pfalz, Saarland)",
    "stand": "Laufend gepflegte Dienste; abgefragt wird bei jeder Anfrage, die Antwort wird einen Tag zwischengespeichert",
    "verarbeitung": "Am Punkt werden Gebiet, Schutzzone, Status, Datum und der Verweis auf die Verordnung so übernommen, wie der Dienst sie führt. Die Antwort nennt je Land, was geprüft wurde.",
-   "grenzen": "Bayern nennt keine Schutzzone; dafür stehen dort die Wassertiefen der Hochwassergefahrenkarten des Landesamts für Umwelt am Punkt dabei (häufiges, hundertjährliches und extremes Hochwasser, je in Klassen; „nicht ermittelt“ heißt, dass für die Stelle keine Tiefe berechnet wurde). Rheinland-Pfalz und das Saarland liefern nur Wassertiefen: Rheinland-Pfalz für HQ10, HQ100 und Extremhochwasser als Rasterwert, den die Seite in die Klassen der Kartenlegende (bis 0,5 m, 0,5 bis 1 m, 1 bis 2 m, 2 bis 3 m, 3 bis 4 m, über 4 m) einordnet; dass der Wert Zentimeter sind, nennt der Dienst nicht, es ist an Stichproben gegen die Kartenfarbe geprüft (18 von 19 gleich, eine Abweichung an einer Pixelkante) und gegen die bundesweite Sammlung der BfG (HQ100 an 60 Zufallspunkten: 50 gleiche Klasse, 6 benachbarte, 4 ohne BfG-Wert). Das Saarland liefert die Klasse als Text mit Gewässer und Jahr, nur für HQ100 und Extremhochwasser. Wasserschutz- und Überschwemmungsgebiete von Rheinland-Pfalz stehen unter CC BY-SA und fehlen deshalb. Nordrhein-Westfalen gibt die Wasserschutzgebiete für gewerbliche Zwecke nur mit Genehmigung frei; dort stehen nur die festgesetzten Überschwemmungsgebiete. Für Berlin, Schleswig-Holstein und Brandenburg fehlen die Überschwemmungsgebiete. Vorläufig gesicherte Überschwemmungsgebiete stehen nur für Niedersachsen dabei; geplante Gebiete fehlen meist. Welche Verbote und Auflagen gelten, steht in der Verordnung; Auskunft gibt die untere Wasserbehörde. In den übrigen Ländern bleibt der Abschnitt weg; die bundesweite Zusammenstellung ohne Zone steht unter Wasserschutz."
+   "grenzen": "Bayern nennt keine Schutzzone; dafür stehen dort die Wassertiefen der Hochwassergefahrenkarten des Landesamts für Umwelt am Punkt dabei (häufiges, hundertjährliches und extremes Hochwasser, je in Klassen; „nicht ermittelt“ heißt, dass für die Stelle keine Tiefe berechnet wurde). Rheinland-Pfalz und das Saarland liefern nur Wassertiefen: Rheinland-Pfalz für HQ10, HQ100 und Extremhochwasser als Rasterwert, den die Seite in die Klassen der Kartenlegende (bis 0,5 m, 0,5 bis 1 m, 1 bis 2 m, 2 bis 3 m, 3 bis 4 m, über 4 m) einordnet; dass der Wert Zentimeter sind, nennt der Dienst nicht, es ist an Stichproben gegen die Kartenfarbe geprüft (18 von 19 gleich, eine Abweichung an einer Pixelkante) und gegen die bundesweite Sammlung der BfG (HQ100 an 60 Zufallspunkten: 50 gleiche Klasse, 6 benachbarte, 4 ohne BfG-Wert). Das Saarland liefert die Klasse als Text mit Gewässer und Jahr, nur für HQ100 und Extremhochwasser. Wasserschutz- und Überschwemmungsgebiete von Rheinland-Pfalz stehen unter CC BY-SA und fehlen deshalb. Die Wasserschutzgebiete Nordrhein-Westfalens gibt das Land für gewerbliche Zwecke nur mit Genehmigung frei; sie stehen deshalb nur nach Bestätigung der nicht kommerziellen Nutzung dabei (siehe Wasserschutzgebiete NRW). Für Berlin, Schleswig-Holstein und Brandenburg fehlen die Überschwemmungsgebiete. Vorläufig gesicherte Überschwemmungsgebiete stehen nur für Niedersachsen dabei; geplante Gebiete fehlen meist. Welche Verbote und Auflagen gelten, steht in der Verordnung; Auskunft gibt die untere Wasserbehörde. In den übrigen Ländern bleibt der Abschnitt weg; die bundesweite Zusammenstellung ohne Zone steht unter Wasserschutz.",
+   "nutzung": "offen"
+  },
+  {
+   "id": "wasserschutz-nrw",
+   "titel": "Wasserschutzgebiete Nordrhein-Westfalen",
+   "gruppe": "Für Bauunternehmen",
+   "url": "https://www.wms.nrw.de/umwelt/wasser/wsg?SERVICE=WMS&amp;REQUEST=GetCapabilities",
+   "herausgeber": "Land NRW, Landesamt für Natur, Umwelt und Verbraucherschutz (LANUV), WMS „Wasserschutzgebiete NRW“ (Trinkwasser und Heilquellen, festgesetzt und geplant)",
+   "lizenz": "Nutzungsbedingungen des LANUV, kein offenes Lizenzmodell",
+   "nutzungsbedingung": "Nur nicht kommerziell. Wortlaut des Dienstes: „Die Nutzung der Daten zum Zweck der Erzielung eines wirtschaftlichen Gewinns ist kostenpflichtig und nur mit Genehmigung des Herausgebers gestattet. Alle übrigen Verwendungen dieser Daten sind kostenfrei.“",
+   "stand": "Laufend gepflegter Dienst; abgefragt bei jeder Anfrage, die Antwort wird einen Tag zwischengespeichert",
+   "verarbeitung": "Am Punkt werden Name, Schutzzone, Art (Trinkwasser oder Heilquelle, festgesetzt oder geplant) und Datum der Verordnung übernommen. Die Ortsauskunft zeigt sie erst, nachdem Sie bestätigt haben, sie nur nicht kommerziell zu nutzen; die Schnittstelle nur mit nutzung=nichtkommerziell.",
+   "grenzen": "Kein Verweis auf den Text der Verordnung. Welche Auflagen gelten, steht in der Verordnung; Auskunft gibt die untere Wasserbehörde. Wer die Angaben gewerblich nutzen will, braucht die Genehmigung des LANUV.",
+   "nutzung": "nur nicht kommerziell"
   },
   {
    "id": "bodenkarte",
@@ -131,7 +155,8 @@
    "lizenz": "dl-de/by-2-0 (Nordrhein-Westfalen, Rheinland-Pfalz, Sachsen), CC BY 4.0 (Bayern, Hessen, Niedersachsen; laut Metadaten der drei Datensätze im NIBIS, Stand Juni 2026), dl-de/zero-2-0 (Berlin)",
    "stand": "Nordrhein-Westfalen: Kartierjahr des Blattes steht an der Antwort. Bayern: Redaktionsstand 2024. Berlin: 2020. Abgefragt wird bei jeder Anfrage, die Antwort wird einen Tag zwischengespeichert.",
    "verarbeitung": "Am Punkt wird die Kartiereinheit so übernommen, wie der Dienst sie beschreibt. In Nordrhein-Westfalen kommen Grundwasser- und Staunässestufe, Eignung für Versickerung und Verdichtungsempfindlichkeit dazu; der Dienst liefert dafür Schlüssel, die Texte stammen aus seinen Legenden. Die Zuordnung wurde an Stichproben über die Kartenfarbe geprüft; Schlüssel ohne Beleg bleiben weg. In Niedersachsen werden Bodentyp im Klartext, mittlerer Grundwasserhoch- und -niedrigstand (im Dienst in Dezimetern unter Geländeoberfläche laut technischer Dokumentation der BK50, hier in Meter umgerechnet) und der Hinweis der Karte übernommen, aus den Ingenieurgeologischen Karten die Bodenklassen nach DIN 18300:2012-09 (höchste in 0 bis 1 m und 1 bis 2 m, vorherrschende in 0 bis 2 m; laut LBEG für einen Übergangszeitraum weiter dargestellt, weil seit 2016 projektbezogene Homogenbereiche gelten) und der setzungs- und hebungsempfindliche Baugrund bis 2 m (ISHB50), dazu aus den beiden Karten sulfatsaurer Böden Einstufung, Beschreibung und empfohlene Erkundung.",
-   "grenzen": "Die Karten beschreiben die oberen rund zwei Meter und gelten für die Fläche der Kartiereinheit. In bebauten Gebieten ist oft nichts kartiert. Kein Ersatz für Baugrundgutachten und Versickerungsversuch. In Berlin gilt die Angabe für den Block des Umweltatlas; Straßenflächen sind dort nicht erfasst, und die Einstufung „potenziell oder real schadstoffbelastet“ ist eine Angabe zur Bodengesellschaft, keine Altlastenauskunft. Grundwasserstände der BK50 sind langjährige Mittel für die Kartiereinheit, kein gemessener Wert am Grundstück. Die Karte sulfatsaurer Böden unterhalb von 2 m wurde laut LBEG seit 2010 nicht überarbeitet. Sieben Länder; Baden-Württemberg gibt seine Bodenkarte nicht unter offener Lizenz frei, in Brandenburg antwortete die Karte 1:50.000 an den Prüfpunkten ohne Wert."
+   "grenzen": "Die Karten beschreiben die oberen rund zwei Meter und gelten für die Fläche der Kartiereinheit. In bebauten Gebieten ist oft nichts kartiert. Kein Ersatz für Baugrundgutachten und Versickerungsversuch. In Berlin gilt die Angabe für den Block des Umweltatlas; Straßenflächen sind dort nicht erfasst, und die Einstufung „potenziell oder real schadstoffbelastet“ ist eine Angabe zur Bodengesellschaft, keine Altlastenauskunft. Grundwasserstände der BK50 sind langjährige Mittel für die Kartiereinheit, kein gemessener Wert am Grundstück. Die Karte sulfatsaurer Böden unterhalb von 2 m wurde laut LBEG seit 2010 nicht überarbeitet. Sieben Länder; Baden-Württemberg gibt seine Bodenkarte nicht unter offener Lizenz frei, in Brandenburg antwortete die Karte 1:50.000 an den Prüfpunkten ohne Wert.",
+   "nutzung": "offen"
   },
   {
    "id": "grundwasser",
@@ -142,7 +167,8 @@
    "lizenz": "dl-de/zero-2-0 (Berlin), dl-de/by-2-0 (Hamburg)",
    "stand": "Berlin: 2020, Kanalisation 2022. Hamburg: hydrologische Jahre 2018 (kleinster Abstand) und 2019 (größter Abstand), bearbeitet 2021 und 2022; Versickerungspotential bearbeitet 2024, Ersatzbaustoffe 2023 (der Stand steht am Wert). Abgefragt wird bei jeder Anfrage, die Antwort wird einen Tag zwischengespeichert.",
    "verarbeitung": "Am Punkt wird die Klasse des Flurabstands so übernommen, wie der Dienst sie führt; die Grenzen in Metern werden aus dem Text der Klasse gelesen. In Berlin kommt der zu erwartende höchste Grundwasserstand in Metern über Normalhöhennull dazu, außerdem die Art der Kanalisation im Block (Misch- oder Trennsystem) und das Gewässer, in das der Regenkanal einleitet. In Hamburg kommen drei Planungskarten im Wortlaut des Dienstes dazu: Wahrscheinlichkeit und Tiefe der Versickerung von Regenwasser mit den dafür genannten Anlagen, die Nutzungsbedingungen für Erdwärmesonden und die Klasse für den Einbau von Ersatzbaustoffen.",
-   "grenzen": "Übersichtskarten, zwischen Messstellen gerechnet, in Klassen. Schichtenwasser, Stauwasser und kurzfristige Schwankungen fehlen. Kein Ersatz für Baugrundgutachten und Auskunft der Wasserbehörde. Die Berliner Kanalisationskarte gilt je Block und ersetzt nicht die Auskunft der Berliner Wasserbetriebe zum Anschluss. Die Hamburger Planungskarten sind Orientierung: Über Versickerungsanlagen, Erdwärmesonden und den Einbau von Ersatzbaustoffen entscheidet die Behörde im Einzelfall. Nur Berlin und Hamburg; in den übrigen Ländern bleibt der Abschnitt weg (Niedersachsen: Nutzung der Karten des LBEG nur mit Genehmigung)."
+   "grenzen": "Übersichtskarten, zwischen Messstellen gerechnet, in Klassen. Schichtenwasser, Stauwasser und kurzfristige Schwankungen fehlen. Kein Ersatz für Baugrundgutachten und Auskunft der Wasserbehörde. Die Berliner Kanalisationskarte gilt je Block und ersetzt nicht die Auskunft der Berliner Wasserbetriebe zum Anschluss. Die Hamburger Planungskarten sind Orientierung: Über Versickerungsanlagen, Erdwärmesonden und den Einbau von Ersatzbaustoffen entscheidet die Behörde im Einzelfall. Nur Berlin und Hamburg; in den übrigen Ländern bleibt der Abschnitt weg (Niedersachsen: Nutzung der Karten des LBEG nur mit Genehmigung).",
+   "nutzung": "offen"
   },
   {
    "id": "bohrungen",
@@ -153,7 +179,8 @@
    "lizenz": "dl-de/by-2-0 (Nordrhein-Westfalen, Sachsen, Brandenburg), dl-de/zero-2-0 (Berlin), CC BY 4.0 (Schleswig-Holstein, Niedersachsen; laut Metadaten der Datensätze), GeoNutzV (Datensatz der BGR)",
    "stand": "Laufend gepflegte Dienste (Sachsen: alle zwei Wochen); abgefragt wird bei jeder Anfrage, die Antwort wird einen Tag zwischengespeichert. Datensatz der BGR je Land unterschiedlich: Hamburg und Bayern Juni 2021, Baden-Württemberg März 2024, Mecklenburg-Vorpommern August 2024, Sachsen-Anhalt Oktober 2020, Thüringen November 2023 (Datum der Datei); abgerufen am 11. Dezember 2026, wird von Hand erneuert",
    "verarbeitung": "Im Umkreis werden die Bohrungen geholt und nach Luftlinie sortiert. Übernommen werden Kennung, Tiefe (in NRW Länge der Bohrung, in Sachsen Endteufe), Jahr, in NRW der Zweck laut Schlüsselliste des Dienstes, in Sachsen der Verweis auf das Datenblatt, in Berlin Endteufe und der Verweis auf das Schichtprofil als Bild, in Brandenburg Teufe und, wo ein digitales Schichtenverzeichnis vorliegt, das Profilbild (beide Sammlungen des Dienstes, mit und ohne Schichtenverzeichnis), in Schleswig-Holstein Endtiefe, Bohrbeginn, der Fachbereich des Archivs als Zweck (zum Beispiel Baugrund), der Freigabestatus und der Verweis auf die Profilsäule; in Niedersachsen Kennung, Tiefe der Bohrung, Bohrbeginn, der Fachbereich als Zweck, ob Schichtdaten vorliegen, und der Verweis auf die Bohrsäule (höchstens 300 je Fachbereich und Anfrage); dazu ob Schichtdaten vorliegen. Datensatz der BGR: aus den GML-Dateien je Land werden Lage des Bohransatzpunkts (aus UTM in Länge und Breite umgerechnet), Länge der Bohrung als Tiefe und der Zweck laut Codeliste der GDI-DE übernommen und in Blöcken von 0,1 Grad abgelegt (rund 1,15 Millionen Bohrungen).",
-   "grenzen": "Nur Stammdaten, keine Schichtenverzeichnisse. Nicht jede Bohrung ist gemeldet; Lagen alter Bohrungen sind ungenau. Eine Bohrung in der Nähe ersetzt keine Baugrunduntersuchung. Brandenburg nennt weder Jahr noch Zweck. Schleswig-Holstein liefert je Anfrage höchstens 1.000 Bohrungen; darüber steht „oder mehr“. Der Datensatz der BGR zeigt nur Bohrungen, die die Geologischen Dienste freigegeben haben, und wird unregelmäßig erneuert; er nennt weder Jahr noch Schichtdaten, und die meisten Bohrungen wurden laut BGR von Dritten gemeldet, ohne Gewähr für die Richtigkeit. Niedersachsen: Bohrungen der Fachbereiche Steine und Erden und Tiefbohrungen sind nicht abgefragt; Namen der Bohrungen nennen oft den Auftraggeber und werden nicht übernommen. Hessen, Rheinland-Pfalz, das Saarland und Bremen fehlen; dort bleibt der Abschnitt weg."
+   "grenzen": "Nur Stammdaten, keine Schichtenverzeichnisse. Nicht jede Bohrung ist gemeldet; Lagen alter Bohrungen sind ungenau. Eine Bohrung in der Nähe ersetzt keine Baugrunduntersuchung. Brandenburg nennt weder Jahr noch Zweck. Schleswig-Holstein liefert je Anfrage höchstens 1.000 Bohrungen; darüber steht „oder mehr“. Der Datensatz der BGR zeigt nur Bohrungen, die die Geologischen Dienste freigegeben haben, und wird unregelmäßig erneuert; er nennt weder Jahr noch Schichtdaten, und die meisten Bohrungen wurden laut BGR von Dritten gemeldet, ohne Gewähr für die Richtigkeit. Niedersachsen: Bohrungen der Fachbereiche Steine und Erden und Tiefbohrungen sind nicht abgefragt; Namen der Bohrungen nennen oft den Auftraggeber und werden nicht übernommen. Hessen, Rheinland-Pfalz, das Saarland und Bremen fehlen; dort bleibt der Abschnitt weg.",
+   "nutzung": "offen"
   },
   {
    "id": "altlasten",
@@ -164,7 +191,8 @@
    "lizenz": "CC BY 4.0 (laut Metadaten der Datensätze)",
    "stand": "Altablagerungen werden laut LBEG etwa alle drei Jahre erneuert, das Datum je Eintrag steht im Feld stand; Rüstungsaltlasten aus der Erhebung 1989 bis 1997; Schlammgruben mit Bearbeitungsstand der Fördermaßnahme. Abgefragt wird bei jeder Anfrage, die Antwort wird einen Tag zwischengespeichert",
    "verarbeitung": "Im Umkreis werden die Punkte der drei Ebenen geholt und nach Luftlinie sortiert. Altablagerungen: Ort, Standortnummer, Fläche, Volumen, Erstbewertung (0 bis 100 Punkte; ab 60 laut Karte vorrangiger Erkundungsbedarf) oder Bearbeitungsstand, zuständige Behörde, Datum, Verweis auf die Detailseite des LBEG. Rüstungsaltlasten: Standort, Art, Belastung, frühere und heutige Nutzung. Schlammgruben: Bezeichnung, Gemeinde, Status, Stand der Fördermaßnahme. Bodenbelastung: am Punkt der Wortlaut der Legende (zum Beispiel Zone eines Bodenplanungsgebiets mit Blei- und Cadmiumgehalten oder Erwartungsfläche mit Grund). Der Name der Altablagerung und der Betreiber der Schlammgrube werden nicht übernommen, weil sie Namen von Personen oder Firmen enthalten können.",
-   "grenzen": "Nur Punkte, keine Flächen: die Entfernung gilt zum erfassten Punkt, die Ablagerung kann größer sein. Altstandorte (ehemalige Betriebsflächen) fehlen; das vollständige Altlastenkataster führt die untere Bodenschutzbehörde, nur sie gibt verbindlich Auskunft. Kein Eintrag heißt nicht, dass der Boden unbelastet ist. Kampfmittel sind nicht erfasst. Die übrigen Länder sind nicht abgedeckt; die Stadt Herne veröffentlicht ihr Kataster offen, ihr Dienst war bei der Prüfung in Wartung."
+   "grenzen": "Nur Punkte, keine Flächen: die Entfernung gilt zum erfassten Punkt, die Ablagerung kann größer sein. Altstandorte (ehemalige Betriebsflächen) fehlen; das vollständige Altlastenkataster führt die untere Bodenschutzbehörde, nur sie gibt verbindlich Auskunft. Kein Eintrag heißt nicht, dass der Boden unbelastet ist. Kampfmittel sind nicht erfasst. Die übrigen Länder sind nicht abgedeckt; die Stadt Herne veröffentlicht ihr Kataster offen, ihr Dienst war bei der Prüfung in Wartung.",
+   "nutzung": "offen"
   },
   {
    "id": "georisiko",
@@ -175,7 +203,8 @@
    "lizenz": "dl-de/by-2-0 (Nordrhein-Westfalen, Rheinland-Pfalz, Brandenburg, Sachsen), CC BY 4.0 (Bayern, Niedersachsen, Sachsen-Anhalt; Sachsen-Anhalt laut Metadaten der Dienste)",
    "stand": "Laufend gepflegte Dienste; abgefragt wird bei jeder Anfrage, die Antwort wird einen Tag zwischengespeichert",
    "verarbeitung": "Am Punkt wird der Dienst des Landes abgefragt und die Bezeichnung des Dienstes übernommen. Sachsen: Hohlraumgebiete und Gebiete mit Grubenbauen unter Bergaufsicht. Brandenburg: Baubeschränkungsgebiete, Altbergbaugebiete mit Pufferzone, Flächen unter Bergaufsicht. Bayern: Senkungsgebiete, Dolinen und Erdfälle, Rutschungen, Hanganbrüche, Stein- und Blockschlag. Rheinland-Pfalz: Erdbebenzone und geologische Untergrundklasse; kartierte tiefgründige Rutschungen am Punkt, im Einzugsgebiet der Ahr auch flachgründige Rutschungen, Hangmuren, Muren und Steinschlag; Ereignisse der Rutschungsdatenbank (Art, Datum, Material, Ursache, Lagegüte) im Umkreis von 500 m, Entfernung selbst berechnet. Nordrhein-Westfalen: Erdbebengefährdung, Karst, Erdfall, Subrosionssenke und Gasaustritt, dazu die nicht erloschenen Bergbauberechtigungen am Punkt (Name des Feldes, Bodenschatz, Art, Rechtsinhaber nur bei Firmen und Stellen, Beginn und Befristung); dort wird zuerst das Planquadrat von 500 m am Punkt bestimmt und dann gelesen, welche Symbole der Dienst darin führt. Niedersachsen: Einwirkungsbereich eines Bergbaubetriebs am Punkt (Betrieb, Unternehmen, Art und Erläuterung laut Dienst; Bergschadensvermutung nach § 120 BBergG), Erdfallgefährdungsgebiet (mit Art der Verkarstung) und Salzstockhochlage am Punkt; bekannte Erdfälle (mit Entstehungszeit) und Massenbewegungen (Prozess, Ort, Entstehungszeit) als Punkte im Umkreis von 500 m, Entfernung selbst berechnet. Sachsen-Anhalt: gültige Bergbauberechtigungen am Punkt (Art, Name des Feldes, Bodenschatz, Rechteinhaber nur bei Firmen und Stellen, Erteilung und Befristung); potenzielles Gefahrengebiet durch Subrosion mit der Schicht, deren Gesteine ausgelaugt werden können (Zechstein, Röt, Mittlerer Muschelkalk, Mittlerer Keuper; bis etwa 100 m Tiefe); Zahl der im Karstkataster dokumentierten Erdfälle, Senkungen, Zerrspalten und Geländeformen in der Rasterzelle von 250 m und 1 km, die den Punkt enthält.",
-   "grenzen": "Jedes Land führt andere Themen; was geprüft wurde, steht an der Antwort. Es sind Hinweiskarten in Übersichtsmaßstäben, in Nordrhein-Westfalen aus Datenschutzgründen nur je 500 m, in Brandenburg laut Dienst mit größerer Lageungenauigkeit. Kein Eintrag heißt nicht, dass der Untergrund unbedenklich ist. Die Auskunft der Bergbehörde und ein Baugrundgutachten ersetzt das nicht. In Sachsen-Anhalt unterscheidet das Karstkataster heutige und vorzeitliche Ereignisse nicht; Bergbauberechtigungen für grundeigene Bodenschätze fehlen, und die Flächen sind laut LAGB nicht rechtsverbindlich. Neun Länder sind nicht abgedeckt."
+   "grenzen": "Jedes Land führt andere Themen; was geprüft wurde, steht an der Antwort. Es sind Hinweiskarten in Übersichtsmaßstäben, in Nordrhein-Westfalen aus Datenschutzgründen nur je 500 m, in Brandenburg laut Dienst mit größerer Lageungenauigkeit. Kein Eintrag heißt nicht, dass der Untergrund unbedenklich ist. Die Auskunft der Bergbehörde und ein Baugrundgutachten ersetzt das nicht. In Sachsen-Anhalt unterscheidet das Karstkataster heutige und vorzeitliche Ereignisse nicht; Bergbauberechtigungen für grundeigene Bodenschätze fehlen, und die Flächen sind laut LAGB nicht rechtsverbindlich. Neun Länder sind nicht abgedeckt.",
+   "nutzung": "offen"
   },
   {
    "id": "flurstueck",
@@ -185,7 +214,8 @@
    "lizenz": "dl-de/zero-2-0 (Nordrhein-Westfalen, Berlin), dl-de/by-2-0 (Hamburg, Brandenburg, Sachsen-Anhalt, Rheinland-Pfalz, Saarland, Baden-Württemberg), CC BY 4.0 (Thüringen, Niedersachsen, Mecklenburg-Vorpommern, Bremen, Schleswig-Holstein), Hessen: Nutzung ohne Einschränkung (§ 18 HVGG), Sachsen: kostenfrei mit Quellenangabe",
    "stand": "Laufend geführtes Kataster; abgefragt wird bei jeder Anfrage, die Antwort wird einen Tag zwischengespeichert",
    "verarbeitung": "Am Punkt wird das Flurstück gelesen, in dessen Fläche der Punkt liegt (eigene Prüfung an der Geometrie): Kennzeichen, Gemarkung, Flur, Nummer, amtliche Fläche und, wo der Dienst sie führt, Lagebezeichnung und tatsächliche Nutzung. Andere Felder der Dienste werden nicht übernommen.",
-   "grenzen": "Kein amtlicher Auszug; verbindlich sind Katasteramt und Grundbuch. Keine Eigentümerangaben. Bayern fehlt, weil die Flurstücksdienste dort eine Anmeldung verlangen und gebührenpflichtig sind. Berlin, Hessen, Baden-Württemberg und Schleswig-Holstein nennen keine Nutzung, Schleswig-Holstein auch keinen Namen der Gemarkung. Die angezeigte Lage hängt davon ab, wie genau der Ort gewählt wurde."
+   "grenzen": "Kein amtlicher Auszug; verbindlich sind Katasteramt und Grundbuch. Keine Eigentümerangaben. Bayern fehlt, weil die Flurstücksdienste dort eine Anmeldung verlangen und gebührenpflichtig sind. Berlin, Hessen, Baden-Württemberg und Schleswig-Holstein nennen keine Nutzung, Schleswig-Holstein auch keinen Namen der Gemarkung. Die angezeigte Lage hängt davon ab, wie genau der Ort gewählt wurde.",
+   "nutzung": "offen"
   },
   {
    "id": "bebauungsplan",
@@ -196,7 +226,8 @@
    "lizenz": "dl-de/by-2-0 (Hamburg, Nordrhein-Westfalen, Brandenburg, Baden-Württemberg, Mecklenburg-Vorpommern, Schleswig-Holstein), dl-de/zero-2-0 (Berlin), CC BY 4.0 (Thüringen), dl-de/by-2-0 (Rheinland-Pfalz); Frankfurt am Main, Dresden und Freiburg im Breisgau: dl-de/by-2-0; Landkreis Fulda: CC0 1.0",
    "stand": "Laufend gepflegte Dienste; abgefragt wird bei jeder Anfrage, die Antwort wird einen Tag zwischengespeichert",
    "verarbeitung": "Am Punkt werden die Pläne gelesen, die laut Dienst in Kraft sind: Name, Art, Gemeinde, Datum und, wo vorhanden, der Verweis auf das Plandokument. Bei Thüringen, Mecklenburg-Vorpommern, Schleswig-Holstein, Rheinland-Pfalz und allen Städten prüft die Seite selbst, ob der Punkt in der Fläche des Plans liegt. In Frankfurt am Main und Dresden werden zusätzlich Pläne im Verfahren mit ihrem Stand genannt (zum Beispiel „Öffentliche Auslegung“).",
-   "grenzen": "Nur Hamburg, Berlin, Frankfurt am Main, Dresden, Freiburg im Breisgau und der Landkreis Fulda führen ihre Pläne vollständig (im Landkreis Fulda laut Dienst; Namen dort ohne Umlaute, wie geliefert). Die Dienste der anderen sieben Länder sind Sammlungen, zu denen nicht alle Gemeinden beitragen (Schleswig-Holstein: nur 91 Gemeinden; Baden-Württemberg: ohne den Regierungsbezirk Stuttgart; Rheinland-Pfalz: rund 15.000 gemeldete Pläne ohne Rechtsstand, ohne Datum der Rechtskraft und ohne Plandokument, ohne Mainz, Trier, Kaiserslautern und Ludwigshafen); eine leere Antwort heißt dort nicht, dass kein Plan gilt. Änderungen und Teilaufhebungen können fehlen. Nicht eingebunden: Bayern (Lizenz CC BY-ND), Sachsen und Sachsen-Anhalt (keine Lizenz genannt), Bremen (CC-BY ohne Version), Saarland (Rechte bei den Gemeinden), Hessen und Niedersachsen (kein landesweiter Dienst; in Hessen nur Frankfurt am Main und der Landkreis Fulda eingebunden). Die Kreise Kleve und Wesel (XPlanung-Dienste des KRZN) antworten aus der Prüfumgebung nicht. München (nur Plannummern ohne Stand) und Nürnberg (Dienst nicht mehr unter der genannten Adresse) wurden geprüft und nicht eingebunden. Verbindlich sind allein die Planurkunde und die Auskunft der Gemeinde."
+   "grenzen": "Nur Hamburg, Berlin, Frankfurt am Main, Dresden, Freiburg im Breisgau und der Landkreis Fulda führen ihre Pläne vollständig (im Landkreis Fulda laut Dienst; Namen dort ohne Umlaute, wie geliefert). Die Dienste der anderen sieben Länder sind Sammlungen, zu denen nicht alle Gemeinden beitragen (Schleswig-Holstein: nur 91 Gemeinden; Baden-Württemberg: ohne den Regierungsbezirk Stuttgart; Rheinland-Pfalz: rund 15.000 gemeldete Pläne ohne Rechtsstand, ohne Datum der Rechtskraft und ohne Plandokument, ohne Mainz, Trier, Kaiserslautern und Ludwigshafen); eine leere Antwort heißt dort nicht, dass kein Plan gilt. Änderungen und Teilaufhebungen können fehlen. Nicht eingebunden: Bayern (Lizenz CC BY-ND), Sachsen und Sachsen-Anhalt (keine Lizenz genannt), Bremen (CC-BY ohne Version), Saarland (Rechte bei den Gemeinden), Hessen und Niedersachsen (kein landesweiter Dienst; in Hessen nur Frankfurt am Main und der Landkreis Fulda eingebunden). Die Kreise Kleve und Wesel (XPlanung-Dienste des KRZN) antworten aus der Prüfumgebung nicht. München (nur Plannummern ohne Stand) und Nürnberg (Dienst nicht mehr unter der genannten Adresse) wurden geprüft und nicht eingebunden. Verbindlich sind allein die Planurkunde und die Auskunft der Gemeinde.",
+   "nutzung": "offen"
   },
   {
    "id": "wasserschutz",
@@ -207,7 +238,8 @@
    "lizenz": "GeoNutzV (Geodatennutzungsverordnung des Bundes)",
    "stand": "Laufend gepflegter Dienst; die Länder melden mit unterschiedlichem Stand",
    "verarbeitung": "Bei jeder Anfrage fragt der Server dieser Seite den Kartendienst am Punkt ab: Trinkwasserschutzgebiete, Heilquellenschutzgebiete und Überschwemmungsgebiete. Art, Name und Kennung werden übernommen; die Antwort wird einen Tag zwischengespeichert.",
-   "grenzen": "Laut Dienst ist die bundesweite Flächendeckung nicht in jedem Fall gewährleistet; einzelne Länder geben ihre Daten nur eingeschränkt frei. „Kein gemeldetes Gebiet“ heißt deshalb nicht sicher, dass keines besteht. Die Schutzzone (I bis III) fehlt. Maßgeblich sind Verordnung und Karte der zuständigen Wasserbehörde."
+   "grenzen": "Laut Dienst ist die bundesweite Flächendeckung nicht in jedem Fall gewährleistet; einzelne Länder geben ihre Daten nur eingeschränkt frei. „Kein gemeldetes Gebiet“ heißt deshalb nicht sicher, dass keines besteht. Die Schutzzone (I bis III) fehlt. Maßgeblich sind Verordnung und Karte der zuständigen Wasserbehörde.",
+   "nutzung": "offen"
   },
   {
    "id": "baumarkt",
@@ -218,7 +250,8 @@
    "lizenz": "dl-de/by-2-0",
    "stand": "Bauhauptgewerbe: Stichtag 30. Juni 2024, Umsatz 2023. Bauland: Berichtsjahr 2025. Wird wöchentlich auf neue Fassungen geprüft.",
    "verarbeitung": "Die Kreiswerte werden unverändert übernommen; Hamburg und Berlin stehen in der Tabelle als Land. Der Umsatz wird auf der Seite in Millionen Euro gerundet.",
-   "grenzen": "Bauhauptgewerbe heißt Hoch- und Tiefbau; das Ausbaugewerbe (Elektro, Sanitär, Maler und andere) fehlt. Betriebe zählen an ihrem Sitz, nicht dort, wo sie bauen. Der Kaufwert für Bauland ist der Durchschnitt der im Jahr gemeldeten Verkäufe unbebauter Grundstücke: Er hängt davon ab, was gerade verkauft wurde, ist kein Bodenrichtwert und schwankt bei wenigen Fällen stark (unter zehn Fällen wird das angezeigt). Einzelne Werte sind geheim zu halten und fehlen."
+   "grenzen": "Bauhauptgewerbe heißt Hoch- und Tiefbau; das Ausbaugewerbe (Elektro, Sanitär, Maler und andere) fehlt. Betriebe zählen an ihrem Sitz, nicht dort, wo sie bauen. Der Kaufwert für Bauland ist der Durchschnitt der im Jahr gemeldeten Verkäufe unbebauter Grundstücke: Er hängt davon ab, was gerade verkauft wurde, ist kein Bodenrichtwert und schwankt bei wenigen Fällen stark (unter zehn Fällen wird das angezeigt). Einzelne Werte sind geheim zu halten und fehlen.",
+   "nutzung": "offen"
   },
   {
    "id": "baustoffpreise",
@@ -229,7 +262,8 @@
    "lizenz": "© Statistisches Bundesamt (Destatis); Vervielfältigung und Verbreitung, auch auszugsweise, mit Quellenangabe gestattet",
    "stand": "Oktober 2026; monatlich, wird von Hand erneuert",
    "verarbeitung": "Aus der langen Reihe des Berichts werden 28 Güterarten ab Januar 2015 unverändert übernommen (2021 = 100): Baustoffe von Zement bis Kabel und Dieselkraftstoff. Die Veränderung zum Vorjahresmonat und zum Vormonat und die Umrechnung eines Betrags sind eigene Rechnungen aus den Indexständen.",
-   "grenzen": "Erzeugerpreise: was Hersteller im Inland erlösen, ohne Umsatzsteuer, im Bundesdurchschnitt. Das sind keine Einkaufspreise beim Baustoffhändler und keine regionalen Werte. Die jüngsten Monate sind vorläufig und können sich ändern. Bei keramischen Fliesen und Kabeln beginnt die Reihe erst 2021. Dämmstoffe weist der Bericht nicht eigens aus. Ob und wie ein Vertrag Stoffpreise anpasst, regelt allein der Vertrag."
+   "grenzen": "Erzeugerpreise: was Hersteller im Inland erlösen, ohne Umsatzsteuer, im Bundesdurchschnitt. Das sind keine Einkaufspreise beim Baustoffhändler und keine regionalen Werte. Die jüngsten Monate sind vorläufig und können sich ändern. Bei keramischen Fliesen und Kabeln beginnt die Reihe erst 2021. Dämmstoffe weist der Bericht nicht eigens aus. Ob und wie ein Vertrag Stoffpreise anpasst, regelt allein der Vertrag.",
+   "nutzung": "offen"
   },
   {
    "id": "baupreise",
@@ -240,7 +274,8 @@
    "lizenz": "© Statistisches Bundesamt (Destatis); Vervielfältigung und Verbreitung mit Quellennachweis gestattet",
    "stand": "3. Quartal 2026 (Berichtsmonat August), veröffentlicht am 9. Oktober 2026; vierteljährlich",
    "verarbeitung": "Die Originalwerte (2021 = 100, einschließlich Umsatzsteuer) von acht Reihen werden unverändert übernommen. Die Veränderung zum Vorjahr und zum Vorquartal und die Umrechnung eines Betrags sind eigene Rechnungen aus den Indexständen (Verhältnis zweier Werte); sie können in der letzten Stelle von den Raten des Amtes abweichen.",
-   "grenzen": "Bundesdurchschnitt: keine Werte je Land oder Region. Neubau in konventioneller Bauart. Die Indizes einzelner Bauarbeiten (Rohbau, Dachdeckung, Heizung und weitere) stehen nur in der Datenbank GENESIS-Online, die ein Benutzerkonto verlangt, und fehlen deshalb. Die Seiten des Amtes reichen bis 2021 zurück. Das Amt hat angekündigt, die Themenseite „Konjunkturindikatoren“, von der die Werte stammen, Anfang 2027 abzuschalten; sie wird seit Ende Oktober 2026 nicht mehr aktualisiert. Ob und wie ein Vertrag Preise anpasst, regelt allein der Vertrag. Für die Zeit danach ist die Fortschreibung des Index für neue Wohngebäude über Eurostat vorbereitet (Datensatz sts_copi_q, Deutschland, 2021 = 100, CC BY 4.0; am 11. Dezember 2026 in allen 23 gemeinsamen Quartalen wertgleich mit Destatis). Die übrigen Reihen (Büro- und Betriebsgebäude, Ingenieurbau, Instandhaltung) führt Eurostat nicht; sie enden dann mit dem letzten Wert von Destatis."
+   "grenzen": "Bundesdurchschnitt: keine Werte je Land oder Region. Neubau in konventioneller Bauart. Die Indizes einzelner Bauarbeiten (Rohbau, Dachdeckung, Heizung und weitere) stehen nur in der Datenbank GENESIS-Online, die ein Benutzerkonto verlangt, und fehlen deshalb. Die Seiten des Amtes reichen bis 2021 zurück. Das Amt hat angekündigt, die Themenseite „Konjunkturindikatoren“, von der die Werte stammen, Anfang 2027 abzuschalten; sie wird seit Ende Oktober 2026 nicht mehr aktualisiert. Ob und wie ein Vertrag Preise anpasst, regelt allein der Vertrag. Für die Zeit danach ist die Fortschreibung des Index für neue Wohngebäude über Eurostat vorbereitet (Datensatz sts_copi_q, Deutschland, 2021 = 100, CC BY 4.0; am 11. Dezember 2026 in allen 23 gemeinsamen Quartalen wertgleich mit Destatis). Die übrigen Reihen (Büro- und Betriebsgebäude, Ingenieurbau, Instandhaltung) führt Eurostat nicht; sie enden dann mit dem letzten Wert von Destatis.",
+   "nutzung": "offen"
   },
   {
    "id": "baugenehmigungen",
@@ -251,7 +286,8 @@
    "lizenz": "dl-de/by-2-0",
    "stand": "Berichtsjahre 2014 bis 2023, Tabelle vom 13.12.2024; wird wöchentlich neu abgerufen",
    "verarbeitung": "Genehmigte neue Wohngebäude und Wohnungen darin je Kreis und Jahr; für das jüngste Jahr dazu genehmigte Nichtwohngebäude mit Nutzfläche und fertiggestellte Wohn- und Nichtwohngebäude. Hamburg und Berlin aus den Landeswerten.",
-   "grenzen": "Nur Neubauten; Umbauten und Sanierungen fehlen. Genehmigt heißt nicht gebaut. Die Zahlen erscheinen mit rund einem Jahr Verzug."
+   "grenzen": "Nur Neubauten; Umbauten und Sanierungen fehlen. Genehmigt heißt nicht gebaut. Die Zahlen erscheinen mit rund einem Jahr Verzug.",
+   "nutzung": "offen"
   },
   {
    "id": "baustellen",
@@ -262,7 +298,8 @@
    "lizenz": "Hamburg, Baden-Württemberg, Berlin, Brandenburg: dl-de/by-2-0 · Sachsen, Schleswig-Holstein: CC BY 4.0 · Rostock: CC0 1.0 · München, Aachen, Münster: dl-de/by-2-0 · Dortmund: dl-de/zero-2-0 · Ingolstadt: CC BY 4.0",
    "stand": "Hamburg, Baden-Württemberg, Berlin, Brandenburg, Rostock, Aachen, Dortmund, Münster: viertelstündlich · Sachsen, Schleswig-Holstein, München, Ingolstadt: zweimal täglich",
    "verarbeitung": "Abgelaufene Meldungen werden ausgelassen. Sachsen: Linien auf höchstens 14 Punkte vereinfacht. Schleswig-Holstein: mehrere Punkte derselben Baustelle zu einem zusammengefasst; Tagesbaustellen ohne Jahresangabe behalten den Wortlaut der Meldung. München: nur Einträge der Art „Baumaßnahme“ (ohne vorübergehende Haltverbote), die Fläche als Mittelpunkt ihrer Eckpunkte; Kontaktangaben werden nicht übernommen. Ingolstadt: nur Vorgänge „Baustellen“ (ohne sonstige Sondernutzungen), Koordinaten aus UTM 32 umgerechnet, ohne E-Mail-Adressen. Aachen: ohne Bauherr und ausführende Firma, weil dort auch Namen von Personen stehen; gilt in der Ortsauskunft nur im Stadtgebiet. Dortmund: ohne Auftraggeber, Sperrung aus dem Wortlaut der Meldung („Vollsperrung“, „VSP“, „halbseitig“). Münster: ohne Ansprechpartner und Firmen. Brandenburg: Titel aus Straßennummer und Ortsangabe, die Linie des Abschnitts; „Sperrung“ mit der Zahl gesperrter Fahrstreifen; Enddatum 31.12.2999 gilt als offen.",
-   "grenzen": "Nur sechs Länder und die Städte Rostock, München, Ingolstadt, Aachen, Dortmund und Münster veröffentlichen ihre Baustellen offen; für alle anderen sagt die Seite, dass Daten fehlen. Sachsen meldet Sperrungen und Verkehrsbeschränkungen, auch aus anderem Anlass als Bauarbeiten. In Schleswig-Holstein sind es die Meldungen des Landesbetriebs, Gemeindestraßen nur teilweise. Rostock, Ingolstadt und Aachen melden auch Baustellen an Gebäuden und Leitungen im Straßenraum. Ingolstadt nennt nur die Baustellen der nächsten 14 Tage, Münster nur größere Maßnahmen. Brandenburg meldet Baustellen an Bundes-, Landes- und Kreisstraßen, Gemeindestraßen fehlen; eine Baustelle kann aus mehreren Abschnitten bestehen."
+   "grenzen": "Nur sechs Länder und die Städte Rostock, München, Ingolstadt, Aachen, Dortmund und Münster veröffentlichen ihre Baustellen offen; für alle anderen sagt die Seite, dass Daten fehlen. Sachsen meldet Sperrungen und Verkehrsbeschränkungen, auch aus anderem Anlass als Bauarbeiten. In Schleswig-Holstein sind es die Meldungen des Landesbetriebs, Gemeindestraßen nur teilweise. Rostock, Ingolstadt und Aachen melden auch Baustellen an Gebäuden und Leitungen im Straßenraum. Ingolstadt nennt nur die Baustellen der nächsten 14 Tage, Münster nur größere Maßnahmen. Brandenburg meldet Baustellen an Bundes-, Landes- und Kreisstraßen, Gemeindestraßen fehlen; eine Baustelle kann aus mehreren Abschnitten bestehen.",
+   "nutzung": "offen"
   },
   {
    "id": "arbeitsstellen",
@@ -273,7 +310,8 @@
    "lizenz": "CC BY 4.0",
    "stand": "Zweimal täglich",
    "verarbeitung": "Lage über die Location Code List der BASt.",
-   "grenzen": "Lage nur auf Anschlussstellen genau; rund ein Fünftel der Maßnahmen lässt sich nicht verorten."
+   "grenzen": "Lage nur auf Anschlussstellen genau; rund ein Fünftel der Maßnahmen lässt sich nicht verorten.",
+   "nutzung": "offen"
   },
   {
    "id": "bahnbau",
@@ -283,7 +321,8 @@
    "herausgeber": "DB InfraGO AG, über die Mobilithek",
    "lizenz": "CC BY 4.0",
    "stand": "Wöchentlich",
-   "grenzen": "Ohne Bauzeiten."
+   "grenzen": "Ohne Bauzeiten.",
+   "nutzung": "offen"
   },
   {
    "id": "vorhaben",
@@ -293,7 +332,8 @@
    "herausgeber": "Bundesministerium für Verkehr (PRINS)",
    "lizenz": "CC BY 4.0",
    "stand": "Planungsstand 2016",
-   "grenzen": "Kein Baufortschritt; viele Vorhaben sind inzwischen gebaut, geändert oder zurückgestellt."
+   "grenzen": "Kein Baufortschritt; viele Vorhaben sind inzwischen gebaut, geändert oder zurückgestellt.",
+   "nutzung": "offen"
   },
   {
    "id": "starkregen",
@@ -304,7 +344,8 @@
    "lizenz": "dl-de/by-2-0",
    "stand": "Kartendienst des BKG",
    "verarbeitung": "Als Kartenebene eingebunden, zwei Szenarien. Im Standort-Check fragt der Server dieser Seite den Dienst außerdem am Punkt ab und nennt die rechnerische größte Wassertiefe und Fließgeschwindigkeit der Rasterzelle für beide Szenarien (außergewöhnlich: hundertjährlicher Regen von einer Stunde; extrem: 100 mm in einer Stunde, in Nordrhein-Westfalen 90 mm). Quellenvermerk: © BKG (Jahr des Abrufs) dl-de/by-2-0, Datenquellen.",
-   "grenzen": "Simulation ohne Kanalnetz und Versickerung, kein Urteil über ein einzelnes Haus; wenige Meter neben dem Punkt kann der Wert anders sein. Der Dienst nennt zu den Punktwerten keine Einheit; Zentimeter und Meter je Sekunde folgen aus seiner Legende. Für Bayern und Baden-Württemberg liegt nichts vor, für das Saarland nur ein Szenario; Rheinland-Pfalz und das Saarland liefern eigene Landeskarten mit abweichenden Annahmen."
+   "grenzen": "Simulation ohne Kanalnetz und Versickerung, kein Urteil über ein einzelnes Haus; wenige Meter neben dem Punkt kann der Wert anders sein. Der Dienst nennt zu den Punktwerten keine Einheit; Zentimeter und Meter je Sekunde folgen aus seiner Legende. Für Bayern und Baden-Württemberg liegt nichts vor, für das Saarland nur ein Szenario; Rheinland-Pfalz und das Saarland liefern eigene Landeskarten mit abweichenden Annahmen.",
+   "nutzung": "offen"
   },
   {
    "id": "gelaendehoehe",
@@ -315,7 +356,8 @@
    "lizenz": "dl-de/by-2-0, Quellenvermerk: © Bundesamt für Kartographie und Geodäsie (Jahr des Abrufs)",
    "stand": "Kartendienst des BKG",
    "verarbeitung": "Der Server dieser Seite fragt die Höhe der Rasterzelle am Punkt ab und rundet auf ganze Meter (Höhenbezug DHHN, Meter über Normalhöhennull).",
-   "grenzen": "Gitterweite 200 m; laut Dokumentation des BKG je nach Gelände bis zu ± 40 m ungenau, im Gebirge deutlich zu niedrig auf Gipfeln. Kein Ersatz für eine Vermessung."
+   "grenzen": "Gitterweite 200 m; laut Dokumentation des BKG je nach Gelände bis zu ± 40 m ungenau, im Gebirge deutlich zu niedrig auf Gipfeln. Kein Ersatz für eine Vermessung.",
+   "nutzung": "offen"
   },
   {
    "id": "bemessungsregen",
@@ -326,7 +368,8 @@
    "lizenz": "CC BY 4.0",
    "stand": "KOSTRA-DWD-2020, Tabellen des DWD vom Februar 2023",
    "verarbeitung": "Aus den Tabellen des DWD übernimmt die Seite je Rasterfeld die Niederschlagshöhen für 15 Minuten, 60 Minuten und 24 Stunden bei Wiederkehrzeiten von 1, 5, 10, 30 und 100 Jahren samt Unsicherheitsbereich. Die Regenspende ist aus der Höhe umgerechnet. Zugeordnet wird das Rasterfeld mit der nächstgelegenen Feldmitte.",
-   "grenzen": "Statistische Werte für ein Rasterfeld von 5 km Kantenlänge, keine Messung am Ort. Der DWD nennt je Wert einen Unsicherheitsbereich von etwa ± 10 bis ± 35 %. Die übrigen Dauerstufen (5 Minuten bis 7 Tage) und Wiederkehrzeiten stehen in den Tabellen des DWD. Welche Werte für eine Bemessung gelten, bestimmen Regelwerk und Planung."
+   "grenzen": "Statistische Werte für ein Rasterfeld von 5 km Kantenlänge, keine Messung am Ort. Der DWD nennt je Wert einen Unsicherheitsbereich von etwa ± 10 bis ± 35 %. Die übrigen Dauerstufen (5 Minuten bis 7 Tage) und Wiederkehrzeiten stehen in den Tabellen des DWD. Welche Werte für eine Bemessung gelten, bestimmen Regelwerk und Planung.",
+   "nutzung": "offen"
   },
   {
    "id": "radon",
@@ -337,7 +380,8 @@
    "lizenz": "dl-de/by-2-0; Basisdaten © GeoBasis-DE / BKG 2018",
    "stand": "22. Juni 2021 (laut Dienst)",
    "verarbeitung": "Der Server dieser Seite fragt am Punkt ab, ob die Gemeinde in der Karte als Vorsorgegebiet verzeichnet ist, und übernimmt den Namen der Gemeinde.",
-   "grenzen": "Die Karte hat laut BfS keine rechtliche Verbindlichkeit; maßgeblich sind die Festlegungen der Länder, spätere Änderungen fehlen. Sie sagt nichts über die Radonkonzentration auf einem einzelnen Grundstück. Die Karten des BfS zu Radon in der Bodenluft und in Wohnräumen werden nicht genutzt, weil der Dienst dafür weder Einheit noch Lizenz nennt."
+   "grenzen": "Die Karte hat laut BfS keine rechtliche Verbindlichkeit; maßgeblich sind die Festlegungen der Länder, spätere Änderungen fehlen. Sie sagt nichts über die Radonkonzentration auf einem einzelnen Grundstück. Die Karten des BfS zu Radon in der Bodenluft und in Wohnräumen werden nicht genutzt, weil der Dienst dafür weder Einheit noch Lizenz nennt.",
+   "nutzung": "offen"
   },
   {
    "id": "energieanlagen",
@@ -348,7 +392,8 @@
    "lizenz": "dl-de/by-2-0",
    "stand": "Wöchentlich neu abgerufen; das Datum steht an der Zahl",
    "verarbeitung": "Als Punkte in der Karte und im Umkreis der Adresse: alle Stromerzeugungseinheiten und Speicher ab 100 kW Bruttoleistung, in Betrieb oder in Planung, mit veröffentlichter Koordinate. Je Kreis: Zahl der Solaranlagen in Betrieb, alle und bis 30 kW. Namen von Betreibern werden nicht übernommen.",
-   "grenzen": "Die Angaben machen die Betreiber selbst; Lage, Leistung und Planungsdatum können falsch oder veraltet sein. Eine Einheit ist nicht immer eine ganze Anlage (ein Windpark besteht aus mehreren Einheiten). Kleine Anlagen natürlicher Personen bis 30 kW, also das typische Hausdach, haben im Register keinen veröffentlichten Standort unterhalb der Gemeinde; deshalb gibt es für sie nur die Zahl je Kreis und keinen Punkt. Anlagen zwischen 30 und 100 kW fehlen in der Karte. Rund tausend Einheiten ab 100 kW haben keine veröffentlichte Koordinate, darunter die großen Kohle- und viele Gaskraftwerke; sie erscheinen nur als Fläche aus OpenStreetMap."
+   "grenzen": "Die Angaben machen die Betreiber selbst; Lage, Leistung und Planungsdatum können falsch oder veraltet sein. Eine Einheit ist nicht immer eine ganze Anlage (ein Windpark besteht aus mehreren Einheiten). Kleine Anlagen natürlicher Personen bis 30 kW, also das typische Hausdach, haben im Register keinen veröffentlichten Standort unterhalb der Gemeinde; deshalb gibt es für sie nur die Zahl je Kreis und keinen Punkt. Anlagen zwischen 30 und 100 kW fehlen in der Karte. Rund tausend Einheiten ab 100 kW haben keine veröffentlichte Koordinate, darunter die großen Kohle- und viele Gaskraftwerke; sie erscheinen nur als Fläche aus OpenStreetMap.",
+   "nutzung": "offen"
   },
   {
    "id": "leitungen",
@@ -359,7 +404,8 @@
    "lizenz": "ODbL",
    "stand": "Laufend",
    "verarbeitung": "Gezeigt werden Stromleitungen, Umspannwerke und Masten, Gas-, Öl- und Wasserstoffleitungen, Wasser-, Abwasser- und Fernwärmeleitungen, Wasser- und Klärwerke, Kraftwerke nach Energieträger, Solaranlagen und Windräder, Datenleitungen, Funkmasten und Rechenzentren. Antippen zeigt Betreiber und, soweit erfasst, Leistung, Durchmesser und Druck.",
-   "grenzen": "Von Freiwilligen erfasst und unvollständig, besonders bei erdverlegten Leitungen; die Lage ist ungefähr. Ersetzt keine Leitungsauskunft der Netzbetreiber vor dem Graben. Kraftwerke, Solar- und Windanlagen kommen als Punkte aus dem Marktstammdatenregister (siehe oben). Der Dienst ist das Projekt einer Einzelperson ohne zugesagte Verfügbarkeit."
+   "grenzen": "Von Freiwilligen erfasst und unvollständig, besonders bei erdverlegten Leitungen; die Lage ist ungefähr. Ersetzt keine Leitungsauskunft der Netzbetreiber vor dem Graben. Kraftwerke, Solar- und Windanlagen kommen als Punkte aus dem Marktstammdatenregister (siehe oben). Der Dienst ist das Projekt einer Einzelperson ohne zugesagte Verfügbarkeit.",
+   "nutzung": "offen"
   },
   {
    "id": "wetter",
@@ -370,7 +416,8 @@
    "lizenz": "CC BY 4.0",
    "stand": "Wetter alle 10 Minuten, Warnungen alle 5 Minuten",
    "verarbeitung": "Warnungen werden je Kreis auf die höchste Stufe zusammengefasst.",
-   "grenzen": "Warnungen gelten für Gemeinden; ein Kreis ist gefärbt, sobald eine seiner Gemeinden betroffen ist."
+   "grenzen": "Warnungen gelten für Gemeinden; ein Kreis ist gefärbt, sobald eine seiner Gemeinden betroffen ist.",
+   "nutzung": "offen"
   },
   {
    "id": "radar",
@@ -380,7 +427,8 @@
    "herausgeber": "Deutscher Wetterdienst, Radarkomposit RV, über Bright Sky",
    "lizenz": "CC BY 4.0",
    "stand": "Alle 5 Minuten, Kurzfristvorhersage bis zwei Stunden",
-   "grenzen": "Radar misst Niederschlag in der Höhe; am Boden kann es abweichen."
+   "grenzen": "Radar misst Niederschlag in der Höhe; am Boden kann es abweichen.",
+   "nutzung": "offen"
   },
   {
    "id": "luft",
@@ -391,7 +439,8 @@
    "lizenz": "dl-de/by-2-0",
    "stand": "Stündlich",
    "verarbeitung": "Zuordnung der Stationen zu Kreisen durch diese Seite.",
-   "grenzen": "Gezeigt wird die nächste Messstation; ab etwa 15 km sagt der Wert wenig über den Ort."
+   "grenzen": "Gezeigt wird die nächste Messstation; ab etwa 15 km sagt der Wert wenig über den Ort.",
+   "nutzung": "offen"
   },
   {
    "id": "hochwasser",
@@ -401,7 +450,8 @@
    "herausgeber": "Länderübergreifendes Hochwasserportal (LHP), Hochwasserzentralen der Länder",
    "lizenz": "CC BY 4.0",
    "stand": "Laufend",
-   "grenzen": "Der nächste Pegel muss nicht an dem Gewässer liegen, das den Ort betrifft. Keine Gefahrenkarte."
+   "grenzen": "Der nächste Pegel muss nicht an dem Gewässer liegen, das den Ort betrifft. Keine Gefahrenkarte.",
+   "nutzung": "offen"
   },
   {
    "id": "pegel",
@@ -411,7 +461,8 @@
    "herausgeber": "Pegelonline, Wasserstraßen- und Schifffahrtsverwaltung des Bundes",
    "lizenz": "dl-de/zero-2-0",
    "stand": "Alle 5 Minuten",
-   "grenzen": "Nur Pegel an Bundeswasserstraßen."
+   "grenzen": "Nur Pegel an Bundeswasserstraßen.",
+   "nutzung": "offen"
   },
   {
    "id": "strom",
@@ -421,7 +472,8 @@
    "herausgeber": "Bundesnetzagentur, SMARD.de",
    "lizenz": "CC BY 4.0",
    "stand": "Viertelstündlich",
-   "grenzen": "Bundesweite Werte, nicht je Ort."
+   "grenzen": "Bundesweite Werte, nicht je Ort.",
+   "nutzung": "offen"
   },
   {
    "id": "gitter",
@@ -432,7 +484,8 @@
    "lizenz": "dl-de/by-2-0",
    "stand": "Stichtag 15. Mai 2022",
    "verarbeitung": "Einwohner, Miete, Leerstand, Eigentümerquote und Alter je Gitterzelle, direkt aus den Dateien der Statistischen Ämter.",
-   "grenzen": "Zellen mit wenigen Fällen sind aus Gründen der Geheimhaltung leer oder als unsicher gekennzeichnet. Mieten sind Bestandsmieten von 2022, keine Angebotsmieten."
+   "grenzen": "Zellen mit wenigen Fällen sind aus Gründen der Geheimhaltung leer oder als unsicher gekennzeichnet. Mieten sind Bestandsmieten von 2022, keine Angebotsmieten.",
+   "nutzung": "offen"
   },
   {
    "id": "gitter100",
@@ -443,7 +496,8 @@
    "lizenz": "dl-de/by-2-0",
    "stand": "Stichtag 15. Mai 2022",
    "verarbeitung": "Einwohner, Miete, Leerstand, Eigentümerquote und Alter je Gitterzelle von 100 Metern Seitenlänge, direkt aus den Dateien der Statistischen Ämter (3,1 Millionen Zellen).",
-   "grenzen": "In einer so kleinen Zelle stehen oft nur wenige Gebäude. Kleine Werte sind durch das Geheimhaltungsverfahren der Statistik verändert, viele Zellen fehlen ganz oder sind als unsicher gekennzeichnet (bei der Eigentümerquote mehr als zwei Drittel). Die Zahl beschreibt die Zelle, nicht ein einzelnes Haus und nicht seine Bewohner. Mieten sind Bestandsmieten von 2022."
+   "grenzen": "In einer so kleinen Zelle stehen oft nur wenige Gebäude. Kleine Werte sind durch das Geheimhaltungsverfahren der Statistik verändert, viele Zellen fehlen ganz oder sind als unsicher gekennzeichnet (bei der Eigentümerquote mehr als zwei Drittel). Die Zahl beschreibt die Zelle, nicht ein einzelnes Haus und nicht seine Bewohner. Mieten sind Bestandsmieten von 2022.",
+   "nutzung": "offen"
   },
   {
    "id": "breitband",
@@ -454,7 +508,8 @@
    "lizenz": "dl-de/by-2-0",
    "stand": "30. Juni 2026; die Bundesnetzagentur veröffentlicht halbjährlich",
    "verarbeitung": "Aus der Datei mit 3,6 Millionen Gitterzellen von 100 m übernimmt die Seite sechs Werte je Zelle: Anteil der Haushalte mit mindestens 50, 100 und 1.000 Mbit/s, Anteil mit Glasfaser bis ins Haus oder in die Wohnung, und dieselben zwei Gigabit-Werte für Gewerbestandorte. Anteile sind auf ganze Prozent gerundet.",
-   "grenzen": "Die Werte beruhen auf Meldungen der Netzbetreiber, nicht auf Messungen. Verfügbar heißt, dass ein Anschluss bestellt werden könnte, nicht, dass er gelegt ist. Der Wert gilt für die Zelle, nicht für ein einzelnes Haus; verbindlich ist die Auskunft des Anbieters."
+   "grenzen": "Die Werte beruhen auf Meldungen der Netzbetreiber, nicht auf Messungen. Verfügbar heißt, dass ein Anschluss bestellt werden könnte, nicht, dass er gelegt ist. Der Wert gilt für die Zelle, nicht für ein einzelnes Haus; verbindlich ist die Auskunft des Anbieters.",
+   "nutzung": "offen"
   },
   {
    "id": "bahn",
@@ -465,7 +520,8 @@
    "lizenz": "CC BY 4.0",
    "stand": "Datei vom 04.12.2026 (Datenstand November 2026); wöchentlich neu abgerufen",
    "verarbeitung": "Aus dem GeoPackage werden das Streckennetz (ohne das Gegenrichtungsgleis zweigleisiger Abschnitte, Linien auf 5 m vereinfacht), alle 14.928 Bahnübergänge, die Eisenbahnbrücken über Straßen, Wege und Autobahnen (rund 15.000 von 36.500; Brücken über Gewässer und Gleise bleiben weg, gespeichert wird die Mitte des Bauwerks) und die Bahnhöfe und Haltepunkte in Betrieb übernommen und von UTM 32 nach geografischen Koordinaten umgerechnet. Dieselbe Brücke oder derselbe Übergang an mehreren Strecken (gleicher Name oder gleiche Sicherung, höchstens 60 m auseinander) steht einmal da. Entfernungen in Luftlinie.",
-   "grenzen": "Nur Strecken der DB InfraGO; Straßen-, Stadt- und U-Bahnen und Strecken anderer Eisenbahnen fehlen. Die Brückenliste nennt keine Durchfahrtshöhe. Ob an einem Bahnhof Personenzüge halten, steht nicht in der Quelle; Bahnhöfe sind auch Betriebsbahnhöfe. Höchstgeschwindigkeit nur, wo die Quelle sie in km/h angibt. Arbeiten in Gleisnähe stimmt man mit dem Betreiber ab; diese Liste ersetzt keine Auskunft der DB InfraGO."
+   "grenzen": "Nur Strecken der DB InfraGO; Straßen-, Stadt- und U-Bahnen und Strecken anderer Eisenbahnen fehlen. Die Brückenliste nennt keine Durchfahrtshöhe. Ob an einem Bahnhof Personenzüge halten, steht nicht in der Quelle; Bahnhöfe sind auch Betriebsbahnhöfe. Höchstgeschwindigkeit nur, wo die Quelle sie in km/h angibt. Arbeiten in Gleisnähe stimmt man mit dem Betreiber ab; diese Liste ersetzt keine Auskunft der DB InfraGO.",
+   "nutzung": "offen"
   },
   {
    "id": "ladesaeulen",
@@ -476,7 +532,8 @@
    "lizenz": "CC BY 4.0",
    "stand": "Datei vom 08.12.2026 (rund 120.000 Ladeeinrichtungen an rund 76.000 Standorten); die Bundesnetzagentur erneuert sie laufend, wöchentlich neu abgerufen",
    "verarbeitung": "Ladeeinrichtungen mit gleicher Koordinate sind zu einem Standort zusammengefasst (Ladepunkte addiert, höchste Leistung, alle Steckertypen). Betreiber und Anzeigename werden nicht übernommen, weil darunter Personennamen sein können. Entfernungen in Luftlinie.",
-   "grenzen": "Nur Betreiber, die das Anzeigeverfahren abgeschlossen haben; die tatsächliche Zahl ist größer. Adresse und Koordinate meldet der Betreiber, sie passen nicht immer zusammen. Ob eine Säule frei oder in Betrieb ist, steht nicht im Register. Lkw-Ladepunkte nach dem Megawatt Charging System gibt es bisher nur an wenigen Standorten."
+   "grenzen": "Nur Betreiber, die das Anzeigeverfahren abgeschlossen haben; die tatsächliche Zahl ist größer. Adresse und Koordinate meldet der Betreiber, sie passen nicht immer zusammen. Ob eine Säule frei oder in Betrieb ist, steht nicht im Register. Lkw-Ladepunkte nach dem Megawatt Charging System gibt es bisher nur an wenigen Standorten.",
+   "nutzung": "offen"
   },
   {
    "id": "wirtschaft",
@@ -487,7 +544,8 @@
    "lizenz": "dl-de/by-2-0",
    "stand": "Tabellen 13211-02-05-4 (Arbeitslose, Jahresdurchschnitt 2025), 13111-01-03-4 und 13111-02-02-4 (Beschäftigte am Arbeits- und Wohnort, 30.06.2025), 52111-02-01-4 (Niederlassungen 2024), 52311-01-04-4 (Gewerbeanzeigen 2025), 52411-02-01-4 und 52411-01-01-4 (beantragte Insolvenzen 2025); jede Tabelle liefert ohne Anmeldung nur den jüngsten Stand. Wöchentlich neu abgerufen.",
    "verarbeitung": "Werte je Kreis wie geliefert; der Pendlersaldo ist die Differenz der Beschäftigten am Arbeitsort und am Wohnort. Kartenebenen (Gruppe Wirtschaft): beantragte Unternehmensinsolvenzen je 1.000 Niederlassungen (Insolvenzen des jüngsten Jahres geteilt durch die Niederlassungen laut Unternehmensregister, deren Stand ein Jahr älter ist) und Arbeitslosenquote. Einzelne Insolvenzbekanntmachungen (insolvenzbekanntmachungen.de) werden nicht übernommen: Sie sind nicht zur Weiterverwendung freigegeben und nennen bei Selbständigen Personen.",
-   "grenzen": "Gilt für den ganzen Kreis, nicht für den Ort. Beschäftigte nur sozialversicherungspflichtig, ohne Beamte und Selbständige; der Saldo ist deshalb kein vollständiger Pendlersaldo. Insolvenzen nach dem Sitz des Schuldners; Unternehmen mit Sitz anderswo fehlen im Kreis ihrer Baustelle. Insolvenzen im Baugewerbe gibt die Regionalstatistik je Kreis nicht aus. Fehlende Werte sind geheim zu halten oder nicht gemeldet. Keine Rangliste."
+   "grenzen": "Gilt für den ganzen Kreis, nicht für den Ort. Beschäftigte nur sozialversicherungspflichtig, ohne Beamte und Selbständige; der Saldo ist deshalb kein vollständiger Pendlersaldo. Insolvenzen nach dem Sitz des Schuldners; Unternehmen mit Sitz anderswo fehlen im Kreis ihrer Baustelle. Insolvenzen im Baugewerbe gibt die Regionalstatistik je Kreis nicht aus. Fehlende Werte sind geheim zu halten oder nicht gemeldet. Keine Rangliste.",
+   "nutzung": "offen"
   },
   {
    "id": "gemeinden",
@@ -498,7 +556,8 @@
    "lizenz": "dl-de/by-2-0",
    "stand": "Einwohner, Fläche, Wohngebäude und Wohnungen 31. Dezember 2025; Beschäftigte am Arbeitsort 30. Juni 2025; Hebesätze 2023; Gebietsstand der Grenzen 1. Januar 2026",
    "verarbeitung": "Fünf Tabellen der Regionalstatistik (12411-01-01-5, 11111-01-01-5, 31231-02-01-5, 13111-01-03-5, 71231-01-03-5) werden je Gemeinde zusammengeführt. Die Grenzen sind auf rund 30 m vereinfacht und dienen nur dazu, die Gemeinde zu einem Punkt zu finden. Einwohner je km² rechnet die Seite selbst.",
-   "grenzen": "Werte gelten für die ganze Gemeinde, nicht für einen Ortsteil. Dicht an einer Gemeindegrenze kann die Zuordnung abweichen. Wo eine Tabelle keinen Wert nennt, etwa bei gemeindefreien Gebieten oder aus Gründen der Geheimhaltung, bleibt er leer. Die Hebesätze haben den Stand 2023; maßgeblich ist die Satzung der Gemeinde."
+   "grenzen": "Werte gelten für die ganze Gemeinde, nicht für einen Ortsteil. Dicht an einer Gemeindegrenze kann die Zuordnung abweichen. Wo eine Tabelle keinen Wert nennt, etwa bei gemeindefreien Gebieten oder aus Gründen der Geheimhaltung, bleibt er leer. Die Hebesätze haben den Stand 2023; maßgeblich ist die Satzung der Gemeinde.",
+   "nutzung": "offen"
   },
   {
    "id": "mobilfunk",
@@ -509,7 +568,8 @@
    "lizenz": "dl-de/by-2-0",
    "stand": "Ende Juni 2026; die Bundesnetzagentur veröffentlicht vierteljährlich",
    "verarbeitung": "Für jede der 35,8 Millionen Gitterzellen von 100 m übernimmt die Seite, wie viele der vier Netzbetreiber (Deutsche Telekom, Vodafone, Telefónica, 1&1) dort 2G, 4G, 5G und eigenständiges 5G melden.",
-   "grenzen": "Berechnete Angaben der Netzbetreiber für den Empfang im Freien, keine Messung. In Gebäuden, Kellern und Baugruben ist der Empfang schwächer. Welcher Betreiber eine Zelle versorgt, nennt der Datensatz nicht; das zeigt die Karte der Bundesnetzagentur."
+   "grenzen": "Berechnete Angaben der Netzbetreiber für den Empfang im Freien, keine Messung. In Gebäuden, Kellern und Baugruben ist der Empfang schwächer. Welcher Betreiber eine Zelle versorgt, nennt der Datensatz nicht; das zeigt die Karte der Bundesnetzagentur.",
+   "nutzung": "offen"
   },
   {
    "id": "bodenrichtwerte",
@@ -520,7 +580,8 @@
    "lizenz": "Berlin und Nordrhein-Westfalen dl-de/zero-2-0; Brandenburg, Niedersachsen und Sachsen dl-de/by-2-0; Mecklenburg-Vorpommern und Thüringen CC BY 4.0; Hessen: Nutzung laut Dienst ohne Einschränkung erlaubt",
    "stand": "Stichtag 1. Januar 2026, Hessen 1. Januar 2024; Abruf bei jeder Anfrage",
    "verarbeitung": "Abgefragt wird die Zone, in der der Punkt liegt. Gezeigt wird je Nutzung nur der jüngste Stichtag; Platzhalterwerte von 0,01 € bleiben weg.",
-   "grenzen": "Durchschnittlicher Lagewert des Bodens, kein Wert des einzelnen Grundstücks, kein Gebäudewert, keine amtliche Auskunft. Für Baden-Württemberg, Bayern, Bremen, Hamburg, Rheinland-Pfalz, das Saarland, Sachsen-Anhalt und Schleswig-Holstein gibt es keinen nutzbaren offenen Dienst oder die Bedingungen sind ungeklärt; dort bleibt die Angabe leer."
+   "grenzen": "Durchschnittlicher Lagewert des Bodens, kein Wert des einzelnen Grundstücks, kein Gebäudewert, keine amtliche Auskunft. Für Baden-Württemberg, Bayern, Bremen, Hamburg, Rheinland-Pfalz, das Saarland, Sachsen-Anhalt und Schleswig-Holstein gibt es keinen nutzbaren offenen Dienst oder die Bedingungen sind ungeklärt; dort bleibt die Angabe leer.",
+   "nutzung": "offen"
   },
   {
    "id": "schienenlaerm",
@@ -531,7 +592,8 @@
    "lizenz": "dl-de/by-2-0",
    "stand": "Runde 4, Verkehr des Jahres 2021; Abruf bei jeder Anfrage",
    "verarbeitung": "Abgefragt wird das Lärmband am Punkt; gezeigt wird die höchste Pegelklasse über 24 Stunden (LDEN) und nachts (LNight).",
-   "grenzen": "Berechnet in 4 m Höhe, keine Messung am Haus. Nur Schienenwege des Bundes; Straßenbahnen und U-Bahnen fehlen. Straßen-, Flug- und Industrielärm fehlen, weil der Kartendienst des Umweltbundesamts keine Lizenz nennt."
+   "grenzen": "Berechnet in 4 m Höhe, keine Messung am Haus. Nur Schienenwege des Bundes; Straßenbahnen und U-Bahnen fehlen. Straßen-, Flug- und Industrielärm fehlen, weil der Kartendienst des Umweltbundesamts keine Lizenz nennt.",
+   "nutzung": "offen"
   },
   {
    "id": "strassenlaerm",
@@ -542,7 +604,8 @@
    "lizenz": "dl-de/by-2-0",
    "stand": "Lärmkartierung 2022, Datei vom 16. August 2023; die Kartierung wird alle fünf Jahre erneuert",
    "verarbeitung": "Die Stadt veröffentlicht die Pegelklassen als Flächen, die einem 10-Meter-Raster folgen. Daraus ist das Raster zurückgerechnet: je Zelle die Klasse über 24 Stunden (LDEN, ab 55 dB(A)) und nachts (LNight, ab 50 dB(A)). Bei 5.729 zufälligen Punkten stimmten 5.724 mit den Originalflächen überein; die Abweichungen liegen an Kilometerlinien, an denen die Ausgangsdaten geteilt sind, und am Stadtrand. Die Nachtebene der Datei enthält die Flächen der 24-Stunden-Ebene ein zweites Mal; diese Dubletten werden übersprungen.",
-   "grenzen": "Berechnete Pegel, keine Messung am Haus. Unter den Kartierschwellen steht kein Wert. Nur Straßenverkehr und nur Hamburg; für andere Orte zeigt die Seite keinen Straßenlärm, weil der bundesweite Dienst des Umweltbundesamts keine Lizenz nennt. Die früheren Kartendienste der Stadt zu diesem Datensatz antworteten am 10. Dezember 2026 nicht mehr; genutzt wird der Download aus dem Transparenzportal."
+   "grenzen": "Berechnete Pegel, keine Messung am Haus. Unter den Kartierschwellen steht kein Wert. Nur Straßenverkehr und nur Hamburg; für andere Orte zeigt die Seite keinen Straßenlärm, weil der bundesweite Dienst des Umweltbundesamts keine Lizenz nennt. Die früheren Kartendienste der Stadt zu diesem Datensatz antworteten am 10. Dezember 2026 nicht mehr; genutzt wird der Download aus dem Transparenzportal.",
+   "nutzung": "offen"
   },
   {
    "id": "strassenlaerm-berlin",
@@ -553,7 +616,8 @@
    "lizenz": "dl-de/zero-2-0",
    "stand": "Strategische Lärmkarten 2022; die Kartierung wird alle fünf Jahre erneuert",
    "verarbeitung": "Bei jeder Anfrage fragt der Server dieser Seite den Kartendienst des Landes am Punkt ab (Ebenen Straßenverkehr L DEN und L N) und gibt die Klasse so weiter, wie der Dienst sie nennt, zum Beispiel „ab 64 - 69 dB(A)“. Die Antwort wird einen Tag zwischengespeichert. Unter 55 dB(A) über 24 Stunden und unter 45 dB(A) nachts nennt der Dienst keine Klasse.",
-   "grenzen": "Berechnete Pegel, keine Messung am Haus. Nur Straßenverkehr auf dem untersuchten Straßennetz. Die Klassengrenzen des Dienstes überlappen sich in der Beschriftung (59 bis 64, 64 bis 69); sie werden nicht geglättet. Antwortet der Dienst nicht, bleibt die Angabe leer."
+   "grenzen": "Berechnete Pegel, keine Messung am Haus. Nur Straßenverkehr auf dem untersuchten Straßennetz. Die Klassengrenzen des Dienstes überlappen sich in der Beschriftung (59 bis 64, 64 bis 69); sie werden nicht geglättet. Antwortet der Dienst nicht, bleibt die Angabe leer.",
+   "nutzung": "offen"
   },
   {
    "id": "strassenlaerm-laender",
@@ -564,7 +628,8 @@
    "lizenz": "Nordrhein-Westfalen dl-de/by-2-0; Niedersachsen dl-de/by-2-0 (laut Metadatensatz); Hessen CC BY 4.0 (laut Metadatensatz); Sachsen dl-de/by-2-0; Brandenburg dl-de/by-2-0; Thüringen CC BY 4.0",
    "stand": "Lärmkartierung 2022 (vierte Runde der EU-Umgebungslärmrichtlinie); die Kartierung wird alle fünf Jahre erneuert",
    "verarbeitung": "Bei jeder Anfrage fragt der Server dieser Seite den Kartendienst des Landes am Punkt ab (Straßenverkehr über 24 Stunden und nachts); die Antwort wird einen Tag zwischengespeichert. Niedersachsen, Sachsen, Brandenburg und Thüringen nennen die Pegelklasse, sie wird übernommen; treffen an einer Klassengrenze mehrere Flächen zu, gilt die höhere. Nordrhein-Westfalen liefert eine Kennzahl, deren erste beiden Ziffern die Untergrenze der Klasse sind; Werte unter den Klassen der Legende (55 dB(A) über 24 Stunden, 50 nachts) zeigt die Seite nicht. Hessen liefert den berechneten Pegel selbst; die Seite bildet daraus die übliche Klasse in 5-dB-Schritten und gibt den Pegel in der Schnittstelle zusätzlich als pegel_db aus.",
-   "grenzen": "Berechnete Pegel, keine Messung am Haus. Kartiert sind in der Regel nur Hauptverkehrsstraßen mit mehr als drei Millionen Kraftfahrzeugen im Jahr und die Ballungsräume; nennt die Karte am Punkt keinen Pegel, kann dort trotzdem eine laute, nicht kartierte Straße liegen. In Niedersachsen fehlen die Ballungsräume Hannover, Hildesheim, Braunschweig, Osnabrück, Oldenburg und Göttingen, die selbst kartieren. Der niedersächsische Dienst braucht oft mehr als zehn Sekunden. Nicht eingebunden: Bayern (der Dienst des Landesamts für Umwelt, CC BY 4.0, antwortete bei der Prüfung am 10. Dezember 2026 am selben Punkt abwechselnd mit einem Pegel und ohne Wert), Baden-Württemberg (eigene Nutzungsvereinbarung statt offener Lizenz), Mecklenburg-Vorpommern (Straßenebenen nicht abfragbar), Saarland (Dienst antwortet zu langsam und fehlerhaft), Bremen (Lizenzangabe ohne Version), Rheinland-Pfalz, Sachsen-Anhalt und Schleswig-Holstein (kein offener Dienst für 2022 gefunden). Antwortet ein Dienst nicht, bleibt die Angabe leer."
+   "grenzen": "Berechnete Pegel, keine Messung am Haus. Kartiert sind in der Regel nur Hauptverkehrsstraßen mit mehr als drei Millionen Kraftfahrzeugen im Jahr und die Ballungsräume; nennt die Karte am Punkt keinen Pegel, kann dort trotzdem eine laute, nicht kartierte Straße liegen. In Niedersachsen fehlen die Ballungsräume Hannover, Hildesheim, Braunschweig, Osnabrück, Oldenburg und Göttingen, die selbst kartieren. Der niedersächsische Dienst braucht oft mehr als zehn Sekunden. Nicht eingebunden: Bayern (der Dienst des Landesamts für Umwelt, CC BY 4.0, antwortete bei der Prüfung am 10. Dezember 2026 am selben Punkt abwechselnd mit einem Pegel und ohne Wert), Baden-Württemberg (eigene Nutzungsvereinbarung statt offener Lizenz), Mecklenburg-Vorpommern (Straßenebenen nicht abfragbar), Saarland (Dienst antwortet zu langsam und fehlerhaft), Bremen (Lizenzangabe ohne Version), Rheinland-Pfalz, Sachsen-Anhalt und Schleswig-Holstein (kein offener Dienst für 2022 gefunden). Antwortet ein Dienst nicht, bleibt die Angabe leer.",
+   "nutzung": "offen"
   },
   {
    "id": "schwertransport",
@@ -575,7 +640,8 @@
    "lizenz": "dl-de/by-2-0",
    "stand": "Laufend gepflegter Dienst; abgefragt wird bei jeder Anfrage, die Antwort wird einen Tag zwischengespeichert",
    "verarbeitung": "Im Umkreis von 1.500 Metern wird die nächste Strecke des Netzes gesucht und mit Straßenname, Wegeart und Entfernung in Luftlinie genannt.",
-   "grenzen": "Nur Hamburg. Die Zusammenstellung unterstützt Anträge auf Ausnahmegenehmigung (VEMAGS); sie ersetzt weder die Genehmigung noch die Prüfung des Fahrwegs. Der Weg von der Strecke bis zur Baustelle ist nicht geprüft."
+   "grenzen": "Nur Hamburg. Die Zusammenstellung unterstützt Anträge auf Ausnahmegenehmigung (VEMAGS); sie ersetzt weder die Genehmigung noch die Prüfung des Fahrwegs. Der Weg von der Strecke bis zur Baustelle ist nicht geprüft.",
+   "nutzung": "offen"
   },
   {
    "id": "anfahrt",
@@ -586,7 +652,8 @@
    "lizenz": "Open Database License (ODbL) 1.0; die aufbereiteten Dateien dieser Seite stehen ebenfalls unter ODbL",
    "stand": "Auszug vom 9. Dezember 2026; wird von Hand erneuert",
    "verarbeitung": "Aus dem Auszug werden die Straßen von der Autobahn bis zur Wohnstraße gelesen, die eine Durchfahrtshöhe, ein Gewicht, eine Achslast, eine Breite oder eine Länge als Zahl oder ein Lkw-Verbot tragen (rund 103.000 Einträge, davon 64.000 Gewichte, 17.500 Lkw-Verbote, 14.800 Höhen). Gespeichert wird die Mitte des Straßenabschnitts; mehrere Abschnitte derselben Straße mit demselben Wert erscheinen einmal.",
-   "grenzen": "Von Freiwilligen erfasst, nicht amtlich und nicht vollständig: Von rund 149.000 Straßenbrücken tragen nur etwa 10.500 ein Gewicht, von 52.000 Tunneln und Durchfahrten knapp 20.000 eine Höhe. Eine leere Liste heißt deshalb nicht, dass die Anfahrt frei ist. Zufahrten, Parkhäuser, Feld- und Waldwege sowie zeitliche und bedingte Beschränkungen fehlen. Entfernungen sind Luftlinie, keine Route. Maßgeblich sind die Schilder vor Ort; für Großraum- und Schwertransporte gilt das Genehmigungsverfahren."
+   "grenzen": "Von Freiwilligen erfasst, nicht amtlich und nicht vollständig: Von rund 149.000 Straßenbrücken tragen nur etwa 10.500 ein Gewicht, von 52.000 Tunneln und Durchfahrten knapp 20.000 eine Höhe. Eine leere Liste heißt deshalb nicht, dass die Anfahrt frei ist. Zufahrten, Parkhäuser, Feld- und Waldwege sowie zeitliche und bedingte Beschränkungen fehlen. Entfernungen sind Luftlinie, keine Route. Maßgeblich sind die Schilder vor Ort; für Großraum- und Schwertransporte gilt das Genehmigungsverfahren.",
+   "nutzung": "offen"
   },
   {
    "id": "umfeld",
@@ -597,7 +664,8 @@
    "lizenz": "ODbL",
    "stand": "Auszug vom 9. Dezember 2026; wird von Hand erneuert",
    "verarbeitung": "Rund 218.000 Einträge: Schulen, Kitas, Arzt- und Zahnarztpraxen, Apotheken, Krankenhäuser, Supermärkte, Baumärkte, Wertstoffhöfe und Tankstellen. Flächen zählen mit ihrem Mittelpunkt; dieselbe Einrichtung als Punkt und als Gebäude zählt einmal. Entfernungen sind Luftlinie. Praxen stehen ohne Namen da, weil der Name meist der einer Person ist. Die aufbereiteten Dateien unter /data/umfeld/ stehen ebenfalls unter der ODbL.",
-   "grenzen": "OpenStreetMap wird von Freiwilligen gepflegt und ist nicht vollständig; besonders Arztpraxen fehlen häufig, auf dem Land mehr als in der Stadt. Keine Angabe zu Öffnungszeiten, freien Plätzen, Schulform oder Fachrichtung. Baustoffhändler fehlen, weil sie in OpenStreetMap kaum erfasst sind."
+   "grenzen": "OpenStreetMap wird von Freiwilligen gepflegt und ist nicht vollständig; besonders Arztpraxen fehlen häufig, auf dem Land mehr als in der Stadt. Keine Angabe zu Öffnungszeiten, freien Plätzen, Schulform oder Fachrichtung. Baustoffhändler fehlen, weil sie in OpenStreetMap kaum erfasst sind.",
+   "nutzung": "offen"
   },
   {
    "id": "haltestellen",
@@ -608,7 +676,8 @@
    "lizenz": "CC BY 4.0",
    "stand": "Wöchentlich; gezählt an einem Dienstag, Samstag und Sonntag",
    "verarbeitung": "Je Haltestelle zählen alle Steige und Richtungen zusammen; jede Abfahrt außer dem letzten Halt einer Fahrt.",
-   "grenzen": "Soll-Fahrplan, keine Echtzeit. Entfernung in Luftlinie. S-Bahn, Regional- und Fernverkehr heißen in den Daten nur „Bahn“. Große Knoten bestehen aus mehreren getrennten Haltestellen."
+   "grenzen": "Soll-Fahrplan, keine Echtzeit. Entfernung in Luftlinie. S-Bahn, Regional- und Fernverkehr heißen in den Daten nur „Bahn“. Große Knoten bestehen aus mehreren getrennten Haltestellen.",
+   "nutzung": "offen"
   },
   {
    "id": "unfaelle",
@@ -619,7 +688,8 @@
    "lizenz": "dl-de/by-2-0",
    "stand": "Unfalljahre 2023 bis 2025",
    "verarbeitung": "Je Unfall ein Punkt; gezählt wird im Umkreis von 300 Metern.",
-   "grenzen": "Nur Unfälle mit Personenschaden, die die Polizei mit Koordinate erfasst hat; das sind rund 92 % der amtlichen Zahl. Die Zahl sagt nichts über Ursache oder Verkehrsmenge."
+   "grenzen": "Nur Unfälle mit Personenschaden, die die Polizei mit Koordinate erfasst hat; das sind rund 92 % der amtlichen Zahl. Die Zahl sagt nichts über Ursache oder Verkehrsmenge.",
+   "nutzung": "offen"
   },
   {
    "id": "kriminalitaet",
@@ -630,7 +700,8 @@
    "lizenz": "dl-de/by-2-0",
    "stand": "Berichtsjahr 2025 (Version 1.1 vom 1. April 2026), Vergleich mit Berichtsjahr 2019 (Version 1.0 vom 4. Februar 2020)",
    "verarbeitung": "Fallzahlen und aufgeklärte Fälle unverändert aus den Dateien des BKA (tools/kriminalitaet/build.py). Häufigkeit je 100.000 Einwohner wie beim BKA. Eisenach gehört seit 2021 zum Wartburgkreis; für 2019 sind beide addiert.",
-   "grenzen": "Erfasst sind nur Taten, die der Polizei bekannt wurden. Kreise mit weniger als 20 Fällen bleiben ohne Farbe. Eichsfeld und Unstrut-Hainich-Kreis haben seit 2019 Gemeinden getauscht; der Vergleich mit 2019 ist dort nur eine Näherung und so gekennzeichnet. Das BKA rechnet 2019 mit Einwohnerzahlen auf Grundlage des Zensus 2011, 2025 auf Grundlage des Zensus 2022; bundesweit liegt die ältere Zahl rund ein Prozent höher, die Veränderung seit 2019 fällt dadurch etwa einen Prozentpunkt zu hoch aus."
+   "grenzen": "Erfasst sind nur Taten, die der Polizei bekannt wurden. Kreise mit weniger als 20 Fällen bleiben ohne Farbe. Eichsfeld und Unstrut-Hainich-Kreis haben seit 2019 Gemeinden getauscht; der Vergleich mit 2019 ist dort nur eine Näherung und so gekennzeichnet. Das BKA rechnet 2019 mit Einwohnerzahlen auf Grundlage des Zensus 2011, 2025 auf Grundlage des Zensus 2022; bundesweit liegt die ältere Zahl rund ein Prozent höher, die Veränderung seit 2019 fällt dadurch etwa einen Prozentpunkt zu hoch aus.",
+   "nutzung": "offen"
   },
   {
    "id": "bevoelkerung",
@@ -640,7 +711,8 @@
    "herausgeber": "Einwohnerzahlen, die das Bundeskriminalamt seiner Häufigkeitszahl zugrunde legt (Fortschreibung der Statistischen Ämter)",
    "lizenz": "dl-de/by-2-0",
    "stand": "Wie in den PKS-Tabellen 2025 und 2019",
-   "verarbeitung": "Aus Fallzahl und Häufigkeitszahl der Zeile „Straftaten insgesamt“ zurückgerechnet."
+   "verarbeitung": "Aus Fallzahl und Häufigkeitszahl der Zeile „Straftaten insgesamt“ zurückgerechnet.",
+   "nutzung": "offen"
   },
   {
    "id": "unfaelle-kreis",
@@ -650,7 +722,8 @@
    "herausgeber": "Unfallatlas der Statistischen Ämter des Bundes und der Länder; Kreissummen aus den Unfallorten 2024 gezählt (tools/unfaelle/build.py)",
    "lizenz": "dl-de/by-2-0",
    "stand": "2024",
-   "grenzen": "268.519 Unfälle in den Daten gegen 290.701 in der amtlichen Statistik."
+   "grenzen": "268.519 Unfälle in den Daten gegen 290.701 in der amtlichen Statistik.",
+   "nutzung": "offen"
   },
   {
    "id": "einkommen",
@@ -661,7 +734,8 @@
    "lizenz": "Vervielfältigung und Verbreitung mit Quellenangabe gestattet",
    "stand": "Jahr 2024, Berechnungsstand August 2025, erschienen im November 2026; erscheint jährlich",
    "verarbeitung": "Tabelle 2.4 unverändert übernommen: verfügbares Einkommen der privaten Haushalte je Einwohner.",
-   "grenzen": "Ein Durchschnitt über alle Einwohner, kein Lohn und kein Haushaltseinkommen; wenige sehr hohe Einkommen heben den Wert eines Kreises deutlich. Die Werte des jüngsten Jahres sind vorläufig und werden bei Revisionen geändert. Nichts unterhalb des Kreises."
+   "grenzen": "Ein Durchschnitt über alle Einwohner, kein Lohn und kein Haushaltseinkommen; wenige sehr hohe Einkommen heben den Wert eines Kreises deutlich. Die Werte des jüngsten Jahres sind vorläufig und werden bei Revisionen geändert. Nichts unterhalb des Kreises.",
+   "nutzung": "offen"
   },
   {
    "id": "wohnen",
@@ -672,7 +746,8 @@
    "lizenz": "dl-de/by-2-0",
    "stand": "Stichtag 15. Mai 2022",
    "verarbeitung": "Nettokaltmiete und Leerstandsquote unverändert aus der Tabelle; die Anteile der Heizenergieträger aus den Wohnungszahlen der Tabelle berechnet (tools/zensus_kreise/build.py).",
-   "grenzen": "Die Werte gelten für den ganzen Kreis. Das Durchschnittsalter steht nicht in den Regionaltabellen und kommt aus der Bevölkerungsfortschreibung."
+   "grenzen": "Die Werte gelten für den ganzen Kreis. Das Durchschnittsalter steht nicht in den Regionaltabellen und kommt aus der Bevölkerungsfortschreibung.",
+   "nutzung": "offen"
   },
   {
    "id": "alter",
@@ -683,7 +758,8 @@
    "lizenz": "dl-de/by-2-0",
    "stand": "Stichtag 31. Dezember 2025, Tabelle vom 18. November 2026",
    "verarbeitung": "Unverändert übernommen (tools/alter/build.py).",
-   "grenzen": "Der Wert gilt für den ganzen Kreis. Die Fortschreibung rechnet die Einwohnerzahlen des Zensus 2022 mit Geburten, Sterbefällen und Umzügen weiter; das Durchschnittsalter im 1-km-Gitter stammt dagegen vom Zensus-Stichtag 15. Mai 2022, beide Zahlen sind deshalb nicht unmittelbar vergleichbar."
+   "grenzen": "Der Wert gilt für den ganzen Kreis. Die Fortschreibung rechnet die Einwohnerzahlen des Zensus 2022 mit Geburten, Sterbefällen und Umzügen weiter; das Durchschnittsalter im 1-km-Gitter stammt dagegen vom Zensus-Stichtag 15. Mai 2022, beide Zahlen sind deshalb nicht unmittelbar vergleichbar.",
+   "nutzung": "offen"
   },
   {
    "id": "grenzen",
@@ -691,7 +767,8 @@
    "gruppe": "Je Kreis",
    "url": "https://www.bkg.bund.de",
    "herausgeber": "© GeoBasis-DE / BKG, Verwaltungsgebiete 1:250.000",
-   "lizenz": "dl-de/by-2-0"
+   "lizenz": "dl-de/by-2-0",
+   "nutzung": "offen"
   },
   {
    "id": "karte",
@@ -701,7 +778,8 @@
    "herausgeber": "OpenFreeMap, © OpenMapTiles, © OpenStreetMap-Mitwirkende",
    "lizenz": "ODbL",
    "stand": "Laufend",
-   "verarbeitung": "Straßen im Bau stammen aus denselben Kacheln."
+   "verarbeitung": "Straßen im Bau stammen aus denselben Kacheln.",
+   "nutzung": "offen"
   },
   {
    "id": "hamburg",
@@ -712,7 +790,8 @@
    "lizenz": "dl-de/by-2-0; ODbL",
    "stand": "Gebäude: Ausgabe vom 28. April 2026; laut Herausgeber Grundrisse vom Jahresanfang, Höhen aus dem Laserscan 2022 mit Ergänzungen aus Luftbildern 2024 und 2025",
    "verarbeitung": "388.729 Gebäude unmittelbar aus den Dateien der Stadt: Grundriss aus dem Liegenschaftskataster, Trauf-, mittlere und Firsthöhe über dem Gelände, Dachflächen als Dreiecke. Aus der Nähe zeichnet die Karte die Dachformen; ebene Dächer und die Übersicht bleiben Blöcke.",
-   "grenzen": "Die Dachformen sind automatisch abgeleitet, Höhen laut Herausgeber auf etwa einen Meter genau, bei verwinkelten Dächern im Einzelfall gröber. Keine Fenster, Gauben oder Fassaden. Dachformen brauchen einen Browser mit WebGL 2, sonst bleibt es bei Blöcken. Tunneltiefen des Bahnnetzes geschätzt."
+   "grenzen": "Die Dachformen sind automatisch abgeleitet, Höhen laut Herausgeber auf etwa einen Meter genau, bei verwinkelten Dächern im Einzelfall gröber. Keine Fenster, Gauben oder Fassaden. Dachformen brauchen einen Browser mit WebGL 2, sonst bleibt es bei Blöcken. Tunneltiefen des Bahnnetzes geschätzt.",
+   "nutzung": "offen"
   },
   {
    "id": "fahrplan",
@@ -723,7 +802,8 @@
    "lizenz": "dl-de/by-2-0",
    "stand": "Ausgabe vom 20. November 2026; Stichtage 15., 19. und 20. Dezember 2026; wird von Hand erneuert",
    "verarbeitung": "Fahrten der U-Bahn, S-Bahn und AKN an einem Werktag, einem Samstag und einem Sonntag (3.452, 3.235 und 2.459 Fahrten). Die Karte rechnet daraus jede Sekunde, wo ein Zug laut Fahrplan ist; zwischen zwei Halten ist die Lage gleichmäßig über die Fahrzeit verteilt.",
-   "grenzen": "Soll-Fahrplan, keine Echtzeit: Verspätungen, Ausfälle und kurzfristige Sperrungen fehlen. Feiertage werden wie der Wochentag behandelt, auf den sie fallen. Montag bis Freitag gilt der Fahrplan des Stichtags Dienstag. Busse, Fähren und Regionalzüge sind nicht enthalten."
+   "grenzen": "Soll-Fahrplan, keine Echtzeit: Verspätungen, Ausfälle und kurzfristige Sperrungen fehlen. Feiertage werden wie der Wochentag behandelt, auf den sie fallen. Montag bis Freitag gilt der Fahrplan des Stichtags Dienstag. Busse, Fähren und Regionalzüge sind nicht enthalten.",
+   "nutzung": "offen"
   },
   {
    "id": "baeume",
@@ -734,7 +814,8 @@
    "lizenz": "dl-de/by-2-0",
    "stand": "Abruf vom 10. Dezember 2026, Berichtsjahr 2026; wird von Hand erneuert",
    "verarbeitung": "229.876 Bäume mit Art, Pflanzjahr, Kronendurchmesser und Stammumfang, unmittelbar aus dem Dienst der Stadt. Die Karte zeichnet die Krone als Kreis in ihrer angegebenen Breite. Pflanzjahre vor 1700 oder in der Zukunft gelten als keine Angabe (1.150 Bäume ohne Pflanzjahr, 809 ohne Kronendurchmesser).",
-   "grenzen": "Nur Bäume auf öffentlichen Straßenflurstücken; Bäume in Parks, Wäldern und auf Privatgrund sind nicht enthalten. Der Dienst liefert keine Baumhöhe, deshalb stehen die Bäume nicht als Körper in der 3D-Ansicht. Andere Städte sind noch nicht eingebunden."
+   "grenzen": "Nur Bäume auf öffentlichen Straßenflurstücken; Bäume in Parks, Wäldern und auf Privatgrund sind nicht enthalten. Der Dienst liefert keine Baumhöhe, deshalb stehen die Bäume nicht als Körper in der 3D-Ansicht. Andere Städte sind noch nicht eingebunden.",
+   "nutzung": "offen"
   },
   {
    "id": "suche",
@@ -742,7 +823,8 @@
    "gruppe": "Karte",
    "url": "https://photon.komoot.io",
    "herausgeber": "Photon (komoot) auf Basis von OpenStreetMap",
-   "lizenz": "ODbL"
+   "lizenz": "ODbL",
+   "nutzung": "offen"
   },
   {
    "id": "technik",
@@ -751,7 +833,8 @@
    "url": "https://maplibre.org",
    "herausgeber": "Saira Extra Condensed, Albert Sans, DM Mono (SIL Open Font License 1.1) · MapLibre GL JS (BSD-3-Clause) · D3 und TopoJSON (ISC)",
    "lizenz": "siehe links",
-   "verarbeitung": "Von dieser Seite selbst ausgeliefert."
+   "verarbeitung": "Von dieser Seite selbst ausgeliefert.",
+   "nutzung": "offen"
   }
  ]
 }
