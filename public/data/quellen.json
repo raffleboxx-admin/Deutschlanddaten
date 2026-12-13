@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle. Quellen mit nutzung \"nur nicht kommerziell\" dürfen nur nicht kommerziell genutzt werden (Bedingung in nutzungsbedingung); die Schnittstelle gibt sie nur mit nutzung=nichtkommerziell aus.",
- "anzahl": 81,
+ "anzahl": 82,
  "quellen": [
   {
    "id": "vergabe",
@@ -620,6 +620,18 @@
    "stand": "Tabelle 21111-01-03-4 (Schulen, Schülerinnen und Schüler nach Schularten, Schuljahresbeginn 2023/24) und 21111-02-06-4 (Absolvierende und Abgehende nach Abschlussart, 2023), Tabellenstand 13.03.2025; ohne Anmeldung gibt es nur den jüngsten Stand. Jährlich von Hand erneuert (tools/schulen/build.py).",
    "verarbeitung": "Werte je Kreis wie geliefert. Schüler je Schule und die Anteile (ausländische Schüler, Abgänger ohne Hauptschulabschluss, mit Hochschulreife) rechnet die Seite selbst.",
    "grenzen": "Nur allgemeinbildende Schulen, öffentliche und private; berufliche Schulen fehlen. Eine Schule, die mehrere Schularten führt, zählt bei jeder Art; die Zahl aller Schulen weist die Statistik deshalb nicht aus. Bei den Abschlüssen sind kleine Werte auf ein Vielfaches von drei gerundet. Werte gelten für den ganzen Kreis; keine Bewertung einzelner Schulen.",
+   "nutzung": "offen"
+  },
+  {
+   "id": "schulverzeichnisse",
+   "titel": "Amtliche Schulverzeichnisse",
+   "gruppe": "An der Adresse",
+   "url": "https://www.schulministerium.nrw/open-data",
+   "herausgeber": "Nordrhein-Westfalen: Ministerium für Schule und Bildung, Open Data „Schuldaten“ (Seite) · Berlin: Senatsverwaltung für Bildung, Jugend und Familie, Schulverzeichnis im Geoportal Berlin (Dienst)",
+   "lizenz": "Nordrhein-Westfalen dl-de/by-2-0 (laut Open-Data-Seite des Ministeriums); Berlin dl-de/zero-2-0 (laut Dienst)",
+   "stand": "Abgerufen am 13. Dezember 2026, neu mit python3 tools/schulen/amtlich.py; Berlin nennt das Schuljahr 2026/27.",
+   "verarbeitung": "Übernommen werden Name, Schulform, Träger (öffentlich oder frei/privat), Anschrift, Internetseite und Lage; Telefon, Fax und E-Mail nicht. Nordrhein-Westfalen: nur Schulen im Betrieb (auch solche, die zum Ende des Schuljahres auslaufen), ohne Schulaufsicht, Zentren für schulpraktische Lehrerausbildung und Seminare; Schulform nach der Schlüsselliste des Ministeriums; Lage aus den UTM-Koordinaten der Datei. Berlin: Schulform aus dem Feld „schulart“. Je Punkt die Schulen im Umkreis von 2 km Luftlinie, nach Entfernung.",
+   "grenzen": "Nur ein Standort je Schule (bei Schulen mit Teilstandorten meist der Hauptstandort). Keine Einzugsbereiche, keine Plätze, keine Bewertung. Andere Länder: noch nicht eingebunden, dort stehen die Schulen aus OpenStreetMap.",
    "nutzung": "offen"
   },
   {

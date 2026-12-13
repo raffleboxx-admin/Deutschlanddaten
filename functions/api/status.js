@@ -17,6 +17,7 @@ export const DATENSAETZE = [
   { id: 'bahn', name: 'Bahnstrecken, Bahnübergänge und Brücken', datei: '/data/bahn/meta.json', takt_tage: 7, quelle: 'bahn' },
   { id: 'laden', name: 'Öffentliche Ladesäulen', datei: '/data/laden/meta.json', takt_tage: 7, quelle: 'ladesaeulen' },
   { id: 'schulen', name: 'Schulen je Kreis und Land', datei: '/data/schulen.json', takt_tage: 400, quelle: 'schulen' },
+  { id: 'schulen-amtlich', name: 'Schulverzeichnisse Nordrhein-Westfalen und Berlin', datei: '/data/schulen_amtlich/meta.json', takt_tage: 200, quelle: 'schulverzeichnisse' },
   { id: 'wirtschaft', name: 'Arbeit und Wirtschaft je Kreis', datei: '/data/wirtschaft.json', takt_tage: 7, quelle: 'wirtschaft' },
   { id: 'baumarkt', name: 'Bauhauptgewerbe und Bauland je Kreis', datei: '/data/baumarkt.json', takt_tage: 7, quelle: 'baumarkt' },
   { id: 'baupreise', name: 'Baupreisindizes', datei: '/data/baupreise.json', takt_tage: 60, quelle: 'baupreise' },
