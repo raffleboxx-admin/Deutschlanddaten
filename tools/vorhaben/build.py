@@ -2,7 +2,7 @@
 """Vorhaben des Bundesverkehrswegeplans 2030 (Straße und Schiene) als eine GeoJSON-Datei.
 
 Quelle: WFS des Bundesministeriums für Verkehr, map.bvwp-projekte.de (PRINS), CC BY 4.0.
-Aufruf: python3 tools/vorhaben/build.py   -> public/data/vorhaben.json
+Aufruf: python3 tools/vorhaben/build.py   -> public/data/vorhaben.json und vorhaben_schiene.json (nur Schiene; ohne Abruf neu schreiben: --nur-schiene)
 """
 import json, datetime, urllib.request, pathlib
 
@@ -66,8 +66,19 @@ def main():
         'features': feats,
     }
     ZIEL.write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    schiene(out)
+
+
+def schiene(out):
+    """Nur die Schienenvorhaben für die Kartenebene „Geplante Bahnstrecken“ (lädt beim Start, deshalb klein)."""
+    s = {'type': 'FeatureCollection', 'meta': out['meta'], 'features': [f for f in out['features'] if f['properties'].get('art') == 'schiene']}
+    (ZIEL.parent / 'vorhaben_schiene.json').write_text(json.dumps(s, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     print(ZIEL, ZIEL.stat().st_size, out['meta']['anzahl'])
 
 
 if __name__ == '__main__':
-    main()
+    import sys
+    if '--nur-schiene' in sys.argv:
+        schiene(json.loads(ZIEL.read_text(encoding='utf-8')))
+    else:
+        main()
