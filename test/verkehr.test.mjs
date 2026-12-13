@@ -212,7 +212,12 @@ import { ctx } from './hilfe.mjs';
     assert.ok(j.beschraenkungen.every((b, i, l) => b.entfernung_m <= 2000 && (!i || l[i - 1].entfernung_m <= b.entfernung_m)));
     const ho = j.arten.find((a) => a.id === 'hoehe'); assert.ok(ho.kleinster_wert.wert > 0 && ho.kleinster_wert.einheit === 'm');
     assert.equal(new Set(j.beschraenkungen.filter((b) => b.strasse).map((b) => b.art + b.wert + b.strasse)).size, j.beschraenkungen.filter((b) => b.strasse).length);
+    // Lkw-Parken: nächste Plätze an der Autobahn, aufsteigend nach Entfernung, höchstens drei; auf der Nordsee keiner im Umkreis
+    { const k = await (await an.onRequestGet(ctx('/api/v1/anfahrt?lat=50.11&lon=8.68'))).json(), l = k.lkw_parken;
+      assert.ok(l && l.anzahl === 3 && l.lizenz === 'GeoNutzV' && l.stand, 'lkw_parken Frankfurt'); assert.ok(l.plaetze[0].entfernung_m <= l.plaetze[2].entfernung_m && l.plaetze.every((p) => p.name && p.entfernung_m <= 50000));
+      assert.ok(l.plaetze.some((p) => /^A \d/.test(p.autobahn || '')), 'Autobahn genannt'); }
     r = await an.onRequestGet(ctx('/api/v1/anfahrt?lat=54.2&lon=7.6')); j = await r.json(); assert.equal(j.anzahl, 0);
+    assert.equal(j.lkw_parken.anzahl, 0);
     r = await an.onRequestGet(ctx('/api/v1/anfahrt?lat=53.55&lon=9.99&radius=9000')); assert.equal(r.status, 400);
     r = await an.onRequestGet(ctx('/api/v1/anfahrt?lat=53.5503&lon=9.9920&format=csv')); assert.ok((await r.text()).includes('art;art_name;wert;einheit;strasse'));
   }
