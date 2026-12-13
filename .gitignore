@@ -3,3 +3,4 @@ node_modules/
 tools/bohrungen_gbl/quelle/
 __pycache__/
 *.pyc
+docs/analyse/.regionen.json
