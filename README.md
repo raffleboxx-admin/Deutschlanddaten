@@ -88,6 +88,8 @@ Geprüft am 8. Dezember 2026 mit `wrangler pages dev` und einem echten Browser (
 
 ## Daten und Lizenzen
 
+Für die Daten braucht niemand eine Genehmigung; es gelten die Lizenzen der Quellen. CC0 und dl-de/zero-2-0: keine Bedingungen. dl-de/by-2-0 und CC BY 4.0: Quelle nennen, Lizenz verlinken, Veränderung kenntlich machen. ODbL (OpenStreetMap): „© OpenStreetMap-Mitwirkende“ nennen, abgeleitete Datenbanken öffentlich nur unter ODbL weitergeben. „Nur nicht kommerziell“: nur ohne Gewinnabsicht, in der Schnittstelle erst mit `nutzung=nichtkommerziell`; wird das Projekt kommerziell, müssen diese Quellen heraus. Jede Antwort nennt `quelle` und `lizenz`; Einzelheiten unter `quellen.html#weiternutzung`. Der Code steht unter der Apache License 2.0 (`LICENSE`).
+
 | Daten | Quelle | Lizenz |
 |---|---|---|
 | Kriminalität 2019 und 2025 | PKS Bundeskriminalamt, Tabelle 01 Kreise, direkt aus den Dateien von bka.de (`python3 tools/kriminalitaet/build.py`) | dl-de/by-2-0 |
