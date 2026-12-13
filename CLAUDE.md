@@ -18,7 +18,8 @@ Dieses Dokument enthält Aufbau, Grundsätze und Regeln. Die Einzelheiten je Ber
 - `docs/hamburg.md`: LoD2-Gebäude und Dächer, Straßenbäume, Bahnen nach Fahrplan.
 - `docs/daten.md`: Kreisdaten, Zensus-Gitter 1 km und 100 m, bekannte Mängel in den Daten.
 - `docs/betrieb.md`: Deploy, Stand der Prüfung, offene Punkte, Reihenfolge, `tools/pipeline/`.
-- `docs/recherche/`: Quellenkatalog mit Prüfstand, Bedarf, Zielgruppen, je Thema eine Recherche.
+- `docs/recherche/`: Quellenkatalog mit Prüfstand, Bedarf, Zielgruppen, je Thema eine Recherche. Neueste Gesamtübersicht offener, noch nicht angebundener Quellen: `docs/recherche/luecken-2026-12.md`; 3D-Bibliotheken: `docs/recherche/3d-darstellung.md`.
+- `docs/analyse/`: Regionalanalyse aus den Kreisdaten (`regionen.md`, `regionen.csv`, neu rechnen mit `python3 tools/analyse/regionen.py`); keine Gesamtnote, nur Kennzahlen und Muster.
 
 ## Aufbau und Grundsätze
 
