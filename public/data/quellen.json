@@ -715,7 +715,7 @@
    "lizenz": "dl-de/by-2-0",
    "stand": "Unfalljahre 2023 bis 2025",
    "verarbeitung": "Je Unfall ein Punkt; gezählt wird im Umkreis von 300 Metern.",
-   "grenzen": "Nur Unfälle mit Personenschaden, die die Polizei mit Koordinate erfasst hat; das sind rund 92 % der amtlichen Zahl. Die Zahl sagt nichts über Ursache oder Verkehrsmenge.",
+   "grenzen": "Nur Unfälle mit Personenschaden, die die Polizei mit Koordinate erfasst hat: 2025 rund 92 % der amtlichen Zahl, je Land zwischen 76 % (Niedersachsen) und 96 % (Sachsen), je Kreis zwischen 49 % (Emden) und 98 %. Die Ortsauskunft nennt den Anteil des Kreises dazu (Feld vollstaendigkeit). Die Zahl sagt nichts über Ursache oder Verkehrsmenge.",
    "nutzung": "offen"
   },
   {
@@ -745,11 +745,12 @@
    "id": "unfaelle-kreis",
    "titel": "Verkehrsunfälle je Kreis",
    "gruppe": "Je Kreis",
-   "url": "https://unfallatlas.statistikportal.de",
-   "herausgeber": "Unfallatlas der Statistischen Ämter des Bundes und der Länder; Kreissummen aus den Unfallorten 2024 gezählt (tools/unfaelle/build.py)",
+   "url": "https://www.regionalstatistik.de",
+   "herausgeber": "Statistische Ämter des Bundes und der Länder: Regionalstatistik, Tabelle 46241-01-04-4 (Statistik der Straßenverkehrsunfälle, Kreise)",
    "lizenz": "dl-de/by-2-0",
-   "stand": "2024",
-   "grenzen": "268.519 Unfälle in den Daten gegen 290.701 in der amtlichen Statistik.",
+   "stand": "2025 (Tabelle vom 30.09.2026)",
+   "verarbeitung": "Unfälle mit Personenschaden je Kreis unverändert aus der amtlichen Tabelle (tools/unfaelle/kreise.py). Unfälle mit Getöteten oder Schwerverletzten aus den Unfallorten 2025 je Kreis gezählt, weil die Tabelle Schwerverletzte nicht ausweist. Anteil des Atlas je Land und Kreis in /data/unfaelle/abdeckung.json.",
+   "grenzen": "Alle Unfälle: vollständig. Schwere Unfälle: Der Unfallatlas enthält 2025 nur 273.007 der 297.364 amtlichen Unfälle (rund 92 %), in Niedersachsen nur 76 %; Vergleiche zwischen Ländern sind dort unsicher. Bis 13. Dezember 2026 kamen auch die Unfälle insgesamt aus dem Atlas (2024), Niedersachsen erschien dadurch rund ein Viertel zu niedrig.",
    "nutzung": "offen"
   },
   {
@@ -804,7 +805,7 @@
    "url": "#einkommen",
    "herausgeber": "Eigene Auswertung dieses Projekts, gerechnet aus Quellen dieser Liste: Einkommen je Kreis, Arbeit und Wirtschaft im Kreis (Arbeitslosenquote), Wohnen je Kreis (Miete), Kriminalität, Verkehrsunfälle je Kreis, Bevölkerung je Kreis, Einrichtungen im Umfeld, Haltestellen und Abfahrten, Festnetz-Internet und Nachbarschaft im 1-km-Gitter (Einwohner zur Gewichtung). Tabelle und Methode: lebensqualitaet.md, lebensqualitaet.csv",
    "lizenz": "Es gelten die Lizenzen der Ausgangsdaten (dl-de/by-2-0, CC BY 4.0, ODbL für die OpenStreetMap-Anteile; Einkommen: Vervielfältigung und Verbreitung mit Quellenangabe gestattet). Die Namensnennung der Ausgangsquellen bleibt bei jeder Weitergabe Pflicht.",
-   "stand": "Gerechnet am 13. Dezember 2026; Jahre gemischt: Einkommen 2024, Arbeitslosigkeit und Straftaten 2025, Unfälle 2024, Miete und Einwohnergitter Zensus 2022, OpenStreetMap und Fahrplan Dezember 2026, Breitband Juni 2026",
+   "stand": "Gerechnet am 13. Dezember 2026; Jahre gemischt: Einkommen 2024, Arbeitslosigkeit und Straftaten 2025, Unfälle 2025, Miete und Einwohnergitter Zensus 2022, OpenStreetMap und Fahrplan Dezember 2026, Breitband Juni 2026",
    "verarbeitung": "Sechs gleich gewichtete Bereiche (Einkommen und Arbeit, Wohnkosten, Sicherheit, Nahversorgung, Nahverkehr, Internet); jede Kennzahl als Perzentilrang 0–100 unter den 400 Kreisen, Index als Mittel der Bereiche. Nahversorgung, Nahverkehr und Internet nach Einwohnern des 1-km-Gitters gewichtet.",
    "grenzen": "Eine Setzung, keine amtliche Bewertung: Auswahl und Gewichte sind Entscheidungen des Projekts. Es fehlen Grün, Luft, Lärm, Hitze, Schulqualität und Neuvertragsmieten. Straftaten zählen am Tatort, Mieten sind Bestandsmieten von 2022, Arztpraxen fehlen in OpenStreetMap häufig. Gilt für ganze Kreise; für Adressen vergibt die Seite keine Note, und über Bewohner sagt der Index nichts. Er steht bisher nur im Repository, nicht auf der Karte.",
    "nutzung": "offen"

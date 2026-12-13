@@ -21,6 +21,15 @@ Eine Nicht-Existenz lässt sich nicht beweisen. Die Suche lief über eine US-Suc
 7. Der "Digitale Zwilling Deutschland" des BKG ist kein Konkurrent für Bürger: Laut Projektseite läuft er bis Dezember 2026 und nennt als Nutzer nur Bundesbehörden, einen öffentlichen Viewer nennt die Seite nicht.
 8. Mehrere frühere Versuche in derselben Nische sind eingestellt (Datenguide: API seit Juni 2024 abgeschaltet; Deutschland123: "ruht bis auf weiteres"). Das spricht für die Lücke, aber auch für das Risiko beim Dauerbetrieb.
 
+## Stand der Qualität (13. Dezember 2026)
+
+Punkt 5 und 6 des Urteils galten am 9. Dezember 2026. Seither:
+
+- Herkunft: Kriminalität kommt direkt vom BKA, Wohnen aus der Regionaltabelle des Zensus, Alter, Arbeit und Wirtschaft aus der Regionalstatistik, Unfälle je Kreis aus der amtlichen Tabelle 46241-01-04-4 (bis 13. Dezember 2026 aus den Atlaspunkten mit nur rund 92 %, in Niedersachsen 76 %). Keine Kreisebene stützt sich mehr auf Aufbereitungen Dritter.
+- Feinheit: Zensus im 1-km- und 100-m-Gitter, Unfälle als Einzelpunkte im Umkreis der Adresse (mit Angabe, wie viel der Atlas im Kreis enthält), dazu Landesdienste am Punkt (Bebauungsplan, Lärm, Denkmal, Grundwasser und andere, siehe `docs/bau.md`).
+- Dauerbetrieb: täglicher Abgleich mit `/api/status`; seit 13. Dezember 2026 legt der Ausfall einer Quelle den Abgleich der übrigen nicht mehr lahm.
+- Weiter schwächer als die Ämter: Tiefe (INKAR, Regionalatlas: Hunderte Kennzahlen und Zeitreihen; das Projekt führt 26 Kreisebenen, Vergleichsjahr nur bei der Kriminalität) und die fehlenden Betreiberangaben.
+
 ## Die 8 nächsten Angebote
 
 | Name | Adresse | Unterschied in einem Satz |

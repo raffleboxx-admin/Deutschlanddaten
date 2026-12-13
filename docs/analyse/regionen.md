@@ -6,7 +6,7 @@ Auf Wunsch des Nutzers erstellt. Grundlage sind ausschließlich die Kreisdaten, 
 
 - Sie vergleicht **Kennzahlen**, sie vergibt **keine Gesamtnote** für Lebensqualität. (Eine ausdrücklich als Setzung gekennzeichnete Bewertung je Kreis steht seit 13. Dezember 2026 auf Wunsch des Nutzers in `lebensqualitaet.md`.) Wie gut es sich irgendwo lebt, hängt an Dingen, die keine dieser Tabellen misst (Nachbarschaft, Natur, Wege, eigene Ansprüche), und an der Gewichtung, die jeder anders setzt.
 - Alle Werte gelten für den **ganzen Kreis**. Innerhalb eines Kreises liegen Welten; dafür gibt es die Ortsauskunft und das 100-m-Gitter.
-- Die Jahre sind gemischt: Zensus 2022 (Miete, Leerstand, Heizung), Einkommen 2024, Arbeitsmarkt und Insolvenzen 2025, Straftaten 2025, Unfälle 2024, Baugenehmigungen 2021–2023, Energieanlagen und Ladepunkte Dezember 2026.
+- Die Jahre sind gemischt: Zensus 2022 (Miete, Leerstand, Heizung), Einkommen 2024, Arbeitsmarkt und Insolvenzen 2025, Straftaten 2025, Unfälle 2025 (seit 13. Dezember 2026 amtliche Kreiszahlen statt Unfallatlas 2024), Baugenehmigungen 2021–2023, Energieanlagen und Ladepunkte Dezember 2026.
 - Straftaten werden am Tatort gezählt; Städte mit vielen Pendlern, Besuchern und Bahnhöfen haben deshalb höhere Häufigkeitszahlen, ohne dass Bewohner häufiger betroffen sein müssen.
 - Energieanlagen: nur Einheiten ab 100 kW mit veröffentlichter Koordinate aus dem Marktstammdatenregister. Über die vereinfachten Kreisgrenzen fallen 2.393 Einheiten (vor allem Offshore-Wind) heraus. Große konventionelle Kraftwerke fehlen als Punkt.
 
