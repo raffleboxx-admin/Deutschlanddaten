@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle. Quellen mit nutzung \"nur nicht kommerziell\" dürfen nur nicht kommerziell genutzt werden (Bedingung in nutzungsbedingung); die Schnittstelle gibt sie nur mit nutzung=nichtkommerziell aus.",
- "anzahl": 82,
+ "anzahl": 83,
  "quellen": [
   {
    "id": "vergabe",
@@ -680,6 +680,18 @@
    "stand": "Ende Juni 2026; die Bundesnetzagentur veröffentlicht vierteljährlich",
    "verarbeitung": "Für jede der 35,8 Millionen Gitterzellen von 100 m übernimmt die Seite, wie viele der vier Netzbetreiber (Deutsche Telekom, Vodafone, Telefónica, 1&1) dort 2G, 4G, 5G und eigenständiges 5G melden.",
    "grenzen": "Berechnete Angaben der Netzbetreiber für den Empfang im Freien, keine Messung. In Gebäuden, Kellern und Baugruben ist der Empfang schwächer. Welcher Betreiber eine Zelle versorgt, nennt der Datensatz nicht; das zeigt die Karte der Bundesnetzagentur.",
+   "nutzung": "offen"
+  },
+  {
+   "id": "wohnlagen",
+   "titel": "Wohnlagen nach Mietspiegel (Berlin)",
+   "gruppe": "An der Adresse",
+   "url": "https://gdi.berlin.de/services/wfs/wohnlagenadr2026?SERVICE=WFS&amp;REQUEST=GetCapabilities",
+   "herausgeber": "Senatsverwaltung für Stadtentwicklung, Bauen und Wohnen Berlin, „Wohnlagen nach Adressen zum Berliner Mietspiegel 2026“ (Dienst)",
+   "lizenz": "dl-de/zero-2-0 (laut Dienst)",
+   "stand": "Mietspiegel 2026; abgefragt wird bei jeder Anfrage, die Antwort wird einen Tag zwischengespeichert.",
+   "verarbeitung": "Am Punkt werden die verzeichneten Adressen im Umkreis von 40 m abgefragt; die nächste gilt, mit Wohnlage, Adresse, Bezirk und Planungsraum wie im Verzeichnis. Gespeichert wird nichts.",
+   "grenzen": "Die Wohnlage beschreibt das weitere Wohnumfeld im Vergleich zu allen Berliner Adressen, nicht das Haus. Liegt der Punkt zwischen zwei Häusern, kann die Nachbaradresse gemeint sein; maßgeblich ist der Eintrag der eigenen Hausnummer. Andere Städte sind nicht eingebunden.",
    "nutzung": "offen"
   },
   {

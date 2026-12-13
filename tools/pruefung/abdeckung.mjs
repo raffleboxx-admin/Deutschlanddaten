@@ -33,6 +33,8 @@ const zahl = (n, txt) => (n ? ['ja', n + ' ' + txt] : ['leer', 'nichts im Umkrei
 export const THEMEN = [
   // Grundstück und Planung
   ['bodenrichtwert', 'Bodenrichtwert', 'Grundstück und Planung', '/api/v1/bodenrichtwert', (j) => abg(j, (j.werte || []).length > 0)],
+  ['immobilienrichtwert', 'Immobilienrichtwert (Kaufpreis je m² Wohnfläche)', 'Grundstück und Planung', '/api/v1/immobilienrichtwert', (j) => abg(j, (j.werte || []).length > 0)],
+  ['wohnlage', 'Wohnlage nach Mietspiegel', 'Grundstück und Planung', '/api/v1/wohnlage', (j) => abg(j, !!j.gefunden)],
   ['bebauungsplan', 'Bebauungsplan', 'Grundstück und Planung', '/api/v1/bebauungsplan', (j) => abg(j, j.anzahl > 0)],
   ['flurstueck', 'Flurstück', 'Grundstück und Planung', '/api/v1/flurstueck', (j) => abg(j, !!j.flurstueck)],
   ['satzungen', 'Satzungen (Stellplatz, Baumschutz)', 'Grundstück und Planung', '/api/v1/satzungen', (j) => abg(j)],
@@ -107,9 +109,9 @@ export async function pruefen() {
 // Blickwinkel: wer fragt, was, und welche Themen beantworten das. Setzung, keine Messung; dient nur der Rangfolge der Lücken.
 export const BLICKWINKEL = [
   ['kauf', 'Hauskäufer und Eigentümer', 'Was darf ich hier bauen, was ist der Boden wert, droht Wasser, wie werde ich heizen?',
-    ['bodenrichtwert', 'bebauungsplan', 'flurstueck', 'denkmal', 'standort.hochwassergefahr', 'standort.starkregen', 'wasserrecht', 'altlasten', 'waerme', 'laerm.strasse', 'laerm.schiene', 'standort.radon', 'gebaeude']],
+    ['bodenrichtwert', 'immobilienrichtwert', 'bebauungsplan', 'flurstueck', 'denkmal', 'standort.hochwassergefahr', 'standort.starkregen', 'wasserrecht', 'altlasten', 'waerme', 'laerm.strasse', 'laerm.schiene', 'standort.radon', 'gebaeude']],
   ['miete', 'Mieter und Umziehende', 'Wie laut ist es, was gibt es in der Nähe, wie komme ich weg, wie schnell ist das Netz?',
-    ['laerm.strasse', 'laerm.schiene', 'umfeld', 'haltestellen', 'breitband', 'unfaelle', 'gesundheit', 'baeume', 'gemeinde', 'schulen']],
+    ['laerm.strasse', 'laerm.schiene', 'umfeld', 'haltestellen', 'breitband', 'unfaelle', 'gesundheit', 'baeume', 'gemeinde', 'schulen', 'wohnlage']],
   ['bau', 'Bauunternehmen', 'Wo gibt es Aufträge, kann ich morgen arbeiten, was steckt im Boden, wie komme ich hin?',
     ['vergabe', 'bauwetter', 'boden', 'grundwasser', 'bohrungen', 'altlasten', 'georisiko', 'anfahrt', 'ort.baustellen', 'zaehlstellen', 'flurstueck', 'bebauungsplan', 'bauprojekte']],
   ['plan', 'Architekten und Planungsbüros', 'Was gilt planungsrechtlich, welche Satzungen, welcher Baugrund, welche Wassergefahr?',
