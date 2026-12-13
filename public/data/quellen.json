@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle. Quellen mit nutzung \"nur nicht kommerziell\" dürfen nur nicht kommerziell genutzt werden (Bedingung in nutzungsbedingung); die Schnittstelle gibt sie nur mit nutzung=nichtkommerziell aus.",
- "anzahl": 73,
+ "anzahl": 74,
  "quellen": [
   {
    "id": "vergabe",
@@ -795,6 +795,18 @@
    "url": "https://www.bkg.bund.de",
    "herausgeber": "© GeoBasis-DE / BKG, Verwaltungsgebiete 1:250.000",
    "lizenz": "dl-de/by-2-0",
+   "nutzung": "offen"
+  },
+  {
+   "id": "lebensqualitaet",
+   "titel": "Lebensqualitäts-Index je Kreis (eigene Auswertung)",
+   "gruppe": "Je Kreis",
+   "url": "#einkommen",
+   "herausgeber": "Eigene Auswertung dieses Projekts, gerechnet aus Quellen dieser Liste: Einkommen je Kreis, Arbeit und Wirtschaft im Kreis (Arbeitslosenquote), Wohnen je Kreis (Miete), Kriminalität, Verkehrsunfälle je Kreis, Bevölkerung je Kreis, Einrichtungen im Umfeld, Haltestellen und Abfahrten, Festnetz-Internet und Nachbarschaft im 1-km-Gitter (Einwohner zur Gewichtung). Tabelle und Methode: lebensqualitaet.md, lebensqualitaet.csv",
+   "lizenz": "Es gelten die Lizenzen der Ausgangsdaten (dl-de/by-2-0, CC BY 4.0, ODbL für die OpenStreetMap-Anteile; Einkommen: Vervielfältigung und Verbreitung mit Quellenangabe gestattet). Die Namensnennung der Ausgangsquellen bleibt bei jeder Weitergabe Pflicht.",
+   "stand": "Gerechnet am 13. Dezember 2026; Jahre gemischt: Einkommen 2024, Arbeitslosigkeit und Straftaten 2025, Unfälle 2024, Miete und Einwohnergitter Zensus 2022, OpenStreetMap und Fahrplan Dezember 2026, Breitband Juni 2026",
+   "verarbeitung": "Sechs gleich gewichtete Bereiche (Einkommen und Arbeit, Wohnkosten, Sicherheit, Nahversorgung, Nahverkehr, Internet); jede Kennzahl als Perzentilrang 0–100 unter den 400 Kreisen, Index als Mittel der Bereiche. Nahversorgung, Nahverkehr und Internet nach Einwohnern des 1-km-Gitters gewichtet.",
+   "grenzen": "Eine Setzung, keine amtliche Bewertung: Auswahl und Gewichte sind Entscheidungen des Projekts. Es fehlen Grün, Luft, Lärm, Hitze, Schulqualität und Neuvertragsmieten. Straftaten zählen am Tatort, Mieten sind Bestandsmieten von 2022, Arztpraxen fehlen in OpenStreetMap häufig. Gilt für ganze Kreise; für Adressen vergibt die Seite keine Note, und über Bewohner sagt der Index nichts. Er steht bisher nur im Repository, nicht auf der Karte.",
    "nutzung": "offen"
   },
   {
