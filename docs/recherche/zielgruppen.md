@@ -130,6 +130,14 @@ Gemeindeebene seit 10. Dezember 2026: `v1/gemeinde` und `v1/gemeinden` (CSV je K
 - Preise von ibau, DTAD, bi-medien, dvlp.energy, Nefino, Wetterkontor, PriceHubble-API: nicht veröffentlicht oder nicht gefunden. Die Preise für Vergabe24 und subreport stammen von einem Wettbewerber (Jorpex); die Preisseite von Vergabe24 gab 404.
 - Welche Funktionen oeffentlichevergabe.de und service.bund.de Unternehmen genau bieten (Suchauftrag, E-Mail, ELSTER-Pflicht): beide Seiten waren nicht lesbar.
 - Welcher Anteil der Unterschwellen-Bauvergaben im Bekanntmachungsservice landet: keine Zahl gefunden. Das ist die wichtigste offene Frage für Rang 1.
+- Nachsuche 13. Dezember 2026 (GovData, Landes- und Stadtportale, Plattformen selbst): Außerhalb Nordrhein-Westfalens bietet keine Vergabeplattform offene Ausschreibungen maschinenlesbar unter offener Lizenz an.
+  - Berlin: Der RSS-Feed der Vergabeplattform passt fachlich (PLZ, Frist, VOB/A). Laut Impressum und Nutzungsbedingungen ist aber die öffentliche Verbreitung und das Einstellen in Datenbanken Dritter verboten.
+  - Hessen: Die HAD verkauft die XML-Schnittstelle als Lizenz.
+  - Sachsen und Bremen (Vergabe@Net): Weiternutzung ausdrücklich untersagt.
+  - Bayern, Schleswig-Holstein und Sachsen-Anhalt: kein Export, keine Lizenz.
+  - Brandenburg, Rheinland-Pfalz und Niedersachsen (cosinex wie vergabe.NRW): Die Software kann denselben Open-Data-Export, aber keine ID ist veröffentlicht. Eine Anfrage beim Land wäre der aussichtsreichste Weg; `tools/vergabe/nrw.py` könnte sie sofort lesen.
+  - Einzelne Gemeinden: Meerbusch (CC0, Opendatasoft) und Leipzig (nur abgeschlossene Vergaben ab 75.000 €).
+  - service.bund.de: Der RSS-Feed nennt keine Lizenz.
 - Zahl der Betriebe je Gewerk (Elektro, SHK, Dach) und im Bauhauptgewerbe: nur die Gesamtzahl von 1.038.126 Handwerksbetrieben Ende 2025 gefunden [S, ZDH]. Aktuelle Quote der Handwerksbetriebe mit öffentlichen Aufträgen: nur eine Umfrage von 2005 gefunden, daher nicht verwendet.
 - Tatsächliche Nutzung von RSS/Atom und iCal bei Handwerkern; Bedarf von Hausverwaltungen; ob Versicherungsmakler den GDV-Check einbinden dürfen: keine Belege.
 - Impressumspflicht im konkreten Fall, Zulässigkeit der Auftragnehmer-Rangliste, ODbL-Wortlaut: nicht rechtlich geprüft.

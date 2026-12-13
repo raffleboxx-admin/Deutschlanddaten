@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle. Quellen mit nutzung \"nur nicht kommerziell\" dürfen nur nicht kommerziell genutzt werden (Bedingung in nutzungsbedingung); die Schnittstelle gibt sie nur mit nutzung=nichtkommerziell aus.",
- "anzahl": 80,
+ "anzahl": 81,
  "quellen": [
   {
    "id": "vergabe",
@@ -668,6 +668,18 @@
    "stand": "Ende Juni 2026; die Bundesnetzagentur veröffentlicht vierteljährlich",
    "verarbeitung": "Für jede der 35,8 Millionen Gitterzellen von 100 m übernimmt die Seite, wie viele der vier Netzbetreiber (Deutsche Telekom, Vodafone, Telefónica, 1&1) dort 2G, 4G, 5G und eigenständiges 5G melden.",
    "grenzen": "Berechnete Angaben der Netzbetreiber für den Empfang im Freien, keine Messung. In Gebäuden, Kellern und Baugruben ist der Empfang schwächer. Welcher Betreiber eine Zelle versorgt, nennt der Datensatz nicht; das zeigt die Karte der Bundesnetzagentur.",
+   "nutzung": "offen"
+  },
+  {
+   "id": "immobilienrichtwerte",
+   "titel": "Immobilienrichtwerte (Nordrhein-Westfalen)",
+   "gruppe": "An der Adresse",
+   "url": "https://www.wms.nrw.de/boris/wms_nw_irw?SERVICE=WMS&amp;REQUEST=GetCapabilities",
+   "herausgeber": "Oberer Gutachterausschuss für Grundstückswerte im Land Nordrhein-Westfalen und die örtlichen Gutachterausschüsse, BORIS-NRW (Dienst, boris.nrw.de)",
+   "lizenz": "dl-de/zero-2-0 (laut Dienst: „Jede Nutzung ist ohne Einschränkungen oder Bedingungen zulässig“)",
+   "stand": "Stichtag laut Dienst, zuletzt 1. Januar 2026; abgefragt wird bei jeder Anfrage, die Antwort wird einen Tag zwischengespeichert.",
+   "verarbeitung": "Am Punkt werden die Werte der vier Wohnteilmärkte übernommen (Eigentumswohnungen, Ein- und Zweifamilienhäuser, Reihen- und Doppelhäuser, Mehrfamilienhäuser), jeweils mit Stichtag, Baujahr und Wohnfläche des Normobjekts, Zone und Gutachterausschuss.",
+   "grenzen": "Ein Immobilienrichtwert ist ein durchschnittlicher Lagewert für ein Normobjekt, kein Verkehrswert; Abweichungen in Baujahr, Größe oder Ausstattung berücksichtigt erst der Grundstücksmarktbericht. Nicht jeder Ausschuss nennt für jeden Teilmarkt einen Wert (in Teilen von Dortmund und der Münsteraner Innenstadt etwa keinen). Gewerbe-, Büro- und gemischt genutzte Teilmärkte stehen im Dienst, sind hier aber nicht übernommen, weil die Bezugsfläche nicht angegeben ist. Andere Länder: kein offener Dienst gefunden (Suche im Geodatenkatalog der GDI-DE am 13. Dezember 2026).",
    "nutzung": "offen"
   },
   {

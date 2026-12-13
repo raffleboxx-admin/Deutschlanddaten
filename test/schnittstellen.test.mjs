@@ -91,6 +91,16 @@ const ort = await import('../functions/api/v1/ort.js');
   { const h = '<td>Wertermittlungsstichtag</td><td>01.01.2026</td><td>Nummer der Bodenrichtwertzone</td><td>1012</td><td>Bodenrichtwert</td><td>8045 &#8364;/m&sup2;</td><td>Entwicklungszustand</td><td>B</td><td>Beitragsrechtlicher Zustand</td><td>bf</td><td>Nutzungsart</td><td>MK</td><td>Gemeinde</td><td>Mainz</td><td>Gemarkung</td><td>Mainz</td>';
     const rp = await bodenrichtwertAm(8.27, 50.0, '07315', antw(h)); assert.ok(rp.land === 'Rheinland-Pfalz' && rp.werte[0].wert_eur_je_m2 === 8045 && rp.werte[0].nutzung === 'Kerngebiet (MK)' && rp.werte[0].ort === 'Mainz' && rp.stichtag === '2026-01-01', 'Bodenrichtwert Rheinland-Pfalz aus HTML');
     assert.deepEqual((await import('../lib/bodenrichtwert.js')).rpHtml('<html>keine Zone</html>'), []); }
+  { // Immobilienrichtwerte NRW: Teilmärkte aus der Ebene, Stichtag, außerhalb NRW kein Abruf
+    const ir = await import('../lib/immobilienrichtwert.js'), rufe = [];
+    const antwort = JSON.stringify({ type: 'FeatureCollection', features: [{ properties: { GABE: 'Der Gutachterausschuss für Grundstückswerte in der Landeshauptstadt Düsseldorf', STATUS: 'Richtwerte verfuegbar' }, layerName: 'irw_verfuegbarkeit' },
+      { properties: { IMRW: '3500', STAG: '01.01.2026', BJ: '1955', WHNFL: ' ', NAME_IRW: 'Mulvanystraße', ORTST: 'Düsseltal', GENA: 'Düsseldorf' }, layerName: 'irw_mehrfamilienhaeuser' },
+      { properties: { IMRW: '4600', STAG: '01.01.2026', BJ: '1955', WHNFL: '60-120', NAME_IRW: 'Mulvanystraße', ORTST: 'Düsseltal', GENA: 'Düsseldorf' }, layerName: 'irw_eigentumswohnungen' },
+      { properties: { IMRW: '3000', STAG: '01.01.2026' }, layerName: 'irw_gemischt_genutzt' }] });
+    let r = await ir.immobilienrichtwertAm(ctx('/api/v1/immobilienrichtwert'), 6.8, 51.25, async (u) => { rufe.push(u); return new Response(antwort); });
+    assert.ok(r.abgedeckt && r.lizenz === 'dl-de/zero-2-0' && r.werte.length === 2 && r.werte[0].teilmarkt === 'Eigentumswohnungen' && r.werte[0].wert_eur_je_m2_wohnflaeche === 4600 && r.werte[0].normobjekt.wohnflaeche_m2 === '60-120' && r.werte[1].normobjekt.wohnflaeche_m2 === null && r.stichtag === '2026-01-01' && r.richtwerte_verfuegbar && /Düsseldorf/.test(r.gutachterausschuss) && rufe.length === 1 && /wms_nw_irw.*LAYERS=1,21,18,15,12&/.test(rufe[0]), 'Immobilienrichtwert Düsseldorf');
+    r = await ir.immobilienrichtwertAm(ctx('/api/v1/immobilienrichtwert'), 11.57, 48.14, async () => { throw new Error('kein Abruf'); }); assert.ok(r.abgedeckt === false && r.laender_mit_daten[0] === 'Nordrhein-Westfalen', 'München: nicht abgedeckt');
+    assert.throws(() => ir.nrwAusJson('{"error":1}')); }
   assert.equal(Object.keys(BL).length + Object.keys(OHNE).length, 16, 'Bodenrichtwert: jedes Land ist entweder abgedeckt oder begründet nicht');
   await assert.rejects(bodenrichtwertAm(13.4, 52.5, '11000', antw('', false))); await assert.rejects(bodenrichtwertAm(13.4, 52.5, '12054', antw('<ServiceExceptionReport/>')));
   const band = (a, k) => `<app:Isophonenbaender_EK gml:id="x"><app:isophonenart_id>${a}</app:isophonenart_id><app:isophonenklasse_id>${k}</app:isophonenklasse_id></app:Isophonenbaender_EK>`;
