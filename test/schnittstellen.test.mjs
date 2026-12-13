@@ -101,6 +101,14 @@ const ort = await import('../functions/api/v1/ort.js');
     assert.ok(r.abgedeckt && r.lizenz === 'dl-de/zero-2-0' && r.werte.length === 2 && r.werte[0].teilmarkt === 'Eigentumswohnungen' && r.werte[0].wert_eur_je_m2_wohnflaeche === 4600 && r.werte[0].normobjekt.wohnflaeche_m2 === '60-120' && r.werte[1].normobjekt.wohnflaeche_m2 === null && r.stichtag === '2026-01-01' && r.richtwerte_verfuegbar && /Düsseldorf/.test(r.gutachterausschuss) && rufe.length === 1 && /wms_nw_irw.*LAYERS=1,21,18,15,12&/.test(rufe[0]), 'Immobilienrichtwert Düsseldorf');
     r = await ir.immobilienrichtwertAm(ctx('/api/v1/immobilienrichtwert'), 11.57, 48.14, async () => { throw new Error('kein Abruf'); }); assert.ok(r.abgedeckt === false && r.laender_mit_daten[0] === 'Nordrhein-Westfalen', 'München: nicht abgedeckt');
     assert.throws(() => ir.nrwAusJson('{"error":1}')); }
+  { // Wohnlage Berlin: nächste Adresse im Kasten, Hausnummer ohne Nullen, außerhalb Berlins kein Abruf
+    const wl = await import('../lib/wohnlage.js'), rufe = [];
+    const adr = (x, y, hnr, wol) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [x, y] }, properties: { strasse: 'Kollwitzstraße', hnr, wol, plz: '10435', bezname: 'Pankow', plr_name: 'Sredzkistraße' } });
+    const { utm } = await import('../lib/bebauungsplan.js'), [x, y] = utm(13.4205, 52.5385, 15);
+    let w = await wl.wohnlageAm(ctx('/api/v1/wohnlage'), 13.4205, 52.5385, async (u) => { rufe.push(u); return new Response(rufe.length === 1 ? 'Fehler unter Last' : JSON.stringify({ type: 'FeatureCollection', features: [adr(x + 30, y, '088', 'mittel'), adr(x + 5, y - 5, '090', 'gut'), adr(x + 60, y, '001', 'einfach')] })); });
+    assert.ok(w.abgedeckt && w.gefunden && w.wohnlage === 'gut' && w.adresse === 'Kollwitzstraße 90' && w.entfernung_m === 7 && w.lizenz === 'dl-de/zero-2-0' && rufe.length === 2 && /_v=1$/.test(rufe[1]) && /EPSG::25833/.test(rufe[0]), 'Wohnlage Berlin, zweiter Versuch');
+    w = await wl.wohnlageAm(ctx('/api/v1/wohnlage'), 13.4205, 52.5385, async () => new Response('{"type":"FeatureCollection","features":[]}')); assert.ok(w.abgedeckt && !w.gefunden && !('wohnlage' in w));
+    w = await wl.wohnlageAm(ctx('/api/v1/wohnlage'), 9.99, 53.55, async () => { throw new Error('kein Abruf'); }); assert.ok(w.abgedeckt === false, 'Hamburg: nicht abgedeckt'); }
   assert.equal(Object.keys(BL).length + Object.keys(OHNE).length, 16, 'Bodenrichtwert: jedes Land ist entweder abgedeckt oder begründet nicht');
   await assert.rejects(bodenrichtwertAm(13.4, 52.5, '11000', antw('', false))); await assert.rejects(bodenrichtwertAm(13.4, 52.5, '12054', antw('<ServiceExceptionReport/>')));
   const band = (a, k) => `<app:Isophonenbaender_EK gml:id="x"><app:isophonenart_id>${a}</app:isophonenart_id><app:isophonenklasse_id>${k}</app:isophonenklasse_id></app:Isophonenbaender_EK>`;
