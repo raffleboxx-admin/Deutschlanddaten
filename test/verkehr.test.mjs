@@ -175,7 +175,10 @@ import { ctx } from './hilfe.mjs';
   r = await bm.onRequestGet(ctx('/api/v1/baeume?lat=48.1372&lon=11.5755')); j = await r.json(); assert.equal(r.status, 200); assert.ok(j.abgedeckt === false && j.anzahl === null && j.hinweis);
   r = await bm.onRequestGet(ctx('/api/v1/baeume?lat=53.55&lon=9.99&radius=5000')); assert.equal(r.status, 400);
   r = await bm.onRequestGet(ctx('/api/v1/baeume?lat=53.5670&lon=9.9850&format=csv')); assert.ok((await r.text()).split('\r\n').some((z) => z.startsWith('art;art_latein;gattung;pflanzjahr')));
-  console.log('baeume ok: Hamburg Rotherbaum 150 m,', n150, 'Straßenbäume');
+  for (const [lat, lon, gebiet, liz] of [['52.5200', '13.4050', 'Berlin', 'dl-de/zero-2-0'], ['51.3397', '12.3731', 'Leipzig', 'dl-de/by-2-0']]) {
+    r = await bm.onRequestGet(ctx(`/api/v1/baeume?lat=${lat}&lon=${lon}&radius=150`)); j = await r.json();
+    assert.ok(r.status === 200 && j.abgedeckt && j.gebiet === gebiet && j.lizenz === liz && j.anzahl > 5 && j.baeume.some((b) => b.hoehe_m > 0 && b.gattung), gebiet); }
+  console.log('baeume ok: Hamburg Rotherbaum 150 m,', n150, 'Straßenbäume; Berlin und Leipzig ok');
 }
 { // Umfeld aus OpenStreetMap
   { const ko = await import('../lib/kostra.js'); let b = await ko.bemessungsregenAusAssets(ctx('/api/v1/standort'), 9.99, 53.55);
