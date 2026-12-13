@@ -225,6 +225,9 @@ import { ctx } from './hilfe.mjs';
     g = await bd.bodenAm(ctx('/api/v1/boden'), 8.10, 51.60, async (u) => { assert.ok(/wms\.nrw\.de\/gd\/bk050/.test(u)); return new Response(nw); }); assert.ok(g.abgedeckt && g.land === 'Nordrhein-Westfalen' && g.kartiert && g.lizenz === 'dl-de/by-2-0' && g.massstab === '1:50.000' && /Baugrundgutachten/.test(g.hinweis));
     await assert.rejects(bd.bodenAm(ctx('/api/v1/boden'), 8.10, 51.60, async () => new Response('<ServiceExceptionReport/>'))); }
   { const gw = await import('../lib/grundwasser.js');
+    { const bb = await gw.grundwasserAm(ctx('/api/v1/grundwasser'), 14.0, 51.87, async () => { throw new Error('darf nicht abfragen'); });
+      assert.ok(bb.land === 'Brandenburg' && bb.wert_vorhanden && bb.flurabstand[0].klasse === 'bis 1 m' && bb.lizenz === 'dl-de/by-2-0', 'Grundwasser Brandenburg Spreewald');
+      const po = await gw.grundwasserAm(ctx('/api/v1/grundwasser'), 13.039, 52.4045, async () => { throw new Error('darf nicht abfragen'); }); assert.deepEqual(po.flurabstand[0].grenzen_m, [20, 30]); }
     assert.deepEqual([gw.klasse('4 - 7 m'), gw.klasse('1,5 - 2 m'), gw.klasse('7,0 bis 10,0'), gw.klasse('< 1 m'), gw.klasse('> 40 m'), gw.klasse('Gewässerfläche')], [[4, 7], [1.5, 2], [7, 10], [null, 1], [40, null], null]);
     assert.deepEqual(gw.berlinFlurabstand('{"features":[{"properties":{"Flurabstand":"4 - 7 m"}}]}'), [{ bezeichnung: 'Flurabstand des Grundwassers 2020', klasse: '4 - 7 m', grenzen_m: [4, 7], stand: '2020' }]);
     assert.equal(gw.berlinZehgw('{"features":[{"properties":{"ID":"1128","Zu erwartender höchster Grundwasserstand [m NHN]":"32.4"}}]}'), 32.4); assert.equal(gw.berlinZehgw('{"features":[]}'), null);
