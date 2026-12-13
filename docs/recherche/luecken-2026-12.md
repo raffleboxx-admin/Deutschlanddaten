@@ -141,3 +141,25 @@ Drei Nachsuchen (Nord: SH, HH, HB, NI, MV; Ost: BE, BB, SN, ST, TH; Süd/West: B
 - Denkmäler ST (NC-ND), MV (LUNG CC BY-SA 3.0).
 - Überschwemmungsgebiete ST (eigene Bedingungen); Bohrungen BW, SL (nur Landesnetz).
 - Straßenlärm 2022: RP (im Katalog nur 2012 und 2017), SH (ungeprüft).
+
+## Stand der Einbindung, 13. Dezember 2026 (Versionen 1.77.0 bis 1.83.0)
+
+Auf den Auftrag „alles einbauen, was als Problem eingestuft war“ hin eingebunden:
+
+- `v1/wasserrecht`: Thüringen, Saarland, Rheinland-Pfalz (Wasserschutzgebiete).
+- `v1/denkmal`: Baden-Württemberg, Saarland, Bremen, Niedersachsen (CC BY-SA 4.0), Schleswig-Holstein (Landesliste als Datei, ohne Lübeck), Rostock; Sachsen-Anhalt als „nur nicht kommerziell“ (CC BY-NC-ND 3.0 DE).
+- `v1/georisiko`: Baden-Württemberg (Ingenieurgeologische Gefahrenhinweiskarte), Saarland (Bergbauberechtigungen); `v1/bohrungen`: Rheinland-Pfalz.
+- `v1/boden`: Baden-Württemberg, Saarland, Thüringen, Schleswig-Holstein, Sachsen-Anhalt, Brandenburg.
+- `v1/grundwasser`: Rheinland-Pfalz (Modell `mc_gwo`, statt der Bohrpunkte `gwfa`), Niedersachsen (Grundwasserstufe der BK50, Ebene L838).
+- `v1/laerm`: Straßenlärm Saarland über den WFS (mit `PROPERTYNAME` drei bis fünf Sekunden, nicht wie oben vermerkt 15–25 s).
+- `v1/waerme`: Erdwärme-Ampel Saarland.
+- `v1/bebauungsplan`: Kreise Limburg-Weilburg, Rheingau-Taunus, Hochtaunus, Groß-Gerau, Amberg-Sulzbach; Hersfeld-Rotenburg, Schwalm-Eder, Werra-Meißner als „nur nicht kommerziell“.
+
+Weiter draußen, mit Grund:
+
+- Bebauungspläne Sachsen-Anhalt (XPlanung): Die Metadaten nennen dl-de/zero, verlangen im selben Eintrag aber für die Verwendung auf anderen Websites die Zustimmung der jeweiligen Kommune; das ist mehr als „nicht kommerziell“.
+- Georisiken Hessen: „nur private Nutzung“ ist enger als „nicht kommerziell“.
+- Denkmäler Sachsen (keine Lizenz), Bayern (CC BY-ND), Mecklenburg-Vorpommern (CC BY-SA 3.0, nicht geprüft eingebunden).
+- Straßenlärm Bayern: Hauptverkehrsstraßen antworten am selben Punkt abwechselnd mit Pegel und NoData; die Ballungsraum-Ebenen wären nach mehrtägiger Prüfung möglich.
+- Grundwasser: HK100 Bayern, HK50 Baden-Württemberg und HK50 Niedersachsen (L159) nennen keinen Flurabstand; Bohrpunkte RP `gwfa` ohne Messdatum.
+- Bodenkarte Hamburg, Bremen, Mecklenburg-Vorpommern: kein Landesdienst gefunden. NI IGK50 (L152) nur als mögliche Ergänzung.
