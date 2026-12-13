@@ -14,6 +14,7 @@ export const DATENSAETZE = [
   { id: 'bahnbau', name: 'Bahnstrecken im Bau', datei: '/data/bahnbau.json', takt_tage: 7, quelle: 'bahnbau' },
   { id: 'vorhaben', name: 'Vorhaben des Bundesverkehrswegeplans 2030', datei: '/data/vorhaben.json', takt_tage: 7, quelle: 'vorhaben' },
   { id: 'baugenehmigungen', name: 'Baugenehmigungen je Kreis', datei: '/data/baugenehmigungen.json', takt_tage: 7, quelle: 'baugenehmigungen' },
+  { id: 'wirtschaft', name: 'Arbeit und Wirtschaft je Kreis', datei: '/data/wirtschaft.json', takt_tage: 7, quelle: 'wirtschaft' },
   { id: 'baumarkt', name: 'Bauhauptgewerbe und Bauland je Kreis', datei: '/data/baumarkt.json', takt_tage: 7, quelle: 'baumarkt' },
   { id: 'baupreise', name: 'Baupreisindizes', datei: '/data/baupreise.json', takt_tage: 60, quelle: 'baupreise' },
   { id: 'baustoffpreise', name: 'Baustoffpreise (Erzeugerpreisindizes)', datei: '/data/baustoffpreise.json', takt_tage: 30, quelle: 'baustoffpreise' },

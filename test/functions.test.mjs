@@ -883,7 +883,12 @@ console.log('ort ok');
   gj = await (await bpm.onRequestGet(ctx('/api/v1/bauprojekte?lat=53.553&lon=9.9925&umkreis=30&format=geojson'))).json(); assert.ok(gj.features.length > 5 && gj.features.every((f) => f.geometry && f.properties.lizenz && !('_g' in f.properties)));
   const bp = await (await bpm.onRequestGet(ctx('/api/v1/bauprojekte?lat=53.553&lon=9.9925&umkreis=30'))).json(); assert.ok(bp.arbeitsstellen.liste.every((x) => x.entfernung_km <= 30 && !('_g' in x)) && bp.vorhaben.lizenz && bp.bahnbau.stand);
   assert.equal((await bpm.onRequestGet(ctx('/api/v1/bauprojekte?lat=53.553&lon=9.9925&umkreis=500'))).status, 400);
-  const st = await (await (await import('../functions/api/status.js')).onRequestGet(ctx('/api/status'))).json(); assert.equal(st.datensaetze.length, 31); assert.ok(st.datensaetze.every((d) => !d.fehler && d.stand), 'Status: jede Datei lesbar und mit Stand');
+  { const wi = await import('../functions/api/v1/wirtschaft.js');
+    const k = await (await wi.onRequestGet(ctx('/api/v1/wirtschaft?kreis=05315'))).json(); assert.ok(k.ags === '05315' && k.arbeitsmarkt.arbeitslose > 10000 && k.beschaeftigte.saldo === k.beschaeftigte.am_arbeitsort - k.beschaeftigte.am_wohnort && k.insolvenzen.unternehmen > 0 && k.lizenz === 'dl-de/by-2-0', 'wirtschaft Köln');
+    const p = await (await wi.onRequestGet(ctx('/api/v1/wirtschaft?lat=53.55&lon=10.0'))).json(); assert.equal(p.ags, '02000');
+    assert.equal((await wi.onRequestGet(ctx('/api/v1/wirtschaft?kreis=99999'))).status, 404); assert.equal((await wi.onRequestGet(ctx('/api/v1/wirtschaft?kreis=x'))).status, 400);
+    console.log('wirtschaft ok: Köln Quote', k.arbeitsmarkt.quote_prozent, '% · Saldo', k.beschaeftigte.saldo, '· Insolvenzen', k.insolvenzen.unternehmen); }
+  const st = await (await (await import('../functions/api/status.js')).onRequestGet(ctx('/api/status'))).json(); assert.equal(st.datensaetze.length, 32); assert.ok(st.datensaetze.every((d) => !d.fehler && d.stand), 'Status: jede Datei lesbar und mit Stand');
   const api = readFileSync(new URL('../public/doku.html', import.meta.url), 'utf8'); assert.ok(api.includes('api/openapi.json') && api.includes('id="eps"'));
   const ber = readFileSync(new URL('../public/bericht.html', import.meta.url), 'utf8'); for (const a of ['api/v1/ort', 'api/v1/standort', 'api/v1/bauprojekte', 'api/v1/energie']) assert.ok(ber.includes(a), 'Bericht ohne ' + a);
   assert.ok(readFileSync(new URL('../public/app/app.js', import.meta.url), 'utf8').includes('bericht.html?lat='), 'Ortsauskunft ohne Verweis auf den Bericht');

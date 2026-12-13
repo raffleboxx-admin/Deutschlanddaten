@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle.",
- "anzahl": 67,
+ "anzahl": 68,
  "quellen": [
   {
    "id": "vergabe",
@@ -455,6 +455,17 @@
    "stand": "30. Juni 2026; die Bundesnetzagentur veröffentlicht halbjährlich",
    "verarbeitung": "Aus der Datei mit 3,6 Millionen Gitterzellen von 100 m übernimmt die Seite sechs Werte je Zelle: Anteil der Haushalte mit mindestens 50, 100 und 1.000 Mbit/s, Anteil mit Glasfaser bis ins Haus oder in die Wohnung, und dieselben zwei Gigabit-Werte für Gewerbestandorte. Anteile sind auf ganze Prozent gerundet.",
    "grenzen": "Die Werte beruhen auf Meldungen der Netzbetreiber, nicht auf Messungen. Verfügbar heißt, dass ein Anschluss bestellt werden könnte, nicht, dass er gelegt ist. Der Wert gilt für die Zelle, nicht für ein einzelnes Haus; verbindlich ist die Auskunft des Anbieters."
+  },
+  {
+   "id": "wirtschaft",
+   "titel": "Arbeit und Wirtschaft im Kreis",
+   "gruppe": "An der Adresse",
+   "url": "https://www.regionalstatistik.de",
+   "herausgeber": "Statistische Ämter des Bundes und der Länder, Regionalstatistik · www.regionalstatistik.de; Arbeitslose aus der Arbeitsmarktstatistik der Bundesagentur für Arbeit, Beschäftigte aus der Beschäftigungsstatistik, Betriebe aus dem Unternehmensregister, Gewerbeanzeigen- und Insolvenzstatistik der Statistischen Ämter",
+   "lizenz": "dl-de/by-2-0",
+   "stand": "Tabellen 13211-02-05-4 (Arbeitslose, Jahresdurchschnitt 2025), 13111-01-03-4 und 13111-02-02-4 (Beschäftigte am Arbeits- und Wohnort, 30.06.2025), 52111-02-01-4 (Niederlassungen 2024), 52311-01-04-4 (Gewerbeanzeigen 2025), 52411-02-01-4 und 52411-01-01-4 (beantragte Insolvenzen 2025); jede Tabelle liefert ohne Anmeldung nur den jüngsten Stand. Wöchentlich neu abgerufen.",
+   "verarbeitung": "Werte je Kreis wie geliefert; der Pendlersaldo ist die Differenz der Beschäftigten am Arbeitsort und am Wohnort.",
+   "grenzen": "Gilt für den ganzen Kreis, nicht für den Ort. Beschäftigte nur sozialversicherungspflichtig, ohne Beamte und Selbständige; der Saldo ist deshalb kein vollständiger Pendlersaldo. Insolvenzen nach dem Sitz des Schuldners; Unternehmen mit Sitz anderswo fehlen im Kreis ihrer Baustelle. Insolvenzen im Baugewerbe gibt die Regionalstatistik je Kreis nicht aus. Fehlende Werte sind geheim zu halten oder nicht gemeldet. Keine Rangliste."
   },
   {
    "id": "gemeinden",
