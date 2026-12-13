@@ -234,3 +234,16 @@ import { ctx } from './hilfe.mjs';
   const o = await (await (await import('../functions/api/v1/ort.js')).onRequestGet(ctx('/api/v1/ort?lat=48.1372&lon=11.5755'))).json();
   assert.equal(o.haltestellen.radius_m, 1000); assert.ok(o.haltestellen.haltestellen.length <= 8 && o.haltestellen.haltestellen[0].name === 'Marienplatz');
   console.log('haltestellen ok:', j.anzahl, 'in 500 m, nächste', j.haltestellen[0].name, j.haltestellen[0].entfernung_m, 'm'); }
+
+// Gesundheitswetter (DWD): Pollen aus WFS-Merkmalen, UV am nächsten Messort ohne Bergstationen
+{ const g = await import('../functions/api/live/gesundheit.js');
+  const f = (tag, art, stufe, idx) => ({ properties: { FORECAST_DATE: tag + 'T00:00:00Z', PARAMETER_NAME: art, PARAMETER_VALUE: stufe, POLLENINT: idx, GEN: 'Tiefland Sachsen' } });
+  const p = g.pollenAus([f('2027-03-02', 'Erle', 'keine', 0), f('2027-03-01', 'Hasel', 'mittlere Belastung', 4), f('2027-03-01', 'Erle', 'keine bis geringe Belastung', 1), f('2027-03-01', 'Graeser', 'keine', 0)]);
+  assert.equal(p.gebiet, 'Tiefland Sachsen'); assert.deepEqual(p.tage.map((t) => t.tag), ['2027-03-01', '2027-03-02']);
+  assert.deepEqual(p.tage[0].belastet, ['Hasel', 'Erle']); assert.equal(p.tage[0].arten[2].art, 'Gräser'); assert.deepEqual(p.tage[1].belastet, []); assert.equal(g.pollenAus([]), null);
+  const st = [{ ALIASNAME: 'Leipzig', STATIONSHOEHE: 141, GEOGR_BREITE: 51.32, GEOGR_LAENGE: 12.42 }, { ALIASNAME: 'Fichtelberg', STATIONSHOEHE: 1213, GEOGR_BREITE: 50.43, GEOGR_LAENGE: 12.95 }, { ALIASNAME: 'Dresden', STATIONSHOEHE: 227, GEOGR_BREITE: 51.13, GEOGR_LAENGE: 13.75 }];
+  const uvi = { forecast_day: '2027-06-01', content: [{ city: 'Fichtelberg', forecast: { today: 9, tomorrow: 8, dayafter_to: 7 } }, { city: 'Leipzig', forecast: { today: 7, tomorrow: 3, dayafter_to: 11 } }, { city: 'Dresden', forecast: { today: 6 } }] };
+  const u = g.uvAm(uvi, st, 50.9, 12.6);
+  assert.equal(u.ort, 'Leipzig', 'Bergstation Fichtelberg bleibt außen vor, Leipzig liegt näher als Dresden'); assert.deepEqual([u.heute, u.morgen.stufe, u.uebermorgen.stufe], [{ index: 7, stufe: 'hoch' }, 'mäßig', 'extrem']);
+  assert.deepEqual([0, 2, 3, 5, 6, 8, 10, 11].map(g.uvStufe), ['niedrig', 'niedrig', 'mäßig', 'mäßig', 'hoch', 'sehr hoch', 'sehr hoch', 'extrem']);
+  console.log('gesundheit ok'); }
