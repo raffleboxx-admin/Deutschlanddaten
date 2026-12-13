@@ -577,11 +577,11 @@
    "titel": "Bodenrichtwerte",
    "gruppe": "An der Adresse",
    "url": "https://www.bodenrichtwerte-boris.de",
-   "herausgeber": "Gutachterausschüsse für Grundstückswerte, über die Geodatendienste der Länder Berlin, Brandenburg (GeoBasis-DE/LGB), Hessen (HVBG), Mecklenburg-Vorpommern (© GeoBasis-DE/M-V), Niedersachsen (© GDI-NI), Nordrhein-Westfalen (BORIS-NRW), Sachsen (GeoSN) und Thüringen (© GDI-Th)",
-   "lizenz": "Berlin und Nordrhein-Westfalen dl-de/zero-2-0; Brandenburg, Niedersachsen und Sachsen dl-de/by-2-0; Mecklenburg-Vorpommern und Thüringen CC BY 4.0; Hessen: Nutzung laut Dienst ohne Einschränkung erlaubt",
+   "herausgeber": "Gutachterausschüsse für Grundstückswerte, über die Geodatendienste der Länder Berlin, Brandenburg (GeoBasis-DE/LGB), Hessen (HVBG), Mecklenburg-Vorpommern (© GeoBasis-DE/M-V), Niedersachsen (© GDI-NI), Nordrhein-Westfalen (BORIS-NRW), Rheinland-Pfalz (VBORIS RLP, freie Daten, ©GeoBasis-DE/LVermGeoRP), Sachsen (GeoSN), Sachsen-Anhalt (© GeoBasis-DE / LVermGeo ST) und Thüringen (© GDI-Th)",
+   "lizenz": "Berlin und Nordrhein-Westfalen dl-de/zero-2-0; Brandenburg, Niedersachsen, Rheinland-Pfalz, Sachsen und Sachsen-Anhalt dl-de/by-2-0; Mecklenburg-Vorpommern und Thüringen CC BY 4.0; Hessen: Nutzung laut Dienst ohne Einschränkung erlaubt",
    "stand": "Stichtag 1. Januar 2026, Hessen 1. Januar 2024; Abruf bei jeder Anfrage",
    "verarbeitung": "Abgefragt wird die Zone, in der der Punkt liegt. Gezeigt wird je Nutzung nur der jüngste Stichtag; Platzhalterwerte von 0,01 € bleiben weg.",
-   "grenzen": "Durchschnittlicher Lagewert des Bodens, kein Wert des einzelnen Grundstücks, kein Gebäudewert, keine amtliche Auskunft. Für Baden-Württemberg, Bayern, Bremen, Hamburg, Rheinland-Pfalz, das Saarland, Sachsen-Anhalt und Schleswig-Holstein gibt es keinen nutzbaren offenen Dienst oder die Bedingungen sind ungeklärt; dort bleibt die Angabe leer.",
+   "grenzen": "Durchschnittlicher Lagewert des Bodens, kein Wert des einzelnen Grundstücks, kein Gebäudewert, keine amtliche Auskunft. Rheinland-Pfalz liefert die Merkmale nur als HTML-Tabelle; die Seite liest sie daraus. In Sachsen-Anhalt gilt für ganze Gemarkungen oft zusätzlich ein Wert für Acker oder Grünland, der dann mit erscheint. Für Baden-Württemberg (nur Kartenportal), Bayern (nur gegen Gebühr), Bremen, Hamburg, das Saarland (Einbinden untersagt) und Schleswig-Holstein gibt es keinen nutzbaren offenen Dienst; dort bleibt die Angabe leer.",
    "nutzung": "offen"
   },
   {
