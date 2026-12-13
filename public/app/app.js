@@ -3,6 +3,7 @@ import { $, nf, f1, fmt, esc, SEQ, DIV, AQ } from './hilfen.js';
 import { ortAbschnitte } from './ort.js';
 import { dachEbene } from './dach.js';
 import { bahnEbene } from './bahn.js';
+import { verstehen, themenZu, BEISPIELE, THEMEN } from './suche.js';
 (async function(){
 const NODATA='#7d828f', MIN=20;
 const file=$('#file');
@@ -31,7 +32,7 @@ const show={hz:v=>fv(byId[S.layer],v),trend:v=>(v>0?'+':v<0?'−':'')+fmt(Math.a
 const fc=topojson.feature(topo,topo.objects.kreise);
 fc.features.forEach(f=>{f.i=byAgs[f.properties.ags];f.c=d3.geoCentroid(f);f.bb=d3.geoBounds(f)});
 const featOf=[];fc.features.forEach(f=>featOf[f.i]=f);
-const SCH=[['unf','Unfälle','▲',['unf','unfr']],['hs','Haltestellen','Ⓗ',['hs','hsl']],['en','Energieanlagen ab 100 kW','☀',['en','enp','eni']],['pegel','Pegel an Flüssen','≈',['pg','pgt']],['baum','Straßenbäume Hamburg','♣',['bmk','bm']],['bahn','Bahnnetz Hamburg','Ⓤ',['hh-rail','hh-tunnel','hh-st','hh-stn']],['zug','Bahnen nach Fahrplan (Hamburg)','➤',['hh-zug','hh-zugn']],['haus','Gebäude in 3D','▦',['b3d','hh3d','hhdach']],['ab','Autobahnen hervorheben','Ⓐ',['ab-c','ab']],['plan','Geplante Bahnstrecken (Bundesverkehrswegeplan)','┅',['pl-sc','pl-s']]];let AUSG=new Set(),AUSL=new Set(),_sp=null;const WUNSCH={};try{AUSG=new Set(JSON.parse(localStorage.getItem('ebAus')||'[]'))}catch(e){}function ausNeu(){AUSL=new Set(SCH.filter(x=>AUSG.has(x[0])).flatMap(x=>x[3]))}ausNeu();
+const SCH=[['unf','Unfälle','▲',['unf','unfr']],['hs','Haltestellen','Ⓗ',['hs','hsl']],['en','Energieanlagen ab 100 kW','☀',['en','enp','eni']],['pegel','Pegel an Flüssen','≈',['pg','pgt']],['baum','Straßenbäume Hamburg','♣',['bmk','bm']],['bahn','Bahnnetz Hamburg','Ⓤ',['hh-rail','hh-tunnel','hh-st','hh-stn']],['zug','Bahnen nach Fahrplan (Hamburg)','➤',['hh-zug','hh-zugn']],['haus','Gebäude in 3D','▦',['b3d','hh3d','hhdach']],['ab','Autobahnen hervorheben','Ⓐ',['ab-c','ab']],['plan','Geplante Bahnstrecken (Bundesverkehrswegeplan)','┅',['pl-sc','pl-s']],['sch','Schulen im Umkreis','Ⓢ',['sch','schl']]];let AUSG=new Set(),AUSL=new Set(),_sp=null;const WUNSCH={};try{AUSG=new Set(JSON.parse(localStorage.getItem('ebAus')||'[]'))}catch(e){}function ausNeu(){AUSL=new Set(SCH.filter(x=>AUSG.has(x[0])).flatMap(x=>x[3]))}ausNeu();
 const SMALL=matchMedia('(max-width:900px)').matches;
 const HOME={longitude:10.4,latitude:SMALL?50.6:51.0,zoom:SMALL?4.5:5.25,pitch:48,bearing:-12};
 let DACH=null,map=null,ready=false,risen=false,flat=false,infra=true,marker=null,H=[],orbit=!matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -475,9 +476,13 @@ function drawHs(h){const n=++hsN;if(!ready){if(map)setTimeout(()=>{if(n===hsN)dr
   try{map.addSource('hs',{type:'geojson',data:{type:'FeatureCollection',features:h.map(x=>({type:'Feature',geometry:{type:'Point',coordinates:[x.lon,x.lat]},properties:{name:x.name,vm:x.verkehrsmittel.join(', '),li:x.linien.join(', ')+(x.linien_anzahl>x.linien.length?' und weitere':''),ab:x.abfahrten.werktag,d:x.entfernung_m}}))},attribution:'Haltestellen: DELFI e. V. über gtfs.de, CC BY 4.0'});
     ikonen().then(()=>{if(map.getSource('hs')&&!map.getLayer('hs'))map.addLayer({id:'hs',type:'symbol',source:'hs',minzoom:12,layout:{'icon-image':'hs','icon-size':['interpolate',['linear'],['zoom'],12,.42,16,.8],'icon-allow-overlap':true,'icon-ignore-placement':true}},map.getLayer('hsl')?'hsl':undefined)});
     map.addLayer({id:'hsl',type:'symbol',source:'hs',minzoom:14,layout:{'text-field':['get','name'],'text-font':(map.getStyle().layers.find(l=>l.type==='symbol'&&l.layout&&l.layout['text-font'])||{layout:{}}).layout['text-font'],'text-size':11.5,'text-offset':[0,.9],'text-anchor':'top','text-optional':true},paint:{'text-color':'#c9ffe0','text-halo-color':'#0b1020','text-halo-width':1.4}})}catch(e){}}
-const {loadBau,loadLB,loadUnf,loadKz,loadGb,setzeOrt}=ortAbschnitte({drawUnf,seq:()=>oseq});
+let schN=0;function drawSch(L){const n=++schN;if(!ready){if(map)setTimeout(()=>{if(n===schN)drawSch(L)},700);return}['schl','sch'].forEach(id=>{if(map.getLayer(id))map.removeLayer(id)});if(map.getSource('sch'))map.removeSource('sch');if(!L||!L.length)return;
+  try{map.addSource('sch',{type:'geojson',data:{type:'FeatureCollection',features:L.map(x=>({type:'Feature',geometry:{type:'Point',coordinates:[x.lon,x.lat]},properties:{name:x.name||'Schule',d:x.entfernung_m}}))},attribution:'Schulen: © OpenStreetMap-Mitwirkende, ODbL'});
+    map.addLayer({id:'sch',type:'circle',source:'sch',minzoom:11,paint:{'circle-radius':['interpolate',['linear'],['zoom'],11,3,16,7],'circle-color':'#5aa9ff','circle-stroke-color':'#0b1020','circle-stroke-width':1.5}});
+    map.addLayer({id:'schl',type:'symbol',source:'sch',minzoom:14,layout:{'text-field':['get','name'],'text-font':(map.getStyle().layers.find(l=>l.type==='symbol'&&l.layout&&l.layout['text-font'])||{layout:{}}).layout['text-font'],'text-size':11.5,'text-offset':[0,.9],'text-anchor':'top','text-optional':true},paint:{'text-color':'#cfe3ff','text-halo-color':'#0b1020','text-halo-width':1.4}})}catch(e){}}
+const {loadBau,loadLB,loadUnf,loadKz,loadGb,loadSch,setzeOrt}=ortAbschnitte({drawUnf,drawSch,seq:()=>oseq});
 async function loadOrt(){const my=++oseq,pt=S.pt;let o=null;try{const r=await fetch('api/v1/ort?lat='+pt.lat.toFixed(4)+'&lon='+pt.lon.toFixed(4));if(r.ok)o=await r.json()}catch(e){}
-  if(my!==oseq||!$('#ortb'))return;drawUnf(null);drawHs(o&&o.haltestellen&&!o.haltestellen.fehler?o.haltestellen.haltestellen:null);if(o&&o.unfaelle&&!o.unfaelle.fehler&&o.unfaelle.anzahl)loadUnf(my,pt);if(!o){$('#ortb').innerHTML='<p class="note">Die Ortsauskunft ist gerade nicht erreichbar. Die Werte für den Kreis stehen unten.</p>';drawCell(null);return}
+  if(my!==oseq||!$('#ortb'))return;drawUnf(null);drawSch(null);drawHs(o&&o.haltestellen&&!o.haltestellen.fehler?o.haltestellen.haltestellen:null);if(o&&o.unfaelle&&!o.unfaelle.fehler&&o.unfaelle.anzahl)loadUnf(my,pt);if(!o){$('#ortb').innerHTML='<p class="note">Die Ortsauskunft ist gerade nicht erreichbar. Die Werte für den Kreis stehen unten.</p>';drawCell(null);return}
   const J=o.jetzt,src=b=>'<p class="src" style="margin-top:6px">'+esc(b.gilt_fuer?'Gilt für: '+b.gilt_fuer+'. ':'')+'Quelle: '+esc(b.quelle||'')+(b.lizenz?', '+esc(b.lizenz):'')+'.</p>',aus=(t,b)=>'<h3>'+t+'</h3><p class="src">'+esc(b.fehler)+'</p>',sec=(t,b,html)=>b.fehler?aus(t,b):'<h3>'+t+'</h3>'+html+src(b);
   const wa=J.warnungen,ni=J.niederschlag,lu=J.luft,hw=J.hochwasser,G=o.nachbarschaft_1km,G1=o.nachbarschaft_100m;
   const bars=R=>{const mx=Math.max(.5,...R.map(x=>x.mm_je_stunde)),cl=v=>{let q=-1;RTH.forEach((t,i)=>{if(v>=t)q=i});return q<0?'#3a4470':RCOL[q]};return '<div style="display:flex;align-items:flex-end;gap:2px;height:40px;margin:8px 0 4px">'+R.map(x=>'<i title="'+esc(zeit(x.zeit))+': '+f1.format(x.mm_je_stunde)+' mm je Stunde ('+x.art+')" style="flex:1;height:'+Math.max(6,Math.round(x.mm_je_stunde/mx*100))+'%;background:'+cl(x.mm_je_stunde)+';opacity:'+(x.art==='Messung'?1:.6)+'"></i>').join('')+'</div><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mute)"><span>'+esc(zeit(R[0].zeit))+'</span><span>blasser: Vorhersage</span><span>'+esc(zeit(R[R.length-1].zeit))+'</span></div>'};
@@ -519,7 +524,7 @@ async function loadOrt(){const my=++oseq,pt=S.pt;let o=null;try{const r=await fe
   const bauSec='<h3>Baustellen im Umkreis</h3>'+(bl.fehler?'<p class="src">'+esc(bl.fehler)+'</p>':!bl.abgedeckt?'<p class="plain">'+esc(bl.hinweis||'')+'</p>':bm.length?'<ul class="read">'+bm.map(x=>'<li><b>'+esc(x.titel||'Baustelle')+'</b>'+(x.geplant?' (geplant)':'')+(x.sperrung?' · '+esc(x.sperrung):'')+' · '+f1.format(x.entfernung_km)+' km'+(x.von||x.bis?' · '+(x.von?dz(x.von):'')+(x.bis?' bis '+dz(x.bis):''):'')+'</li>').join('')+'</ul><p class="src" style="margin-top:6px">Gilt für: Umkreis 1 km. Quelle: '+esc(bl.quelle)+', '+esc(bl.lizenz)+'.</p>':'<p class="plain">Keine gemeldete Baustelle im Umkreis von 1 km.</p><p class="src" style="margin-top:6px">Quelle: '+esc(bl.quelle)+', '+esc(bl.lizenz)+'.</p>')+
     (ba.fehler?'<p class="src">'+esc(ba.fehler)+'</p>':am.length?'<ul class="read">'+am.map(x=>'<li><b>'+esc(x.name||'Arbeitsstelle')+'</b>'+(x.geplant?' (geplant)':'')+' · Autobahn '+esc(x.strasse||'')+' · '+f1.format(x.entfernung_km)+' km'+(x.von?' · '+dz(x.von)+(x.bis?' bis '+dz(x.bis):''):'')+'</li>').join('')+'</ul><p class="src" style="margin-top:6px">Gilt für: Umkreis 3 km, Lage auf Anschlussstellen genau. Quelle: BASt (Verkehrsanalysesystem), '+esc(ba.lizenz)+'.</p>':'<p class="src" style="margin-top:6px">Keine Arbeitsstelle auf Autobahnen im Umkreis von 3 km (BASt, '+esc(ba.lizenz||'')+').</p>')+
     '<button class="share" id="ortbau" style="margin-top:8px">Baustellen in der Karte zeigen</button>';
-  $('#ortb').innerHTML=sum+'<div id="baub" data-op="bau"></div><details data-op="ort" class="fold"><summary>Bodenrichtwert, Lärm, Internet, Mobilfunk, Gemeinde</summary><div id="lbb"><p class="src">Wird geladen …</p></div></details><details data-op="ort" class="fold" id="gbf"><summary>Gebäude und Heizung in der Umgebung</summary><div id="gbb"><p class="src">Wird beim Aufklappen geladen …</p></div></details><details data-op="ort" class="fold" id="kzf"><summary>Mehr Zahlen zu Gemeinde und Kreis</summary><div id="kzb"><p class="src">Wird beim Aufklappen geladen …</p></div></details><details data-op="ort" class="fold"'+(matchMedia('(max-width:900px)').matches?'':' open')+'><summary>Einzelheiten</summary>'+
+  $('#ortb').innerHTML=sum+'<div id="baub" data-op="bau"></div><details data-op="ort" class="fold"><summary>Bodenrichtwert, Lärm, Internet, Mobilfunk, Gemeinde</summary><div id="lbb"><p class="src">Wird geladen …</p></div></details><details data-op="ort" class="fold" id="gbf"><summary>Gebäude und Heizung in der Umgebung</summary><div id="gbb"><p class="src">Wird beim Aufklappen geladen …</p></div></details><details data-op="ort" class="fold" id="schf"><summary>Schulen in der Nähe und im Kreis</summary><div id="schb"><p class="src">Wird beim Aufklappen geladen …</p></div></details><details data-op="ort" class="fold" id="kzf"><summary>Mehr Zahlen zu Gemeinde und Kreis</summary><div id="kzb"><p class="src">Wird beim Aufklappen geladen …</p></div></details><details data-op="ort" class="fold" id="ezf"'+(matchMedia('(max-width:900px)').matches?'':' open')+'><summary>Einzelheiten</summary>'+
     sec('Amtliche Wetterwarnungen',wa,wa.fehler?'':(wa.stufe?'<p class="plain"><b style="color:'+WCOL[wa.stufe]+'">'+WNAME[wa.stufe]+'</b> im Kreis.</p><ul class="read">'+wa.warnungen.slice(0,5).map(w=>'<li><span style="color:'+WCOL[w.stufe]+'">'+esc(w.ueberschrift)+'</span>'+(w.bis?', bis '+esc(zeit(w.bis)):'')+'</li>').join('')+'</ul>':'<p class="plain">Zurzeit keine amtliche Wetterwarnung im Kreis.</p>'))+
     sec('Niederschlag jetzt',ni,ni.fehler?'':'<p class="plain">'+(ni.jetzt_mm_je_stunde>=.1?'<b>'+f1.format(ni.jetzt_mm_je_stunde)+' mm je Stunde</b> um '+esc(zeit(ni.zeit))+'.':'<b>Trocken</b> um '+esc(zeit(ni.zeit))+'.')+(ni.vorhersage_bis?' Kurzfristvorhersage bis '+esc(zeit(ni.vorhersage_bis))+': höchstens '+f1.format(ni.vorhersage_hoechstwert_mm_je_stunde)+' mm je Stunde.':'')+'</p>'+bars(ni.reihe))+
     sec('Luft',lu,lu.fehler?'':'<p class="plain"><b style="color:'+LCOL[lu.index]+'">'+esc(lu.klasse)+'</b> an der Station '+esc(lu.station)+', '+f1.format(lu.entfernung_km)+' km entfernt.'+(lu.entfernung_km>15?' Bei dieser Entfernung sagt der Wert wenig über diesen Ort.':'')+'</p>')+
@@ -527,7 +532,7 @@ async function loadOrt(){const my=++oseq,pt=S.pt;let o=null;try{const r=await fe
     '<h3>Starkregen</h3><p class="plain">Die Hinweiskarte des BKG zeigt, wie tief Wasser bei Starkregen rechnerisch stehen könnte. Es ist eine Simulation ohne Kanalnetz, kein Urteil über ein einzelnes Haus; für Bayern und Baden-Württemberg liegt nichts vor.</p><button class="share" id="ortsr" style="margin-top:8px">Starkregenkarte an diesem Ort zeigen</button><p class="src" style="margin-top:6px">Quelle: '+esc(o.starkregen.quelle)+', '+esc(o.starkregen.lizenz)+'.</p>'+
     (G.fehler?aus('Nachbarschaft · Gitterzelle 1 km',G):'<h3>Nachbarschaft · Gitterzelle 1 km</h3><div class="tiles">'+Object.keys(G.werte).map(one).join('')+'</div>'+(Object.values(G.werte).some(w=>w.eingeschraenkt)?'<p class="src">* Aussagewert eingeschränkt, da der Zahlenwert statistisch relativ unsicher ist.</p>':'')+'<p class="src" style="margin-top:6px">Gilt für: die weiß umrandete Zelle. Quelle: '+esc(G.quelle)+', '+esc(G.stand)+', '+esc(G.lizenz)+'.</p>')+g100()+umSec+hsSec+(o.baustellen?bauSec:'')+unfSec+
     '<p class="note">'+esc(o.hinweis)+' <a href="quellen.html" style="color:var(--glow)">Alle Quellen</a> · <a href="impressum.html" style="color:var(--glow)">Impressum</a> · <a href="datenschutz.html" style="color:var(--glow)">Datenschutz</a>. Dieselbe Auskunft als Daten: <code>/api/v1/ort?lat='+pt.lat.toFixed(4)+'&amp;lon='+pt.lon.toFixed(4)+'</code></p></details>';
-  setzeOrt(o);ortTab();loadBau(my,pt);loadLB(my,pt);drawCell(G.fehler?null:G);const kf=$('#kzf');if(kf)kf.addEventListener('toggle',()=>{if(kf.open)loadKz(my,pt)});const gf=$('#gbf');if(gf)gf.addEventListener('toggle',()=>{if(gf.open)loadGb(my,pt)})}
+  setzeOrt(o);ortTab();loadBau(my,pt);loadLB(my,pt);drawCell(G.fehler?null:G);const kf=$('#kzf');if(kf)kf.addEventListener('toggle',()=>{if(kf.open)loadKz(my,pt)});const gf=$('#gbf');if(gf)gf.addEventListener('toggle',()=>{if(gf.open)loadGb(my,pt)});const sf=$('#schf');if(sf)sf.addEventListener('toggle',()=>{if(sf.open)loadSch(my,pt)});zielOeffnen()}
 function ortTab(t){if(t)localStorage.setItem('ortTab',t);const a=localStorage.getItem('ortTab')==='bau'?'bau':'ort',b=$('#ortb');if(!b)return;b.dataset.tab=a;b.querySelectorAll('[data-ot]').forEach(x=>x.setAttribute('aria-selected',x.dataset.ot===a))}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ot]');if(b)ortTab(b.dataset.ot)});
 
@@ -634,31 +639,49 @@ function select(i,pin,fly){
   try{history.replaceState(null,'',i==null?location.pathname+location.search:S.pt?'#o-'+S.pt.lat.toFixed(4)+','+S.pt.lon.toFixed(4):'#k-'+K[i].ags)}catch(e){}
   render(); if(i!=null&&matchMedia('(max-width:900px)').matches&&fly)file.scrollIntoView({behavior:'smooth',block:'start'});
 }
-// Suche (Adressen über Photon)
-const q=$('#q'),hits=$('#hits'); let res=[],act=0,seq=0,tmr=null,fail=false;
+// Suche: versteht Thema und Ort („Schulen in Leipzig“), Orte über Photon; Vorschläge beim Tippen, Beispiele im leeren Feld
+const q=$('#q'),hits=$('#hits'); let res=[],act=0,seq=0,tmr=null,fail=false,ZIEL=null;
+const photon=async(t)=>{const r=await fetch('https://photon.komoot.io/api/?q='+encodeURIComponent(t)+'&lang=de&limit=8&bbox=5.8,47.2,15.1,55.1');if(!r.ok)throw new Error(r.status);const j=await r.json();
+  return j.features.filter(f=>f.properties.countrycode==='DE').map(f=>{const p=f.properties,[lon,lat]=f.geometry.coordinates,str=p.street?p.street+(p.housenumber?' '+p.housenumber:''):'';
+    const fine=!!(p.housenumber||p.street||['house','street'].includes(p.type)), a=[p.name,str].filter(Boolean).join(', ')||p.city||p.county||t;
+    return {a:a,b:[p.postcode,p.city&&p.city!==a?p.city:(p.county||''),p.state].filter(Boolean).join(' · '),pin:{lon:lon,lat:lat,label:a,z:fine?16.2:(p.type==='city'||p.type==='county'?10.5:13)}}}).slice(0,7)};
+const beispiele=n=>{const a=BEISPIELE.slice();for(let i=a.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[a[i],a[k]]=[a[k],a[i]]}return a.slice(0,n).map(x=>({a:x,b:'Beispielfrage',fill:x,bsp:true}))};
 async function search(){
   const raw=q.value.trim(); res=[];act=0;fail=false;
-  if(raw.length<3){draw();return}
-  const my=++seq;
-  try{
-    const r=await fetch('https://photon.komoot.io/api/?q='+encodeURIComponent(raw)+'&lang=de&limit=8&bbox=5.8,47.2,15.1,55.1');
-    if(!r.ok)throw new Error(r.status); const j=await r.json(); if(my!==seq)return;
-    res=j.features.filter(f=>f.properties.countrycode==='DE').map(f=>{const p=f.properties,[lon,lat]=f.geometry.coordinates,str=p.street?p.street+(p.housenumber?' '+p.housenumber:''):'';
-      const fine=!!(p.housenumber||p.street||['house','street'].includes(p.type)), a=[p.name,str].filter(Boolean).join(', ')||p.city||p.county||raw;
-      return {a:a,b:[p.postcode,p.city&&p.city!==a?p.city:(p.county||''),p.state].filter(Boolean).join(' · '),pin:{lon:lon,lat:lat,label:a,z:fine?16.2:(p.type==='city'||p.type==='county'?10.5:13)}}}).slice(0,7);
-  }catch(e){if(my!==seq)return;fail=true}
+  if(!raw){res=beispiele(5);draw();return}
+  const v=verstehen(raw),T=v.thema,ortq=T?v.ort:raw,tz=T?[]:themenZu(raw),themaVor=t=>({a:t.name+' …',b:'Thema: Ort dazuschreiben, z. B. „'+t.beispiel+'“',fill:t.name+' in ',thema:t});
+  if(ortq.length<3){res=T?[{a:T.name+' an welchem Ort?',b:'Ort oder Adresse dazuschreiben, z. B. „'+T.beispiel+'“',fill:raw.replace(/\s*$/,' '),thema:T},{a:T.name+' an meinem Standort',b:'Standort des Geräts verwenden',geo:true,thema:T}]:tz.map(themaVor);draw();return}
+  const my=++seq;if(tz.length){res=tz.map(themaVor);draw()}
+  try{let r=await photon(ortq),K=T;if(T&&v.zusammengesetzt){const g=await photon(raw).catch(()=>[]);if(g.length){r=g;K=null}}
+    if(!r.length&&!T&&v.woerter>=3){try{const k=await (await fetch('api/v1/suche?q='+encodeURIComponent(raw))).json();if(k.thema&&k.ort){K=THEMEN.find(t=>t.id===k.thema.id)||null;r=await photon(k.ort)}}catch(e){}}
+    if(my!==seq)return;
+    res=r.map(x=>K?{...x,thema:K}:x).concat(tz.slice(0,2).map(themaVor));
+  }catch(e){if(my!==seq)return;fail=!tz.length;res=tz.map(themaVor)}
   draw(true);
 }
 function draw(tried){
-  hits.innerHTML=res.length?res.map((r,j)=>'<li role="option" data-j="'+j+'" aria-selected="'+(j===act)+'"><b>'+esc(r.a)+'</b><i>'+esc(r.b)+'</i></li>').join(''):(tried?'<li class="none">'+(fail?'Die Adresssuche ist gerade nicht erreichbar. Bitte später erneut versuchen oder einen Kreis auf der Karte antippen.':'Nichts gefunden. Schreibweise prüfen oder Ort ergänzen.')+'</li>':'');
+  hits.innerHTML=res.length?res.map((r,j)=>'<li role="option" data-j="'+j+'" aria-selected="'+(j===act)+'"'+(r.fill||r.geo?' class="vor"':'')+'><b>'+(r.thema&&r.pin?'<span class="tt">'+esc(r.thema.name)+'</span>':'')+esc(r.a)+'</b><i>'+esc(r.b)+'</i></li>').join(''):(tried?'<li class="none">'+(fail?'Die Adresssuche ist gerade nicht erreichbar. Bitte später erneut versuchen oder einen Kreis auf der Karte antippen.':'Nichts gefunden. Schreibweise prüfen oder Ort ergänzen.')+'</li>':'');
   q.parentNode.setAttribute('aria-expanded',!!hits.innerHTML);
 }
-function pick(j){const r=res[j];if(!r)return;const i=kreisAt(r.pin.lon,r.pin.lat);q.value=r.a;hits.innerHTML='';res=[];q.blur();
+function pick(j){const r=res[j];if(!r)return;
+  if(r.fill){q.value=r.fill;q.focus();search();return}
+  ZIEL=r.thema&&r.thema.ziel&&r.thema.ziel[1]?r.thema:null;hits.innerHTML='';res=[];
+  if(r.geo){q.blur();if(!navigator.geolocation)return;navigator.geolocation.getCurrentPosition(p=>{const i=kreisAt(p.coords.longitude,p.coords.latitude);if(i!=null)select(i,{lon:p.coords.longitude,lat:p.coords.latitude,label:'Mein Standort',z:15},true)},()=>{},{timeout:10000,maximumAge:60000});return}
+  const i=kreisAt(r.pin.lon,r.pin.lat);q.value=r.a;q.blur();
   if(i==null){stopOrbit();S.pin=r.pin;draw3d();flyTo(null,r.pin);return}select(i,r.pin,true)}
-q.oninput=()=>{clearTimeout(tmr);tmr=setTimeout(search,280)}; q.onfocus=()=>{if(q.value.trim().length>2)search()};
+// Nach dem Laden der Ortsauskunft den Abschnitt zum gesuchten Thema öffnen und anfahren
+function zielOeffnen(){if(!ZIEL)return;const t=ZIEL;ZIEL=null;ortTab(t.ziel[0]);const el=document.getElementById(t.ziel[1]);if(!el)return;const d=el.tagName==='DETAILS'?el:el.closest('details');if(d&&!d.open)d.open=true;setTimeout(()=>(d||el).scrollIntoView({behavior:'smooth',block:'start'}),120)}
+q.oninput=()=>{clearTimeout(tmr);tmr=setTimeout(search,260)}; q.onfocus=()=>{search()};
 q.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();act=(act+(e.key==='ArrowDown'?1:-1)+res.length)%Math.max(1,res.length);draw()}else if(e.key==='Enter'){e.preventDefault();pick(act)}else if(e.key==='Escape'){hits.innerHTML='';res=[]}};
 hits.onmousedown=e=>{const li=e.target.closest('[data-j]');if(li){e.preventDefault();pick(+li.dataset.j)}};
 document.addEventListener('click',e=>{if(!e.target.closest('.search')){hits.innerHTML='';res=[]}});
+// Mögliche Suchen laufen durch: im leeren Suchfeld wie getippt, auf der Startseite als Leiste (bei reduzierter Bewegung ohne Animation)
+const PH=q.placeholder,RUHIG=matchMedia('(prefers-reduced-motion: reduce)').matches;let phI=Math.floor(Math.random()*BEISPIELE.length),phT=null;
+function phLauf(){clearTimeout(phT);if(document.activeElement===q||q.value){q.placeholder=PH;return}const t='z. B. '+BEISPIELE[phI++%BEISPIELE.length];
+  if(RUHIG){q.placeholder=t;phT=setTimeout(phLauf,4000);return}let k=5;const tipp=()=>{if(document.activeElement===q||q.value){q.placeholder=PH;return}q.placeholder=t.slice(0,++k);phT=setTimeout(k<t.length?tipp:phLauf,k<t.length?45:2600)};tipp()}
+q.addEventListener('focus',()=>{clearTimeout(phT);q.placeholder=PH});q.addEventListener('blur',()=>{clearTimeout(phT);phT=setTimeout(phLauf,1200)});phT=setTimeout(phLauf,1500);
+(()=>{const l=$('#hlauf');if(!l)return;const b=BEISPIELE.map(x=>'<button class="chip" data-frage="'+esc(x)+'">'+esc(x)+'</button>').join('');l.innerHTML='<div class="spur">'+b+(RUHIG?'':b)+'</div>';
+  l.onclick=e=>{const c=e.target.closest('[data-frage]');if(!c)return;q.value=c.dataset.frage;q.focus();search()}})();
 
 // Start
 function fromHash(){const o=/^#o-(-?\d+\.\d+),(-?\d+\.\d+)$/.exec(location.hash);if(o){const lat=+o[1],lon=+o[2],i=kreisAt(lon,lat);if(i!=null){if(S.pt&&S.pt.lat.toFixed(4)===lat.toFixed(4)&&S.pt.lon.toFixed(4)===lon.toFixed(4))return true;select(i,{lon:lon,lat:lat,label:'',z:14.5},true);return true}}

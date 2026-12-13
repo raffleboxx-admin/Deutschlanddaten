@@ -69,6 +69,7 @@ export const THEMEN = [
   ['umfeld', 'Nahversorgung (OSM)', 'Wohnen und Umfeld', '/api/v1/umfeld', (j) => ['ja', '']],
   ['haltestellen', 'Haltestellen', 'Wohnen und Umfeld', '/api/v1/haltestellen', (j) => zahl(j.anzahl, 'Haltestellen')],
   ['unfaelle', 'Unfälle im Umkreis', 'Wohnen und Umfeld', '/api/v1/unfaelle', (j) => (j.vollstaendigkeit && j.vollstaendigkeit.anteil_pct < 90 ? ['ja', 'Atlas ' + j.vollstaendigkeit.anteil_pct + ' % vollständig'] : ['ja', ''])],
+  ['schulen', 'Schulen (Umkreis, Kreis, Land)', 'Wohnen und Umfeld', '/api/v1/schulen', (j) => (j.in_der_naehe && j.in_der_naehe.schulen && j.kreis && j.land && j.land.schueler_je_klasse.grundschulen != null ? (j.in_der_naehe.schulen.length ? ['ja', ''] : ['leer', 'keine Schule in 2 km']) : ['fehler', 'Block fehlt'])],
   ['laden', 'Ladesäulen', 'Wohnen und Umfeld', '/api/v1/laden', (j) => ['ja', '']],
   ['bahn', 'Bahnstrecken', 'Wohnen und Umfeld', '/api/v1/bahn', (j) => ['ja', '']],
   // Gemeinde und Kreis
@@ -108,7 +109,7 @@ export const BLICKWINKEL = [
   ['kauf', 'Hauskäufer und Eigentümer', 'Was darf ich hier bauen, was ist der Boden wert, droht Wasser, wie werde ich heizen?',
     ['bodenrichtwert', 'bebauungsplan', 'flurstueck', 'denkmal', 'standort.hochwassergefahr', 'standort.starkregen', 'wasserrecht', 'altlasten', 'waerme', 'laerm.strasse', 'laerm.schiene', 'standort.radon', 'gebaeude']],
   ['miete', 'Mieter und Umziehende', 'Wie laut ist es, was gibt es in der Nähe, wie komme ich weg, wie schnell ist das Netz?',
-    ['laerm.strasse', 'laerm.schiene', 'umfeld', 'haltestellen', 'breitband', 'unfaelle', 'gesundheit', 'baeume', 'gemeinde']],
+    ['laerm.strasse', 'laerm.schiene', 'umfeld', 'haltestellen', 'breitband', 'unfaelle', 'gesundheit', 'baeume', 'gemeinde', 'schulen']],
   ['bau', 'Bauunternehmen', 'Wo gibt es Aufträge, kann ich morgen arbeiten, was steckt im Boden, wie komme ich hin?',
     ['vergabe', 'bauwetter', 'boden', 'grundwasser', 'bohrungen', 'altlasten', 'georisiko', 'anfahrt', 'ort.baustellen', 'zaehlstellen', 'flurstueck', 'bebauungsplan', 'bauprojekte']],
   ['plan', 'Architekten und Planungsbüros', 'Was gilt planungsrechtlich, welche Satzungen, welcher Baugrund, welche Wassergefahr?',
@@ -116,7 +117,7 @@ export const BLICKWINKEL = [
   ['energie', 'Energieberater und Installateure', 'Geht Erdwärme, gibt es ein Wärmenetz, wie alt und wie beheizt sind die Gebäude?',
     ['waerme', 'gebaeude', 'energie', 'standort.geologie', 'grundwasser', 'wasserrecht', 'boden']],
   ['presse', 'Redaktionen und Kommunen', 'Wie steht die Gemeinde da, wo wird gebaut und vergeben, wo passieren Unfälle?',
-    ['gemeinde', 'kennzahlen', 'wirtschaft', 'unfaelle', 'gitter', 'gebaeude', 'vergabe', 'ort.baustellen']],
+    ['gemeinde', 'kennzahlen', 'wirtschaft', 'unfaelle', 'gitter', 'gebaeude', 'vergabe', 'ort.baustellen', 'schulen']],
 ];
 const DA = new Set(['ja', 'leer']);
 // Einwohner je Land aus den Kreisdaten des Projekts (Summe der Kreise; Grundlage der Häufigkeitszahlen, Zensus 2022)

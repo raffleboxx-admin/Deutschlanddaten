@@ -178,3 +178,41 @@ console.log('ort ok');
   assert.ok(A.einwohnerJeLand().NW > 17e6);
   console.log('abdeckung ok');
 }
+
+// Suche: Thema und Ort aus der Frage, keine Verwechslung mit Straßen- und Ortsnamen; Schnittstelle v1/suche mit und ohne Sprachmodell
+{
+  const S = await import('../public/app/suche.js'), f = await import('../functions/api/v1/suche.js');
+  const v = (q) => { const x = S.verstehen(q); return [x.thema && x.thema.id, x.ort]; };
+  assert.deepEqual(v('Schulen in Leipzig'), ['schulen', 'Leipzig']);
+  assert.deepEqual(v('Wie viele Schüler pro Klasse in Bremen'), ['schulen', 'Bremen']);
+  assert.deepEqual(v('Wie laut ist es in der Kastanienallee Berlin?'), ['laerm', 'Kastanienallee Berlin']);
+  assert.deepEqual(v('Ausschreibungen Tiefbau Hannover'), ['auftraege', 'Hannover']);
+  assert.deepEqual(v('Kita in der Nähe Potsdam'), ['nahversorgung', 'Potsdam']);
+  for (const q of ['Marienplatz 1 München', 'Bahnhofstraße 5 Lauterbach', 'Lautertal', 'Busbahnhof Kiel', 'Bodensee']) assert.equal(v(q)[0], null, q);
+  assert.ok(S.themenZu('Bod').some((t) => t.id === 'bodenrichtwert'));
+  for (const t of S.THEMEN) { assert.equal(S.verstehen(t.beispiel).thema.id, t.id, 'Beispiel ' + t.beispiel); assert.ok(S.verstehen(t.beispiel).ort, 'Ort im Beispiel ' + t.beispiel); }
+  let r = await f.onRequestGet(ctx('/api/v1/suche?q=' + encodeURIComponent('Schulen in Leipzig'))), j = await r.json();
+  assert.equal(j.thema.id, 'schulen'); assert.equal(j.ort, 'Leipzig'); assert.equal(j.verstanden_durch, 'regeln'); assert.equal(j.sprachmodell.eingerichtet, false);
+  assert.equal((await f.onRequestGet(ctx('/api/v1/suche?q=a'))).status, 400);
+  const c = ctx('/api/v1/suche?q=' + encodeURIComponent('wo kann mein kind lernen in kiel')); c.env.AI = { run: async () => ({ response: 'Antwort: {"thema":"schulen","ort":"Kiel"}' }) };
+  j = await (await f.onRequestGet(c)).json(); assert.equal(j.thema.id, 'schulen'); assert.equal(j.ort, 'Kiel'); assert.equal(j.verstanden_durch, 'sprachmodell');
+  const c2 = ctx('/api/v1/suche?q=' + encodeURIComponent('wo kann mein kind lernen in kiel')); c2.env.AI = { run: async () => ({ response: '{"thema":"erfunden","ort":"Paris"}' }) };
+  j = await (await f.onRequestGet(c2)).json(); assert.equal(j.thema, null); assert.notEqual(j.ort, 'Paris');
+  console.log('suche ok');
+}
+
+// Schulen: Umkreis aus OpenStreetMap, Kreis aus der Regionalstatistik, Land aus der KMK
+{
+  const f = await import('../functions/api/v1/schulen.js');
+  let r = await f.onRequestGet(ctx('/api/v1/schulen?lat=51.3397&lon=12.3731')), j = await r.json();
+  assert.equal(r.status, 200); assert.ok(j.in_der_naehe.anzahl > 5); assert.ok(j.in_der_naehe.schulen.every((x) => x.entfernung_m <= 2000));
+  assert.equal(j.kreis.ags, '14713'); assert.ok(j.kreis.schueler_insgesamt > 30000); assert.ok(j.kreis.arten.find((a) => a.id === 'grundschulen').schulen > 50);
+  assert.ok(j.kreis.abschluesse.anteil_ohne_abschluss_prozent > 0 && j.kreis.abschluesse.anteil_ohne_abschluss_prozent < 30);
+  assert.equal(j.land.land, 'Sachsen'); assert.ok(j.land.schueler_je_klasse.grundschulen > 15 && j.land.schueler_je_klasse.grundschulen < 30);
+  assert.ok(j.land.schueler_je_lehrkraft.allgemeinbildend > 8); assert.ok(j.land.deutschland.schueler_je_klasse.grundschulen > 15);
+  assert.equal(j.kreis.lizenz, 'dl-de/by-2-0'); assert.match(j.land.quelle, /Kultusministerkonferenz/);
+  j = await (await f.onRequestGet(ctx('/api/v1/schulen?kreis=09162'))).json(); assert.equal(j.in_der_naehe, undefined); assert.equal(j.land.schueler_je_klasse.gymnasien_sek1, null);
+  assert.equal((await f.onRequestGet(ctx('/api/v1/schulen?kreis=123'))).status, 400);
+  assert.equal((await f.onRequestGet(ctx('/api/v1/schulen?kreis=99999'))).status, 404);
+  console.log('schulen ok');
+}
