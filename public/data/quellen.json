@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle. Quellen mit nutzung \"nur nicht kommerziell\" dürfen nur nicht kommerziell genutzt werden (Bedingung in nutzungsbedingung); die Schnittstelle gibt sie nur mit nutzung=nichtkommerziell aus.",
- "anzahl": 77,
+ "anzahl": 78,
  "quellen": [
   {
    "id": "vergabe",
@@ -456,6 +456,18 @@
    "stand": "Wetter alle 10 Minuten, Warnungen alle 5 Minuten",
    "verarbeitung": "Warnungen werden je Kreis auf die höchste Stufe zusammengefasst.",
    "grenzen": "Warnungen gelten für Gemeinden; ein Kreis ist gefärbt, sobald eine seiner Gemeinden betroffen ist.",
+   "nutzung": "offen"
+  },
+  {
+   "id": "gesundheit",
+   "titel": "Pollenflug und UV-Index",
+   "gruppe": "Jetzt vor Ort",
+   "url": "https://opendata.dwd.de/climate_environment/health/",
+   "herausgeber": "Deutscher Wetterdienst, Medizin-Meteorologie · opendata.dwd.de; Gebietsgrenzen: Geobasisdaten © Bundesamt für Kartographie und Geodäsie",
+   "lizenz": "CC BY 4.0",
+   "stand": "Pollen einmal täglich gegen 11 Uhr, UV-Index morgens; je für heute, morgen und übermorgen",
+   "verarbeitung": "Pollen: Geodienst des DWD (WFS dwd:Pollenflug) mit dem Punkt als Filter; daraus das Pollenflug-Teilgebiet und die Stufe je Pollenart. Als belastet gilt jede Stufe außer „keine“. UV: Vorhersage für 38 Orte (uvi.json), deren Lage aus dem Dienst dwd:Uv_Stationen; gezeigt wird der nächste Ort unter 800 m Höhe. Stufen nach WHO: 0–2 niedrig, 3–5 mäßig, 6–7 hoch, 8–10 sehr hoch, ab 11 extrem.",
+   "grenzen": "Pollenflug-Teilgebiete sind groß (meist mehrere Kreise). Der UV-Index ist der vorhergesagte Tageshöchstwert bei wolkenlosem Himmel am Messort; in Bergregionen und weit vom Messort entfernt kann er abweichen. Keine medizinische Beratung.",
    "nutzung": "offen"
   },
   {

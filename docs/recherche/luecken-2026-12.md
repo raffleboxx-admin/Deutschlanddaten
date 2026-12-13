@@ -7,8 +7,8 @@ Fünf Recherchen je Bereich, danach je Ländergruppe eine gezielte Nachsuche fü
 | Quelle | Zugang | Lizenz | Nutzen an der Adresse | Aufwand | geprüft |
 |---|---|---|---|---|---|
 | ODL-Messnetz (BfS, Gamma-Ortsdosisleistung) | WFS `imis.bfs.de/ogc/opendata/ows`, `opendata:odlinfo_odl_1h_latest`, GeoJSON | GeoNutzV / dl-de/by-2-0 (sitepolicy) | nächste Messstelle µSv/h, stündlich | klein | ja |
-| DWD Pollenflug | `opendata.dwd.de/climate_environment/health/alerts/s31fg.json`, WMS `dwd:Pollenflug` | CC BY 4.0 | Belastung je Region, 3 Tage | klein | ja |
-| DWD UV-Index | `…/health/alerts/uvi.json`, GRIB unter `…/health/forecasts/` | CC BY 4.0 | nächste Stadt / Raster | klein | ja |
+| DWD Pollenflug (eingebunden 13.12.2026, `live/gesundheit`) | `opendata.dwd.de/climate_environment/health/alerts/s31fg.json`, WMS `dwd:Pollenflug` | CC BY 4.0 | Belastung je Region, 3 Tage | klein | ja |
+| DWD UV-Index (eingebunden 13.12.2026, `live/gesundheit`) | `…/health/alerts/uvi.json`, GRIB unter `…/health/forecasts/` | CC BY 4.0 | nächste Stadt / Raster | klein | ja |
 | DWD Hitzewarntrend | `…/health/forecasts/heat/hwtrend_JJJJMMTT.json` | CC BY 4.0 | 8 Tage je Warnkreis | klein | ja |
 | DWD Biowetter, gefühlte Temperatur | `…/health/alerts/biowetter.json`, `gt.json` | CC BY 4.0 | Hinweis je Region | klein | ja |
 | DWD Waldbrand- und Graslandfeuerindex | `…/CDC/derived_germany/fire_danger_index/` | CC BY 4.0 | Stufe an nächster Station (Saison) | mittel | ja |
