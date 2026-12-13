@@ -332,6 +332,7 @@
    "herausgeber": "Bundesministerium für Verkehr (PRINS)",
    "lizenz": "CC BY 4.0",
    "stand": "Planungsstand 2016",
+   "verarbeitung": "Die Schienenvorhaben stehen als eigene Kartenebene „Geplante Bahnstrecken“ (gestrichelt; grün: vordringlicher Bedarf, hell: laufend und fest disponiert, grau: übrige Kategorien) schon in der Deutschlandansicht; Antippen zeigt Projekt, Dringlichkeit und Dossier. Alle Vorhaben zusammen zeigt der Schalter „Baustellen und Bauprojekte“.",
    "grenzen": "Kein Baufortschritt; viele Vorhaben sind inzwischen gebaut, geändert oder zurückgestellt.",
    "nutzung": "offen"
   },
@@ -403,7 +404,7 @@
    "herausgeber": "Open Infrastructure Map auf Basis von OpenStreetMap",
    "lizenz": "ODbL",
    "stand": "Laufend",
-   "verarbeitung": "Gezeigt werden Stromleitungen, Umspannwerke und Masten, Gas-, Öl- und Wasserstoffleitungen, Wasser-, Abwasser- und Fernwärmeleitungen, Wasser- und Klärwerke, Kraftwerke nach Energieträger, Solaranlagen und Windräder, Datenleitungen, Funkmasten und Rechenzentren. Antippen zeigt Betreiber und, soweit erfasst, Leistung, Durchmesser und Druck.",
+   "verarbeitung": "Stromleitungen ab 380 kV und Leitungen im Bau (gestrichelt) schon in der Deutschlandansicht, 220 kV ab Zoom 6, das übrige Netz ab Zoom 8; Gas- und Ölleitungen ab Zoom 5. Die Spannung stammt aus OpenStreetMap und fehlt an manchen Leitungen. Gezeigt werden Stromleitungen, Umspannwerke und Masten, Gas-, Öl- und Wasserstoffleitungen, Wasser-, Abwasser- und Fernwärmeleitungen, Wasser- und Klärwerke, Kraftwerke nach Energieträger, Solaranlagen und Windräder, Datenleitungen, Funkmasten und Rechenzentren. Antippen zeigt Betreiber und, soweit erfasst, Leistung, Durchmesser und Druck.",
    "grenzen": "Von Freiwilligen erfasst und unvollständig, besonders bei erdverlegten Leitungen; die Lage ist ungefähr. Ersetzt keine Leitungsauskunft der Netzbetreiber vor dem Graben. Kraftwerke, Solar- und Windanlagen kommen als Punkte aus dem Marktstammdatenregister (siehe oben). Der Dienst ist das Projekt einer Einzelperson ohne zugesagte Verfügbarkeit.",
    "nutzung": "offen"
   },
