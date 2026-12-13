@@ -1,3 +1,5 @@
 node_modules/
 .wrangler/
 tools/bohrungen_gbl/quelle/
+__pycache__/
+*.pyc

@@ -19,8 +19,7 @@ Schreibt nach public/data/laerm_hh/:
                   je Zelle: untere vier Bits Klasse LDEN, obere vier Bits Klasse LNight, 0 = unter der Kartierschwelle. Leere Blöcke fehlen.
   meta.json       Quelle, Stand, Lizenz, Klassen, Blockliste
 """
-import pathlib
-import sys
+import pathlib, sys
 sys.dont_write_bytecode = True
 import os, json, shutil, hashlib, datetime, tempfile, urllib.request
 import numpy as np

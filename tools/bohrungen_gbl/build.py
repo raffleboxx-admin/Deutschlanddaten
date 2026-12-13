@@ -9,8 +9,7 @@ Schreibt public/data/bohrungen/<Land>/<x>_<y>.json: Blöcke von 0,1 Grad, je Boh
 [Länge, Breite, Tiefe in m oder null, Zweck-Nummer oder null], und meta.json.
 Braucht lxml und pyproj. Die BGR erneuert die Dateien unregelmäßig; von Hand erneuern.
 """
-import pathlib
-import json, os, sys, zipfile, urllib.request, math, collections, datetime
+import collections, datetime, json, math, os, pathlib, sys, urllib.request, zipfile
 from lxml import etree
 from pyproj import Transformer
 

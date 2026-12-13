@@ -10,25 +10,15 @@ Aufruf: python3 tools/sperrungen_sn/build.py [Datei.zip]   -> public/data/sperru
 """
 import datetime, io, json, math, pathlib, re, sys, urllib.request, zipfile
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+from gemeinsam.geo import utm33  # noqa: E402
+
 URL = 'https://www.list.smwa.sachsen.de/gdi/download/baustelleninfo/Baustelleninfo_Sachsen_geojson.zip'
 ZIEL = pathlib.Path(__file__).resolve().parents[2] / 'public' / 'data' / 'sperrungen_sn.json'
 KLASSE = {'A': 'Autobahn', 'B': 'Bundesstraße', 'S': 'Staatsstraße', 'K': 'Kreisstraße', 'G': 'Gemeindestraße'}
 
 
-def utm33(e, n):
-    """ETRS89 / UTM Zone 33N nach Länge, Breite (Grad); Reihenentwicklung nach Krüger, auf Millimeter genau."""
-    a, f, k0, lon0 = 6378137.0, 1 / 298.257222101, 0.9996, math.radians(15)
-    n3 = f / (2 - f)
-    A = a / (1 + n3) * (1 + n3 ** 2 / 4 + n3 ** 4 / 64)
-    b1, b2, b3 = n3 / 2 - 2 * n3 ** 2 / 3 + 37 * n3 ** 3 / 96, n3 ** 2 / 48 + n3 ** 3 / 15, 17 * n3 ** 3 / 480
-    d1, d2, d3 = 2 * n3 - 2 * n3 ** 2 / 3 - 2 * n3 ** 3, 7 * n3 ** 2 / 3 - 8 * n3 ** 3 / 5, 56 * n3 ** 3 / 15
-    xi, eta = n / (k0 * A), (e - 500000) / (k0 * A)
-    xi2 = xi - sum(b * math.sin(2 * j * xi) * math.cosh(2 * j * eta) for j, b in ((1, b1), (2, b2), (3, b3)))
-    eta2 = eta - sum(b * math.cos(2 * j * xi) * math.sinh(2 * j * eta) for j, b in ((1, b1), (2, b2), (3, b3)))
-    chi = math.asin(math.sin(xi2) / math.cosh(eta2))
-    lat = chi + sum(d * math.sin(2 * j * chi) for j, d in ((1, d1), (2, d2), (3, d3)))
-    lon = lon0 + math.atan2(math.sinh(eta2), math.cos(xi2))
-    return round(math.degrees(lon), 5), round(math.degrees(lat), 5)
+
 
 
 def tag(s):

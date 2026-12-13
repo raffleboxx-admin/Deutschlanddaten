@@ -9,39 +9,21 @@ Datenlizenz Deutschland – Namensnennung – Version 2.0. Abruf ohne Anmeldung 
 Aufruf: python3 tools/baugenehmigungen/build.py   -> public/data/baugenehmigungen.json
 Je Kreis und Jahr: [genehmigte Wohngebäude, Wohnungen darin]; null, wo die Tabelle keinen Wert nennt.
 """
-import datetime, json, pathlib, re, time, urllib.request
+import datetime, json, pathlib, re, sys
 
-URL = 'https://www.regionalstatistik.de/genesisws/downloader/00/tables/31111-01-02-4_00.csv'
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+from gemeinsam.regionalstatistik import hole, zahl, tabellenstand  # noqa: E402
+
+TABELLE = '31111-01-02-4'
 WURZEL = pathlib.Path(__file__).resolve().parents[2]
 ZIEL = WURZEL / 'public' / 'data' / 'baugenehmigungen.json'
 JAHRE = 10
-BASIS = 'https://www.regionalstatistik.de/genesisws/downloader/00/tables/%s_00.csv'
 # Ergänzung für das jüngste Jahr: Tabelle -> (Feldnamen, Spalten)
 WEITERE = {
     '31111-02-02-4': (['nichtwohngebaeude_genehmigt', 'nichtwohngebaeude_genehmigt_nutzflaeche_tsd_qm'], [3, 4]),
     '31121-01-02-4': (['wohngebaeude_fertig', 'wohnungen_fertig'], [3, 7]),
     '31121-02-02-4': (['nichtwohngebaeude_fertig', 'nichtwohngebaeude_fertig_nutzflaeche_tsd_qm'], [3, 4]),
 }
-
-
-def hole(tabelle):
-    for versuch in range(5):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(BASIS % tabelle, headers={'User-Agent': 'opendata-client'}), timeout=180) as r:
-                text = r.read().decode('cp1252')
-            if 'Datenlizenz Deutschland' not in text:
-                raise SystemExit('Lizenzvermerk fehlt in ' + tabelle)
-            return text
-        except OSError:
-            time.sleep(20 * (versuch + 1))
-    raise SystemExit('Tabelle %s nicht abrufbar' % tabelle)
-
-
-def wert(s):
-    s = s.strip()
-    if re.fullmatch(r'\d+', s):
-        return int(s)
-    return float(s.replace(',', '.')) if re.fullmatch(r'\d+,\d+', s) else None
 
 
 def ergaenzung(kreise):
@@ -60,7 +42,7 @@ def ergaenzung(kreise):
             if ags != 'DG' and ags not in kreise:
                 continue
             daten.setdefault(ags, [None] * len(felder))
-            daten[ags] = daten[ags] + [None] * (len(felder) - len(daten[ags])) + [wert(f[s]) for s in spalten]
+            daten[ags] = daten[ags] + [None] * (len(felder) - len(daten[ags])) + [zahl(f[s]) for s in spalten]
         felder += namen
     for k in daten:
         daten[k] += [None] * (len(felder) - len(daten[k]))
@@ -68,16 +50,10 @@ def ergaenzung(kreise):
             'hinweis': 'Nur Neubauten; Umbauten und Sanierungen fehlen. Nichtwohngebäude sind etwa Büro-, Fabrik-, Handels- und Lagergebäude.'}
 
 
-def zahl(s):
-    s = s.strip()
-    return int(s) if re.fullmatch(r'\d+', s) else None
-
-
 def main():
-    with urllib.request.urlopen(urllib.request.Request(URL, headers={'User-Agent': 'opendata-client'}), timeout=180) as r:
-        text = r.read().decode('cp1252')
+    text = hole(TABELLE)
     kreise = {k['ags'] for k in json.loads((WURZEL / 'public' / 'data' / 'kreise.json').read_text(encoding='utf-8'))}
-    stand = (re.search(r'Stand: ([0-9.]+)', text) or [None, None])[1]
+    stand = tabellenstand(text)
     werte, jahre = {}, set()
     for z in text.splitlines():
         f = z.split(';')

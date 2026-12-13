@@ -13,9 +13,11 @@ Abruf ohne Anmeldung als CSV; jede Tabelle liefert nur den jüngsten Stand.
 
 Aufruf: python3 tools/wirtschaft/build.py   -> public/data/wirtschaft.json
 """
-import datetime, json, pathlib, re, time, urllib.request
+import datetime, json, pathlib, re, sys
 
-BASIS = 'https://www.regionalstatistik.de/genesisws/downloader/00/tables/%s_00.csv'
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+from gemeinsam.regionalstatistik import hole, zahl, tabellenstand  # noqa: E402
+
 WURZEL = pathlib.Path(__file__).resolve().parents[2]
 ZIEL = WURZEL / 'public' / 'data' / 'wirtschaft.json'
 
@@ -29,24 +31,6 @@ TABELLEN = {
     '52411-02-01-4': ('insolvenzen_unternehmen', {0: 'unternehmen_beantragt', 1: 'unternehmen_eroeffnet', 2: 'unternehmen_mangels_masse', 3: 'betroffene_arbeitnehmer', 4: 'forderungen_tsd_eur'}),
     '52411-01-01-4': ('insolvenzen_alle', {0: 'alle_beantragt'}),
 }
-
-
-def hole(tabelle):
-    for versuch in range(5):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(BASIS % tabelle, headers={'User-Agent': 'opendata-client'}), timeout=180) as r:
-                text = r.read().decode('cp1252')
-            if 'Datenlizenz Deutschland' not in text:
-                raise SystemExit('Lizenzvermerk fehlt in ' + tabelle)
-            return text
-        except OSError:
-            time.sleep(20 * (versuch + 1))
-    raise SystemExit('Tabelle %s nicht abrufbar' % tabelle)
-
-
-def zahl(s):
-    s = s.strip().replace(',', '.')
-    return (float(s) if '.' in s else int(s)) if re.fullmatch(r'\d+(\.\d+)?', s) else None
 
 
 def main():
@@ -68,7 +52,7 @@ def main():
             stand[block] = f[0]
         if n < 350:
             raise SystemExit('Zu wenige Kreise in %s: %d' % (tab, n))
-        stand[block] = {'zeit': stand[block], 'tabelle': tab, 'tabellenstand': (re.search(r'Stand: ([0-9.]+)', text) or [None, None])[1]}
+        stand[block] = {'zeit': stand[block], 'tabelle': tab, 'tabellenstand': tabellenstand(text)}
     out = {
         'quelle': 'Statistische Ämter des Bundes und der Länder, Regionalstatistik, Tabellen ' + ', '.join(TABELLEN),
         'quelle_url': 'https://www.regionalstatistik.de', 'lizenz': 'dl-de/by-2-0', 'abruf': datetime.date.today().isoformat(),

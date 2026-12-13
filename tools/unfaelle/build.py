@@ -13,8 +13,7 @@ Kachel: 0,2 Grad Kantenlänge ab 5 Grad Ost / 47 Grad Nord. Je Unfall 6 Bytes (l
 Dazu die Kreissummen des Jahres KREIS_JAHR für die Ebenen unfall und unfall_schwer in public/data/kreise.json
 (Kreisschlüssel aus ULAND, UREGBEZ, UKREIS; Hamburg und Berlin führen dort Bezirke und werden je Land zusammengefasst).
 """
-import sys
-import collections, csv, datetime, io, json, pathlib, shutil, struct, urllib.request, zipfile
+import collections, csv, datetime, io, json, pathlib, shutil, struct, sys, urllib.request, zipfile
 
 BASIS = 'https://www.opengeodata.nrw.de/produkte/transport_verkehr/unfallatlas/'
 ZIEL = pathlib.Path(__file__).resolve().parents[2] / 'public' / 'data' / 'unfaelle'

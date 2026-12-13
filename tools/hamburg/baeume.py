@@ -16,8 +16,7 @@ Schreibt:
                                    dx, dy in 1/100.000 Grad ab der Südwestecke des Blocks, Art als Nummer in meta.json, 0 = keine Angabe
   public/data/baeume/meta.json     Quelle, Stand, Lizenz, Artenliste, Blockliste
 """
-import pathlib
-import sys
+import pathlib, sys
 sys.dont_write_bytecode = True
 import os, json, math, shutil, datetime, collections, urllib.request, urllib.parse
 import pyproj

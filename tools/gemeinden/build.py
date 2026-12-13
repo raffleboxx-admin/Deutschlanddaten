@@ -12,12 +12,14 @@ Ablage: je Kreis eine Datei <AGS des Kreises>.json mit den Gemeinden. Grenzen in
 ganze Meter, vereinfacht (Douglas-Peucker, 30 m): g = Liste von Flächen, jede Fläche eine Liste von Ringen,
 jeder Ring [x0, y0, x1, y1, ...]; der erste Ring ist der äußere.
 """
-import pathlib
-import datetime, io, json, os, re, sqlite3, struct, sys, tempfile, urllib.request, zipfile
+import datetime, io, json, os, pathlib, re, sqlite3, struct, sys, tempfile, urllib.request, zipfile
 from collections import defaultdict
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+from gemeinsam.geo import gpkg_teile, vereinfache  # noqa: E402
+from gemeinsam.regionalstatistik import hole, zahl, tabellenstand  # noqa: E402
+
 VG = 'https://daten.gdz.bkg.bund.de/produkte/vg/vg250_ebenen_0101/aktuell/vg250_01-01.utm32s.gpkg.ebenen.zip'
-RS = 'https://www.regionalstatistik.de/genesisws/downloader/00/tables/{}_00.csv'
 ZIEL = os.path.join(os.path.dirname(__file__), '..', '..', 'public', 'data', 'gemeinden')
 TOL = 30.0
 # Gemeinden, deren Schlüssel sich zum Gebietsstand der Grenzen geändert hat und die in den Tabellen noch unter dem alten stehen
@@ -54,83 +56,27 @@ def gpkg_pfad():
     return os.path.join(tmp, name)
 
 
-def wkb(blob):
-    """GeoPackage-Geometrie -> Liste von Flächen, jede eine Liste von Ringen [(x, y), ...]."""
-    assert blob[:2] == b'GP'
-    env = (blob[3] >> 1) & 7
-    pos = 8 + {0: 0, 1: 32, 2: 48, 3: 48, 4: 64}[env]
-
-    def lies(pos):
-        le = blob[pos] == 1
-        f = '<' if le else '>'
-        typ = struct.unpack_from(f + 'I', blob, pos + 1)[0] % 1000
-        pos += 5
-        if typ == 3:
-            n = struct.unpack_from(f + 'I', blob, pos)[0]; pos += 4
-            ringe = []
-            for _ in range(n):
-                k = struct.unpack_from(f + 'I', blob, pos)[0]; pos += 4
-                z = struct.unpack_from(f + '%dd' % (2 * k), blob, pos); pos += 16 * k
-                ringe.append(list(zip(z[0::2], z[1::2])))
-            return [ringe], pos
-        assert typ == 6, typ
-        n = struct.unpack_from(f + 'I', blob, pos)[0]; pos += 4
-        alle = []
-        for _ in range(n):
-            p, pos = lies(pos)
-            alle += p
-        return alle, pos
-    return lies(pos)[0]
 
 
-def dp(p, tol):
-    """Douglas-Peucker ohne Rekursion."""
-    if len(p) < 3:
-        return p
-    halten = [False] * len(p); halten[0] = halten[-1] = True
-    stapel = [(0, len(p) - 1)]
-    while stapel:
-        a, b = stapel.pop()
-        (x1, y1), (x2, y2) = p[a], p[b]
-        dx, dy = x2 - x1, y2 - y1
-        l2 = dx * dx + dy * dy
-        best, bi = 0.0, -1
-        for i in range(a + 1, b):
-            x, y = p[i]
-            if l2 == 0:
-                d = (x - x1) ** 2 + (y - y1) ** 2
-            else:
-                t = max(0.0, min(1.0, ((x - x1) * dx + (y - y1) * dy) / l2))
-                d = (x - x1 - t * dx) ** 2 + (y - y1 - t * dy) ** 2
-            if d > best:
-                best, bi = d, i
-        if best > tol * tol:
-            halten[bi] = True
-            stapel += [(a, bi), (bi, b)]
-    return [q for q, h in zip(p, halten) if h]
+
+
 
 
 def ring(r):
     # geschlossenen Ring in zwei Hälften vereinfachen, damit Anfangs- und Endpunkt nicht zusammenfallen
     m = len(r) // 2
-    s = dp(r[:m + 1], TOL)[:-1] + dp(r[m:], TOL)
+    s = vereinfache(r[:m + 1], TOL)[:-1] + vereinfache(r[m:], TOL)
     if len(s) < 4:
         return None
     return [int(round(v)) for q in s for v in q]
 
 
-def zahl(s):
-    s = s.strip().replace(',', '.')
-    try:
-        return float(s) if '.' in s else int(s)
-    except ValueError:
-        return None
+
 
 
 def tabelle(nr):
-    text = lade(RS.format(nr)).decode('cp1252')
-    assert text.startswith(('Tabelle', 'GENESIS-Tabelle')), text[:80]
-    stand_tab = (re.search(r'Stand: ([0-9.]+)', text) or [None, None])[1]
+    text = hole(nr)
+    stand_tab = tabellenstand(text)
     zeit, werte = None, {}
     zeilen = text.splitlines()
     kopf = ' '.join(zeilen[:14])
@@ -164,7 +110,7 @@ def main():
         if gf != 4 or not ags:
             continue  # 4 = Landfläche; Wasserflächen und gemeindefreie Küstengewässer bleiben weg
         g = gem.setdefault(ags, {'ags': ags, 'name': name, 'bezeichnung': bez, 'g': []})
-        for flaeche in wkb(blob):
+        for flaeche in gpkg_teile(blob):
             ringe = [ring(r) for r in flaeche]
             if ringe[0]:
                 g['g'].append([r for r in ringe if r])

@@ -20,8 +20,7 @@ Ablage: je Block von 20 km eine Datei b/<Ost/20km>_<Nord/20km>.bin. Aufbau: für
 Zeile (1000 Zeilen, Nord nach Süd) uint16 Zahl der Läufe, dann je Lauf uint16 Anfangsspalte, uint16 Länge,
 uint8 Klasse (little endian). Dazu meta.json.
 """
-import pathlib
-import datetime, json, os, shutil, struct, subprocess, sys, tempfile, time, urllib.request, zipfile, email.utils
+import datetime, email.utils, json, os, pathlib, shutil, struct, subprocess, sys, tempfile, time, urllib.request, zipfile
 
 os.environ.setdefault('OGR_ORGANIZE_POLYGONS', 'ONLY_CCW')  # Esri-Ringe: Löcher gegen den Uhrzeigersinn; viel schneller
 import numpy as np, pyogrio, pyogrio.raw, rasterio, rasterio.enums, rasterio.features, rasterio.transform, shapely, pyproj

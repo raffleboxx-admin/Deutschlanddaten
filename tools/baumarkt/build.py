@@ -8,41 +8,20 @@ Abruf ohne Anmeldung als CSV; beide Tabellen liefern nur das jüngste Jahr.
 
 Aufruf: python3 tools/baumarkt/build.py   -> public/data/baumarkt.json
 """
-import datetime, json, pathlib, re, time, urllib.request
+import datetime, json, pathlib, re, sys
 
-BASIS = 'https://www.regionalstatistik.de/genesisws/downloader/00/tables/%s_00.csv'
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+from gemeinsam.regionalstatistik import hole, zahl, kreis as schluessel, tabellenstand  # noqa: E402
+
 WURZEL = pathlib.Path(__file__).resolve().parents[2]
 ZIEL = WURZEL / 'public' / 'data' / 'baumarkt.json'
 MERKMAL = {'Veräußerungsfälle von Bauland': 0, 'Veräußerte Baulandfläche': 1, 'Kaufsumme': 2, 'Durchschnittlicher Kaufwert je qm': 3}
 
 
-def hole(tabelle):
-    for versuch in range(5):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(BASIS % tabelle, headers={'User-Agent': 'opendata-client'}), timeout=180) as r:
-                text = r.read().decode('cp1252')
-            if 'Datenlizenz Deutschland' not in text:
-                raise SystemExit('Lizenzvermerk fehlt in ' + tabelle)
-            return text
-        except OSError:
-            time.sleep(20 * (versuch + 1))
-    raise SystemExit('Tabelle %s nicht abrufbar' % tabelle)
-
-
-def zahl(s):
-    s = s.strip().replace(',', '.')
-    return (float(s) if '.' in s else int(s)) if re.fullmatch(r'\d+(\.\d+)?', s) else None
-
-
-def schluessel(f, kreise):
-    ags = {'02': '02000', '11': '11000'}.get(f, f)
-    return 'DG' if f == 'DG' else ags if ags in kreise else None
-
-
 def main():
     kreise = {k['ags'] for k in json.loads((WURZEL / 'public' / 'data' / 'kreise.json').read_text(encoding='utf-8'))}
     tb, tl = hole('44231-01-03-4'), hole('61511-01-03-4')
-    stand = lambda t: (re.search(r'Stand: ([0-9.]+)', t) or [None, None])[1]
+    stand = tabellenstand
     gewerbe, stichtag = {}, None
     for z in tb.splitlines():
         f = z.split(';')
