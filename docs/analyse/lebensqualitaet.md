@@ -2,6 +2,23 @@
 
 Eigene Bewertung des Projekts, auf Wunsch des Nutzers erstellt. Sie fasst Kennzahlen, die das Projekt schon führt, zu einem Index von 0 bis 100 für jeden der 400 Kreise und kreisfreien Städte zusammen. Alle Zahlen erzeugt `python3 tools/analyse/lebensqualitaet.py` neu; die vollständige Tabelle mit Rang, Index, Bereichen und allen Rohwerten steht in `docs/analyse/lebensqualitaet.csv`.
 
+## Quellen und Lizenzen
+
+Die Namensnennung der Ausgangsdaten gilt auch für den Index und jede Weitergabe der Tabelle. Einzelheiten zu Stand und Grenzen jeder Quelle: [Quellen](https://lagebild-dah.pages.dev/quellen.html#lebensqualitaet).
+
+| Daten | Herausgeber | Lizenz | Stand |
+|---|---|---|---|
+| Einkommen je Kreis | Arbeitskreis „Volkswirtschaftliche Gesamtrechnungen der Länder“ im Auftrag der Statistischen Ämter des Bundes und der Länder, Reihe 2, Kreisergebnisse Band 3 | Vervielfältigung und Verbreitung mit Quellenangabe gestattet | Jahr 2024, Berechnungsstand August 2025, erschienen im November 2026; erscheint jährlich |
+| Arbeit und Wirtschaft im Kreis | Statistische Ämter des Bundes und der Länder, Regionalstatistik · www.regionalstatistik.de; Arbeitslose aus der Arbeitsmarktstatistik der Bundesagentur für Arbeit, Beschäftigte aus der Beschäftigungsstatistik, Betriebe a | dl-de/by-2-0 | Tabellen 13211-02-05-4 (Arbeitslose, Jahresdurchschnitt 2025), 13111-01-03-4 und 13111-02-02-4 (Beschäftigte am Arbeits- |
+| Wohnen je Kreis | Statistische Ämter des Bundes und der Länder, Zensus 2022, Regionaltabelle „Gebäude und Wohnungen“ | dl-de/by-2-0 | Stichtag 15. Mai 2022 |
+| Kriminalität | PKS Bundeskriminalamt, Tabelle 01 „Fälle – ausgewählte Straftaten“, Bereich Kreise | dl-de/by-2-0 | Berichtsjahr 2025 (Version 1.1 vom 1. April 2026), Vergleich mit Berichtsjahr 2019 (Version 1.0 vom 4. Februar 2020) |
+| Bevölkerung je Kreis | Einwohnerzahlen, die das Bundeskriminalamt seiner Häufigkeitszahl zugrunde legt (Fortschreibung der Statistischen Ämter) | dl-de/by-2-0 | Wie in den PKS-Tabellen 2025 und 2019 |
+| Verkehrsunfälle je Kreis | Unfallatlas der Statistischen Ämter des Bundes und der Länder; Kreissummen aus den Unfallorten 2024 gezählt (tools/unfaelle/build.py) | dl-de/by-2-0 | 2024 |
+| Einrichtungen im Umfeld | © OpenStreetMap-Mitwirkende · www.openstreetmap.org/copyright; Auszug Deutschland von Geofabrik | ODbL | Auszug vom 9. Dezember 2026; wird von Hand erneuert |
+| Haltestellen und Abfahrten | DELFI e. V., Soll-Fahrplandaten Deutschland, als GTFS aufbereitet von gtfs.de | CC BY 4.0 | Wöchentlich; gezählt an einem Dienstag, Samstag und Sonntag |
+| Festnetz-Internet | Breitbandatlas / Gigabit-Grundbuch, Bundesnetzagentur · gigabitgrundbuch.bund.de; Gitter: © GeoBasis-DE / BKG | dl-de/by-2-0 | 30. Juni 2026; die Bundesnetzagentur veröffentlicht halbjährlich |
+| Nachbarschaft im 1-km-Gitter | Statistische Ämter des Bundes und der Länder, Zensus 2022 | dl-de/by-2-0 | Stichtag 15. Mai 2022 |
+
 ## So ist der Index gebaut
 
 Sechs Bereiche, alle gleich gewichtet:
