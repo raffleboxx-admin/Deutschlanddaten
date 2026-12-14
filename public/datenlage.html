@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Datenlage je Land · Deutschland Digital Twin</title><meta name="description" content="Welche offenen Daten es an einer Adresse gibt, hängt vom Bundesland ab. Die Matrix Land mal Thema aus der wöchentlichen Prüfung, mit dem Grund jeder Lücke."><link rel="stylesheet" href="seite.css"><style>
+main.breit{max-width:1180px}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:14px 0}
+table.m{border-collapse:collapse;font-size:13.5px;min-width:100%}
+table.m th,table.m td{padding:6px 7px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+table.m th:first-child,table.m td:first-child{text-align:left;position:sticky;left:0;background:var(--panel);white-space:normal;min-width:190px;max-width:260px}
+table.m thead th{color:var(--ink);font-weight:600;position:sticky;top:0;background:var(--panel)}
+table.m tr.g td{color:var(--glow);font-weight:600;text-align:left;padding-top:14px}
+td.z{font-family:'DM Mono',monospace}
+.ja{color:#4ade80}.leer{color:#8fd3a8}.nk{color:#c9a227}.fehlt{color:var(--dim)}.fehler{color:#ff4d4d}.teil{color:#e6ff3d}
+td.p{font-variant-numeric:tabular-nums}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;color:var(--mute)}
+label.w{display:block;margin:14px 0 6px;color:var(--ink)}
+select{font:inherit;font-size:16px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:46px;max-width:100%}
+.knopf{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none;background:var(--panel);margin:6px 8px 0 0;cursor:pointer;font:inherit;font-size:14.5px}
+.knopf:hover{border-color:var(--glow)}
+#luecken li{margin:8px 0}
+</style></head><body>
+<header><a class="brand" href="./">Deutschland <span>Digital Twin</span></a><nav><a href="./">Karte</a><a href="bau.html">Für den Bau</a><a href="quellen.html">Quellen</a><a href="doku.html">API</a><a href="blog.html">Blog</a><a href="wuensche.html">Wünsche</a><a href="ueber.html">Über</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav></header>
+<main class="breit">
+<h1>Datenlage je Land</h1>
+<p class="lead">Welche offenen Daten es an einer Adresse gibt, entscheidet in Deutschland meist das Bundesland, oft auch der Kreis oder die Gemeinde. Diese Seite zeigt, was die Schnittstellen dieser Seite an je zwei Orten pro Land tatsächlich liefern.</p>
+<p id="stand" class="klein">Lade die Prüfung …</p>
+<p class="klein">Geprüft werden je Land die Landeshauptstadt und ein ländlicher Ort, jede Woche neu. Zwei Orte sind eine Stichprobe: Dienste einzelner Städte und Kreise fallen nur auf, wenn einer der beiden Orte darin liegt. Ein Haken heißt „Daten vorhanden“, nicht „vollständig“. Warum die Lage so ungleich ist und was das kostet, steht im Beitrag <a href="blog-sechzehnmal.html">Sechzehnmal dieselbe Frage</a>.</p>
+
+<h2>Wer fragt, was bekommt er?</h2>
+<p>Anteil der Themen, die eine Nutzergruppe braucht, zu denen an den geprüften Orten des Landes Daten vorliegen. Welche Themen eine Gruppe braucht, ist eine Setzung dieser Seite; sie dient dem Vergleich, nicht als Note für ein Land.</p>
+<div class="wrap"><table class="m" id="bw"></table></div>
+
+<h2>Land und Thema</h2>
+<div class="leg"><span><b class="ja">✓</b> Daten vorhanden</span><span><b class="leer">○</b> Dienst vorhanden, am Ort nichts erfasst</span><span><b class="nk">NK</b> nur für nicht kommerzielle Nutzung</span><span><b class="fehlt">–</b> keine offenen Daten</span><span><b class="fehler">✗</b> Dienst antwortete nicht</span><span>zwei Zeichen: die beiden Orte unterscheiden sich</span></div>
+<div class="wrap"><table class="m" id="mx"></table></div>
+<p class="klein">Den Grund jeder Lücke im Wortlaut der Schnittstelle zeigt die Auswahl unten; auf dem Rechner auch beim Zeigen auf ein Feld.</p>
+
+<h2>Lücken eines Landes</h2>
+<label class="w" for="land">Land</label>
+<select id="land"></select>
+<ul id="luecken"></ul>
+
+<h2>Zum Weiterverwenden</h2>
+<p>Die Rohdaten jeder Prüfung je Ort und Thema stehen als JSON unter <code>/data/abdeckung.json</code>. Die Tabelle gibt es hier auch als CSV.</p>
+<p><a class="knopf" href="data/abdeckung.json" download>JSON herunterladen</a><button class="knopf" id="csv" type="button">CSV herunterladen</button></p>
+<p class="klein" style="margin-top:40px">Prüfschritt im Repo: <code>tools/pruefung/abdeckung.mjs</code> · Alle Quellen mit Lizenz und Grenzen: <a href="quellen.html">Quellen</a> · Eine Lücke, die sich schließen lässt? <a href="wuensche.html">Hier melden</a>.</p>
+</main>
+<script>
+const NAME={SH:'Schleswig-Holstein',HH:'Hamburg',NI:'Niedersachsen',HB:'Bremen',NW:'Nordrhein-Westfalen',HE:'Hessen',RP:'Rheinland-Pfalz',BW:'Baden-Württemberg',BY:'Bayern',SL:'Saarland',BE:'Berlin',BB:'Brandenburg',MV:'Mecklenburg-Vorpommern',SN:'Sachsen',ST:'Sachsen-Anhalt',TH:'Thüringen'};
+const Z={ja:'✓',leer:'○',nk:'NK',fehlt:'–',fehler:'✗'},DA=new Set(['ja','leer']);
+const e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const farbe=p=>'hsl('+Math.round(p*1.2)+' 70% '+(38+p/8)+'%)';
+fetch('data/abdeckung.json').then(r=>r.json()).then(A=>{
+  const L=[...new Set(A.orte.map(o=>o.land))],E=A.ergebnis,an=(id,l)=>E.filter(x=>x.thema===id&&x.land===l);
+  document.getElementById('stand').textContent='Stand der Prüfung: '+A.stand.split('-').reverse().join('.')+' · '+A.themen.length+' Themen an '+A.orte.length+' Orten in 16 Ländern.';
+  // Blickwinkel
+  const bw=A.blickwinkel||[],ew=A.einwohner||{},alle=L.reduce((a,l)=>a+(ew[l]||0),0);
+  const q=(ids,l)=>{const x=E.filter(r=>ids.includes(r.thema)&&r.land===l);return x.length?100*x.filter(r=>DA.has(r.status)).length/x.length:0};
+  let h='<thead><tr><th>Nutzergruppe</th>'+L.map(l=>'<th title="'+NAME[l]+'">'+l+'</th>').join('')+'<th title="nach Einwohnern gewichtet">gesamt</th></tr></thead><tbody>';
+  for(const b of bw){const g=alle?L.reduce((a,l)=>a+q(b.themen,l)*(ew[l]||0),0)/alle:0;
+    h+='<tr><td><b style="color:var(--ink)">'+e(b.name)+'</b><br><span class="klein">'+e(b.frage)+'</span></td>'+L.map(l=>{const p=q(b.themen,l);return '<td class="p" style="color:'+farbe(p)+'">'+Math.round(p)+' %</td>'}).join('')+'<td class="p" style="color:var(--ink)"><b>'+Math.round(g)+' %</b></td></tr>'}
+  document.getElementById('bw').innerHTML=h+'</tbody>';
+  if(!bw.length)document.getElementById('bw').innerHTML='<tbody><tr><td>Die Nutzergruppen stehen ab der nächsten Prüfung in der Datei.</td></tr></tbody>';
+  // Matrix
+  h='<thead><tr><th>Thema</th>'+L.map(l=>'<th title="'+NAME[l]+'">'+l+'</th>').join('')+'<th>Länder mit Daten</th></tr></thead><tbody>';let gr='';
+  for(const t of A.themen){if(t.gruppe!==gr){gr=t.gruppe;h+='<tr class="g"><td colspan="'+(L.length+2)+'">'+e(gr)+'</td></tr>'}
+    let n=0;const zel=L.map(l=>{const x=an(t.id,l),s=x.map(r=>r.status),da=s.filter(v=>DA.has(v)).length;if(da===x.length)n++;else if(da)n+=.5;
+      const tip=x.map(r=>r.ort+': '+(Z[r.status]||'?')+(r.text?' – '+r.text:'')).join('\n');
+      const k=s.every(v=>v===s[0])?s[0]:'teil';return '<td class="z '+k+'" title="'+e(tip)+'">'+(s.every(v=>v===s[0])?Z[s[0]]:s.map(v=>Z[v]).join('/'))+'</td>'});
+    h+='<tr><td>'+e(t.name)+'</td>'+zel.join('')+'<td class="p">'+String(n).replace('.',',')+'</td></tr>'}
+  document.getElementById('mx').innerHTML=h+'</tbody>';
+  // Lücken je Land
+  const sel=document.getElementById('land'),ul=document.getElementById('luecken'),tn=Object.fromEntries(A.themen.map(t=>[t.id,t.name]));
+  sel.innerHTML=L.map(l=>'<option value="'+l+'">'+NAME[l]+'</option>').join('');
+  const zeig=()=>{const l=sel.value,x=E.filter(r=>r.land===l&&!DA.has(r.status));
+    ul.innerHTML=x.length?x.map(r=>'<li><b style="color:var(--ink)">'+e(tn[r.thema]||r.thema)+'</b> ('+e(r.ort)+', '+(r.status==='nk'?'nur nicht kommerziell':r.status==='fehler'?'Dienst antwortete nicht':'keine offenen Daten')+')'+(r.text?': '+e(r.text):'')+'</li>').join(''):'<li>Keine Lücken an den geprüften Orten.</li>';
+    history.replaceState(null,'','#'+l)};
+  const h0=location.hash.slice(1).toUpperCase();if(L.includes(h0))sel.value=h0;sel.onchange=zeig;zeig();
+  // CSV
+  document.getElementById('csv').onclick=()=>{const c=[['land','ort','thema','name','status','grund'].join(';')].concat(E.map(r=>[r.land,r.ort,r.thema,tn[r.thema]||'',r.status,(r.text||'').replace(/[;\n\r]/g,' ')].join(';')));
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+c.join('\n')],{type:'text/csv'}));a.download='abdeckung-'+A.stand+'.csv';a.click()};
+}).catch(()=>{document.getElementById('stand').textContent='Die Prüfung ließ sich nicht laden.'});
+</script>
+</body></html>

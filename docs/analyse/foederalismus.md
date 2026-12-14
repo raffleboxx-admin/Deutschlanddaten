@@ -43,7 +43,7 @@ Annahme: Jedes Länderthema gäbe es als einen bundesweiten Dienst mit einheitli
 - **Code:** in den Länderthemen rund 80 bis 90 % weniger (heute 352 KB, einheitlich geschätzt 40 bis 70 KB), insgesamt rund 45 bis 50 % weniger Schnittstellencode.
 - **Arbeit:** Der Anteil der Commits (38 %) unterschätzt den Aufwand, weil die Recherche je Land, die Lizenzprüfung und verworfene Quellen keinen Code hinterlassen. Geschätzt entfielen 40 bis 50 % der bisherigen Arbeit.
 - **Betrieb:** statt rund 95 Rechnern, von denen jeder ausfallen, langsam werden oder seine Adresse ändern kann, etwa 20 bis 25 Dienste. Die montägliche Abdeckungsprüfung müsste keine Ländereigenheiten mehr abfangen.
-- **Abdeckung:** Heute beantwortet die Seite je nach Blickwinkel 65 % (Architekten und Planungsbüros) bis 92 % (Redaktionen und Kommunen) der Kernfragen, für Bauunternehmen 75 % (`abdeckung-tabelle.md`). Mit einheitlicher Datenlage wären es nahezu 100 %. Dieser Teil ist mit Arbeit nicht zu erreichen: Wo ein Land nichts oder nichts frei Lizenziertes veröffentlicht (Altlasten 1 von 16, Satzungen 2 von 16), bleibt die Lücke.
+- **Abdeckung:** Bei der Prüfung vom 13.12.2026 beantwortete die Seite je nach Blickwinkel 65 % (Architekten und Planungsbüros) bis 92 % (Redaktionen und Kommunen) der Kernfragen, für Bauunternehmen 75 % (`abdeckung-tabelle.md`; die Prüfung vom 14.12.2026 zählt mehr Themen je Blickwinkel, darunter solche, die es nur in einzelnen Städten gibt, und kommt auf 65 bis 87 %, Bauunternehmen 73 %). Mit einheitlicher Datenlage wären es nahezu 100 %. Dieser Teil ist mit Arbeit nicht zu erreichen: Wo ein Land nichts oder nichts frei Lizenziertes veröffentlicht (Altlasten 1 von 16, Satzungen 2 von 16), bleibt die Lücke.
 
 ## Ursachen
 

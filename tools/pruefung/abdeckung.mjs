@@ -189,7 +189,9 @@ export function einzeln(ergebnis) {
 if (import.meta.url === 'file://' + process.argv[1]) {
   const datei = new URL('../../public/data/abdeckung.json', import.meta.url), alt = AUS_DATEI && JSON.parse(readFileSync(datei));
   const t0 = Date.now(), e = alt ? alt.ergebnis : await pruefen(), stand = alt ? alt.stand : new Date().toISOString().slice(0, 10);
-  if (!alt) writeFileSync(datei, JSON.stringify({ stand, basis: BASIS, orte: ORTE.map(([ags, land, ort, lat, lon]) => ({ land, ort, lat, lon })), themen: THEMEN.map((t) => ({ id: t[0], name: t[1], gruppe: t[2], pfad: t[3] })), ergebnis: e }, null, 0));
+  // Blickwinkel und Einwohner stehen mit in der Datei, damit die Seite datenlage.html die Werte selbst rechnen kann
+  writeFileSync(datei, JSON.stringify({ stand, basis: alt ? alt.basis : BASIS, orte: ORTE.map(([ags, land, ort, lat, lon]) => ({ land, ort, lat, lon })), themen: THEMEN.map((t) => ({ id: t[0], name: t[1], gruppe: t[2], pfad: t[3] })),
+    blickwinkel: BLICKWINKEL.map(([id, name, frage, themen]) => ({ id, name, frage, themen })), einwohner: einwohnerJeLand(), ergebnis: e }, null, 0));
   writeFileSync(new URL('../../docs/analyse/abdeckung-tabelle.md', import.meta.url), `<!-- erzeugt von tools/pruefung/abdeckung.mjs am ${stand}; nicht von Hand ändern -->\n` + '## Land und Thema\n\n' + tabelle(e) + '\n\n## Blickwinkel und Lücken\n\n' + blickwinkel(e) + '\n\n## Fehlt und Fehler im Einzelnen\n\n' + einzeln(e) + '\n');
   const f = e.filter((x) => x.status === 'fehler');
   console.log(e.length, 'Prüfungen in', Math.round((Date.now() - t0) / 1000), 's;', f.length, 'Fehler'); for (const x of f) console.log('  ✗', x.land, x.ort, x.thema, x.text);
