@@ -168,3 +168,8 @@ ul.gbl li small{margin-left:auto}
 .ebg{display:block;font:600 12px var(--body);color:var(--mute,#9aa3b5);padding:8px 2px 0;border-top:1px solid var(--line);margin-top:2px;white-space:normal}
 .iksel{flex:1 1 100%;width:100%;min-width:0;max-width:560px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#0f1630;color:var(--ink);font:500 14px var(--body)}
 @media (max-width:900px){.tabs{overflow-x:auto;scrollbar-width:none;max-width:100%;min-width:0}.tabs::-webkit-scrollbar{display:none}.tab{flex:none;padding:7px 12px}.iksel{max-width:none;font-size:15px;padding:10px 12px}}
+/* Legende der Länderkarten im Menü ☰ */
+#wlg{white-space:normal;width:232px;max-width:100%;font:12px/1.45 var(--body);color:var(--ink)}#wlg summary{cursor:pointer;padding:6px 2px;color:#9fd0ff;min-height:32px;display:flex;align-items:center}
+#wlgi .wlt{margin:6px 0 4px}#wlgi .wld{margin:6px 0 10px;padding-top:6px;border-top:1px solid var(--line)}#wlgi .wld span{color:var(--mute,#9aa3b5)}#wlgi .wld small{display:block;color:var(--mute,#9aa3b5);margin-top:3px}
+#wlgi .wli{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}#wlgi .wli img{max-width:100%;background:#fff;border-radius:3px}#wlgi .wle{display:flex;align-items:center;gap:6px;width:100%}#wlgi .wle img{background:transparent;flex:none}
+@media (max-width:900px){#wlg{width:auto}}
