@@ -8,10 +8,10 @@ pages_build_output_dir = "public"
 # binding = "VERGABE_DB"
 # database_name = "deutschlanddaten-vergabe"
 # database_id = "<ID aus: npx wrangler d1 create deutschlanddaten-vergabe>"
-# Wünsche (lib/wuensche.js):
-# [[kv_namespaces]]
-# binding = "WUENSCHE"
-# id = "<ID des KV-Namensraums>"
+# Wünsche (lib/wuensche.js); KV-Namensraum „wuensche“, angelegt vom Nutzer am 14. Dezember 2026:
+[[kv_namespaces]]
+binding = "WUENSCHE"
+id = "3a92227f440448c1bfd3cdfe79dc0752"
 # Sprachmodell für die Suche (functions/api/v1/suche.js, Workers AI); eingeschaltet am 14. Dezember 2026 auf Wunsch des Nutzers (ohne Bindung versteht die Suche Fragen nur mit festen Regeln):
 [ai]
 binding = "AI"
