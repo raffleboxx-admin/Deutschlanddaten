@@ -325,6 +325,29 @@ console.log('oevguete ok');
   assert.equal((await m.onRequestGet(ctx('/api/live/verkehrsmeldungen?lat=48.78&lon=9.18&umkreis=500'), async () => new Response(xml))).status, 400);
   console.log('verkehrsmeldungen ok'); }
 
+// Verkehrsmeldungen und Verkehrslage Hamburg (OGC-API)
+{ const vm = await import('../lib/verkehrsmeldungen.js');
+  assert.ok(vm.abstandM({ type: 'LineString', coordinates: [[9.97, 53.59], [9.99, 53.59]] }, 9.98, 53.59) < 1);
+  const lage = { features: [
+    { properties: { zustandsklasse: 'fliessend', strassenklasse: 'Hauptverkehrsstraße', zeitstempel: '2026-12-14 10:00:00' }, geometry: { type: 'LineString', coordinates: [[9.978, 53.588], [9.980, 53.588]] } },
+    { properties: { zustandsklasse: 'gestaut', strassenklasse: 'unbekannt', zeitstempel: '2026-12-14 10:05:00' }, geometry: { type: 'LineString', coordinates: [[9.979, 53.595], [9.980, 53.595]] } },
+    { properties: { zustandsklasse: 'zäh' }, geometry: { type: 'LineString', coordinates: [[10.2, 53.7], [10.21, 53.7]] } }] };
+  const l = vm.lageAus(lage.features, 9.979, 53.588, 2000);
+  assert.equal(l.abschnitte, 2); assert.deepEqual(l.je_klasse, { fliessend: 1, gestaut: 1 }); assert.equal(l.naechster.klasse, 'fliessend'); assert.equal(l.naechster.entfernung_m, 0);
+  assert.equal(l.zaeh_oder_gestaut.length, 1); assert.equal(l.zaeh_oder_gestaut[0].strassenklasse, null); assert.equal(l.stand, '2026-12-14 10:05:00');
+  const mel = { features: [
+    { properties: { art: 'MaintenanceWorks', description: 'Hamburg, Lehmweg\nzwischen A und B gesperrt', start: '2026-12-01 06:00:00', end: '2027-01-31 18:00:00' }, geometry: { type: 'Point', coordinates: [9.975, 53.585] } },
+    { properties: { art: 'AbnormalTraffic', description: 'Alt', end: '2026-12-01 00:00:00' }, geometry: { type: 'Point', coordinates: [9.98, 53.589] } }] };
+  const hm = vm.hhMeldungenAus(mel.features, 9.979, 53.588, 3, new Date('2026-12-14T10:00:00Z'));
+  assert.equal(hm.length, 1); assert.equal(hm[0].ueberschrift, 'Hamburg, Lehmweg'); assert.equal(hm[0].art, 'Baustelle');
+  const holen = async (u) => new Response(JSON.stringify(u.includes('verkehrslage/collections') ? lage : mel));
+  const j = await vm.meldungenAm(9.979, 53.588, 3, holen);
+  assert.equal(j.gebiet, 'Hamburg'); assert.equal(j.anzahl, 1); assert.equal(j.verkehrslage.abschnitte, 2); assert.equal(j.lizenz, 'dl-de/by-2-0');
+  const u = await vm.meldungenAm(9.2, 53.48, 3, holen);   // Umland: nur Verkehrslage
+  assert.equal(u.anzahl, 0); assert.ok(u.gebiet.includes('Umland'));
+  assert.equal((await vm.meldungenAm(13.4, 52.5, 3, holen)).abgedeckt, false);
+  console.log('verkehrslage hamburg ok'); }
+
 // Fahrradzählstellen BW
 { const m = await import('../functions/api/v1/radzaehlung.js'), j = await (await m.onRequestGet(ctx('/api/v1/radzaehlung?lat=47.668&lon=9.177&umkreis=5'))).json();
   assert.ok(j.abgedeckt && j.anzahl >= 1 && j.zaehlstellen[0].mittel_tag > 0 && j.zaehlstellen[0].betreiber && j.lizenz === 'dl-de/by-2-0' && j.zeitraum.length === 2);

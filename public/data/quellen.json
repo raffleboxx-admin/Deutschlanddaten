@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle. Quellen mit nutzung \"nur nicht kommerziell\" dürfen nur nicht kommerziell genutzt werden (Bedingung in nutzungsbedingung); die Schnittstelle gibt sie nur mit nutzung=nichtkommerziell aus.",
- "anzahl": 106,
+ "anzahl": 107,
  "quellen": [
   {
    "id": "vergabe",
@@ -612,6 +612,18 @@
    "stand": "Laufend; die Schnittstelle liest die Datei höchstens alle fünf Minuten neu",
    "verarbeitung": "DATEX-II-Datei incidents_lmsbw.datex2.xml: je Meldung Art, Text, Beginn und Ende und alle Punkte der Lage; aufgehobene Meldungen fallen weg, Meldungen mit gleichem Text werden zusammengefasst. Entfernung in Luftlinie zum nächsten Punkt.",
    "grenzen": "Nur Baden-Württemberg. Die Meldungen sind für den Verkehrsfunk geschrieben; Lage und Dauer sind Angaben der Meldestelle, „bis“ steht oft nur im Text.",
+   "nutzung": "offen"
+  },
+  {
+   "id": "verkehrslage_hh",
+   "titel": "Verkehrsmeldungen und Verkehrslage Hamburg",
+   "gruppe": "Jetzt vor Ort",
+   "url": "https://api.hamburg.de/datasets/v1/verkehrslage",
+   "herausgeber": "Freie und Hansestadt Hamburg: Landesmeldestelle der Polizei Hamburg (Verkehrsinformationen) und Behörde für Verkehr und Mobilitätswende (Verkehrslage; Grundlage Floating-Car-Daten von INRIX über die TraffGo Road GmbH)",
+   "lizenz": "dl-de/by-2-0",
+   "stand": "Verkehrslage alle fünf Minuten, Meldungen laufend; die Schnittstelle fragt höchstens alle vier Minuten neu",
+   "verarbeitung": "OGC-API-Sammlungen hauptmeldungen_aktuell und verkehrslage im Rechteck um den Punkt; abgelaufene Meldungen fallen weg. Verkehrslage: Abschnitte im Umkreis bis 2 km nach Zustandsklasse (Geschwindigkeitsindex: fließend über 0,7, dicht ab 0,4, zäh ab 0,2, gestaut darunter), der nächste Abschnitt und bis zu zehn Abschnitte mit zähem oder gestautem Verkehr. Abstand eben gerechnet zur Linie.",
+   "grenzen": "Meldungen nur im Stadtgebiet Hamburg; die Verkehrslage reicht über größere Straßen im Umland und die Autobahnen bis Lüneburg, Hannover, Bremen, Itzehoe, Flensburg und Lübeck. Abschnitte ohne Messdaten fehlen; kleine Wohnstraßen sind meist nicht erfasst.",
    "nutzung": "offen"
   },
   {
