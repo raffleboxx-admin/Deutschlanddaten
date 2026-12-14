@@ -28,7 +28,7 @@ Nicht nutzbar: NINA/MoWaS (keine Lizenz gefunden), UFZ-Dürremonitor (nur wissen
 | Quelle | Zugang | Lizenz | Nutzen | Aufwand | geprüft |
 |---|---|---|---|---|---|
 | Lkw-Parken an Autobahnen (DATEX II, statisch) | Mobilithek `mdp-api/files/aux/110000000002465001/…` (2.612 Plätze) | GeoNutzV | nächster Lkw-Parkplatz | klein | eingebaut 13.12.2026 (`v1/anfahrt`, Block `lkw_parken`) |
-| Hamburg OGC-API: Gefahrgutstraßen, Tempo-Zonen, Verkehrsstärken (Kfz/Rad), Verkehrsmeldungen Polizei, Verkehrslage, Parkhäuser, StadtRAD, Fluglärmschutzbereich | `api.hamburg.de/datasets/v1/…` | dl-de/by-2-0 | viele Hamburger Ortsangaben, Fluglärm = Bauauflage | klein je Satz | ja |
+| Hamburg OGC-API: Gefahrgutstraßen, Tempo-Zonen, Verkehrsstärken (Kfz/Rad), Verkehrsmeldungen Polizei, Verkehrslage, Parkhäuser, StadtRAD, Fluglärmschutzbereich | `api.hamburg.de/datasets/v1/…` | dl-de/by-2-0 | viele Hamburger Ortsangaben, Fluglärm = Bauauflage | klein je Satz | ja; Fluglärmschutzbereich eingebaut 14.12.2026 (`v1/laerm`, Block `flug`) |
 | Verkehrsmeldungen BW (TIC3) und Bedarfsumleitungen BW | MobiData BW | dl-de/by bzw. dl-de/zero | Sperrungen im Umkreis | mittel | ja / Lizenz |
 | Lärmschutzbereich BER | `inspire.brandenburg.de/services/laerm_wfs` | dl-de/by-2-0 | Bauauflage | klein | Lizenz |
 | ParkAPI MobiData BW | `api.mobidata-bw.de/park-api/…` | je Quelle (nur offene filtern) | Parken | mittel | ja |

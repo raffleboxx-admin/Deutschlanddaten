@@ -43,6 +43,12 @@ import { ctx } from './hilfe.mjs';
     assert.equal(bs.QUELLEN.BB.lies({ geometry: { type: 'LineString', coordinates: [[13.25, 51.69], [13.26, 51.70]] }, properties: { Art: 'Bauabschnitt', Baustellen_Ende: '2027-01-31', 'Straßenummner': 'B87' } }).sperrung, null); }
   { const h = bs.QUELLEN.HRO.lies({ geometry: { type: 'Point', coordinates: [12.1459725, 54.0879148] }, properties: { strasse_name: 'Am Wendländer Schilde', von: '8', nach: '11', sparte: 'Fernwärmeleitung', baubeginn: '2026-11-16T07:00:00+01:00', bauende: '2026-12-18T16:00:00+01:00', verkehrsbeeintraechtigungen: 'Sicherungsmaßnahmen entlang der Straße, Vollsperrung', baumassnahme: 'Herstellung Hausanschluss Fernwärme' } });
     assert.ok(h.titel === 'Am Wendländer Schilde 8 bis 11' && h.sperrung === 'Vollsperrung' && h.von === '2026-11-16' && h.bis === '2026-12-18' && /^Fernwärmeleitung\. Herstellung/.test(h.text) && h.traeger === null); }
+  { // Fluglärm Hamburg: Punkt in Tag-Schutzzone 1, außerhalb des Hamburger Umlands null, Fehler des Dienstes wirft
+    const la = await import('../lib/laerm.js'), sq = { type: 'Polygon', coordinates: [[[9.9, 53.6], [10.0, 53.6], [10.0, 53.7], [9.9, 53.7], [9.9, 53.6]]] };
+    const f = await la.fluglaermAm(9.95, 53.63, async (u) => new Response(JSON.stringify({ features: /tsz1_area/.test(u) ? [{ geometry: sq, properties: {} }] : [] })));
+    assert.ok(f.im_laermschutzbereich && f.zonen.join() === 'Tag-Schutzzone 1' && f.lizenz === 'dl-de/by-2-0', 'Fluglärm Hamburg');
+    assert.equal(await la.fluglaermAm(11.57, 48.14, async () => { throw new Error('darf nicht abfragen'); }), null);
+    await assert.rejects(la.fluglaermAm(9.95, 53.63, async () => new Response('x', { status: 500 }))); }
   { const an = await import('../lib/anfahrt.js'); const gj = { features: [{ geometry: { type: 'LineString', coordinates: [[10.0, 53.55], [10.01, 53.55]] }, properties: { strassenname: 'Teststraße', wegenummer: '75', wegeart: 'Bundesstraße' } }] };
     const n = an.gstAusJson(gj, 10.005, 53.551); assert.ok(n.strasse === 'Teststraße' && Math.abs(n.entfernung_m - 111) < 3); assert.equal(an.gstAusJson(gj, 10.005, 53.60), null); assert.throws(() => an.gstAusJson({}, 10, 53.5));
     assert.equal(await an.schwertransportAm(13.4, 52.5, async () => { throw new Error('darf nicht abfragen'); }), null);
