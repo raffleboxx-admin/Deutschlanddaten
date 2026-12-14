@@ -266,3 +266,17 @@ console.log('ort ok');
   const j = await r.json(); assert.ok(r.status === 200 && j.anzahl === 0 && j.gilt_fuer.includes('Gemeinde') && urls[0].includes('Warnungen_Gemeinden') && urls[0].includes(encodeURIComponent('POINT(47.7300 12.0700)')));
   assert.equal((await wm.onRequestGet(ctx('/api/live/warnungen?lat=40&lon=12'), async () => new Response('{}'))).status, 400);
   console.log('dwd punkt ok'); }
+
+// Kopfleiste: alle Seiten tragen dieselben Reiter (geschrieben von tools/seiten/kopf.py)
+{
+  const fs = await import('node:fs');
+  const pub = new URL('../public/', import.meta.url);
+  const reiter = (s) => [...s.matchAll(/<nav(?: class="meta")?>(.*?)<\/nav>/g)].map((m) => [...m[1].matchAll(/href="([^"]+)"/g)].map((h) => h[1]).join(' '));
+  let soll = null;
+  for (const f of fs.readdirSync(pub).filter((f) => f.endsWith('.html') && f !== 'bericht.html')) {
+    const navs = reiter(fs.readFileSync(new URL(f, pub), 'utf8'));
+    assert.ok(navs.length >= 1, f + ': keine Kopfleiste');
+    for (const n of navs) { soll ??= n; assert.equal(n, soll, f + ': Reiter weichen ab, python3 tools/seiten/kopf.py laufen lassen'); }
+  }
+  console.log('Kopfleiste einheitlich ok:', soll.split(' ').length, 'Reiter');
+}
