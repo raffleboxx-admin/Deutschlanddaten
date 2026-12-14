@@ -61,7 +61,7 @@ Seit 13. Dezember 2026 eingebunden: INKAR (`v1/kennzahlen`; die Nutzungshinweise
 | Quelle | Zugang | Lizenz | Nutzen | Aufwand | geprüft |
 |---|---|---|---|---|---|
 | Solarpotenzialanalyse HH (Dachseiten, Gebäude) | `api.hamburg.de/datasets/v1/solarpotenzialanalyse` | dl-de/by-2-0 | „Lohnt PV auf meinem Dach?“ | klein | eingebaut 14.12.2026 (`v1/solar`, Gebäudewerte; die Ertragsfelder je Dachseite sind nicht beschrieben und bleiben weg) |
-| Wärmekataster und Wärmepumpenpotenzial HH | `…/waermekataster_waermebedarf`, `…/waermepumpenpotenzial` | dl-de/by-2-0 | Wärmebedarf, WP-Eignung | klein | ja |
+| Wärmekataster und Wärmepumpenpotenzial HH | `…/waermekataster_waermebedarf`, `…/waermepumpenpotenzial` | dl-de/by-2-0 | Wärmebedarf, WP-Eignung | klein | eingebaut 14.12.2026 (`v1/waerme`, Blöcke `waermebedarf` und `waermepumpe`) |
 | Solarkataster NRW (Dach, Freifläche, Strahlung) | opengeodata.nrw.de …/solarkataster/ | dl-de/zero-2-0 | PV je Dach in NRW | mittel–groß | ja |
 | Wärmestudie NRW, Gründachkataster NRW, Windpotenzialflächen NRW | opengeodata.nrw.de, wms.nrw.de | dl-de/zero-2-0 | Wärme, Wind | klein–groß | ja |
 | Geothermie NRW (IS GT) | WMS `wms.nrw.de/gd/wms_nw_inspire-gt50` | dl-de/by-2-0 | Erdwärme in `v1/waerme` | klein | Lizenz |

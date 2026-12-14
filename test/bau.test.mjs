@@ -171,3 +171,16 @@ print(json.dumps([b(x('VOB', 'WORKS', 'Öffentliche Ausschreibung')), b(x('VOB',
   const [, m] = await h('lat=48.14&lon=11.58'); assert.equal(m.abgedeckt, false); assert.equal(urls.length, 2);
   assert.equal((await h('lat=x&lon=1'))[0], 400);
   console.log('solar ok'); }
+
+// Wärmekataster und Wärmepumpenpotenzial Hamburg (Teil von v1/waerme); Abruf gestellt
+{ const { hamburgWaermeExtra } = await import('../lib/waermehh.js');
+  const fl = (p) => ({ type: 'Feature', geometry: { type: 'Polygon', coordinates: [[[9.95, 53.57], [9.96, 53.57], [9.96, 53.58], [9.95, 53.58], [9.95, 53.57]]] }, properties: p });
+  const P = { nw_spez_geb_unsaniert: { anzahl_einheiten: 7, beheizte_wohnflaeche: 2051, spez_waermebedarf_unsaniert: 146 }, nw_spez_geb_saniert: { wohnflaeche: 2051, spez_waermebedarf_saniert: 93 },
+    waermedichte_baubl_unsaniert: { baublocknr: '306002', waermedichte_im_baublock_unsanierte_geb: 111.5 }, waermedichte_baubl_saniert: { baublocknr: '306002', waermedichte_im_baublock_sanierte_geb: 75.5 },
+    luftwaermepumpenpotenzial: { gebietskennung: 1261, potenzial_luftwaermepumpen: 56 } };
+  const holen = async (u) => { const k = u.match(/collections\/(\w+)\/items/)[1]; if (k === 'erdwaermepumpenpotenzial') return new Response('x', { status: 503 }); return new Response(JSON.stringify({ features: P[k] ? [fl(P[k])] : [] })); };
+  const e = await hamburgWaermeExtra(9.958, 53.5745, holen);
+  assert.equal(e.waermebedarf.wohngebaeude.unsaniert, 146); assert.equal(e.waermebedarf.wohngebaeude.saniert, 93); assert.equal(e.waermebedarf.baublock.saniert, 75.5);
+  assert.equal(e.waermepumpe.luft_prozent, 56); assert.equal(e.waermepumpe.erdwaerme_prozent, null); assert.deepEqual(e.ausgefallen, ['Wärmepumpenpotenzial']);
+  assert.equal(e.quellen_hamburg.lizenz, 'dl-de/by-2-0');
+  console.log('waerme hamburg ok'); }
