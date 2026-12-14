@@ -265,6 +265,17 @@ async function loadKz(my,pt){const el=$('#kzb');if(!el||kzPt===pt)return;kzPt=pt
     '<p class="src">Quelle: '+esc(d.quelle)+', '+esc(d.lizenz)+', <a href="https://www.bbsr.bund.de" rel="noopener" style="color:var(--glow)">www.bbsr.bund.de</a>. '+esc(d.veraenderung)+' '+esc(d.hinweis)+' <a href="quellen.html#inkar" style="color:var(--glow)">Stand und Grenzen</a></p>';
   $('#kzq').oninput=kzListe;$('#kzt').onchange=kzListe;kzListe()}
 let schPt=null;
+let wahlPt=null;
+async function loadWahl(my,pt){const el=$('#wahlb');if(!el||wahlPt===pt)return;wahlPt=pt;let d=null;try{const r=await fetch('api/v1/wahl?lat='+pt.lat.toFixed(5)+'&lon='+pt.lon.toFixed(5));if(r.ok)d=await r.json()}catch(e){}
+  if(my!==kern.seq()||!$('#wahlb'))return;if(!d||!d.gefunden){el.innerHTML='<p class="note">'+esc(d&&d.hinweis_punkt||'Die Wahlergebnisse sind gerade nicht erreichbar.')+'</p>';wahlPt=null;return}
+  const p=v=>v==null?'–':String(v).replace('.',',')+' %',B={};d.bund.zweitstimmen.forEach(x=>B[x.partei]=x.anteil_prozent);
+  const tab=(e,titel)=>{const L=e.zweitstimmen.filter(x=>x.anteil_prozent>=1);return '<h3>'+titel+'</h3><p class="plain">Wahlbeteiligung <b>'+p(e.wahlbeteiligung_prozent)+'</b> (Bund '+p(d.bund.wahlbeteiligung_prozent)+'). Zweitstimmen:</p><table class="sch"><tr><th>Partei</th><th>Anteil</th><th>Bund</th></tr>'+L.map(x=>'<tr><td>'+esc(x.partei)+'</td><td><b>'+p(x.anteil_prozent)+'</b></td><td>'+p(B[x.partei])+'</td></tr>').join('')+'</table>'+(e.zweitstimmen.length>L.length?'<p class="src">Parteien unter 1 % sind nicht aufgeführt; alle stehen in der Schnittstelle.</p>':'')};
+  const g=d.gemeinde;let h='';
+  if(g&&g.zweitstimmen)h+=tab(g,'Gemeinde '+esc(g.name)+(g.verbund?' (mit Briefwahlverbund)':''))+(g.hinweis_verbund?'<p class="src">'+esc(g.hinweis_verbund)+' Verbund: '+g.mitglieder.map(m=>esc(m.name)).join(', ')+'.</p>':'');
+  else if(g&&g.hinweis)h+='<p class="note">'+esc(g.hinweis)+'</p>';
+  if(d.kreis&&d.kreis.zweitstimmen&&!(g&&g.zweitstimmen&&g.ags.slice(0,5)===d.kreis.ags&&g.wahlberechtigte===d.kreis.wahlberechtigte))h+=tab(d.kreis,'Kreis');
+  h+='<p class="src">'+esc(d.hinweis)+' Wahl vom 23.02.2025. Quelle: '+esc(d.quelle)+' · <a href="quellen.html#wahl">Einzelheiten</a></p>';
+  el.innerHTML=h}
 async function loadSch(my,pt){const el=$('#schb');if(!el||schPt===pt)return;schPt=pt;let d=null;try{const r=await fetch('api/v1/schulen?lat='+pt.lat.toFixed(5)+'&lon='+pt.lon.toFixed(5));if(r.ok)d=await r.json()}catch(e){}
   if(my!==kern.seq()||!$('#schb'))return;if(!d){el.innerHTML='<p class="note">Die Schuldaten sind gerade nicht erreichbar.</p>';schPt=null;return}
   const N=d.in_der_naehe,K=d.kreis,L=d.land,km=m=>m<1000?fmt(m)+' m':f1.format(m/1000).replace(',0','')+' km',z=v=>v==null?'–':f1.format(v),p=v=>v==null?'–':String(v).replace('.',',')+' %';
@@ -282,5 +293,5 @@ async function loadSch(my,pt){const el=$('#schb');if(!el||schPt===pt)return;schP
     [['Schüler je Klasse, Grundschule',L.schueler_je_klasse.grundschulen,L.deutschland.schueler_je_klasse.grundschulen],['Schüler je Klasse, Klassen 5 bis 10',L.schueler_je_klasse.sekundarstufe_1,L.deutschland.schueler_je_klasse.sekundarstufe_1],['Schüler je Lehrkraft, alle allgemeinbildenden Schulen',L.schueler_je_lehrkraft.allgemeinbildend,L.deutschland.schueler_je_lehrkraft.allgemeinbildend]].map(([n,v,dv])=>'<li><span>'+n+'</span><b>'+z(v)+'</b><small style="color:var(--mute);white-space:nowrap">Deutschland '+z(dv)+'</small></li>').join('')+'</ul>'+
     '<p class="src">'+(L.lehrkraefte_vzle.allgemeinbildend?fmt(L.lehrkraefte_vzle.allgemeinbildend)+' Lehrkräfte in Vollzeit umgerechnet. ':'')+esc(L.hinweis)+' Quelle: '+esc(L.quelle)+'; '+esc(L.lizenz)+'. <a href="quellen.html#schulen" style="color:var(--glow)">Stand und Grenzen</a> · Daten: <code>/api/v1/schulen</code></p>'}
 function setzeOrt(o){OG=o.gemeinde||null;OW=o.wirtschaft||null;OL=o.laden||null;OB=o.bahn||null}
-return {loadBau,loadLB,loadUnf,loadKz,loadGb,loadSch,setzeOrt};
+return {loadBau,loadLB,loadUnf,loadKz,loadGb,loadSch,loadWahl,setzeOrt};
 }

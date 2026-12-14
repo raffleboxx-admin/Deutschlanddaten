@@ -18,8 +18,8 @@ Fünf Recherchen je Bereich, danach je Ländergruppe eine gezielte Nachsuche fü
 | DWD Globalstrahlung 1 km (Mittel 1991–2020 eingebunden 14.12.2026 in `v1/klima`) | `…/CDC/grids_germany/annual/radiation_global/` | CC BY 4.0 | grober PV-Ertrag überall | mittel | ja |
 | Erdbeben GFZ GEOFON | FDSN `geofon.gfz.de/fdsnws/event/1/query` | CC BY 4.0 | Beben im Umkreis | klein | eingebaut 14.12.2026 (`v1/georisiko`, Block `erdbeben`) |
 | PRTR (UBA) | `thru.de/downloads/` CSV-Export | Nutzungsbedingungen thru.de (Quelle nennen, nicht verändern; nicht CC BY, geprüft 14.12.2026) | Industriebetriebe mit Emissionen im Umkreis | mittel | eingebaut 14.12.2026 (`v1/emissionen`) |
-| Badegewässer (EEA) | discodata.eea.europa.eu, WISE_BWD | CC BY 4.0 | nächste Badestelle mit Klasse | klein | Lizenz ja, Dienst 503 |
-| WRRL-Gewässerzustand (Länder) | z. B. Sachsen LfULG WFS | dl-de/by bzw. CC BY | Zustand des nächsten Gewässers | mittel–groß | Lizenz ja |
+| Badegewässer (EEA) | discodata.eea.europa.eu, WISE_BWD | CC BY 4.0 | nächste Badestelle mit Klasse | klein | Lizenz ja, Dienst 503 (am 14.12.2026 alle EEA-Dienste 503) |
+| WRRL-Gewässerzustand (Länder; bundesweit nur über WasserBLIcK mit Registrierung, deshalb nicht nutzbar; Nachsuche 14.12.2026) | z. B. Sachsen LfULG WFS | dl-de/by bzw. CC BY | Zustand des nächsten Gewässers | mittel–groß | Lizenz ja |
 
 Nicht nutzbar: NINA/MoWaS (keine Lizenz gefunden), UFZ-Dürremonitor (nur wissenschaftlich/redaktionell; Ersatz DWD-Bodenfeuchte), sensor.community (DbCL/ODbL unklar, unkalibriert), UBA-Lärm (keine Lizenz), BGR-Erdbebendienst (404).
 
@@ -49,7 +49,7 @@ Nicht nutzbar: Autobahn-API (keine Lizenz; GeoNutzV nur am App-Eintrag – bei d
 | Immobilienrichtwerte NRW | opengeodata.nrw.de …/boris/IRW/ | dl-de/zero-2-0 | €/m² Wohnfläche für Haus/Wohnung | mittel | ja |
 | Grundstücksmarktdaten NRW | …/boris/GMD/GMDNRW_CSV.zip | dl-de/zero-2-0 | Preise je Gemeinde | klein | eingebaut 14.12.2026 (`v1/immobilienrichtwert`, Block `marktdaten_gemeinde`) |
 | Wohnlagen Mietspiegel Berlin | WFS `gdi.berlin.de/services/wfs/wohnlagenadr2026` | dl-de/zero-2-0 | Wohnlage an der Adresse | klein | ja |
-| Bundestagswahl 2025 (Wahlbezirke, Kreise) | bundeswahlleiterin.de Open Data | Verbreitung mit Quellenangabe gestattet | Ergebnis je Gemeinde/Kreis | klein–mittel | ja |
+| Bundestagswahl 2025 (Wahlbezirke, Kreise; eingebunden 14.12.2026 als `v1/wahl`) | bundeswahlleiterin.de Open Data | Verbreitung mit Quellenangabe gestattet | Ergebnis je Gemeinde/Kreis | klein–mittel | ja |
 | Krankenhausverzeichnis 2024 (Destatis) | destatis.de xlsx | mit Quellenangabe gestattet | Notfallstufe, Betten | mittel (Geokodierung) | ja |
 | Regionalstatistik: Pkw nach Kraftstoff/E-Autos, Tourismus, Pflegeplätze, Kinderbetreuung, Schulen, Wohngeld, Flächennutzung | `regionalstatistik.de/genesisws/downloader/…` | dl-de/by-2-0 | neue Kreisebenen | klein | ja |
 | Schulverzeichnis Berlin | WFS `gdi.berlin.de/services/wfs/schulen` | dl-de/zero-2-0 | amtliche Schulen | klein | ja |
