@@ -75,7 +75,7 @@ const ort = await import('../functions/api/v1/ort.js');
     assert.deepEqual(paketFuer('/data/umfeld/t/10_11.json'), { paket: '/data/umfeld/t/pack-3_3.bin', name: '10_11.json' }); assert.equal(paketFuer('/data/umfeld/meta.json'), null);
     assert.equal(paketFuer('/data/gemeinden/02000.json').paket, '/data/gemeinden/pack-020.bin');
     console.log('buendel ok:', pakete, 'Pakete'); }
-  const st = await (await (await import('../functions/api/status.js')).onRequestGet(ctx('/api/status'))).json(); assert.equal(st.datensaetze.length, 45); assert.ok(st.datensaetze.every((d) => !d.fehler && d.stand), 'Status: jede Datei lesbar und mit Stand');
+  const st = await (await (await import('../functions/api/status.js')).onRequestGet(ctx('/api/status'))).json(); assert.equal(st.datensaetze.length, 46); assert.ok(st.datensaetze.every((d) => !d.fehler && d.stand), 'Status: jede Datei lesbar und mit Stand');
   const api = readFileSync(new URL('../public/doku.html', import.meta.url), 'utf8'); assert.ok(api.includes('api/openapi.json') && api.includes('id="eps"'));
   const ber = readFileSync(new URL('../public/bericht.html', import.meta.url), 'utf8'); for (const a of ['api/v1/ort', 'api/v1/standort', 'api/v1/bauprojekte', 'api/v1/energie']) assert.ok(ber.includes(a), 'Bericht ohne ' + a);
   assert.ok(readFileSync(new URL('../public/app/app.js', import.meta.url), 'utf8').includes('bericht.html?lat='), 'Ortsauskunft ohne Verweis auf den Bericht');
@@ -99,6 +99,12 @@ const ort = await import('../functions/api/v1/ort.js');
       { properties: { IMRW: '3000', STAG: '01.01.2026' }, layerName: 'irw_gemischt_genutzt' }] });
     let r = await ir.immobilienrichtwertAm(ctx('/api/v1/immobilienrichtwert'), 6.8, 51.25, async (u) => { rufe.push(u); return new Response(antwort); });
     assert.ok(r.abgedeckt && r.lizenz === 'dl-de/zero-2-0' && r.werte.length === 2 && r.werte[0].teilmarkt === 'Eigentumswohnungen' && r.werte[0].wert_eur_je_m2_wohnflaeche === 4600 && r.werte[0].normobjekt.wohnflaeche_m2 === '60-120' && r.werte[1].normobjekt.wohnflaeche_m2 === null && r.stichtag === '2026-01-01' && r.richtwerte_verfuegbar && /Düsseldorf/.test(r.gutachterausschuss) && rufe.length === 1 && /wms_nw_irw.*LAYERS=1,21,18,15,12&/.test(rufe[0]), 'Immobilienrichtwert Düsseldorf');
+    // PRTR: Ludwigshafen (BASF) mit Betrieben und Mengen, aufsteigend nach Entfernung; Nordsee ohne; Radius geprüft
+    { const em = await import('../functions/api/v1/emissionen.js'); let j = await (await em.onRequestGet(ctx('/api/v1/emissionen?lat=49.5175&lon=8.4295'))).json();
+      assert.ok(j.anzahl > 0 && j.berichtsjahr >= 2024 && j.betriebe[0].freisetzungen.length && j.betriebe[0].freisetzungen.every((f) => f.kg_je_jahr > 0 && f.schadstoff), 'PRTR Ludwigshafen');
+      assert.ok(j.betriebe.every((b, i, a) => !i || a[i - 1].entfernung_m <= b.entfernung_m) && /thru\.de/.test(j.lizenz));
+      j = await (await em.onRequestGet(ctx('/api/v1/emissionen?lat=54.2&lon=7.6'))).json(); assert.equal(j.anzahl, 0);
+      assert.equal((await em.onRequestGet(ctx('/api/v1/emissionen?lat=50&lon=8&radius=90000'))).status, 400); }
     // Grundstücksmarktdaten NRW je Gemeinde: Bonn mit Baulandpreisen und Kaufpreisen aus mindestens drei Kauffällen; außerhalb NRW null
     { const m = await ir.marktdatenNrw(ctx('/api/v1/immobilienrichtwert'), 7.0982, 50.7374); assert.ok(m && m.gefunden && m.gemeinde === 'Bonn' && m.ags === '05314000' && m.lizenz === 'dl-de/zero-2-0', 'Marktdaten Bonn');
       assert.ok(m.baulandpreise_eur_je_m2.mehrfamilienhaus.mittel > 0 && m.kaufpreise.length && m.kaufpreise.every((k) => k.anzahl >= 3 && k.eur_je_m2_wohnflaeche > 0 && k.baujahr));
