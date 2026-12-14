@@ -205,3 +205,19 @@ print(json.dumps([b(x('VOB', 'WORKS', 'Öffentliche Ausschreibung')), b(x('VOB',
   assert.ok(r.abgedeckt && r.wind.vorranggebiet && !r.wind.vorbehaltsgebiet && r.anzahl === 3 && r.lizenz === 'CC BY 4.0' && urls[0].startsWith('https://risby.bayern.de/RisGate/servlet/Regionalplanung?') && urls[0].includes('R15TRW_XF') && urls[0].includes('INFO_FORMAT=text/xml'));
   assert.equal((await rp.regionalplanAm(ctx('/x'), 10.0, 53.55, async () => { throw new Error('kein Abruf'); })).abgedeckt, false);
   console.log('regionalplan ok'); }
+
+// Solarkataster NRW (v1/solar): GML auswerten, Gebäude am Punkt summieren; Abruf gestellt
+{ const sl = await import('../lib/solar.js'), urls = [];
+  const ft = (box, p) => '<sk_potentiale_photovoltaik_dachflaechen_feature><gml:boundedBy><gml:Box srsName="EPSG:4326"><gml:coordinates>' + box + '</gml:coordinates></gml:Box></gml:boundedBy>' + Object.entries(p).map(([k, v]) => `<${k}>${v}</${k}>`).join('') + '</sk_potentiale_photovoltaik_dachflaechen_feature>';
+  const gml = '<?xml version="1.0"?><msGMLOutput><sk_potentiale_photovoltaik_dachflaechen_layer>'
+    + ft('6.773496,51.227679 6.773574,51.227731', { geb_id: 'G1', mod_id: 'M1', richtung: 331, himmel_kat: 'Nord', neigung: 34, dachtyp: 'geneigt', modarea: 12, kw: 0.87, str: 477, kwh_kwp: 548, radabs: 678, gradprz: 59, jahr: 2022, gem_gn: 'Düsseldorf' })
+    + ft('6.773500,51.227600 6.773600,51.227670', { geb_id: 'G1', mod_id: 'M2', richtung: 151, himmel_kat: 'Süd', neigung: 34, dachtyp: 'geneigt', modarea: 60, kw: 6.1, str: 5200, kwh_kwp: 852 })
+    + ft('6.773496,51.227679 6.773574,51.227731', { geb_id: 'G1', mod_id: 'M1', kw: 0.87, str: 477 })
+    + ft('6.774000,51.228000 6.774100,51.228100', { geb_id: 'G2', mod_id: 'M9', kw: 20, str: 18000 }) + '</sk_potentiale_photovoltaik_dachflaechen_layer></msGMLOutput>';
+  assert.equal(sl.nwFlaechen(gml).length, 4); assert.throws(() => sl.nwFlaechen('<html>'));
+  const r = await sl.solarAm(ctx('/x'), 6.77353, 51.2277, async (u) => { urls.push(u); return new Response(gml); });
+  assert.ok(r.gefunden && r.land === 'Nordrhein-Westfalen' && r.anzahl_dachflaechen === 2 && r.leistung_kwp === 7 && r.stromertrag_kwh_jahr === 5677 && r.modulflaeche_m2 === 72 && r.lizenz === 'dl-de/zero-2-0');
+  assert.ok(r.dachflaeche_am_punkt.himmelsrichtung === 'Nord' && r.dachflaeche_am_punkt.ertrag_kwh_je_kwp === 548 && r.befliegung === '2022');
+  assert.ok(urls.length === 1 && urls[0].startsWith('https://www.wms.nrw.de/umwelt/energieatlas?') && urls[0].includes('INFO_FORMAT=application/vnd.ogc.gml') && urls[0].includes('WIDTH=31'));
+  assert.equal((await sl.solarAm(ctx('/x'), 6.80, 51.25, async () => new Response('<msGMLOutput></msGMLOutput>'))).gefunden, false);
+  console.log('solar nrw ok'); }
