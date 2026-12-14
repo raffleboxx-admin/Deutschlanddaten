@@ -48,9 +48,9 @@
 | Breitband | ✓ | ✓ | ✓ | ✓/○ | ✓ | ✓ | ○/✓ | ✓ | ✓ | ✓ | ✓ | ○/✓ | ✓ | ✓ | ✓ | ✓ | 16 |
 | Nahversorgung (OSM) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 16 |
 | Verkehrsmeldungen (BW, HH) | ○ | ✓ | –/○ | ○ | – | – | – | ✓/○ | – | – | – | – | ○/– | – | –/○ | – | 5,5 |
-| Fahrradzählstellen (BW) | – | – | – | – | – | – | – | ✓/○ | ✓/– | – | – | – | – | – | – | – | 1,5 |
+| Fahrradzählstellen (BW, München) | – | – | – | – | – | – | – | ✓/○ | ✓/– | – | – | – | – | – | – | – | 1,5 |
 | Hamburg: Tempo, Parkhäuser, WC | – | ✓ | – | –/✓ | – | – | – | – | – | – | – | – | – | – | – | – | 1,5 |
-| Parkhäuser (ParkAPI BW) | – | ○/– | ✓/– | ✓/– | ○/– | – | – | ✓ | ○/– | ✓/– | ○/– | ○/– | ✓/– | ○/– | ○/– | ✓/– | 7 |
+| Parkhäuser mit freien Plätzen (ParkAPI) | – | ○/– | ✓/– | ✓/– | ○/– | – | – | ✓ | ○/– | ✓/– | ○/– | ○/– | ✓/– | ○/– | ○/– | ✓/– | 7 |
 | Leihräder (nextbike) | – | – | ✓/– | ✓/– | ✓/○ | ✓/– | ○/– | ○/– | ✓/– | – | ✓/○ | ✓/– | – | ✓/– | – | – | 6 |
 | Haltestellen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 16 |
 | Unfälle im Umkreis | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 16 |
@@ -69,7 +69,7 @@
 | Blickwinkel | Kernfrage | SH | HH | NI | HB | NW | HE | RP | BW | BY | SL | BE | BB | MV | SN | ST | TH | gesamt, nach Einwohnern |
 |---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
 | Hauskäufer und Eigentümer | Was darf ich hier bauen, was ist der Boden wert, droht Wasser, wie werde ich heizen? | 71 % | 86 % | 86 % | 50 % | 93 % | 71 % | 64 % | 46 % | 50 % | 71 % | 86 % | 79 % | 57 % | 68 % | 57 % | 71 % | **70 %** |
-| Mieter und Umziehende | Wie laut ist es, was gibt es in der Nähe, wie komme ich weg, wie schnell ist das Netz? | 65 % | 85 % | 76 % | 74 % | 79 % | 74 % | 68 % | 74 % | 76 % | 74 % | 91 % | 76 % | 68 % | 76 % | 68 % | 74 % | **76 %** |
+| Mieter und Umziehende | Wie laut ist es, was gibt es in der Nähe, wie komme ich weg, wie schnell ist das Netz? | 69 % | 84 % | 81 % | 75 % | 84 % | 78 % | 72 % | 78 % | 81 % | 78 % | 97 % | 81 % | 72 % | 81 % | 72 % | 78 % | **81 %** |
 | Bauunternehmen | Wo gibt es Aufträge, kann ich morgen arbeiten, was steckt im Boden, wie komme ich hin? | 80 % | 87 % | 83 % | 53 % | 73 % | 53 % | 80 % | 83 % | 63 % | 60 % | 80 % | 87 % | 63 % | 70 % | 70 % | 67 % | **73 %** |
 | Architekten und Planungsbüros | Was gilt planungsrechtlich, welche Satzungen, welcher Baugrund, welche Wassergefahr? | 69 % | 85 % | 77 % | 31 % | 85 % | 46 % | 69 % | 50 % | 54 % | 62 % | 85 % | 77 % | 38 % | 54 % | 54 % | 54 % | **65 %** |
 | Energieberater und Installateure | Geht Erdwärme, gibt es ein Wärmenetz, wie alt und wie beheizt sind die Gebäude? | 67 % | 89 % | 78 % | 33 % | 89 % | 56 % | 67 % | 44 % | 78 % | 67 % | 78 % | 67 % | 33 % | 50 % | 56 % | 56 % | **69 %** |
@@ -87,25 +87,24 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | 4 | Regionalplan | 28 von 32 | SH, HH, NI, HB, HE, RP, BW, SL, BE, BB, MV, SN, ST, TH | 52,3 | Architekten und Planungsbüros, Energieberater und Installateure | 105 |
 | 5 | Baustellen des Landes | 19 von 32 | NI, HB, NW, HE, RP, BY (teils), SL, MV, ST, TH | 50,6 | Bauunternehmen, Redaktionen und Kommunen | 101 |
 | 6 | Erdwärme, Wärmeplanung | 16 von 32 | HB, HE, RP, BW, BB, MV, SN, TH | 32,6 | Hauskäufer und Eigentümer, Architekten und Planungsbüros, Energieberater und Installateure | 98 |
-| 7 | Hamburg: Tempo, Parkhäuser, WC | 29 von 32 | SH, NI, HB (teils), NW, HE, RP, BW, BY, SL, BE, BB, MV, SN, ST, TH | 81,4 | Mieter und Umziehende | 81 |
-| 8 | Wohnlage nach Mietspiegel | 30 von 32 | SH, HH, NI, HB, NW, HE, RP, BW, BY, SL, BB, MV, SN, ST, TH | 79,9 | Mieter und Umziehende | 80 |
-| 9 | Satzungen (Stellplatz, Baumschutz) | 28 von 32 | SH, NI, HB, NW, HE, RP, BW, BY, SL, BB, MV, SN, ST, TH | 78,0 | Architekten und Planungsbüros | 78 |
-| 10 | Straßenbäume | 28 von 32 | SH, NI, HB, NW, HE, RP, BW, BY, SL, BB, MV, SN, ST, TH | 78,0 | Mieter und Umziehende | 78 |
-| 11 | Fahrradzählstellen (BW) | 29 von 32 | SH, HH, NI, HB, NW, HE, RP, BY (teils), SL, BE, BB, MV, SN, ST, TH | 65,7 | Redaktionen und Kommunen | 66 |
-| 12 | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | 30 von 32 | SH, HH, NI, HB, HE, RP, BW, BY, SL, BE, BB, MV, SN, ST, TH | 65,5 | Hauskäufer und Eigentümer | 66 |
-| 13 | Solarpotenzial Dach | 28 von 32 | SH, NI, HB, HE, RP, BW, BY, SL, BE, BB, MV, SN, ST, TH | 63,7 | Energieberater und Installateure | 64 |
-| 14 | Verkehrsmeldungen (BW, HH) | 21 von 32 | NI (teils), NW, HE, RP, BY, SL, BE, BB, MV (teils), SN, ST (teils), TH | 60,9 | Bauunternehmen | 61 |
-| 15 | Denkmal | 12 von 32 | RP, BY, MV, SN, ST, TH | 27,2 | Hauskäufer und Eigentümer, Architekten und Planungsbüros | 54 |
-| 16 | Starkregen-Gefahrenkarte | 4 von 32 | BW, BY | 24,5 | Hauskäufer und Eigentümer, Architekten und Planungsbüros | 49 |
-| 17 | Wasserschutz- und Überschwemmungsgebiet | 8 von 32 | HB, BW, MV, ST | 15,7 | Hauskäufer und Eigentümer, Architekten und Planungsbüros, Energieberater und Installateure | 47 |
-| 18 | Lärm Straße | 12 von 32 | SH, HB, RP, BW, MV, ST | 22,7 | Hauskäufer und Eigentümer, Mieter und Umziehende | 45 |
-| 19 | Parkhäuser (ParkAPI BW) | 18 von 32 | SH, HH (teils), NI (teils), HB (teils), NW (teils), HE, RP, BY (teils), SL (teils), BE (teils), BB (teils), MV (teils), SN (teils), ST (teils), TH (teils) | 42,9 | Mieter und Umziehende | 43 |
-| 20 | Flurstück | 2 von 32 | BY | 13,2 | Hauskäufer und Eigentümer, Bauunternehmen, Architekten und Planungsbüros | 40 |
-| 21 | Georisiken (Erdfall, Bergbau, Rutschung) | 14 von 32 | SH, HH, HB, HE, BE, MV, TH | 19,2 | Bauunternehmen, Architekten und Planungsbüros | 38 |
-| 22 | Leihräder (nextbike) | 20 von 32 | SH, HH, NI (teils), HB (teils), HE (teils), RP (teils), BW (teils), BY (teils), SL, BB (teils), MV, SN (teils), ST, TH | 36,8 | Mieter und Umziehende | 37 |
-| 23 | Bodenrichtwert | 10 von 32 | SH, HB, BW, BY, SL | 29,2 | Hauskäufer und Eigentümer | 29 |
-| 24 | Bohrungen | 6 von 32 | HB, HE, SL | 8,0 | Bauunternehmen, Architekten und Planungsbüros | 16 |
-| 25 | Bodenkarte des Landes | 4 von 32 | HB, MV | 2,3 | Bauunternehmen, Architekten und Planungsbüros, Energieberater und Installateure | 7 |
+| 7 | Wohnlage nach Mietspiegel | 30 von 32 | SH, HH, NI, HB, NW, HE, RP, BW, BY, SL, BB, MV, SN, ST, TH | 79,9 | Mieter und Umziehende | 80 |
+| 8 | Satzungen (Stellplatz, Baumschutz) | 28 von 32 | SH, NI, HB, NW, HE, RP, BW, BY, SL, BB, MV, SN, ST, TH | 78,0 | Architekten und Planungsbüros | 78 |
+| 9 | Straßenbäume | 28 von 32 | SH, NI, HB, NW, HE, RP, BW, BY, SL, BB, MV, SN, ST, TH | 78,0 | Mieter und Umziehende | 78 |
+| 10 | Fahrradzählstellen (BW, München) | 29 von 32 | SH, HH, NI, HB, NW, HE, RP, BY (teils), SL, BE, BB, MV, SN, ST, TH | 65,7 | Redaktionen und Kommunen | 66 |
+| 11 | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | 30 von 32 | SH, HH, NI, HB, HE, RP, BW, BY, SL, BE, BB, MV, SN, ST, TH | 65,5 | Hauskäufer und Eigentümer | 66 |
+| 12 | Solarpotenzial Dach | 28 von 32 | SH, NI, HB, HE, RP, BW, BY, SL, BE, BB, MV, SN, ST, TH | 63,7 | Energieberater und Installateure | 64 |
+| 13 | Verkehrsmeldungen (BW, HH) | 21 von 32 | NI (teils), NW, HE, RP, BY, SL, BE, BB, MV (teils), SN, ST (teils), TH | 60,9 | Bauunternehmen | 61 |
+| 14 | Denkmal | 12 von 32 | RP, BY, MV, SN, ST, TH | 27,2 | Hauskäufer und Eigentümer, Architekten und Planungsbüros | 54 |
+| 15 | Starkregen-Gefahrenkarte | 4 von 32 | BW, BY | 24,5 | Hauskäufer und Eigentümer, Architekten und Planungsbüros | 49 |
+| 16 | Wasserschutz- und Überschwemmungsgebiet | 8 von 32 | HB, BW, MV, ST | 15,7 | Hauskäufer und Eigentümer, Architekten und Planungsbüros, Energieberater und Installateure | 47 |
+| 17 | Lärm Straße | 12 von 32 | SH, HB, RP, BW, MV, ST | 22,7 | Hauskäufer und Eigentümer, Mieter und Umziehende | 45 |
+| 18 | Parkhäuser mit freien Plätzen (ParkAPI) | 18 von 32 | SH, HH (teils), NI (teils), HB (teils), NW (teils), HE, RP, BY (teils), SL (teils), BE (teils), BB (teils), MV (teils), SN (teils), ST (teils), TH (teils) | 42,9 | Mieter und Umziehende | 43 |
+| 19 | Flurstück | 2 von 32 | BY | 13,2 | Hauskäufer und Eigentümer, Bauunternehmen, Architekten und Planungsbüros | 40 |
+| 20 | Georisiken (Erdfall, Bergbau, Rutschung) | 14 von 32 | SH, HH, HB, HE, BE, MV, TH | 19,2 | Bauunternehmen, Architekten und Planungsbüros | 38 |
+| 21 | Leihräder (nextbike) | 20 von 32 | SH, HH, NI (teils), HB (teils), HE (teils), RP (teils), BW (teils), BY (teils), SL, BB (teils), MV, SN (teils), ST, TH | 36,8 | Mieter und Umziehende | 37 |
+| 22 | Bodenrichtwert | 10 von 32 | SH, HB, BW, BY, SL | 29,2 | Hauskäufer und Eigentümer | 29 |
+| 23 | Bohrungen | 6 von 32 | HB, HE, SL | 8,0 | Bauunternehmen, Architekten und Planungsbüros | 16 |
+| 24 | Bodenkarte des Landes | 4 von 32 | HB, MV | 2,3 | Bauunternehmen, Architekten und Planungsbüros, Energieberater und Installateure | 7 |
 
 ## Fehlt und Fehler im Einzelnen
 
@@ -122,9 +121,9 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | SH | Kiel | Solarpotenzial Dach | – | Ein Solarpotenzial je Gebäude ist bisher nur für Hamburg und Nordrhein-Westfalen eingebunden. |
 | SH | Kiel | Lärm Straße | – | Straßenlärm ist für 10 Länder eingebunden (Hamburg, Berlin, Saarland, Brandenburg, Sachsen, Thüringen, Nordrhein-Westfalen, Bayern, Niedersachsen, Hessen). In d |
 | SH | Kiel | Straßenbäume | – | Ein offenes Baumkataster ist hier bisher nicht eingebunden (eingebunden: Hamburg, Berlin, Leipzig). |
-| SH | Kiel | Fahrradzählstellen (BW) | – | nur Baden-Württemberg und Hamburg |
+| SH | Kiel | Fahrradzählstellen (BW, München) | – | nur Baden-Württemberg und Hamburg |
 | SH | Kiel | Hamburg: Tempo, Parkhäuser, WC | – | nur Hamburg |
-| SH | Kiel | Parkhäuser (ParkAPI BW) | – | nur Baden-Württemberg und Hamburg |
+| SH | Kiel | Parkhäuser mit freien Plätzen (ParkAPI) | – | nur Baden-Württemberg und Hamburg |
 | SH | Kiel | Leihräder (nextbike) | – | Kein nextbike-System in der Nähe. |
 | SH | Heide | Bodenrichtwert | – | Kein offener Dienst mit Lizenz gefunden. |
 | SH | Heide | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
@@ -137,24 +136,24 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | SH | Heide | Solarpotenzial Dach | – | Ein Solarpotenzial je Gebäude ist bisher nur für Hamburg und Nordrhein-Westfalen eingebunden. |
 | SH | Heide | Lärm Straße | – | Straßenlärm ist für 10 Länder eingebunden (Hamburg, Berlin, Saarland, Brandenburg, Sachsen, Thüringen, Nordrhein-Westfalen, Bayern, Niedersachsen, Hessen). In d |
 | SH | Heide | Straßenbäume | – | Ein offenes Baumkataster ist hier bisher nicht eingebunden (eingebunden: Hamburg, Berlin, Leipzig). |
-| SH | Heide | Fahrradzählstellen (BW) | – | nur Baden-Württemberg und Hamburg |
+| SH | Heide | Fahrradzählstellen (BW, München) | – | nur Baden-Württemberg und Hamburg |
 | SH | Heide | Hamburg: Tempo, Parkhäuser, WC | – | nur Hamburg |
-| SH | Heide | Parkhäuser (ParkAPI BW) | – | nur Baden-Württemberg und Hamburg |
+| SH | Heide | Parkhäuser mit freien Plätzen (ParkAPI) | – | nur Baden-Württemberg und Hamburg |
 | SH | Heide | Leihräder (nextbike) | – | Kein nextbike-System in der Nähe. |
 | HH | Hamburg-Mitte | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
 | HH | Hamburg-Mitte | Wohnlage nach Mietspiegel | – | Wohnlagen nach Mietspiegel sind bisher nur für Berlin eingebunden. |
 | HH | Hamburg-Mitte | Georisiken (Erdfall, Bergbau, Rutschung) | – | Hamburg: kein offener Dienst des Landes mit Punktabfrage und Lizenz gefunden. |
 | HH | Hamburg-Mitte | Altlasten | – | Für dieses Land ist kein offener Dienst mit Altlasten eingebunden. Die Altlastenkataster führen meist die Kreise und kreisfreien Städte; Auskunft gibt die unter |
 | HH | Hamburg-Mitte | Regionalplan | – | Festlegungen der Regionalpläne sind bisher für Bayern und (nur Windenergiebereiche) für Nordrhein-Westfalen eingebunden. |
-| HH | Hamburg-Mitte | Fahrradzählstellen (BW) | – | nur Baden-Württemberg und Hamburg |
+| HH | Hamburg-Mitte | Fahrradzählstellen (BW, München) | – | nur Baden-Württemberg und Hamburg |
 | HH | Hamburg-Mitte | Leihräder (nextbike) | – | Kein nextbike-System in der Nähe. |
 | HH | Bergedorf | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
 | HH | Bergedorf | Wohnlage nach Mietspiegel | – | Wohnlagen nach Mietspiegel sind bisher nur für Berlin eingebunden. |
 | HH | Bergedorf | Georisiken (Erdfall, Bergbau, Rutschung) | – | Hamburg: kein offener Dienst des Landes mit Punktabfrage und Lizenz gefunden. |
 | HH | Bergedorf | Altlasten | – | Für dieses Land ist kein offener Dienst mit Altlasten eingebunden. Die Altlastenkataster führen meist die Kreise und kreisfreien Städte; Auskunft gibt die unter |
 | HH | Bergedorf | Regionalplan | – | Festlegungen der Regionalpläne sind bisher für Bayern und (nur Windenergiebereiche) für Nordrhein-Westfalen eingebunden. |
-| HH | Bergedorf | Fahrradzählstellen (BW) | – | nur Baden-Württemberg und Hamburg |
-| HH | Bergedorf | Parkhäuser (ParkAPI BW) | – | nur Baden-Württemberg und Hamburg |
+| HH | Bergedorf | Fahrradzählstellen (BW, München) | – | nur Baden-Württemberg und Hamburg |
+| HH | Bergedorf | Parkhäuser mit freien Plätzen (ParkAPI) | – | nur Baden-Württemberg und Hamburg |
 | HH | Bergedorf | Leihräder (nextbike) | – | Kein nextbike-System in der Nähe. |
 | NI | Hannover | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
 | NI | Hannover | Wohnlage nach Mietspiegel | – | Wohnlagen nach Mietspiegel sind bisher nur für Berlin eingebunden. |
@@ -165,7 +164,7 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | NI | Hannover | Straßenbäume | – | Ein offenes Baumkataster ist hier bisher nicht eingebunden (eingebunden: Hamburg, Berlin, Leipzig). |
 | NI | Hannover | Baustellen des Landes | – | Für Niedersachsen gibt es keine offen lizenzierten Baustellendaten ohne Anmeldung; hier stehen deshalb nur Arbeitsstellen auf Autobahnen. |
 | NI | Hannover | Verkehrsmeldungen (BW, HH) | – | nur Baden-Württemberg und Hamburg |
-| NI | Hannover | Fahrradzählstellen (BW) | – | nur Baden-Württemberg und Hamburg |
+| NI | Hannover | Fahrradzählstellen (BW, München) | – | nur Baden-Württemberg und Hamburg |
 | NI | Hannover | Hamburg: Tempo, Parkhäuser, WC | – | nur Hamburg |
 | NI | Soltau | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
 | NI | Soltau | Wohnlage nach Mietspiegel | – | Wohnlagen nach Mietspiegel sind bisher nur für Berlin eingebunden. |
@@ -175,9 +174,9 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | NI | Soltau | Solarpotenzial Dach | – | Ein Solarpotenzial je Gebäude ist bisher nur für Hamburg und Nordrhein-Westfalen eingebunden. |
 | NI | Soltau | Straßenbäume | – | Ein offenes Baumkataster ist hier bisher nicht eingebunden (eingebunden: Hamburg, Berlin, Leipzig). |
 | NI | Soltau | Baustellen des Landes | – | Für Niedersachsen gibt es keine offen lizenzierten Baustellendaten ohne Anmeldung; hier stehen deshalb nur Arbeitsstellen auf Autobahnen. |
-| NI | Soltau | Fahrradzählstellen (BW) | – | nur Baden-Württemberg und Hamburg |
+| NI | Soltau | Fahrradzählstellen (BW, München) | – | nur Baden-Württemberg und Hamburg |
 | NI | Soltau | Hamburg: Tempo, Parkhäuser, WC | – | nur Hamburg |
-| NI | Soltau | Parkhäuser (ParkAPI BW) | – | nur Baden-Württemberg und Hamburg |
+| NI | Soltau | Parkhäuser mit freien Plätzen (ParkAPI) | – | nur Baden-Württemberg und Hamburg |
 | NI | Soltau | Leihräder (nextbike) | – | Kein nextbike-System in der Nähe. |
 | HB | Bremen | Bodenrichtwert | – | Kein offener Dienst gefunden. |
 | HB | Bremen | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
@@ -196,7 +195,7 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | HB | Bremen | Lärm Straße | – | Straßenlärm ist für 10 Länder eingebunden (Hamburg, Berlin, Saarland, Brandenburg, Sachsen, Thüringen, Nordrhein-Westfalen, Bayern, Niedersachsen, Hessen). In d |
 | HB | Bremen | Straßenbäume | – | Ein offenes Baumkataster ist hier bisher nicht eingebunden (eingebunden: Hamburg, Berlin, Leipzig). |
 | HB | Bremen | Baustellen des Landes | – | Für Bremen gibt es keine offen lizenzierten Baustellendaten ohne Anmeldung; hier stehen deshalb nur Arbeitsstellen auf Autobahnen. |
-| HB | Bremen | Fahrradzählstellen (BW) | – | nur Baden-Württemberg und Hamburg |
+| HB | Bremen | Fahrradzählstellen (BW, München) | – | nur Baden-Württemberg und Hamburg |
 | HB | Bremen | Hamburg: Tempo, Parkhäuser, WC | – | nur Hamburg |
 | HB | Bremerhaven | Bodenrichtwert | – | Kein offener Dienst gefunden. |
 | HB | Bremerhaven | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
@@ -215,8 +214,8 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | HB | Bremerhaven | Lärm Straße | – | Straßenlärm ist für 10 Länder eingebunden (Hamburg, Berlin, Saarland, Brandenburg, Sachsen, Thüringen, Nordrhein-Westfalen, Bayern, Niedersachsen, Hessen). In d |
 | HB | Bremerhaven | Straßenbäume | – | Ein offenes Baumkataster ist hier bisher nicht eingebunden (eingebunden: Hamburg, Berlin, Leipzig). |
 | HB | Bremerhaven | Baustellen des Landes | – | Für Bremen gibt es keine offen lizenzierten Baustellendaten ohne Anmeldung; hier stehen deshalb nur Arbeitsstellen auf Autobahnen. |
-| HB | Bremerhaven | Fahrradzählstellen (BW) | – | nur Baden-Württemberg und Hamburg |
-| HB | Bremerhaven | Parkhäuser (ParkAPI BW) | – | nur Baden-Württemberg und Hamburg |
+| HB | Bremerhaven | Fahrradzählstellen (BW, München) | – | nur Baden-Württemberg und Hamburg |
+| HB | Bremerhaven | Parkhäuser mit freien Plätzen (ParkAPI) | – | nur Baden-Württemberg und Hamburg |
 | HB | Bremerhaven | Leihräder (nextbike) | – | Kein nextbike-System in der Nähe. |
 | NW | Düsseldorf | Wohnlage nach Mietspiegel | – | Wohnlagen nach Mietspiegel sind bisher nur für Berlin eingebunden. |
 | NW | Düsseldorf | Satzungen (Stellplatz, Baumschutz) | – | Für diesen Ort sind keine offenen Daten zu Sanierungs- und Erhaltungsgebieten eingebunden. Solche Satzungen erlassen die Gemeinden; eingebunden sind bisher die  |
@@ -225,7 +224,7 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | NW | Düsseldorf | Straßenbäume | – | Ein offenes Baumkataster ist hier bisher nicht eingebunden (eingebunden: Hamburg, Berlin, Leipzig). |
 | NW | Düsseldorf | Baustellen des Landes | – | Für Nordrhein-Westfalen gibt es keine offen lizenzierten Baustellendaten ohne Anmeldung; hier stehen deshalb nur Arbeitsstellen auf Autobahnen. |
 | NW | Düsseldorf | Verkehrsmeldungen (BW, HH) | – | nur Baden-Württemberg und Hamburg |
-| NW | Düsseldorf | Fahrradzählstellen (BW) | – | nur Baden-Württemberg und Hamburg |
+| NW | Düsseldorf | Fahrradzählstellen (BW, München) | – | nur Baden-Württemberg und Hamburg |
 | NW | Düsseldorf | Hamburg: Tempo, Parkhäuser, WC | – | nur Hamburg |
 | NW | Schmallenberg | Wohnlage nach Mietspiegel | – | Wohnlagen nach Mietspiegel sind bisher nur für Berlin eingebunden. |
 | NW | Schmallenberg | Satzungen (Stellplatz, Baumschutz) | – | Für diesen Ort sind keine offenen Daten zu Sanierungs- und Erhaltungsgebieten eingebunden. Solche Satzungen erlassen die Gemeinden; eingebunden sind bisher die  |
@@ -234,9 +233,9 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | NW | Schmallenberg | Straßenbäume | – | Ein offenes Baumkataster ist hier bisher nicht eingebunden (eingebunden: Hamburg, Berlin, Leipzig). |
 | NW | Schmallenberg | Baustellen des Landes | – | Für Nordrhein-Westfalen gibt es keine offen lizenzierten Baustellendaten ohne Anmeldung; hier stehen deshalb nur Arbeitsstellen auf Autobahnen. |
 | NW | Schmallenberg | Verkehrsmeldungen (BW, HH) | – | nur Baden-Württemberg und Hamburg |
-| NW | Schmallenberg | Fahrradzählstellen (BW) | – | nur Baden-Württemberg und Hamburg |
+| NW | Schmallenberg | Fahrradzählstellen (BW, München) | – | nur Baden-Württemberg und Hamburg |
 | NW | Schmallenberg | Hamburg: Tempo, Parkhäuser, WC | – | nur Hamburg |
-| NW | Schmallenberg | Parkhäuser (ParkAPI BW) | – | nur Baden-Württemberg und Hamburg |
+| NW | Schmallenberg | Parkhäuser mit freien Plätzen (ParkAPI) | – | nur Baden-Württemberg und Hamburg |
 | HE | Wiesbaden | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
 | HE | Wiesbaden | Wohnlage nach Mietspiegel | – | Wohnlagen nach Mietspiegel sind bisher nur für Berlin eingebunden. |
 | HE | Wiesbaden | Bebauungsplan | – | Hessen: kein landesweiter Dienst; eingebunden sind Frankfurt am Main, die Kreise Fulda, Limburg-Weilburg, Rheingau-Taunus, Hochtaunus, Groß-Gerau, Wetterau und  |
@@ -251,9 +250,9 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | HE | Wiesbaden | Straßenbäume | – | Ein offenes Baumkataster ist hier bisher nicht eingebunden (eingebunden: Hamburg, Berlin, Leipzig). |
 | HE | Wiesbaden | Baustellen des Landes | – | Für Hessen gibt es keine offen lizenzierten Baustellendaten ohne Anmeldung; hier stehen deshalb nur Arbeitsstellen auf Autobahnen. |
 | HE | Wiesbaden | Verkehrsmeldungen (BW, HH) | – | nur Baden-Württemberg und Hamburg |
-| HE | Wiesbaden | Fahrradzählstellen (BW) | – | nur Baden-Württemberg und Hamburg |
+| HE | Wiesbaden | Fahrradzählstellen (BW, München) | – | nur Baden-Württemberg und Hamburg |
 | HE | Wiesbaden | Hamburg: Tempo, Parkhäuser, WC | – | nur Hamburg |
-| HE | Wiesbaden | Parkhäuser (ParkAPI BW) | – | nur Baden-Württemberg und Hamburg |
+| HE | Wiesbaden | Parkhäuser mit freien Plätzen (ParkAPI) | – | nur Baden-Württemberg und Hamburg |
 | HE | Alsfeld | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
 | HE | Alsfeld | Wohnlage nach Mietspiegel | – | Wohnlagen nach Mietspiegel sind bisher nur für Berlin eingebunden. |
 | HE | Alsfeld | Bebauungsplan | – | Hessen: kein landesweiter Dienst; eingebunden sind Frankfurt am Main, die Kreise Fulda, Limburg-Weilburg, Rheingau-Taunus, Hochtaunus, Groß-Gerau, Wetterau und  |
@@ -268,9 +267,9 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | HE | Alsfeld | Straßenbäume | – | Ein offenes Baumkataster ist hier bisher nicht eingebunden (eingebunden: Hamburg, Berlin, Leipzig). |
 | HE | Alsfeld | Baustellen des Landes | – | Für Hessen gibt es keine offen lizenzierten Baustellendaten ohne Anmeldung; hier stehen deshalb nur Arbeitsstellen auf Autobahnen. |
 | HE | Alsfeld | Verkehrsmeldungen (BW, HH) | – | nur Baden-Württemberg und Hamburg |
-| HE | Alsfeld | Fahrradzählstellen (BW) | – | nur Baden-Württemberg und Hamburg |
+| HE | Alsfeld | Fahrradzählstellen (BW, München) | – | nur Baden-Württemberg und Hamburg |
 | HE | Alsfeld | Hamburg: Tempo, Parkhäuser, WC | – | nur Hamburg |
-| HE | Alsfeld | Parkhäuser (ParkAPI BW) | – | nur Baden-Württemberg und Hamburg |
+| HE | Alsfeld | Parkhäuser mit freien Plätzen (ParkAPI) | – | nur Baden-Württemberg und Hamburg |
 | HE | Alsfeld | Leihräder (nextbike) | – | Kein nextbike-System in der Nähe. |
 | RP | Mainz | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
 | RP | Mainz | Wohnlage nach Mietspiegel | – | Wohnlagen nach Mietspiegel sind bisher nur für Berlin eingebunden. |
@@ -284,9 +283,9 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | RP | Mainz | Straßenbäume | – | Ein offenes Baumkataster ist hier bisher nicht eingebunden (eingebunden: Hamburg, Berlin, Leipzig). |
 | RP | Mainz | Baustellen des Landes | – | Für Rheinland-Pfalz gibt es keine offen lizenzierten Baustellendaten ohne Anmeldung; hier stehen deshalb nur Arbeitsstellen auf Autobahnen. |
 | RP | Mainz | Verkehrsmeldungen (BW, HH) | – | nur Baden-Württemberg und Hamburg |
-| RP | Mainz | Fahrradzählstellen (BW) | – | nur Baden-Württemberg und Hamburg |
+| RP | Mainz | Fahrradzählstellen (BW, München) | – | nur Baden-Württemberg und Hamburg |
 | RP | Mainz | Hamburg: Tempo, Parkhäuser, WC | – | nur Hamburg |
-| RP | Mainz | Parkhäuser (ParkAPI BW) | – | nur Baden-Württemberg und Hamburg |
+| RP | Mainz | Parkhäuser mit freien Plätzen (ParkAPI) | – | nur Baden-Württemberg und Hamburg |
 | RP | Daun | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
 | RP | Daun | Wohnlage nach Mietspiegel | – | Wohnlagen nach Mietspiegel sind bisher nur für Berlin eingebunden. |
 | RP | Daun | Satzungen (Stellplatz, Baumschutz) | – | Für diesen Ort sind keine offenen Daten zu Sanierungs- und Erhaltungsgebieten eingebunden. Solche Satzungen erlassen die Gemeinden; eingebunden sind bisher die  |
@@ -299,9 +298,9 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | RP | Daun | Straßenbäume | – | Ein offenes Baumkataster ist hier bisher nicht eingebunden (eingebunden: Hamburg, Berlin, Leipzig). |
 | RP | Daun | Baustellen des Landes | – | Für Rheinland-Pfalz gibt es keine offen lizenzierten Baustellendaten ohne Anmeldung; hier stehen deshalb nur Arbeitsstellen auf Autobahnen. |
 | RP | Daun | Verkehrsmeldungen (BW, HH) | – | nur Baden-Württemberg und Hamburg |
-| RP | Daun | Fahrradzählstellen (BW) | – | nur Baden-Württemberg und Hamburg |
+| RP | Daun | Fahrradzählstellen (BW, München) | – | nur Baden-Württemberg und Hamburg |
 | RP | Daun | Hamburg: Tempo, Parkhäuser, WC | – | nur Hamburg |
-| RP | Daun | Parkhäuser (ParkAPI BW) | – | nur Baden-Württemberg und Hamburg |
+| RP | Daun | Parkhäuser mit freien Plätzen (ParkAPI) | – | nur Baden-Württemberg und Hamburg |
 | RP | Daun | Leihräder (nextbike) | – | Kein nextbike-System in der Nähe. |
 | BW | Stuttgart | Bodenrichtwert | – | Nur als Kartenportal (BORIS-BW); der Kartendienst des Landes verlangt eine Anmeldung, der Dienst der Stadt Freiburg erlaubt nur das Ansehen. |
 | BW | Stuttgart | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
@@ -361,9 +360,9 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | BY | Cham | Straßenbäume | – | Ein offenes Baumkataster ist hier bisher nicht eingebunden (eingebunden: Hamburg, Berlin, Leipzig). |
 | BY | Cham | Baustellen des Landes | – | Für Bayern gibt es keine offen lizenzierten Baustellendaten ohne Anmeldung; hier stehen deshalb nur Arbeitsstellen auf Autobahnen. |
 | BY | Cham | Verkehrsmeldungen (BW, HH) | – | nur Baden-Württemberg und Hamburg |
-| BY | Cham | Fahrradzählstellen (BW) | – | nur Baden-Württemberg und Hamburg |
+| BY | Cham | Fahrradzählstellen (BW, München) | – | nur Baden-Württemberg und Hamburg |
 | BY | Cham | Hamburg: Tempo, Parkhäuser, WC | – | nur Hamburg |
-| BY | Cham | Parkhäuser (ParkAPI BW) | – | nur Baden-Württemberg und Hamburg |
+| BY | Cham | Parkhäuser mit freien Plätzen (ParkAPI) | – | nur Baden-Württemberg und Hamburg |
 | BY | Cham | Leihräder (nextbike) | – | Kein nextbike-System in der Nähe. |
 | SL | Saarbrücken | Bodenrichtwert | – | Der Dienst des Landes untersagt das Einbinden in andere Anwendungen. |
 | SL | Saarbrücken | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
@@ -378,7 +377,7 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | SL | Saarbrücken | Straßenbäume | – | Ein offenes Baumkataster ist hier bisher nicht eingebunden (eingebunden: Hamburg, Berlin, Leipzig). |
 | SL | Saarbrücken | Baustellen des Landes | – | Für Saarland gibt es keine offen lizenzierten Baustellendaten ohne Anmeldung; hier stehen deshalb nur Arbeitsstellen auf Autobahnen. |
 | SL | Saarbrücken | Verkehrsmeldungen (BW, HH) | – | nur Baden-Württemberg und Hamburg |
-| SL | Saarbrücken | Fahrradzählstellen (BW) | – | nur Baden-Württemberg und Hamburg |
+| SL | Saarbrücken | Fahrradzählstellen (BW, München) | – | nur Baden-Württemberg und Hamburg |
 | SL | Saarbrücken | Hamburg: Tempo, Parkhäuser, WC | – | nur Hamburg |
 | SL | Saarbrücken | Leihräder (nextbike) | – | Kein nextbike-System in der Nähe. |
 | SL | St. Wendel | Bodenrichtwert | – | Der Dienst des Landes untersagt das Einbinden in andere Anwendungen. |
@@ -394,9 +393,9 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | SL | St. Wendel | Straßenbäume | – | Ein offenes Baumkataster ist hier bisher nicht eingebunden (eingebunden: Hamburg, Berlin, Leipzig). |
 | SL | St. Wendel | Baustellen des Landes | – | Für Saarland gibt es keine offen lizenzierten Baustellendaten ohne Anmeldung; hier stehen deshalb nur Arbeitsstellen auf Autobahnen. |
 | SL | St. Wendel | Verkehrsmeldungen (BW, HH) | – | nur Baden-Württemberg und Hamburg |
-| SL | St. Wendel | Fahrradzählstellen (BW) | – | nur Baden-Württemberg und Hamburg |
+| SL | St. Wendel | Fahrradzählstellen (BW, München) | – | nur Baden-Württemberg und Hamburg |
 | SL | St. Wendel | Hamburg: Tempo, Parkhäuser, WC | – | nur Hamburg |
-| SL | St. Wendel | Parkhäuser (ParkAPI BW) | – | nur Baden-Württemberg und Hamburg |
+| SL | St. Wendel | Parkhäuser mit freien Plätzen (ParkAPI) | – | nur Baden-Württemberg und Hamburg |
 | SL | St. Wendel | Leihräder (nextbike) | – | Kein nextbike-System in der Nähe. |
 | BE | Berlin-Mitte | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
 | BE | Berlin-Mitte | Georisiken (Erdfall, Bergbau, Rutschung) | – | Berlin: kein offener Dienst des Landes mit Punktabfrage und Lizenz gefunden. |
@@ -404,7 +403,7 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | BE | Berlin-Mitte | Regionalplan | – | Festlegungen der Regionalpläne sind bisher für Bayern und (nur Windenergiebereiche) für Nordrhein-Westfalen eingebunden. |
 | BE | Berlin-Mitte | Solarpotenzial Dach | – | Ein Solarpotenzial je Gebäude ist bisher nur für Hamburg und Nordrhein-Westfalen eingebunden. |
 | BE | Berlin-Mitte | Verkehrsmeldungen (BW, HH) | – | nur Baden-Württemberg und Hamburg |
-| BE | Berlin-Mitte | Fahrradzählstellen (BW) | – | nur Baden-Württemberg und Hamburg |
+| BE | Berlin-Mitte | Fahrradzählstellen (BW, München) | – | nur Baden-Württemberg und Hamburg |
 | BE | Berlin-Mitte | Hamburg: Tempo, Parkhäuser, WC | – | nur Hamburg |
 | BE | Spandau | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
 | BE | Spandau | Georisiken (Erdfall, Bergbau, Rutschung) | – | Berlin: kein offener Dienst des Landes mit Punktabfrage und Lizenz gefunden. |
@@ -412,9 +411,9 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | BE | Spandau | Regionalplan | – | Festlegungen der Regionalpläne sind bisher für Bayern und (nur Windenergiebereiche) für Nordrhein-Westfalen eingebunden. |
 | BE | Spandau | Solarpotenzial Dach | – | Ein Solarpotenzial je Gebäude ist bisher nur für Hamburg und Nordrhein-Westfalen eingebunden. |
 | BE | Spandau | Verkehrsmeldungen (BW, HH) | – | nur Baden-Württemberg und Hamburg |
-| BE | Spandau | Fahrradzählstellen (BW) | – | nur Baden-Württemberg und Hamburg |
+| BE | Spandau | Fahrradzählstellen (BW, München) | – | nur Baden-Württemberg und Hamburg |
 | BE | Spandau | Hamburg: Tempo, Parkhäuser, WC | – | nur Hamburg |
-| BE | Spandau | Parkhäuser (ParkAPI BW) | – | nur Baden-Württemberg und Hamburg |
+| BE | Spandau | Parkhäuser mit freien Plätzen (ParkAPI) | – | nur Baden-Württemberg und Hamburg |
 | BB | Potsdam | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
 | BB | Potsdam | Wohnlage nach Mietspiegel | – | Wohnlagen nach Mietspiegel sind bisher nur für Berlin eingebunden. |
 | BB | Potsdam | Satzungen (Stellplatz, Baumschutz) | – | Für diesen Ort sind keine offenen Daten zu Sanierungs- und Erhaltungsgebieten eingebunden. Solche Satzungen erlassen die Gemeinden; eingebunden sind bisher die  |
@@ -424,7 +423,7 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | BB | Potsdam | Solarpotenzial Dach | – | Ein Solarpotenzial je Gebäude ist bisher nur für Hamburg und Nordrhein-Westfalen eingebunden. |
 | BB | Potsdam | Straßenbäume | – | Ein offenes Baumkataster ist hier bisher nicht eingebunden (eingebunden: Hamburg, Berlin, Leipzig). |
 | BB | Potsdam | Verkehrsmeldungen (BW, HH) | – | nur Baden-Württemberg und Hamburg |
-| BB | Potsdam | Fahrradzählstellen (BW) | – | nur Baden-Württemberg und Hamburg |
+| BB | Potsdam | Fahrradzählstellen (BW, München) | – | nur Baden-Württemberg und Hamburg |
 | BB | Potsdam | Hamburg: Tempo, Parkhäuser, WC | – | nur Hamburg |
 | BB | Prenzlau | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
 | BB | Prenzlau | Wohnlage nach Mietspiegel | – | Wohnlagen nach Mietspiegel sind bisher nur für Berlin eingebunden. |
@@ -435,9 +434,9 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | BB | Prenzlau | Solarpotenzial Dach | – | Ein Solarpotenzial je Gebäude ist bisher nur für Hamburg und Nordrhein-Westfalen eingebunden. |
 | BB | Prenzlau | Straßenbäume | – | Ein offenes Baumkataster ist hier bisher nicht eingebunden (eingebunden: Hamburg, Berlin, Leipzig). |
 | BB | Prenzlau | Verkehrsmeldungen (BW, HH) | – | nur Baden-Württemberg und Hamburg |
-| BB | Prenzlau | Fahrradzählstellen (BW) | – | nur Baden-Württemberg und Hamburg |
+| BB | Prenzlau | Fahrradzählstellen (BW, München) | – | nur Baden-Württemberg und Hamburg |
 | BB | Prenzlau | Hamburg: Tempo, Parkhäuser, WC | – | nur Hamburg |
-| BB | Prenzlau | Parkhäuser (ParkAPI BW) | – | nur Baden-Württemberg und Hamburg |
+| BB | Prenzlau | Parkhäuser mit freien Plätzen (ParkAPI) | – | nur Baden-Württemberg und Hamburg |
 | BB | Prenzlau | Leihräder (nextbike) | – | Kein nextbike-System in der Nähe. |
 | MV | Schwerin | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
 | MV | Schwerin | Wohnlage nach Mietspiegel | – | Wohnlagen nach Mietspiegel sind bisher nur für Berlin eingebunden. |
@@ -454,7 +453,7 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | MV | Schwerin | Lärm Straße | – | Straßenlärm ist für 10 Länder eingebunden (Hamburg, Berlin, Saarland, Brandenburg, Sachsen, Thüringen, Nordrhein-Westfalen, Bayern, Niedersachsen, Hessen). In d |
 | MV | Schwerin | Straßenbäume | – | Ein offenes Baumkataster ist hier bisher nicht eingebunden (eingebunden: Hamburg, Berlin, Leipzig). |
 | MV | Schwerin | Baustellen des Landes | – | Für Mecklenburg-Vorpommern gibt es keine offen lizenzierten Baustellendaten ohne Anmeldung; hier stehen deshalb nur Arbeitsstellen auf Autobahnen. |
-| MV | Schwerin | Fahrradzählstellen (BW) | – | nur Baden-Württemberg und Hamburg |
+| MV | Schwerin | Fahrradzählstellen (BW, München) | – | nur Baden-Württemberg und Hamburg |
 | MV | Schwerin | Hamburg: Tempo, Parkhäuser, WC | – | nur Hamburg |
 | MV | Schwerin | Leihräder (nextbike) | – | Kein nextbike-System in der Nähe. |
 | MV | Neustrelitz | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
@@ -473,9 +472,9 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | MV | Neustrelitz | Straßenbäume | – | Ein offenes Baumkataster ist hier bisher nicht eingebunden (eingebunden: Hamburg, Berlin, Leipzig). |
 | MV | Neustrelitz | Baustellen des Landes | – | Für Mecklenburg-Vorpommern gibt es keine offen lizenzierten Baustellendaten ohne Anmeldung; hier stehen deshalb nur Arbeitsstellen auf Autobahnen. |
 | MV | Neustrelitz | Verkehrsmeldungen (BW, HH) | – | nur Baden-Württemberg und Hamburg |
-| MV | Neustrelitz | Fahrradzählstellen (BW) | – | nur Baden-Württemberg und Hamburg |
+| MV | Neustrelitz | Fahrradzählstellen (BW, München) | – | nur Baden-Württemberg und Hamburg |
 | MV | Neustrelitz | Hamburg: Tempo, Parkhäuser, WC | – | nur Hamburg |
-| MV | Neustrelitz | Parkhäuser (ParkAPI BW) | – | nur Baden-Württemberg und Hamburg |
+| MV | Neustrelitz | Parkhäuser mit freien Plätzen (ParkAPI) | – | nur Baden-Württemberg und Hamburg |
 | MV | Neustrelitz | Leihräder (nextbike) | – | Kein nextbike-System in der Nähe. |
 | SN | Dresden | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
 | SN | Dresden | Wohnlage nach Mietspiegel | – | Wohnlagen nach Mietspiegel sind bisher nur für Berlin eingebunden. |
@@ -490,7 +489,7 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | SN | Dresden | Klima 1991–2020 und Bodenfrost | ✗ | Zeitüberschreitung |
 | SN | Dresden | Straßenbäume | – | Ein offenes Baumkataster ist hier bisher nicht eingebunden (eingebunden: Hamburg, Berlin, Leipzig). |
 | SN | Dresden | Verkehrsmeldungen (BW, HH) | – | nur Baden-Württemberg und Hamburg |
-| SN | Dresden | Fahrradzählstellen (BW) | – | nur Baden-Württemberg und Hamburg |
+| SN | Dresden | Fahrradzählstellen (BW, München) | – | nur Baden-Württemberg und Hamburg |
 | SN | Dresden | Hamburg: Tempo, Parkhäuser, WC | – | nur Hamburg |
 | SN | Annaberg-Buchholz | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
 | SN | Annaberg-Buchholz | Wohnlage nach Mietspiegel | – | Wohnlagen nach Mietspiegel sind bisher nur für Berlin eingebunden. |
@@ -504,9 +503,9 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | SN | Annaberg-Buchholz | Solarpotenzial Dach | – | Ein Solarpotenzial je Gebäude ist bisher nur für Hamburg und Nordrhein-Westfalen eingebunden. |
 | SN | Annaberg-Buchholz | Straßenbäume | – | Ein offenes Baumkataster ist hier bisher nicht eingebunden (eingebunden: Hamburg, Berlin, Leipzig). |
 | SN | Annaberg-Buchholz | Verkehrsmeldungen (BW, HH) | – | nur Baden-Württemberg und Hamburg |
-| SN | Annaberg-Buchholz | Fahrradzählstellen (BW) | – | nur Baden-Württemberg und Hamburg |
+| SN | Annaberg-Buchholz | Fahrradzählstellen (BW, München) | – | nur Baden-Württemberg und Hamburg |
 | SN | Annaberg-Buchholz | Hamburg: Tempo, Parkhäuser, WC | – | nur Hamburg |
-| SN | Annaberg-Buchholz | Parkhäuser (ParkAPI BW) | – | nur Baden-Württemberg und Hamburg |
+| SN | Annaberg-Buchholz | Parkhäuser mit freien Plätzen (ParkAPI) | – | nur Baden-Württemberg und Hamburg |
 | SN | Annaberg-Buchholz | Leihräder (nextbike) | – | Kein nextbike-System in der Nähe. |
 | ST | Magdeburg | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
 | ST | Magdeburg | Wohnlage nach Mietspiegel | – | Wohnlagen nach Mietspiegel sind bisher nur für Berlin eingebunden. |
@@ -522,7 +521,7 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | ST | Magdeburg | Straßenbäume | – | Ein offenes Baumkataster ist hier bisher nicht eingebunden (eingebunden: Hamburg, Berlin, Leipzig). |
 | ST | Magdeburg | Baustellen des Landes | – | Für Sachsen-Anhalt gibt es keine offen lizenzierten Baustellendaten ohne Anmeldung; hier stehen deshalb nur Arbeitsstellen auf Autobahnen. |
 | ST | Magdeburg | Verkehrsmeldungen (BW, HH) | – | nur Baden-Württemberg und Hamburg |
-| ST | Magdeburg | Fahrradzählstellen (BW) | – | nur Baden-Württemberg und Hamburg |
+| ST | Magdeburg | Fahrradzählstellen (BW, München) | – | nur Baden-Württemberg und Hamburg |
 | ST | Magdeburg | Hamburg: Tempo, Parkhäuser, WC | – | nur Hamburg |
 | ST | Magdeburg | Leihräder (nextbike) | – | Kein nextbike-System in der Nähe. |
 | ST | Stendal | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
@@ -538,9 +537,9 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | ST | Stendal | Lärm Straße | – | Straßenlärm ist für 10 Länder eingebunden (Hamburg, Berlin, Saarland, Brandenburg, Sachsen, Thüringen, Nordrhein-Westfalen, Bayern, Niedersachsen, Hessen). In d |
 | ST | Stendal | Straßenbäume | – | Ein offenes Baumkataster ist hier bisher nicht eingebunden (eingebunden: Hamburg, Berlin, Leipzig). |
 | ST | Stendal | Baustellen des Landes | – | Für Sachsen-Anhalt gibt es keine offen lizenzierten Baustellendaten ohne Anmeldung; hier stehen deshalb nur Arbeitsstellen auf Autobahnen. |
-| ST | Stendal | Fahrradzählstellen (BW) | – | nur Baden-Württemberg und Hamburg |
+| ST | Stendal | Fahrradzählstellen (BW, München) | – | nur Baden-Württemberg und Hamburg |
 | ST | Stendal | Hamburg: Tempo, Parkhäuser, WC | – | nur Hamburg |
-| ST | Stendal | Parkhäuser (ParkAPI BW) | – | nur Baden-Württemberg und Hamburg |
+| ST | Stendal | Parkhäuser mit freien Plätzen (ParkAPI) | – | nur Baden-Württemberg und Hamburg |
 | ST | Stendal | Leihräder (nextbike) | – | Kein nextbike-System in der Nähe. |
 | TH | Erfurt | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
 | TH | Erfurt | Wohnlage nach Mietspiegel | – | Wohnlagen nach Mietspiegel sind bisher nur für Berlin eingebunden. |
@@ -555,7 +554,7 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | TH | Erfurt | Straßenbäume | – | Ein offenes Baumkataster ist hier bisher nicht eingebunden (eingebunden: Hamburg, Berlin, Leipzig). |
 | TH | Erfurt | Baustellen des Landes | – | Für Thüringen gibt es keine offen lizenzierten Baustellendaten ohne Anmeldung; hier stehen deshalb nur Arbeitsstellen auf Autobahnen. |
 | TH | Erfurt | Verkehrsmeldungen (BW, HH) | – | nur Baden-Württemberg und Hamburg |
-| TH | Erfurt | Fahrradzählstellen (BW) | – | nur Baden-Württemberg und Hamburg |
+| TH | Erfurt | Fahrradzählstellen (BW, München) | – | nur Baden-Württemberg und Hamburg |
 | TH | Erfurt | Hamburg: Tempo, Parkhäuser, WC | – | nur Hamburg |
 | TH | Erfurt | Leihräder (nextbike) | – | Kein nextbike-System in der Nähe. |
 | TH | Schleiz | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
@@ -571,7 +570,7 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | TH | Schleiz | Straßenbäume | – | Ein offenes Baumkataster ist hier bisher nicht eingebunden (eingebunden: Hamburg, Berlin, Leipzig). |
 | TH | Schleiz | Baustellen des Landes | – | Für Thüringen gibt es keine offen lizenzierten Baustellendaten ohne Anmeldung; hier stehen deshalb nur Arbeitsstellen auf Autobahnen. |
 | TH | Schleiz | Verkehrsmeldungen (BW, HH) | – | nur Baden-Württemberg und Hamburg |
-| TH | Schleiz | Fahrradzählstellen (BW) | – | nur Baden-Württemberg und Hamburg |
+| TH | Schleiz | Fahrradzählstellen (BW, München) | – | nur Baden-Württemberg und Hamburg |
 | TH | Schleiz | Hamburg: Tempo, Parkhäuser, WC | – | nur Hamburg |
-| TH | Schleiz | Parkhäuser (ParkAPI BW) | – | nur Baden-Württemberg und Hamburg |
+| TH | Schleiz | Parkhäuser mit freien Plätzen (ParkAPI) | – | nur Baden-Württemberg und Hamburg |
 | TH | Schleiz | Leihräder (nextbike) | – | Kein nextbike-System in der Nähe. |
