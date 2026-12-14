@@ -386,7 +386,11 @@ import { ctx } from './hilfe.mjs';
       const blk = [['Baudenkmal', 'Kirche', 'Markt 1', 'Musterdorf', '7', [[[0, 0, 100, 0, 100, 100, 0, 100, 0, 0]]]], ['Gründenkmal', 'Park', null, null, '8', [[[200, 200, 300, 200, 300, 300, 200, 200]]]]];
       assert.deepEqual(dk.shImBlock(blk, 50, 50).map((d) => [d.art, d.name, d.nummer]), [['Baudenkmal', 'Kirche, Markt 1, Musterdorf', '7']]); assert.equal(dk.shImBlock(blk, 150, 50).length, 0);
       const lb = await dk.denkmalAm(ctx('/api/v1/denkmal'), 10.6797, 53.8663, kein); assert.ok(lb.abgedeckt === false && /Lübeck/.test(lb.grund));
-      const mv = await dk.denkmalAm(ctx('/api/v1/denkmal'), 11.41, 53.63, kein); assert.ok(mv.abgedeckt === false && /Rostock/.test(mv.grund)); }
+      const mv = await dk.denkmalAm(ctx('/api/v1/denkmal'), 11.41, 53.63, kein); assert.ok(mv.abgedeckt === false && /Rostock/.test(mv.grund));
+      const lg = '<wfs:FeatureCollection><wfs:member><ps:ProtectedSite><ps:geometry><gml:Point srsName="urn:ogc:def:crs:EPSG::4326"><gml:pos>53.723812 11.919356</gml:pos></gml:Point></ps:geometry></ps:ProtectedSite></wfs:member><wfs:member><ps:ProtectedSite><ps:geometry><gml:Point><gml:pos>53.7240 11.9200</gml:pos></gml:Point></ps:geometry></ps:ProtectedSite></wfs:member></wfs:FeatureCollection>';
+      assert.deepEqual(dk.lupAusGml(lg, 11.919356, 53.723812).map((d) => [d.art, d.entfernung_m]), [['Baudenkmal', 0]], 'nur Punkte bis 30 m'); assert.throws(() => dk.lupAusGml('<html>', 11.9, 53.7));
+      const lp = await dk.denkmalAm(ctx('/api/v1/denkmal'), 11.919356, 53.723812, async (u) => { assert.ok(u.startsWith('https://geoportal.kreis-lup.de/')); return new Response(lg); });
+      assert.ok(lp.abgedeckt && lp.kreis === 'Landkreis Ludwigslust-Parchim' && lp.in_denkmal && /Lagepunkt am Ort/.test(lp.denkmale[0].name) && /2\.0/.test(lp.lizenz)); }
     b = await dk.denkmalAm(ctx('/api/v1/denkmal'), 8.6821, 50.1104, async (u) => { assert.ok(u.startsWith('https://geodienste.denkx.de/')); return new Response(JSON.stringify({ features: [{ properties: { inspireID: 'A', siteDesignation: 'baudenkmal', siteName: 'x_y_z' } }, { properties: { inspireID: 'A', siteDesignation: 'baudenkmal', siteName: 'x_y_z' } }] })); });
     assert.ok(b.abgedeckt && b.in_denkmal && b.anzahl === 1 && b.lizenz === 'dl-de/by-2-0' && /Umgebungsschutz/.test(b.hinweis));
     b = await dk.denkmalAm(ctx('/api/v1/denkmal'), 13.405, 52.52, async () => new Response('{"type":"FeatureCollection","features":[]}')); assert.ok(b.abgedeckt && !b.in_denkmal);
