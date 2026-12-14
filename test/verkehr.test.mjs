@@ -327,3 +327,16 @@ console.log('oevguete ok');
   assert.equal((await m.onRequestGet(ctx('/api/v1/radzaehlung?lat=47.668&lon=9.177&umkreis=90'))).status, 400);
   const mu = await (await m.onRequestGet(ctx('/api/v1/radzaehlung?lat=48.13&lon=11.58&umkreis=5'))).json(); assert.ok(mu.anzahl >= 1 && mu.zaehlstellen[0].betreiber === 'Landeshauptstadt München');
   console.log('radzaehlung ok', j.zaehlstellen[0].name, j.zaehlstellen[0].mittel_tag); }
+
+// Hamburg am Punkt (OGC-API)
+{ const hh = await import('../lib/hamburg.js');
+  assert.ok(Math.abs(hh.abstand({ type: 'LineString', coordinates: [[9.99, 53.55], [9.995, 53.55]] }, 9.9925, 53.5501) - 11) < 1);
+  const fc = (fs) => new Response(JSON.stringify({ type: 'FeatureCollection', features: fs })), pt = (lon, lat, p) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [lon, lat] }, properties: p });
+  const holen = async (u) => /\/zulaessige_hoechstgeschwindigkeiten\/items/.test(u) ? fc([{ type: 'Feature', geometry: { type: 'LineString', coordinates: [[9.99, 53.553], [9.995, 53.553]] }, properties: { strassenname: 'Jungfernstieg', geschwindigkeit_in: '30 km/h', geschwindigkeit_gegen: '50 km/h', sonderregelung_in: 'keine Sonderregelung' } }])
+    : /tempo30zonen/.test(u) ? fc([{ type: 'Feature', geometry: { type: 'LineString', coordinates: [[9.99, 53.553], [9.995, 53.553]] }, properties: {} }]) : /parkhaeuser/.test(u) ? fc([pt(9.993, 53.553, { name: 'Alsterhaus', frei: 34, stellplaetze_gesamt: 87 })])
+    : /verkehrsstaerken_dtv/.test(u) ? fc([pt(9.9926, 53.5531, { bezeichnung: 'Z', dtv_2023: 1, dtv_2025: 12000, dtvw_2025: 13000 })]) : /trinkbrunnen/.test(u) ? new Response('', { status: 500 }) : fc([]);
+  const m = await import('../functions/api/v1/hamburg.js'), j = await (await m.onRequestGet(ctx('/api/v1/hamburg?lat=53.553&lon=9.9925'), holen)).json();
+  assert.equal(j.hoechstgeschwindigkeit.gegen_richtung, '50 km/h'); assert.equal(j.hoechstgeschwindigkeit.zone, 'Tempo-30-Zone'); assert.equal(j.parkhaeuser[0].frei, 34);
+  assert.deepEqual(j.kfz_verkehr[0].dtv, { jahr: 2025, wert: 12000 }); assert.ok(j.wc.fehler); assert.equal(j.lizenz, 'dl-de/by-2-0');
+  assert.equal((await (await m.onRequestGet(ctx('/api/v1/hamburg?lat=48.1&lon=11.5'), holen)).json()).abgedeckt, false);
+  console.log('hamburg ok'); }

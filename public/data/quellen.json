@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle. Quellen mit nutzung \"nur nicht kommerziell\" dürfen nur nicht kommerziell genutzt werden (Bedingung in nutzungsbedingung); die Schnittstelle gibt sie nur mit nutzung=nichtkommerziell aus.",
- "anzahl": 104,
+ "anzahl": 105,
  "quellen": [
   {
    "id": "vergabe",
@@ -1016,6 +1016,18 @@
    "stand": "Baden-Württemberg: Stundenwerte Dezember 2025 bis November 2026 (179 Zählstellen); München: Tageswerte Oktober 2025 bis September 2026 (5 Zählstellen, die Stadt veröffentlicht mit Verzug). Monatlich neu gerechnet",
    "verarbeitung": "Tagessummen beider Richtungen je Zählstelle aus den Monatsdateien mit Stundenwerten (Baden-Württemberg; nur Tage mit 24 gültigen Stunden) oder Tageswerten (München, Lage aus dem WFS der Stadt). Daraus Mittel je Tag, Werktag (Montag bis Freitag) und Wochenendtag, Mittel je Monat und der stärkste Tag. Stellen mit weniger als 30 vollständigen Tagen fehlen.",
    "grenzen": "Nur Baden-Württemberg und München. Einige Stellen zählen Rad- und Fußverkehr gemeinsam. Ausfälle der Zählgeräte senken die Zahl der Tage, nicht das Mittel. Die Zahl gilt für den Querschnitt an der Zählstelle.",
+   "nutzung": "offen"
+  },
+  {
+   "id": "hamburgpunkt",
+   "titel": "Hamburg: Tempo, Parkhäuser, WC, Spielplätze, Verkehrsstärken",
+   "gruppe": "An der Adresse",
+   "url": "https://api.hamburg.de/datasets/v1/",
+   "herausgeber": "Freie und Hansestadt Hamburg: Behörde für Verkehr und Mobilitätswende (Höchstgeschwindigkeiten, Parkhäuser, Verkehrsstärken), Behörde für Umwelt, Klima, Energie und Agrarwirtschaft (Spielplätze), Bezirke (WC-Anlagen)",
+   "lizenz": "dl-de/by-2-0",
+   "stand": "Laufend; Parkhausbelegung alle paar Minuten, Verkehrsstärken jährlich (jüngstes Jahr meist 2024 oder 2025)",
+   "verarbeitung": "Abfrage der Sammlungen zulaessige_hoechstgeschwindigkeiten (mit Tempo-Zonen und verkehrsberuhigten Bereichen), parkhaeuser, wc_mit_trinkbrunnen, spielplaetze und verkehrsstaerken im Umkreis; Abstand zur Linie oder zum Punkt in Metern. Eine Tempo-Zone gilt als zutreffend, wenn der Zonenabschnitt so nah liegt wie der nächste Straßenabschnitt; sonst steht sie als zone_in_40_m.",
+   "grenzen": "Nur Hamburg. Die Spielplätze sind eine Auswahl der Stadt (rund 100), nicht alle. Freie Plätze nur für Parkhäuser, die sie melden. StadtRAD-Stationen und Gefahrgutstraßen fehlen, weil ihre Datensätze keine Lizenz nennen. Die Höchstgeschwindigkeit ersetzt nicht die Beschilderung vor Ort.",
    "nutzung": "offen"
   },
   {
