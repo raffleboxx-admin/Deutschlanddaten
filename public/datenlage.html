@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Datenlage je Land · Deutschland Digital Twin</title><meta name="description" content="Welche offenen Daten es an einer Adresse gibt, hängt vom Bundesland ab. Die Matrix Land mal Thema aus der wöchentlichen Prüfung, mit dem Grund jeder Lücke."><link rel="stylesheet" href="seite.css"><style>
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Datenlage · Deutschland Digital Twin</title><meta name="description" content="Welche offenen Daten es an einer Adresse gibt, hängt vom Bundesland ab. Die Matrix Land mal Thema aus der wöchentlichen Prüfung, mit dem Grund jeder Lücke."><link rel="stylesheet" href="seite.css"><style>
 main.breit{max-width:1180px}
 .wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:14px 0}
 table.m{border-collapse:collapse;font-size:13.5px;min-width:100%}
@@ -15,38 +15,74 @@ select{font:inherit;font-size:16px;background:var(--panel);color:var(--ink);bord
 .knopf{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none;background:var(--panel);margin:6px 8px 0 0;cursor:pointer;font:inherit;font-size:14.5px}
 .knopf:hover{border-color:var(--glow)}
 #luecken li{margin:8px 0}
+.kz{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:14px 0}
+.kz div{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:12px 14px}
+.kz b{display:block;font:600 26px 'DM Mono',monospace;color:var(--ink)}.kz span{font-size:13px;color:var(--mute)}
+table.s thead th{cursor:pointer;user-select:none}table.s thead th[aria-sort]::after{content:' ▾';color:var(--glow)}table.s thead th[aria-sort=ascending]::after{content:' ▴'}
+table.m td.l{text-align:left;white-space:normal;min-width:120px;font-size:12.5px;color:var(--mute)}
+.balken{display:inline-block;height:8px;border-radius:4px;background:var(--glow);vertical-align:middle;margin-left:6px;opacity:.75}
 </style></head><body>
-<header><a class="brand" href="./">Deutschland <span>Digital Twin</span></a><nav><a href="./">Karte</a><a href="bau.html">Für den Bau</a><a href="quellen.html">Quellen</a><a href="doku.html">API</a><a href="blog.html">Blog</a><a href="wuensche.html">Wünsche</a><a href="ueber.html">Über</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav></header>
+<header><a class="brand" href="./">Deutschland <span>Digital Twin</span></a><nav><a href="./">Karte</a><a href="bau.html">Für den Bau</a><a href="quellen.html">Quellen</a><a href="datenlage.html" aria-current="page">Datenlage</a><a href="doku.html">API</a><a href="blog.html">Blog</a><a href="wuensche.html">Wünsche</a><a href="ueber.html">Über</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav></header>
 <main class="breit">
-<h1>Datenlage je Land</h1>
+<h1>Datenlage</h1>
+<p class="klein"><a href="#bwk">Wer fragt, was bekommt er?</a> · <a href="#mxk">Land und Thema</a> · <a href="#lk">Lücken eines Landes</a> · <a href="#aufwand">Quellen und Aufwand je Thema</a></p>
 <p class="lead">Welche offenen Daten es an einer Adresse gibt, entscheidet in Deutschland meist das Bundesland, oft auch der Kreis oder die Gemeinde. Diese Seite zeigt, was die Schnittstellen dieser Seite an je zwei Orten pro Land tatsächlich liefern.</p>
 <p id="stand" class="klein">Lade die Prüfung …</p>
 <p class="klein">Geprüft werden je Land die Landeshauptstadt und ein ländlicher Ort, jede Woche neu. Zwei Orte sind eine Stichprobe: Dienste einzelner Städte und Kreise fallen nur auf, wenn einer der beiden Orte darin liegt. Ein Haken heißt „Daten vorhanden“, nicht „vollständig“. Warum die Lage so ungleich ist und was das kostet, steht im Beitrag <a href="blog-sechzehnmal.html">Sechzehnmal dieselbe Frage</a>.</p>
 
-<h2>Wer fragt, was bekommt er?</h2>
+<h2 id="bwk">Wer fragt, was bekommt er?</h2>
 <p>Anteil der Themen, die eine Nutzergruppe braucht, zu denen an den geprüften Orten des Landes Daten vorliegen. Welche Themen eine Gruppe braucht, ist eine Setzung dieser Seite; sie dient dem Vergleich, nicht als Note für ein Land.</p>
 <div class="wrap"><table class="m" id="bw"></table></div>
 
-<h2>Land und Thema</h2>
+<h2 id="mxk">Land und Thema</h2>
 <div class="leg"><span><b class="ja">✓</b> Daten vorhanden</span><span><b class="leer">○</b> Dienst vorhanden, am Ort nichts erfasst</span><span><b class="nk">NK</b> nur für nicht kommerzielle Nutzung</span><span><b class="fehlt">–</b> keine offenen Daten</span><span><b class="fehler">✗</b> Dienst antwortete nicht</span><span>zwei Zeichen: die beiden Orte unterscheiden sich</span></div>
 <div class="wrap"><table class="m" id="mx"></table></div>
 <p class="klein">Den Grund jeder Lücke im Wortlaut der Schnittstelle zeigt die Auswahl unten; auf dem Rechner auch beim Zeigen auf ein Feld.</p>
 
-<h2>Lücken eines Landes</h2>
+<h2 id="lk">Lücken eines Landes</h2>
 <label class="w" for="land">Land</label>
 <select id="land"></select>
 <ul id="luecken"></ul>
 
+<h2 id="aufwand">Wie viele Quellen, wie viel Aufwand</h2>
+<p>Hinter jedem Thema der Ortsauskunft stehen Dienste fremder Stellen: beim Bund oft einer, bei den Ländern, Kreisen und Städten oft ein Dutzend, jeder mit eigener Abfrageart, eigenem Koordinatensystem und eigener Lizenz. Die Tabelle zählt, was der Code dieser Seite dafür braucht. Gemessen im Code, nicht geschätzt; Arbeitsstunden sind nicht erfasst.</p>
+<p id="astand" class="klein">Lade die Messung …</p>
+<div class="kz" id="kz"></div>
+<p class="klein">Spaltenköpfe antippen sortiert. <b>Dienste</b>: verschiedene fremde Rechner, die bei der Abfrage (live) oder beim Aufbereiten der Daten angefragt werden. <b>Code</b>: Schnittstelle und Aufbereitungsskripte in KB. <b>Änderungen</b>: Commits an diesen Dateien seit Projektbeginn. <b>Länder</b>: Länder mit Daten an mindestens einem der geprüften Orte.</p>
+<div class="wrap"><table class="m s" id="aw"></table></div>
+<h3>Kartenbilder der Länder</h3>
+<p class="klein">Die Bildebenen im Menü ☰ der Karte („Karten der Länder“) kommen je Thema aus so vielen Kartendiensten:</p>
+<div class="wrap"><table class="m" id="be"></table></div>
+<p>Was die Zersplitterung insgesamt kostet und was eine einheitliche Datenlage einsparen würde, steht mit Herleitung im Beitrag <a href="blog-sechzehnmal.html">Sechzehnmal dieselbe Frage</a>.</p>
+<p><a class="knopf" href="data/aufwand.json" download>Messung als JSON</a><button class="knopf" id="acsv" type="button">Messung als CSV</button></p>
+
 <h2>Zum Weiterverwenden</h2>
 <p>Die Rohdaten jeder Prüfung je Ort und Thema stehen als JSON unter <code>/data/abdeckung.json</code>. Die Tabelle gibt es hier auch als CSV.</p>
 <p><a class="knopf" href="data/abdeckung.json" download>JSON herunterladen</a><button class="knopf" id="csv" type="button">CSV herunterladen</button></p>
-<p class="klein" style="margin-top:40px">Prüfschritt im Repo: <code>tools/pruefung/abdeckung.mjs</code> · Alle Quellen mit Lizenz und Grenzen: <a href="quellen.html">Quellen</a> · Eine Lücke, die sich schließen lässt? <a href="wuensche.html">Hier melden</a>.</p>
+<p class="klein" style="margin-top:40px">Prüfschritt im Repo: <code>tools/pruefung/abdeckung.mjs</code> · Alle Quellen mit Lizenz und Grenzen: <a href="quellen.html">Quellen</a><a href="datenlage.html">Datenlage</a> · Eine Lücke, die sich schließen lässt? <a href="wuensche.html">Hier melden</a>.</p>
 </main>
 <script>
 const NAME={SH:'Schleswig-Holstein',HH:'Hamburg',NI:'Niedersachsen',HB:'Bremen',NW:'Nordrhein-Westfalen',HE:'Hessen',RP:'Rheinland-Pfalz',BW:'Baden-Württemberg',BY:'Bayern',SL:'Saarland',BE:'Berlin',BB:'Brandenburg',MV:'Mecklenburg-Vorpommern',SN:'Sachsen',ST:'Sachsen-Anhalt',TH:'Thüringen'};
 const Z={ja:'✓',leer:'○',nk:'NK',fehlt:'–',fehler:'✗'},DA=new Set(['ja','leer']);
 const e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const farbe=p=>'hsl('+Math.round(p*1.2)+' 70% '+(38+p/8)+'%)';
+// Aufwand je Thema (tools/analyse/aufwand.mjs)
+const zahl=n=>n==null?'–':String(n).replace('.',',');
+Promise.all([fetch('data/aufwand.json').then(r=>r.json()),fetch('data/abdeckung.json').then(r=>r.json()).catch(()=>null)]).then(([W,A])=>{
+  const g=W.gesamt;document.getElementById('astand').textContent='Stand der Messung: '+W.stand.split('-').reverse().join('.')+'. '+W.hinweis;
+  document.getElementById('kz').innerHTML=[[g.themen,'Themen der Ortsauskunft'],[g.fremde_rechner,'verschiedene fremde Dienste im Code'],[g.quellen,'Quellen im Quellenverzeichnis'],[g.bildebenen_dienste,'Kartendienste der Länder als Bildebene'],[g.abfragearten.length,'Abfragearten'],[g.koordinatensysteme.length,'Koordinatensysteme'],[g.lizenzen.length,'Lizenzarten'],[g.code_kb+' KB','Schnittstellencode'],[g.commits,'Änderungen (Commits)']].map(([z,t])=>'<div><b>'+e(zahl(z))+'</b><span>'+e(t)+'</span></div>').join('');
+  const E=A?A.ergebnis:[],laender=ids=>A?new Set(E.filter(r=>ids.includes(r.thema)&&DA.has(r.status)).map(r=>r.land)).size:null;
+  const R=W.themen.map(t=>({...t,laender:laender(t.ids)})),maxD=Math.max(...R.map(t=>t.dienste||0),1);
+  const SP=[['name','Thema',0],['laender','Länder',1],['dienste','Dienste',1],['abfragearten','Abfragearten',1],['koordinatensysteme','Koordinaten&shy;systeme',1],['lizenzen','Lizenzen',1],['code','Code KB',1],['commits','Änderungen',1]];
+  const wert=(t,k)=>k==='code'?(t.code_kb||0)+(t.aufbereitung_kb||0):Array.isArray(t[k])?t[k].length:t[k];
+  let sk='dienste',auf=false;
+  const zeichne=()=>{const x=[...R].sort((a,b)=>{const p=wert(a,sk),q=wert(b,sk);return (typeof p==='string'?p.localeCompare(q,'de'):(p??-1)-(q??-1))*(auf?1:-1)});
+    document.getElementById('aw').innerHTML='<thead><tr>'+SP.map(([k,n])=>'<th data-k="'+k+'"'+(k===sk?' aria-sort="'+(auf?'ascending':'descending')+'"':'')+'>'+n+'</th>').join('')+'</tr></thead><tbody>'+x.map(t=>'<tr><td>'+e(t.name)+'<br><span class="klein">'+e(t.gruppe)+'</span></td><td class="p">'+zahl(t.laender)+'</td><td class="p" title="'+e((t.rechner||[]).join('\n'))+'">'+zahl(t.dienste)+'<span class="balken" style="width:'+Math.round(40*(t.dienste||0)/maxD)+'px"></span><br><span class="klein">'+t.dienste_live+' live · '+t.dienste_aufbereitung+' Aufbereitung</span></td><td class="l">'+e(t.abfragearten.join(', ')||'–')+'</td><td class="l">'+e(t.koordinatensysteme.map(c=>'EPSG:'+c).join(', ')||'–')+'</td><td class="l">'+e(t.lizenzen.join(', ')||'–')+'</td><td class="p">'+zahl(Math.round(wert(t,'code')))+'</td><td class="p">'+zahl(t.commits)+'</td></tr>').join('')+'</tbody>'};
+  document.getElementById('aw').addEventListener('click',ev=>{const th=ev.target.closest('th[data-k]');if(!th)return;const k=th.dataset.k;if(k===sk)auf=!auf;else{sk=k;auf=k==='name'}zeichne()});zeichne();
+  document.getElementById('be').innerHTML='<thead><tr><th>Thema</th><th>Kartendienste</th><th>Herausgeber</th><th>Länder</th></tr></thead><tbody>'+W.bildebenen.map(b=>'<tr><td>'+e(b.name)+'</td><td class="p">'+b.dienste+'</td><td class="p">'+b.herausgeber+'</td><td class="p">'+b.laender+'</td></tr>').join('')+'</tbody>';
+  document.getElementById('acsv').onclick=()=>{const c=[['thema','gruppe','laender_mit_daten','dienste','dienste_live','dienste_aufbereitung','abfragearten','koordinatensysteme','lizenzen','code_kb','commits'].join(';')].concat(R.map(t=>[t.name,t.gruppe,t.laender??'',t.dienste,t.dienste_live,t.dienste_aufbereitung,t.abfragearten.join(', '),t.koordinatensysteme.join(', '),t.lizenzen.join(', '),Math.round(wert(t,'code')),t.commits??''].map(v=>String(v).replace(/[;\n\r]/g,' ')).join(';')));
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+c.join('\n')],{type:'text/csv'}));a.download='aufwand-'+W.stand+'.csv';a.click()};
+}).catch(()=>{document.getElementById('astand').textContent='Die Messung ließ sich nicht laden.'});
 fetch('data/abdeckung.json').then(r=>r.json()).then(A=>{
   const L=[...new Set(A.orte.map(o=>o.land))],E=A.ergebnis,an=(id,l)=>E.filter(x=>x.thema===id&&x.land===l);
   document.getElementById('stand').textContent='Stand der Prüfung: '+A.stand.split('-').reverse().join('.')+' · '+A.themen.length+' Themen an '+A.orte.length+' Orten in 16 Ländern.';
@@ -71,8 +107,8 @@ fetch('data/abdeckung.json').then(r=>r.json()).then(A=>{
   sel.innerHTML=L.map(l=>'<option value="'+l+'">'+NAME[l]+'</option>').join('');
   const zeig=()=>{const l=sel.value,x=E.filter(r=>r.land===l&&!DA.has(r.status));
     ul.innerHTML=x.length?x.map(r=>'<li><b style="color:var(--ink)">'+e(tn[r.thema]||r.thema)+'</b> ('+e(r.ort)+', '+(r.status==='nk'?'nur nicht kommerziell':r.status==='fehler'?'Dienst antwortete nicht':'keine offenen Daten')+')'+(r.text?': '+e(r.text):'')+'</li>').join(''):'<li>Keine Lücken an den geprüften Orten.</li>';
-    history.replaceState(null,'','#'+l)};
-  const h0=location.hash.slice(1).toUpperCase();if(L.includes(h0))sel.value=h0;sel.onchange=zeig;zeig();
+};
+  const h0=location.hash.slice(1).toUpperCase();if(L.includes(h0))sel.value=h0;sel.onchange=()=>{zeig();history.replaceState(null,'','#'+sel.value)};zeig();
   // CSV
   document.getElementById('csv').onclick=()=>{const c=[['land','ort','thema','name','status','grund'].join(';')].concat(E.map(r=>[r.land,r.ort,r.thema,tn[r.thema]||'',r.status,(r.text||'').replace(/[;\n\r]/g,' ')].join(';')));
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+c.join('\n')],{type:'text/csv'}));a.download='abdeckung-'+A.stand+'.csv';a.click()};

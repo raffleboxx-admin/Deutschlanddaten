@@ -1,10 +1,10 @@
 // GET  /api/v1/wuensche                 ->  freigegebene öffentliche Wünsche und Fragen mit Antworten
-// POST /api/v1/wuensche {text, name?, oeffentlich?}  ->  neuer Wunsch; erscheint erst nach Freigabe
+// POST /api/v1/wuensche {text, name?, email?, oeffentlich?}  ->  neuer Wunsch; erscheint erst nach Freigabe
 // Verwaltung (Kopfzeile authorization: Bearer <ADMIN_TOKEN>): GET ?alle=1 zeigt alles; POST {aktion:"bearbeiten", id, status?, antwort?, loeschen?}
 import { json } from '../../../lib/core.js';
 import { pruefe, speichere, alle, bearbeite, sichtbar, GRENZEN } from '../../../lib/wuensche.js';
 
-const HINWEIS = 'Einsendungen erscheinen erst nach Freigabe durch den Betreiber. Gespeichert werden Text, auf Wunsch ein Name, und das Datum; keine IP-Adresse und keine E-Mail-Adresse.';
+const HINWEIS = 'Einsendungen erscheinen erst nach Freigabe durch den Betreiber. Gespeichert werden Text, auf Wunsch ein Name und eine E-Mail-Adresse, und das Datum; keine IP-Adresse. Die E-Mail-Adresse sieht nur der Betreiber, sie erscheint nie auf der Seite oder in dieser Schnittstelle.';
 const darf = (ctx) => { const t = ctx.env.ADMIN_TOKEN, h = ctx.request.headers.get('authorization') || ''; return !!t && t.length >= 16 && h === 'Bearer ' + t; };
 const AUS = { eingerichtet: false, hinweis: 'Der Speicher für Einsendungen ist noch nicht eingerichtet. Bis dahin bitte per E-Mail oder als Meldung auf GitHub.' };
 
