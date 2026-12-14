@@ -18,7 +18,7 @@ Fünf Recherchen je Bereich, danach je Ländergruppe eine gezielte Nachsuche fü
 | DWD Globalstrahlung 1 km (Mittel 1991–2020 eingebunden 14.12.2026 in `v1/klima`) | `…/CDC/grids_germany/annual/radiation_global/` | CC BY 4.0 | grober PV-Ertrag überall | mittel | ja |
 | Erdbeben GFZ GEOFON | FDSN `geofon.gfz.de/fdsnws/event/1/query` | CC BY 4.0 | Beben im Umkreis | klein | eingebaut 14.12.2026 (`v1/georisiko`, Block `erdbeben`) |
 | PRTR (UBA) | `thru.de/downloads/` CSV-Export | Nutzungsbedingungen thru.de (Quelle nennen, nicht verändern; nicht CC BY, geprüft 14.12.2026) | Industriebetriebe mit Emissionen im Umkreis | mittel | eingebaut 14.12.2026 (`v1/emissionen`) |
-| Badegewässer (EEA) | discodata.eea.europa.eu, WISE_BWD | CC BY 4.0 | nächste Badestelle mit Klasse | klein | Lizenz ja, Dienst 503 (am 14.12.2026 alle EEA-Dienste 503) |
+| Badegewässer (EEA) | discodata.eea.europa.eu, WISE_BWD | CC BY 4.0 | nächste Badestelle mit Klasse | klein | Lizenz ja; zurückgestellt: am 14.12.2026 zweimal geprüft, Discodata 503 und SDI-Webdav mit Störungsseite der EEA („Temporary disruption“); Datei `eea_t_bathing-water-status_p_1990-2025_v01_r00` bei Wiederkehr nehmen |
 | WRRL-Gewässerzustand (Länder; bundesweit nur über WasserBLIcK mit Registrierung, deshalb nicht nutzbar; Nachsuche 14.12.2026) | z. B. Sachsen LfULG WFS | dl-de/by bzw. CC BY | Zustand des nächsten Gewässers | mittel–groß | Lizenz ja |
 
 Nicht nutzbar: NINA/MoWaS (keine Lizenz gefunden), UFZ-Dürremonitor (nur wissenschaftlich/redaktionell; Ersatz DWD-Bodenfeuchte), sensor.community (DbCL/ODbL unklar, unkalibriert), UBA-Lärm (keine Lizenz), BGR-Erdbebendienst (404).
@@ -51,7 +51,7 @@ Nicht nutzbar: Autobahn-API (keine Lizenz; GeoNutzV nur am App-Eintrag – bei d
 | Wohnlagen Mietspiegel Berlin | WFS `gdi.berlin.de/services/wfs/wohnlagenadr2026` | dl-de/zero-2-0 | Wohnlage an der Adresse | klein | eingebaut (im Code geprüft am 14.12.2026: `lib/wohnlage.js`) |
 | Bundestagswahl 2025 (Wahlbezirke, Kreise; eingebunden 14.12.2026 als `v1/wahl`) | bundeswahlleiterin.de Open Data | Verbreitung mit Quellenangabe gestattet | Ergebnis je Gemeinde/Kreis | klein–mittel | ja |
 | Krankenhausverzeichnis 2024 (Destatis; eingebunden 14.12.2026 mit Stand 31.12.2025 als `v1/krankenhaus`) | destatis.de xlsx | mit Quellenangabe gestattet | Notfallstufe, Betten | mittel (Geokodierung) | ja |
-| Regionalstatistik: Pkw nach Kraftstoff/E-Autos, Tourismus, Pflegeplätze, Kinderbetreuung, Schulen, Wohngeld, Flächennutzung | `regionalstatistik.de/genesisws/downloader/…` | dl-de/by-2-0 | neue Kreisebenen | klein | ja |
+| Regionalstatistik: Pkw nach Kraftstoff/E-Autos, Tourismus, Pflegeplätze, Kinderbetreuung, Schulen, Wohngeld, Flächennutzung | `regionalstatistik.de/genesisws/downloader/…` | dl-de/by-2-0 | neue Kreisebenen | klein | erledigt ohne neuen Abruf (geprüft 14.12.2026): Pkw nach Antrieb mit E-Anteil, Übernachtungen und Gäste, Pflege, Kinderbetreuung, Wohngeld und Flächennutzung stehen schon als INKAR-Kennzahlen in `v1/kennzahlen` (Kreise und Gemeinden), Schulen in `v1/schulen` |
 | Schulverzeichnis Berlin | WFS `gdi.berlin.de/services/wfs/schulen` | dl-de/zero-2-0 | amtliche Schulen | klein | eingebaut (im Code geprüft am 14.12.2026: `tools/schulen/amtlich.py`) |
 
 Seit 13. Dezember 2026 eingebunden: INKAR (`v1/kennzahlen`; die Nutzungshinweise des BBSR nennen dl-de/by-2-0, der Download-Server hat keinen TLS-Fehler) und aus den weiteren Zensus-Gittern Heizungsart, Energieträger, Baujahr und Gebäudetyp (`v1/gebaeude`). Nicht nutzbar oder offen: BA-Statistik (eigene Bedingungen, keine stabilen Dateien), Handels-/Unternehmensregister (Personennamen), Immobilienrichtwerte Niedersachsen (Lizenz widersprüchlich), Einzel-Insolvenzbekanntmachungen (nicht zur Weiterverwendung freigegeben).
@@ -100,26 +100,26 @@ Drei Nachsuchen (Nord: SH, HH, HB, NI, MV; Ost: BE, BB, SN, ST, TH; Süd/West: B
 |---|---|---|---|---|---|
 | Georisiko (Rutschung, Steinschlag, Setzung, Verkarstung) | BW | WMS `services.lgrb-bw.de/ms/lgrb_geola_ing` (`geola_ing_*`, `geola_geo_karst`) | dl-de/by-2-0, „Datenquelle: Regierungspräsidium Freiburg - LGRB“ | ja (Stuttgart: kompressible Lockergesteine, Sulfatverkarstung) | eingebaut (im Code geprüft am 14.12.2026: `lib/georisiko.js`) |
 | Bohrungen (Geologiedatengesetz) | RP | WFS `mapserver.lgb-rlp.de/cgi-bin/mc_geoldg`, `ms:Nachweisdaten` | dl-de/by-2-0 | ja (Mainz: Zweck, Endteufe, Verfahren) | eingebaut (im Code geprüft am 14.12.2026: `lib/bohrungen.js`) |
-| Straßenlärm 2022 | SL | Datei (ZIP, Lärmpegel MRoad L_Den) bzw. OGC-API `geoportal.saarland.de/spatial-objects/398` | CC BY 4.0 | ja (Saarbrücken 55–59 dB(A)) | als Raster wie Hamburg, Dienst zu langsam (15–25 s) |
+| Straßenlärm 2022 | SL | Datei (ZIP, Lärmpegel MRoad L_Den) bzw. OGC-API `geoportal.saarland.de/spatial-objects/398` | CC BY 4.0 | ja (Saarbrücken 55–59 dB(A)) | eingebaut 13.12.2026 über den WFS mit `PROPERTYNAME` (3–5 s, siehe unten) |
 | Straßenlärm 2022 | BY | WMS `lfu.bayern.de/gdi/wms/laerm/hauptverkehrsstrassen`, `…/ballungsraeume` | CC BY 4.0 | ja (München 64,8 dB(A)), am 13.12. stabil | eingebaut am 13.12. in `v1/laerm` |
 | Bodenkarte BK50, Hydrogeologie HK50 | BW | WMS `services.lgrb-bw.de/ms/lgrb_geola_bod`, `…/lgrb_geola_hyd` | dl-de/by-2-0 | ja | eingebaut (im Code geprüft am 14.12.2026: `lib/boden.js`) |
 | Archäologische Kulturdenkmale | BW | WFS `owsproxy.lgl-bw.de/owsproxy/wfs/WFS_LAD_Archaeologische_Kulturdenkmale_BW` | dl-de/by-2-0 | ja (Heidelberg 30 Treffer) | eingebaut (im Code geprüft am 14.12.2026: `lib/denkmal.js`) |
 | Bodenübersichtskarte BÜK100, Versickerung, Staunässe | SL | WMS `geoportal.saarland.de/arcgis/services/Internet/Boden_Internet/MapServer/WMSServer` | CC BY 4.0 | ja | eingebaut (im Code geprüft am 14.12.2026: `lib/boden.js`) |
-| Grundwasser-Flurabstand an Bohrpunkten | RP | WMS `mapserver.lgb-rlp.de/cgi-bin/mc_wlf`, `gwfa` (`GWRUHE2`) | dl-de/by-2-0 | ja (Mainz 4) | Einheit nicht belegt, erst klären |
+| Grundwasser-Flurabstand an Bohrpunkten | RP | WMS `mapserver.lgb-rlp.de/cgi-bin/mc_wlf`, `gwfa` (`GWRUHE2`) | dl-de/by-2-0 | ja (Mainz 4) | geschlossen: Einheit nicht belegt, kein Messdatum; stattdessen Modell `mc_gwo` in `v1/grundwasser` |
 | Erdwärme-Ampel | SL | WMS `…/Internet/Geothermie/MapServer/WMSServer` | CC BY 4.0 | ja | eingebaut (im Code geprüft am 14.12.2026: `lib/waerme.js`) |
-| Hydrogeologie dHK100 (artesisch, Deckschichten) | BY | WMS `lfu.bayern.de/gdi/wms/geologie/hk100` | CC BY 4.0 | ja (Ingolstadt) | kein Flurabstand |
+| Hydrogeologie dHK100 (artesisch, Deckschichten) | BY | WMS `lfu.bayern.de/gdi/wms/geologie/hk100` | CC BY 4.0 | ja (Ingolstadt) | geschlossen: nennt keinen Flurabstand |
 | Bebauungspläne Landkreis Amberg-Sulzbach | BY | WFS `gis.amberg-sulzbach.de/geoserver/geltungsbereiche/ows` (783 Pläne) | CC BY 4.0 | Abruf ja | eingebaut (im Code geprüft am 14.12.2026: `lib/bebauungsplan.js`) |
 | Wasserschutz- und Überschwemmungsgebiete | TH | `geoproxy.geoportal-th.de/geoproxy/services/WSG_HQSG` (`wsg_hqsg`), `…/UESG` (`uesg`) | CC BY 4.0 | ja | eingebaut (im Code geprüft am 14.12.2026: `lib/wasserrecht.js`) |
-| Bebauungspläne (XPlanung) | ST | `xplan2.geodatenportal.sachsen-anhalt.de/xplansyn-wfs/services/xplansynwfs` | dl-de/zero-2-0 (Metadaten) | ja (Halle) | Bestand im Aufbau |
+| Bebauungspläne (XPlanung) | ST | `xplan2.geodatenportal.sachsen-anhalt.de/xplansyn-wfs/services/xplansynwfs` | dl-de/zero-2-0 (Metadaten) | ja (Halle) | nicht eingebaut: Metadaten verlangen für andere Websites die Zustimmung der Kommune (siehe unten) |
 | Bodenkarte BGK100 | TH | `geoproxy.geoportal-th.de/geoproxy/services/bodengeologie` (`bgk100`) | CC BY 4.0 | ja | `v1/boden` |
 | Bodendaten LAGB (MMK) | ST | ArcGIS `LAGB_Bodendaten_B1_OpenData/MapServer`, Ebene 331 | CC BY 4.0 | ja | eingebaut (im Code geprüft am 14.12.2026: `lib/boden.js`) |
 | Ingenieurgeologische Karte | BE | WMS `gdi.berlin.de/services/wms/ua_ingenieurgeologkarte_2017` | dl-de/zero-2-0 | ja | nur Teilgebiete |
 | Bodenübersichtskarte BÜK300, Konzeptbodenkarte (WCS `kbk_wcs`) | BB | `inspire.brandenburg.de/services/bokarten_wms` (`grundk_buek300`) | dl-de/by-2-0 | ja | eingebaut (im Code geprüft am 14.12.2026: `lib/boden.js`) |
 | Ingenieurgeologische Karte IGK50 (Baugrund) | NI | `nibis.lbeg.de/net3/public/ogc.ashx?NodeId=193`, Ebene L152 | CC BY 4.0 | ja | `v1/boden` bzw. `v1/georisiko` |
-| Grundwasseroberfläche HK50 | NI | wie oben, Ebene L159 | CC BY 4.0 | ja | Höhe in m NN, kein Flurabstand |
+| Grundwasseroberfläche HK50 | NI | wie oben, Ebene L159 | CC BY 4.0 | ja | geschlossen: Höhe in m NN, kein Flurabstand |
 | Bodenkarte BK50 | SH | `umweltgeodienste.schleswig-holstein.de/WMS_BodenkundlicheKarten` (`BK50_Karte`) | CC BY 4.0 | ja | eingebaut (im Code geprüft am 14.12.2026: `lib/boden.js`) |
 | Archäologische Denkmale | SH | CSV (Flächen) | CC0 | Datei | Baudenkmale nur als Adressliste (CC BY 4.0) |
-| Bodenrichtwerte 2026 | HH | GML-Datei im Transparenzportal, OGC-API `uek_normierte_bodenrichtwerte` | dl-de/by-2-0 | ja | Ergänzung zum bestehenden Abruf |
+| Bodenrichtwerte 2026 | HH | GML-Datei im Transparenzportal, OGC-API `uek_normierte_bodenrichtwerte` | dl-de/by-2-0 | ja | eingebaut 14.12.2026 (`v1/bodenrichtwert`, Hamburg aus `OHNE` entfernt; Lizenz dl-de/by-2-0 laut Transparenzportal, normierte Spanne je Baublock) |
 | Baudenkmale, Straßenlärm 2022 | Rostock | WFS der Stadt | CC0 | ja | eingebaut (im Code geprüft am 14.12.2026: `lib/denkmal.js`) |
 | Geologische Karte 1:5.000, Bodenformen | HH | Dienste der Urban Data Platform | dl-de/by-2-0 | ja | Baugrund Hamburg |
 
