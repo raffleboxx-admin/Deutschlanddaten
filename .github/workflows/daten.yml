@@ -60,6 +60,7 @@ jobs:
             python3 tools/$s/build.py || { echo "$s: gescheitert, die alte Datei bleibt"; fehler="$fehler $s"; }
           done
           python3 tools/baumarkt/build.py || echo "Baumarkt: Abruf gescheitert, die alte Datei bleibt"
+          python3 tools/erdbeben/build.py || echo "Erdbeben: Abruf gescheitert, die alte Datei bleibt"
           python3 tools/wirtschaft/build.py || echo "Wirtschaft: Abruf gescheitert, die alte Datei bleibt"
           python3 tools/ladesaeulen/build.py || echo "Ladesäulen: Abruf gescheitert, die alten Dateien bleiben"
           if [ -n "$fehler" ]; then echo "Gescheitert:$fehler"; exit 1; fi

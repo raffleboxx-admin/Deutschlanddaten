@@ -262,6 +262,11 @@ import { ctx } from './hilfe.mjs';
       assert.ok(gw.niAusJson('{"features":[{"properties":{"FL_NR":1,"GWS":null}}]}').siedlung && gw.niAusJson('{"features":[{"properties":{"GWS":1}}]}').flurabstand[0].grenzen_m === null); }
     g = await gw.grundwasserAm(ctx('/api/v1/grundwasser'), 10.08, 52.62, async (u) => { assert.ok(/NodeId=1018.*CRS=EPSG:25832.*LAYERS=L838/.test(u)); return new Response('{"features":[{"properties":{"GWS":null}}]}'); });
     assert.ok(g.land === 'Niedersachsen' && !g.wert_vorhanden && /Siedlung/.test(g.ohne_stufe) && g.lizenz === 'CC BY 4.0', 'Grundwasser NI'); }
+  { // Erdbeben aus GEOFON: Zollernalb (Albstadt) mit vielen Beben, Hamburg ohne; jüngste absteigend, alle im Umkreis
+    const { erdbebenAm } = await import('../lib/erdbeben.js'); const a = await erdbebenAm(ctx('/api/v1/georisiko'), 9.03, 48.25);
+    assert.ok(a.anzahl > 10 && a.anzahl_ab_magnitude_3 > 3 && a.staerkstes.magnitude >= 3.5 && a.lizenz === 'CC BY 4.0' && /GEOFON/.test(a.namensnennung), 'Erdbeben Albstadt');
+    assert.ok(a.juengste.length === 5 && a.juengste[0].zeit_utc >= a.juengste[4].zeit_utc && a.juengste.every((b) => b.entfernung_m <= 50000));
+    const h = await erdbebenAm(ctx('/api/v1/georisiko'), 9.99, 53.55); assert.ok(h.anzahl === 0 && h.staerkstes === null); }
   { const gr = await import('../lib/georisiko.js');
     { const f = gr.niFlaechen(JSON.stringify({ features: [{ properties: { INHALT: 1, Verkarstungsart: 'Sulfatkarst' } }, { properties: { INHALT: 10001, KLARTEXT: 'Salzstockhochlage' } }] }));
       assert.deepEqual(f.map((x) => [x.thema, x.text, x.einzelheit && x.einzelheit.slice(0, 11)]), [['Erdfall', 'Erdfallgefährdungsgebiet', 'Sulfatkarst'], ['Salzstock', 'Salzstockhochlage', 'Auslaugung ']]);

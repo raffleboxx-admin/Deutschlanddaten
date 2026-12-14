@@ -192,11 +192,13 @@ async function loadGw(my,pt){let d=null;try{const r=await fetch('api/v1/grundwas
   $('#gws').innerHTML=h}
 async function loadGeo(my,pt){let d=null;try{const r=await fetch('api/v1/georisiko?lat='+pt.lat.toFixed(5)+'&lon='+pt.lon.toFixed(5));if(r.ok)d=await r.json()}catch(e){}if(my!==kern.seq()||!$('#geo'))return;
   let h='<h3>Bergbau und Georisiken</h3>';
-  if(!d)h+='<p class="src">Der Dienst des Landes antwortet gerade nicht.</p>';
+  if(!d||d.fehler)h+='<p class="src">Der Dienst des Landes antwortet gerade nicht.</p>';
   else if(!d.abgedeckt)h+='<p class="plain">Für diesen Ort ist kein offener Dienst zu Bergbau oder Georisiken eingebunden.</p><p class="src">'+esc(d.grund||'')+' Auskunft geben die Bergbehörde und der Geologische Dienst des Landes.</p>';
   else{h+=d.hinweise.length?'<p class="plain">Die Hinweiskarte des Landes verzeichnet hier:</p><ul class="read">'+d.hinweise.map(x=>'<li><b>'+esc(x.text)+'</b>'+(x.einzelheit?' · '+esc(x.einzelheit):'')+(x.stand?' · Stand '+esc(x.stand):'')+'</li>').join('')+'</ul>':'<p class="plain">Die Hinweiskarte des Landes verzeichnet hier keinen Eintrag.</p>';
     if((d.ausgefallen||[]).length)h+='<p class="src">Gerade nicht abrufbar: '+esc(d.ausgefallen.join(', '))+'.</p>';
     h+='<p class="src">Geprüft: '+esc(d.geprueft.join(', '))+'. Gilt für: '+esc(d.genauigkeit)+'.</p><p class="src" style="margin-top:6px">'+esc(d.hinweis)+'</p><p class="src" style="margin-top:6px">Quelle: '+esc(d.quelle)+', '+esc(d.lizenz)+' · <a href="quellen.html#georisiko">Einzelheiten</a></p>'}
+  const eb=d&&d.erdbeben;if(eb){const z=v=>String(v).replace('.',','),km=m=>m<1000?m+' m':z(Math.round(m/100)/10)+' km',dt=t=>t.slice(0,10).split('-').reverse().join('.'),zl=b=>'Magnitude '+z(b.magnitude)+' am '+dt(b.zeit_utc)+', '+km(b.entfernung_m)+' entfernt, '+z(b.tiefe_km)+' km tief';
+    h+='<h3>Erdbeben in der Umgebung</h3>'+(eb.anzahl?'<p class="plain"><b>'+eb.anzahl+' Beben</b> ('+esc(eb.gilt_fuer)+'), davon '+eb.anzahl_ab_magnitude_3+' ab Magnitude 3. Stärkstes: '+zl(eb.staerkstes)+'.</p>'+(eb.anzahl>1?'<details><summary>Die jüngsten</summary><ul class="read">'+eb.juengste.map(b=>'<li>'+zl(b)+'</li>').join('')+'</ul></details>':''):'<p class="plain">Im Katalog ist kein Beben verzeichnet ('+esc(eb.gilt_fuer)+').</p>')+'<p class="src" style="margin-top:6px">'+esc(eb.hinweis)+' Quelle: '+esc(eb.namensnennung)+', '+esc(eb.lizenz)+', Stand '+esc(dt(eb.stand))+' · <a href="quellen.html#erdbeben">Einzelheiten</a></p>'}
   $('#geo').innerHTML=h}
 async function loadDk(my,pt){let d=null;try{const r=await fetch('api/v1/denkmal?lat='+pt.lat.toFixed(5)+'&lon='+pt.lon.toFixed(5)+nkQ());if(r.ok)d=await r.json()}catch(e){}if(my!==kern.seq()||!$('#dkm'))return;
   let h='<h3>Denkmalschutz</h3>';const u=x=>/^https?:\/\//.test(x||'')?esc(x):'';

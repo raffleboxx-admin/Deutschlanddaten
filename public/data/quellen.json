@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle. Quellen mit nutzung \"nur nicht kommerziell\" dürfen nur nicht kommerziell genutzt werden (Bedingung in nutzungsbedingung); die Schnittstelle gibt sie nur mit nutzung=nichtkommerziell aus.",
- "anzahl": 85,
+ "anzahl": 86,
  "quellen": [
   {
    "id": "vergabe",
@@ -229,6 +229,18 @@
    "stand": "Laufend gepflegte Dienste; abgefragt wird bei jeder Anfrage, die Antwort wird einen Tag zwischengespeichert",
    "verarbeitung": "Am Punkt wird der Dienst des Landes abgefragt und die Bezeichnung des Dienstes übernommen. Sachsen: Hohlraumgebiete und Gebiete mit Grubenbauen unter Bergaufsicht. Brandenburg: Baubeschränkungsgebiete, Altbergbaugebiete mit Pufferzone, Flächen unter Bergaufsicht. Bayern: Senkungsgebiete, Dolinen und Erdfälle, Rutschungen, Hanganbrüche, Stein- und Blockschlag. Rheinland-Pfalz: Erdbebenzone und geologische Untergrundklasse; kartierte tiefgründige Rutschungen am Punkt, im Einzugsgebiet der Ahr auch flachgründige Rutschungen, Hangmuren, Muren und Steinschlag; Ereignisse der Rutschungsdatenbank (Art, Datum, Material, Ursache, Lagegüte) im Umkreis von 500 m, Entfernung selbst berechnet. Nordrhein-Westfalen: Erdbebengefährdung, Karst, Erdfall, Subrosionssenke und Gasaustritt, dazu die nicht erloschenen Bergbauberechtigungen am Punkt (Name des Feldes, Bodenschatz, Art, Rechtsinhaber nur bei Firmen und Stellen, Beginn und Befristung); dort wird zuerst das Planquadrat von 500 m am Punkt bestimmt und dann gelesen, welche Symbole der Dienst darin führt. Niedersachsen: Einwirkungsbereich eines Bergbaubetriebs am Punkt (Betrieb, Unternehmen, Art und Erläuterung laut Dienst; Bergschadensvermutung nach § 120 BBergG), Erdfallgefährdungsgebiet (mit Art der Verkarstung) und Salzstockhochlage am Punkt; bekannte Erdfälle (mit Entstehungszeit) und Massenbewegungen (Prozess, Ort, Entstehungszeit) als Punkte im Umkreis von 500 m, Entfernung selbst berechnet. Sachsen-Anhalt: gültige Bergbauberechtigungen am Punkt (Art, Name des Feldes, Bodenschatz, Rechteinhaber nur bei Firmen und Stellen, Erteilung und Befristung); potenzielles Gefahrengebiet durch Subrosion mit der Schicht, deren Gesteine ausgelaugt werden können (Zechstein, Röt, Mittlerer Muschelkalk, Mittlerer Keuper; bis etwa 100 m Tiefe); Zahl der im Karstkataster dokumentierten Erdfälle, Senkungen, Zerrspalten und Geländeformen in der Rasterzelle von 250 m und 1 km, die den Punkt enthält.",
    "grenzen": "Jedes Land führt andere Themen; was geprüft wurde, steht an der Antwort. Es sind Hinweiskarten in Übersichtsmaßstäben, in Nordrhein-Westfalen aus Datenschutzgründen nur je 500 m, in Brandenburg laut Dienst mit größerer Lageungenauigkeit. Kein Eintrag heißt nicht, dass der Untergrund unbedenklich ist. Die Auskunft der Bergbehörde und ein Baugrundgutachten ersetzt das nicht. In Sachsen-Anhalt unterscheidet das Karstkataster heutige und vorzeitliche Ereignisse nicht; Bergbauberechtigungen für grundeigene Bodenschätze fehlen, und die Flächen sind laut LAGB nicht rechtsverbindlich. Baden-Württemberg: Die Hinweiskarte antwortet erst ab Bildpunkten von etwa 3 m; gelesen wird der Bildpunkt am Punkt, ohne Bergbau und Erdbebenzonen. Saarland: nur die Felder der Bergbauberechtigungen; ein Feld sagt nicht, ob unter dem Punkt abgebaut wurde. Abbauflächen und Grenzen bergbaulicher Einwirkungen sind im Dienst Linien und am Punkt nicht abfragbar; Rechteinhaber stehen nur dabei, wenn es erkennbar eine Firma oder Behörde ist. Hessen fehlt, weil das HLNUG seine Georisiko-Karten nur zur privaten Nutzung freigibt. Sieben Länder sind nicht abgedeckt.",
+   "nutzung": "offen"
+  },
+  {
+   "id": "erdbeben",
+   "titel": "Erdbeben (GEOFON)",
+   "gruppe": "Für Bauunternehmen",
+   "url": "https://geofon.gfz.de/eqinfo/",
+   "herausgeber": "GFZ Helmholtz-Zentrum für Geoforschung, Erdbebenkatalog GEOFON (FDSN-Ereignisdienst)",
+   "lizenz": "CC BY 4.0 für die Ereignisdaten (Ort, Tiefe, Magnitude) laut Impressum von GEOFON; Namensnennung „© GFZ (GEOFON) [Jahr]“",
+   "stand": "Wöchentlich neu abgerufen im Daten-Workflow (python3 tools/erdbeben/build.py); GEOFON bittet, den Dienst höchstens etwa einmal je Minute abzufragen, deshalb liegt der Katalog als Datei vor",
+   "verarbeitung": "Beben ab Magnitude 2 seit dem 1. Januar 2000 in Deutschland und den Grenzgebieten (4,5 bis 16 °O, 46,5 bis 55,5 °N); als Sprengung oder anders gekennzeichnete Ereignisse bleiben weg. Am Punkt: Zahl der Beben im Umkreis von 50 km Luftlinie zum Epizentrum, das stärkste und die fünf jüngsten.",
+   "grenzen": "GEOFON ist ein weltweiter Katalog; kleine Beben in Deutschland sind unvollständig erfasst, die Erdbebendienste der Länder verzeichnen mehr. Keine Aussage über die Erdbebenzone nach DIN EN 1998-1/NA und keine Bemessungsgrundlage.",
    "nutzung": "offen"
   },
   {

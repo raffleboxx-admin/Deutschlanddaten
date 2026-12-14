@@ -16,7 +16,7 @@ Fünf Recherchen je Bereich, danach je Ländergruppe eine gezielte Nachsuche fü
 | DWD Frosteindringtiefe, Bodenfeuchte (1 km) | `…/CDC/grids_germany/daily/frost_depth/`, `soil_moist/` | CC BY 4.0 | Frosttiefe für den Bau | mittel | ja |
 | DWD Klimakennwerte 1 km (Hitze-, Frost-, Eistage, Dürreindex) | `…/CDC/grids_germany/multi_annual/` | CC BY 4.0 | Klimaprofil der Adresse | mittel | ja |
 | DWD Globalstrahlung 1 km | `…/CDC/grids_germany/annual/radiation_global/` | CC BY 4.0 | grober PV-Ertrag überall | mittel | ja |
-| Erdbeben GFZ GEOFON | FDSN `geofon.gfz.de/fdsnws/event/1/query` | CC BY 4.0 | Beben im Umkreis | klein | ja |
+| Erdbeben GFZ GEOFON | FDSN `geofon.gfz.de/fdsnws/event/1/query` | CC BY 4.0 | Beben im Umkreis | klein | eingebaut 14.12.2026 (`v1/georisiko`, Block `erdbeben`) |
 | PRTR (UBA) | `thru.de/…/prtr_2024.zip` | CC BY 4.0 | Industriebetriebe mit Emissionen im Umkreis | mittel | ja |
 | Badegewässer (EEA) | discodata.eea.europa.eu, WISE_BWD | CC BY 4.0 | nächste Badestelle mit Klasse | klein | Lizenz ja, Dienst 503 |
 | WRRL-Gewässerzustand (Länder) | z. B. Sachsen LfULG WFS | dl-de/by bzw. CC BY | Zustand des nächsten Gewässers | mittel–groß | Lizenz ja |
