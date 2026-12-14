@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+"""Schreibt die eine Kopfleiste in alle Seiten unter public/.
+
+Die Reiter stehen nur hier (REITER). Nach einer Änderung laufen lassen:
+    python3 tools/seiten/kopf.py
+Der Test in test/grundlagen.test.mjs prüft, dass alle Seiten dieselben Reiter tragen.
+"""
+import pathlib, re
+
+REITER = [
+    ('./', 'Karte'),
+    ('bau.html', 'Für den Bau'),
+    ('quellen.html', 'Quellen'),
+    ('datenlage.html', 'Datenlage'),
+    ('doku.html', 'API'),
+    ('blog.html', 'Blog'),
+    ('wuensche.html', 'Wünsche'),
+    ('ueber.html', 'Über'),
+    ('impressum.html', 'Impressum'),
+    ('datenschutz.html', 'Datenschutz'),
+]
+# Seiten ohne Kopfleiste (Druckblatt)
+OHNE = {'bericht.html'}
+
+PUB = pathlib.Path(__file__).resolve().parents[2] / 'public'
+
+
+def aktuell(datei):
+    if datei == 'index.html':
+        return './'
+    if datei.startswith('blog-'):
+        return 'blog.html'
+    if datei == 'wuensche-verwaltung.html':
+        return 'wuensche.html'
+    return datei
+
+
+def nav(datei, klasse=''):
+    a = aktuell(datei)
+    teile = ''.join(
+        f'<a href="{h}"{" aria-current=\"page\"" if h == a else ""}>{t}</a>' for h, t in REITER)
+    return f'<nav{klasse}>{teile}</nav>'
+
+
+def main():
+    geaendert = 0
+    for p in sorted(PUB.glob('*.html')):
+        if p.name in OHNE:
+            continue
+        s = p.read_text(encoding='utf-8')
+        if p.name == 'index.html':
+            n = re.sub(r'<nav class="meta">.*?</nav>', lambda m: nav(p.name, ' class="meta"'), s)
+        else:
+            n = re.sub(r'<nav>.*?</nav>', lambda m: nav(p.name), s, count=1)
+        if n == s and '<nav' not in s:
+            raise SystemExit(f'{p.name}: keine Kopfleiste gefunden')
+        if n != s:
+            p.write_text(n, encoding='utf-8')
+            geaendert += 1
+            print('neu:', p.name)
+    print(geaendert, 'Seiten geändert')
+
+
+if __name__ == '__main__':
+    main()
