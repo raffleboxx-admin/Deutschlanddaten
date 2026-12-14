@@ -47,6 +47,7 @@ export const THEMEN = [
   ['altlasten', 'Altlasten', 'Baugrund und Wasser', '/api/v1/altlasten', (j) => abg(j, j.anzahl > 0)],
   ['wasserrecht', 'Wasserschutz- und Überschwemmungsgebiet', 'Baugrund und Wasser', '/api/v1/wasserrecht', (j) => abg(j)],
   ['waerme', 'Erdwärme, Wärmeplanung', 'Baugrund und Wasser', '/api/v1/waerme', (j) => abg(j, j.eingestuft !== false)],
+  ['solar', 'Solarpotenzial Dach', 'Baugrund und Wasser', '/api/v1/solar', (j) => abg(j, j.gefunden)],
   ['standort.geologie', 'Geologie (Bund, 1:250.000)', 'Baugrund und Wasser', '/api/v1/standort', (j) => teil(j.geologie)],
   ['standort.hochwassergefahr', 'Hochwassergefahrenfläche', 'Baugrund und Wasser', '/api/v1/standort', (j) => teil(j.hochwassergefahr)],
   ['standort.starkregen', 'Starkregen-Gefahrenkarte', 'Baugrund und Wasser', '/api/v1/standort', (j) => (j.starkregen && j.starkregen.fehler ? ['fehler', j.starkregen.fehler] : j.starkregen && j.starkregen.verfuegbar === false ? ['fehlt', j.starkregen.grund || j.starkregen.hinweis || ''] : teil(j.starkregen))],
@@ -121,7 +122,7 @@ export const BLICKWINKEL = [
   ['plan', 'Architekten und Planungsbüros', 'Was gilt planungsrechtlich, welche Satzungen, welcher Baugrund, welche Wassergefahr?',
     ['bebauungsplan', 'flurstueck', 'satzungen', 'denkmal', 'boden', 'grundwasser', 'georisiko', 'wasserrecht', 'waerme', 'standort.starkregen', 'bohrungen', 'standort.geologie']],
   ['energie', 'Energieberater und Installateure', 'Geht Erdwärme, gibt es ein Wärmenetz, wie alt und wie beheizt sind die Gebäude?',
-    ['waerme', 'gebaeude', 'energie', 'standort.geologie', 'grundwasser', 'wasserrecht', 'boden']],
+    ['waerme', 'solar', 'gebaeude', 'energie', 'standort.geologie', 'grundwasser', 'wasserrecht', 'boden']],
   ['presse', 'Redaktionen und Kommunen', 'Wie steht die Gemeinde da, wo wird gebaut und vergeben, wo passieren Unfälle?',
     ['gemeinde', 'kennzahlen', 'wirtschaft', 'unfaelle', 'gitter', 'gebaeude', 'vergabe', 'ort.baustellen', 'schulen', 'wahl']],
 ];

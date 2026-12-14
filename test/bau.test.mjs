@@ -158,3 +158,16 @@ print(json.dumps([b(x('VOB', 'WORKS', 'Öffentliche Ausschreibung')), b(x('VOB',
   assert.equal(s0, 200); assert.equal(j0.speicher, 'datei'); assert.ok(j0.zuschlaege.zeitraum.von && j0.zuschlaege.zeitraum.bis >= j0.zuschlaege.zeitraum.von);
   assert.equal(s1, 200); assert.equal(j1.zuschlaege.anzahl, 0); assert.equal((await h('&seit=2026-02-30'))[0], 400); assert.equal((await h('&seit=gestern'))[0], 400);
   console.log('vergabe seit ok'); }
+
+// Solarpotenzial Hamburg: Gebäude, in dessen Grundriss der Punkt liegt; Abruf gestellt
+{ const sm = await import('../functions/api/v1/solar.js'), urls = [];
+  const geb = (x0, y0, p) => ({ type: 'Feature', geometry: { type: 'Polygon', coordinates: [[[x0, y0], [x0 + 0.0002, y0], [x0 + 0.0002, y0 + 0.0002], [x0, y0 + 0.0002], [x0, y0]]] }, properties: p });
+  const holen = async (u) => { urls.push(u); return new Response(JSON.stringify({ type: 'FeatureCollection', features: [geb(9.9890, 53.5510, { address: 'Nachbar 1, Hamburg', eignung: 'Eignung 5 (bedingt geeignet)', power: 2 }), geb(9.98975, 53.55155, { address: ' Neuer Wall 42, Hamburg ', eignung: 'Eignung 2 (geeignet, hohe Einstrahlung)', power: 11.04, pvarea: 102.94, modulecount: 34, calcurl_pv: 'https://example.org/solar?building_id=1' })] }), { headers: { 'content-type': 'application/json' } }); };
+  const h = async (q) => { const r = await sm.onRequestGet(ctx('/api/v1/solar?' + q), holen); return [r.status, await r.json()]; };
+  const [s, j] = await h('lat=53.55165&lon=9.98985');
+  assert.equal(s, 200); assert.equal(j.gefunden, true); assert.equal(j.anschrift, 'Neuer Wall 42, Hamburg'); assert.equal(j.eignungsklasse, 2); assert.equal(j.leistung_kwp, 11); assert.equal(j.module, 34); assert.equal(j.lizenz, 'dl-de/by-2-0');
+  assert.ok(urls[0].startsWith('https://api.hamburg.de/datasets/v1/solarpotenzialanalyse/collections/gebaeude/items?') && urls[0].includes('bbox='));
+  assert.equal((await h('lat=53.5530&lon=9.9950'))[1].gefunden, false);
+  const [, m] = await h('lat=48.14&lon=11.58'); assert.equal(m.abgedeckt, false); assert.equal(urls.length, 2);
+  assert.equal((await h('lat=x&lon=1'))[0], 400);
+  console.log('solar ok'); }
