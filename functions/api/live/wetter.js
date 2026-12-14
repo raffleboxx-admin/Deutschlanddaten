@@ -1,15 +1,24 @@
-// GET /api/live/wetter?lat=&lon=  ->  aktuelles Wetter der nächsten DWD-Station (über Bright Sky)
+// GET /api/live/wetter?lat=&lon=  ->  aktuelles Wetter der nächsten DWD-Station (über Bright Sky; fällt es aus, unmittelbar vom DWD)
 import { json, coords } from '../../../lib/core.js';
+import { beobachtungAm } from '../../../lib/dwd.js';
 
 const ZUSTAND = { dry: 'trocken', fog: 'Nebel', rain: 'Regen', sleet: 'Schneeregen', snow: 'Schnee', hail: 'Hagel', thunderstorm: 'Gewitter' };
 
-export async function onRequestGet(ctx) {
+// Rückfall: jüngste Beobachtung der nächsten DWD-Station mit Beobachtungsdatei (ohne Wetterzustand)
+async function vomDwd(ctx, c, holen) {
+  try { const b = await beobachtungAm(ctx, c.lon, c.lat, holen);
+    return json({ temperatur: b.temperatur, wind: b.wind, boeen: b.boeen, niederschlag: b.niederschlag, bewoelkung: b.bewoelkung, zustand: null, zeit: b.zeit, station: b.station.name, entfernung_m: b.station.entfernung_m,
+      quelle: 'Deutscher Wetterdienst (Beobachtungen, opendata.dwd.de)', lizenz: 'CC BY 4.0', abgerufen: new Date().toISOString() }, 200, 600); }
+  catch (e) { return json({ error: 'Der Wetterdienst antwortet gerade nicht.' }, 502, 30); }
+}
+
+export async function onRequestGet(ctx, holen = fetch) {
   const c = coords(new URL(ctx.request.url));
   if (c.error) return json({ error: c.error }, 400, 0);
   const lat = c.lat.toFixed(2), lon = c.lon.toFixed(2); // gerundet, damit der Cache greift
   try {
-    const res = await fetch(`https://api.brightsky.dev/current_weather?lat=${lat}&lon=${lon}`, { cf: { cacheTtl: 600, cacheEverything: true } });
-    if (!res.ok) return json({ error: 'Der Wetterdienst antwortet gerade nicht.', status: res.status }, 502, 30);
+    const res = await holen(`https://api.brightsky.dev/current_weather?lat=${lat}&lon=${lon}`, { cf: { cacheTtl: 600, cacheEverything: true } });
+    if (!res.ok) return vomDwd(ctx, c, holen);
     const d = await res.json(), w = d.weather || {}, s = (d.sources || [])[0] || {};
     return json({
       temperatur: w.temperature ?? null, wind: w.wind_speed_10 ?? null, boeen: w.wind_gust_speed_10 ?? null,
@@ -18,6 +27,6 @@ export async function onRequestGet(ctx) {
       quelle: 'Deutscher Wetterdienst über Bright Sky', lizenz: 'CC BY 4.0', abgerufen: new Date().toISOString(),
     }, 200, 600);
   } catch (e) {
-    return json({ error: 'Der Wetterdienst ist nicht erreichbar.' }, 502, 30);
+    return vomDwd(ctx, c, holen);
   }
 }

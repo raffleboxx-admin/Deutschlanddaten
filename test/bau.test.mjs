@@ -10,6 +10,15 @@ import { ctx } from './hilfe.mjs';
   assert.equal(t.length, 2); assert.equal(t[0].tag, '2026-12-10'); assert.equal(t[0].wochentag, 'Donnerstag'); assert.equal(t[0].stunden_arbeitszeit, 12);
   assert.deepEqual(t[0].merkmale, ['kalt', 'nachtfrost']); assert.equal(t[0].temperatur_min, 3); assert.equal(t[0].temperatur_min_ganzer_tag, -2);
   assert.deepEqual(t[1].merkmale, ['regen', 'sturm']); assert.equal(t[1].niederschlag_mm, 12); assert.equal(t[1].stunden_mit_niederschlag, 12);
+  // Rückfall ohne Bright Sky: MOSMIX-KML und Beobachtungs-CSV des DWD, Einheiten umgerechnet (K in °C, m/s in km/h)
+  { const dwd = await import('../lib/dwd.js');
+    const kml = '<dwd:TimeStep>2026-12-14T06:00:00.000Z</dwd:TimeStep><dwd:TimeStep>2026-12-14T07:00:00.000Z</dwd:TimeStep><dwd:Forecast dwd:elementName="TTT"><dwd:value> 273.15 278.65 </dwd:value></dwd:Forecast><dwd:Forecast dwd:elementName="RR1c"><dwd:value> 0.00 1.20 </dwd:value></dwd:Forecast><dwd:Forecast dwd:elementName="FF"><dwd:value> 5.00 - </dwd:value></dwd:Forecast><dwd:Forecast dwd:elementName="FX1"><dwd:value> 10.00 20.00 </dwd:value></dwd:Forecast>';
+    const m = dwd.mosmixAusKml(kml); assert.deepEqual(m[0], { timestamp: '2026-12-14T06:00:00.000Z', temperature: 0, precipitation: 0, wind_speed: 18, wind_gust_speed: 36 }); assert.ok(m[1].temperature === 5.5 && m[1].wind_speed === null && m[1].wind_gust_speed === 72);
+    const csv = 'surface observations;Parameter description;cloud_cover_total;dry_bulb_temperature_at_2_meter_above_ground;maximum_wind_speed_last_hour;mean_wind_speed_during last_10_min_at_10_meters_above_ground;precipitation_amount_last_hour\n10147;Unit;%;Grad C;km/h;km/h;mm\nDatum;Uhrzeit (UTC);a;b;c;d;e\n14.12.26;07:00;---;---;---;---;---\n14.12.26;06:00;88;1,2;32;9;0,1\n';
+    assert.deepEqual(dwd.beobachtungAusCsv(csv), { zeit: '2026-12-14T06:00:00Z', temperatur: 1.2, wind: 9, boeen: 32, niederschlag: 0.1, bewoelkung: 88 });
+    const st = await dwd.naechsteStationen(ctx('/api/live/bauwetter'), 9.99, 53.63, { anzahl: 2 }); assert.ok(st[0].id === '10147' && st[0].entfernung_m < 2000, 'nächste Station Hamburg-Fuhlsbüttel');
+    const w = await import('../functions/api/live/wetter.js'); const r = await w.onRequestGet(ctx('/api/live/wetter?lat=53.63&lon=9.99'), async (u) => /brightsky/.test(u) ? new Response('x', { status: 502 }) : /BEOB/.test(u) ? new Response(csv) : new Response('x', { status: 404 }));
+    const j = await r.json(); assert.ok(r.status === 200 && j.temperatur === 1.2 && /opendata\.dwd\.de/.test(j.quelle) && j.station, 'Wetter aus DWD-Beobachtung'); }
   // Rückblick: Zeitraumprüfung, Auswertung vergangener Tage, Zählung, CSV (Bright Sky nachgestellt)
   const rb = await import('../functions/api/v1/wetterrueckblick.js');
   assert.deepEqual(rb.zeitraum(null, null, '2026-12-10'), { von: '2026-11-10', bis: '2026-12-09', tage: 30 });
