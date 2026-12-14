@@ -234,6 +234,19 @@ console.log('ort ok');
   console.log('schulen ok');
 }
 
+// DWD: Waldbrand-Gefahrenindex und Graslandfeuerindex an der nächsten Station
+{ const wb = await import('../lib/waldbrand.js');
+  const st = wb.stationenAusText('Stationsindex;Hoehe;Breite;Laenge;Name;Bundesland\n3987;81;52.3813;13.0622;Potsdam;Brandenburg\n433;48;52.4675;13.4021;Berlin-Tempelhof;Berlin\n');
+  assert.equal(st.length, 2); assert.equal(st[0].name, 'Potsdam');
+  const v = wb.vorhersageAusCsv('StationsID;Termin;wbi_0;wbi_1;wbi_2;wbi_3;wbi_4;wbi_5;wbi_6\n3987;20261213;1;1;1;1;1;1;1\n3987;20261214;2;3;4;5;-999;1;1\n', 'wbi');
+  assert.equal(v.berechnet, '2026-12-14'); assert.deepEqual(v.tage.map((t) => t.stufe), [2, 3, 4, 5, 1, 1]); assert.equal(v.tage[2].text, 'hohe Gefahr');
+  const gz = async (t) => new Response(new Blob([t]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer(), urls = [];
+  const holen = async (u) => { urls.push(u); if (u.endsWith('stations_list.txt')) return new Response(new TextEncoder().encode('Stationsindex;Hoehe;Breite;Laenge;Name;Bundesland\n3987;81;52.3813;13.0622;Potsdam;Brandenburg\n'));
+    return u.includes('3987_') ? new Response(await gz(u.includes('woodland') ? 'StationsID;Termin;wbi_0;wbi_1\n3987;20261214;3;4\n' : 'StationsID;Termin;glfi_0\n3987;20261214;2\n')) : new Response('', { status: 404 }); };
+  const m = await import('../functions/api/live/waldbrand.js'), r = await m.onRequestGet(ctx('/api/live/waldbrand?lat=52.40&lon=13.10'), holen), j = await r.json();
+  assert.equal(r.status, 200); assert.equal(j.waldbrand.station.name, 'Potsdam'); assert.equal(j.waldbrand.tage[1].stufe, 4); assert.equal(j.grasland.tage[0].stufe, 2); assert.equal(j.lizenz, 'CC BY 4.0');
+  assert.equal((await m.onRequestGet(ctx('/api/live/waldbrand?lat=52.40&lon=13.10'), async () => new Response('', { status: 500 }))).status, 502); }
+
 // DWD: Warnungen am Punkt (Gemeinde) und Biowetter
 { const { warnungenAmPunkt } = await import('../functions/api/live/warnungen.js'), { biowetterAus } = await import('../functions/api/live/gesundheit.js');
   const w = warnungenAmPunkt([{ properties: { NAME: 'Gemeinde X', EVENT: 'FROST', SEVERITY: 'Minor', HEADLINE: 'Amtliche WARNUNG vor FROST', ONSET: '2026-12-14T18:00:00Z', EXPIRES: '2026-12-15T08:00:00Z' } },

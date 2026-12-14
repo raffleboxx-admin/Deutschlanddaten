@@ -59,6 +59,7 @@ export const THEMEN = [
   ['laerm.schiene', 'Lärm Schiene', 'Umwelt und Lärm', '/api/v1/laerm', (j) => (j.schiene && j.schiene.fehler ? ['fehler', j.schiene.fehler] : ['ja', ''])],
   ['laerm.strasse', 'Lärm Straße', 'Umwelt und Lärm', '/api/v1/laerm', (j) => (!j.strasse ? ['fehler', ''] : j.strasse.fehler ? ['fehler', j.strasse.fehler] : abg(j.strasse))],
   ['baeume', 'Straßenbäume', 'Umwelt und Lärm', '/api/v1/baeume', (j) => abg(j, j.anzahl > 0)],
+  ['waldbrand', 'Waldbrand- und Graslandfeuergefahr', 'Umwelt und Lärm', '/api/live/waldbrand', (j) => (j.waldbrand && j.waldbrand.tage && j.waldbrand.tage.length ? ['ja', j.veraltet ? 'veraltet' : ''] : ['fehler', 'kein Index'])],
   ['gesundheit', 'Pollen und UV', 'Umwelt und Lärm', '/api/live/gesundheit', (j) => (j.pollen && j.pollen.gebiet && j.uv && j.uv.ort ? ['ja', ''] : ['fehler', 'Pollen oder UV fehlt'])],
   // Bau und Aufträge
   ['ort.baustellen', 'Baustellen des Landes', 'Bau und Aufträge', '/api/v1/ort', (j) => { const b = j.baustellen && j.baustellen.land; return !b ? ['fehler', ''] : b.fehler ? ['fehler', b.fehler] : b.abgedeckt === false ? ['fehlt', b.hinweis || ''] : ['ja', ''] }],
@@ -117,7 +118,7 @@ export const BLICKWINKEL = [
   ['kauf', 'Hauskäufer und Eigentümer', 'Was darf ich hier bauen, was ist der Boden wert, droht Wasser, wie werde ich heizen?',
     ['bodenrichtwert', 'immobilienrichtwert', 'bebauungsplan', 'flurstueck', 'denkmal', 'standort.hochwassergefahr', 'standort.starkregen', 'wasserrecht', 'altlasten', 'waerme', 'laerm.strasse', 'laerm.schiene', 'standort.radon', 'gebaeude']],
   ['miete', 'Mieter und Umziehende', 'Wie laut ist es, was gibt es in der Nähe, wie komme ich weg, wie schnell ist das Netz?',
-    ['laerm.strasse', 'laerm.schiene', 'umfeld', 'haltestellen', 'breitband', 'unfaelle', 'gesundheit', 'baeume', 'gemeinde', 'schulen', 'wohnlage', 'emissionen', 'krankenhaus']],
+    ['laerm.strasse', 'laerm.schiene', 'umfeld', 'haltestellen', 'breitband', 'unfaelle', 'gesundheit', 'waldbrand', 'baeume', 'gemeinde', 'schulen', 'wohnlage', 'emissionen', 'krankenhaus']],
   ['bau', 'Bauunternehmen', 'Wo gibt es Aufträge, kann ich morgen arbeiten, was steckt im Boden, wie komme ich hin?',
     ['vergabe', 'bauwetter', 'boden', 'grundwasser', 'bohrungen', 'altlasten', 'georisiko', 'anfahrt', 'ort.baustellen', 'zaehlstellen', 'flurstueck', 'bebauungsplan', 'bauprojekte', 'klima']],
   ['plan', 'Architekten und Planungsbüros', 'Was gilt planungsrechtlich, welche Satzungen, welcher Baugrund, welche Wassergefahr?',

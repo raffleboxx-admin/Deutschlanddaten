@@ -13,6 +13,7 @@ import * as warnungen from '../live/warnungen.js';
 import * as radar from '../live/radar.js';
 import * as luft from '../live/luft.js';
 import * as gesundheit from '../live/gesundheit.js';
+import * as waldbrand from '../live/waldbrand.js';
 import * as hochwasser from '../live/hochwasser.js';
 import * as baustellen from '../live/baustellen.js';
 import { unfaelleAusAssets } from '../../../lib/unfaelle.js';
@@ -45,6 +46,7 @@ export async function onRequestGet(ctx) {
   if (!ags) return json({ error: 'Für diese Koordinate wurde kein Kreis gefunden.' }, 404, 3600);
   const ruf = async (mod, pfad) => { try { const r = await mod.onRequestGet({ ...ctx, request: new Request(new URL(pfad, url)) }); const j = await r.json(); return r.ok ? j : { fehler: j.error || 'Dienst nicht erreichbar.' }; } catch (e) { return { fehler: 'Dienst nicht erreichbar.' }; } };
   const q = `?lat=${c.lat}&lon=${c.lon}`;
+  const WBp = ruf(waldbrand, '/api/live/waldbrand' + q);
   const [GS, W, WA, R, L, H, B, AS, U, HS, G, BB, MF, GM] = await Promise.all([ruf(gesundheit, '/api/live/gesundheit' + q), ruf(wetter, '/api/live/wetter' + q), ruf(warnungen, '/api/live/warnungen' + q).then((x) => (x.fehler ? ruf(warnungen, '/api/live/warnungen') : x)), ruf(radar, '/api/live/radar' + q), ruf(luft, '/api/live/luft'), ruf(hochwasser, '/api/live/hochwasser'), ruf(baustellen, '/api/live/baustellen'), asset(ctx, '/data/arbeitsstellen.json').catch(() => null), unfaelleAusAssets(ctx, c.lon, c.lat, undefined, false, ags).catch(() => ({ fehler: 'Unfalldaten nicht erreichbar.' })), Promise.all([haltestellenAusAssets(ctx, c.lon, c.lat, 1000, 8), gueteklasseAm(ctx, c.lon, c.lat).catch(() => null)]).then(([h, g]) => (g && g.abgedeckt ? { ...h, gueteklasse: g } : h)).catch(() => ({ fehler: 'Haltestellendaten nicht erreichbar.' })),
     zelleAusAssets(ctx, c.lon, c.lat).catch(() => ({ fehler: 'Gitterdaten nicht erreichbar.' })),
     breitbandAusAssets(ctx, c.lon, c.lat).catch(() => ({ fehler: 'Breitbanddaten nicht erreichbar.' })),
@@ -60,6 +62,7 @@ export async function onRequestGet(ctx) {
     jetzt.niederschlag = { gilt_fuer: 'Radarzelle 1 km', jetzt_mm_je_stunde: mess.mm_je_stunde, zeit: mess.zeit, vorhersage_bis: vor.length ? vor[vor.length - 1].zeit : null, vorhersage_hoechstwert_mm_je_stunde: vor.length ? Math.max(...vor.map((x) => x.mm_je_stunde)) : null, reihe: R.reihe, einheit: R.einheit, hinweis: R.hinweis, quelle: R.quelle, lizenz: R.lizenz };
   }
   jetzt.gesundheit = GS.fehler ? GS : (({ anfrage, ...rest }) => rest)(GS);
+  { const WB = await WBp; jetzt.waldbrand = WB.fehler ? WB : (({ anfrage, heute, ...rest }) => rest)(WB); }
   if (L.fehler) jetzt.luft = L; else { const s = naechste(L.stationen, c); jetzt.luft = { gilt_fuer: 'nächste Messstation', station: s.name, ort: s.ort, art: s.art, entfernung_km: s.entfernung_km, index: s.index, klasse: s.klasse, werte: s.werte, stunde_ab: s.stunde_ab, einheit: L.einheit, hinweis: L.hinweis + ' Die Station steht nicht an der angefragten Koordinate; je weiter entfernt, desto weniger sagt ihr Wert über den Ort.', quelle: L.quelle, lizenz: L.lizenz }; }
   if (H.fehler) jetzt.hochwasser = H; else { const s = naechste(H.pegel, c); jetzt.hochwasser = { gilt_fuer: 'nächster Pegel der Länder', pegel: s.name, gewaesser: s.gewaesser, entfernung_km: s.entfernung_km, klasse: s.klasse, klassenname: s.klassenname, zeit_ortszeit: s.zeit_ortszeit, link: s.link, hinweis: H.hinweis + ' Der nächste Pegel muss nicht an dem Gewässer liegen, das den Ort betrifft.', quelle: H.quelle, lizenz: H.lizenz, stand: H.stand }; }
 
