@@ -233,3 +233,19 @@ console.log('ort ok');
   assert.equal((await f.onRequestGet(ctx('/api/v1/schulen?kreis=99999'))).status, 404);
   console.log('schulen ok');
 }
+
+// DWD: Warnungen am Punkt (Gemeinde) und Biowetter
+{ const { warnungenAmPunkt } = await import('../functions/api/live/warnungen.js'), { biowetterAus } = await import('../functions/api/live/gesundheit.js');
+  const w = warnungenAmPunkt([{ properties: { NAME: 'Gemeinde X', EVENT: 'FROST', SEVERITY: 'Minor', HEADLINE: 'Amtliche WARNUNG vor FROST', ONSET: '2026-12-14T18:00:00Z', EXPIRES: '2026-12-15T08:00:00Z' } },
+    { properties: { NAME: 'Gemeinde X', EVENT: 'SCHNEEFALL', SEVERITY: 'Moderate', HEADLINE: 'Amtliche WARNUNG vor SCHNEEFALL', ONSET: '2026-12-13T08:00:00Z', EXPIRES: '2026-12-15T08:00:00Z', DESCRIPTION: 'Es schneit.' } },
+    { properties: { NAME: 'Gemeinde X', EVENT: 'SCHNEEFALL', SEVERITY: 'Moderate', ONSET: '2026-12-13T08:00:00Z', EXPIRES: '2026-12-15T08:00:00Z' } }, { properties: { EVENT: 'TEST', SEVERITY: 'Unknown' } }]);
+  assert.deepEqual(w.map((x) => x.ereignis + x.stufe), ['SCHNEEFALL2', 'FROST1']); assert.equal(w[0].beschreibung, 'Es schneit.');
+  const f = (d, t, n, v) => ({ properties: { FORECAST_DATE: d + 'T00:00:00Z', FORECAST_TIME: t, PARAMETER_NAME: n, PARAMETER_VALUE: v, GEN: 'Schwaben, Oberbayern' } });
+  const b = biowetterAus([f('2026-12-13', 0, 'Asthma', 'hohe Gefährdung'), f('2026-12-14', 12, 'Asthma', 'kein Einfluss'), f('2026-12-14', 0, 'Asthma', 'geringe Gefährdung'), f('2026-12-14', 0, 'rheumatische Beschwerden (degenerativ)', 'hohe Gefährdung')], '2026-12-14');
+  assert.equal(b.gebiet, 'Schwaben, Oberbayern'); assert.deepEqual(b.vorhersage.map((v) => v.tageszeit + v.gefaehrdung.length), ['vormittags2', 'nachmittags0']);
+  assert.equal(b.vorhersage[0].gefaehrdung[0].stufe, 'hohe Gefährdung'); assert.equal(biowetterAus([]), null);
+  const wm = await import('../functions/api/live/warnungen.js'), urls = [];
+  const r = await wm.onRequestGet(ctx('/api/live/warnungen?lat=47.73&lon=12.07'), async (u) => { urls.push(u); return new Response(JSON.stringify({ features: [] })); });
+  const j = await r.json(); assert.ok(r.status === 200 && j.anzahl === 0 && j.gilt_fuer.includes('Gemeinde') && urls[0].includes('Warnungen_Gemeinden') && urls[0].includes(encodeURIComponent('POINT(47.7300 12.0700)')));
+  assert.equal((await wm.onRequestGet(ctx('/api/live/warnungen?lat=40&lon=12'), async () => new Response('{}'))).status, 400);
+  console.log('dwd punkt ok'); }

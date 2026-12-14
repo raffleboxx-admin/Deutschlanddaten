@@ -34,7 +34,35 @@ async function meldungen(holen) {
   return { alerts: texte.map((t) => capAlsWarnung(t.text)).filter(Boolean), quelle: 'Deutscher Wetterdienst (CAP-Dateien, opendata.dwd.de)' };
 }
 
+// Am Punkt (?lat=&lon=): Warnungen der Gemeinde aus dem WFS dwd:Warnungen_Gemeinden (Punktfilter), feiner als die Kreisübersicht
+const WFS_W = 'https://maps.dwd.de/geoserver/dwd/ows?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&typeNames=dwd:Warnungen_Gemeinden&propertyName=NAME,WARNCELLID,EVENT,SEVERITY,HEADLINE,DESCRIPTION,INSTRUCTION,ONSET,EXPIRES';
+/** Warnungen am Punkt aus den WFS-Merkmalen, je Meldung einmal, schwerste zuerst. */
+export function warnungenAmPunkt(features) {
+  const aus = [], gesehen = new Set();
+  for (const f of features) {
+    const p = f.properties || {}, stufe = STUFE[String(p.SEVERITY || '').toLowerCase()]; if (!stufe) continue;
+    const w = { ereignis: p.EVENT || null, ueberschrift: p.HEADLINE || null, stufe, von: p.ONSET || null, bis: p.EXPIRES || null, beschreibung: p.DESCRIPTION || null, hinweise: p.INSTRUCTION || null, gebiet: p.NAME || null };
+    const k = [w.ereignis, w.stufe, w.von, w.bis].join('|'); if (gesehen.has(k)) continue; gesehen.add(k); aus.push(w);
+  }
+  return aus.sort((a, b) => b.stufe - a.stufe || vorab(a) - vorab(b));
+}
+async function amPunkt(url, holen) {
+  const lat = Number(url.searchParams.get('lat')), lon = Number(url.searchParams.get('lon'));
+  if (!(lat >= 47 && lat <= 55.2 && lon >= 5.5 && lon <= 15.5)) return json({ error: 'lat und lon müssen in Deutschland liegen.' }, 400, 0);
+  const u = `${WFS_W}&CQL_FILTER=${encodeURIComponent(`INTERSECTS(THE_GEOM,POINT(${lat.toFixed(4)} ${lon.toFixed(4)}))`)}`;
+  try {
+    const r = await holen(u, { headers: { 'user-agent': 'opendata-client' }, cf: { cacheTtlByStatus: { '200-299': 120, '300-599': 0 }, cacheEverything: true }, signal: AbortSignal.timeout(20000) });
+    if (!r.ok) throw new Error('DWD HTTP ' + r.status);
+    const w = warnungenAmPunkt((await r.json()).features || []);
+    return json({ anfrage: { lat, lon }, gilt_fuer: 'Warngebiet der Gemeinde am Punkt', anzahl: w.length, stufe: w.reduce((m, x) => Math.max(m, x.stufe), 0), warnungen: w,
+      stufen: { 1: 'Wetterwarnung', 2: 'Warnung vor markantem Wetter', 3: 'Unwetterwarnung', 4: 'Warnung vor extremem Unwetter' },
+      quelle: 'Deutscher Wetterdienst: Wetterwarnungen auf Gemeindeebene (WFS dwd:Warnungen_Gemeinden)', lizenz: 'CC BY 4.0', abgerufen: new Date().toISOString() }, 200, 120);
+  } catch (e) { return json({ error: 'Der Wetterdienst ist nicht erreichbar.' }, 502, 30); }
+}
+
 export async function onRequestGet(ctx = {}, holen = fetch) {
+  const url = ctx.request ? new URL(ctx.request.url) : null;
+  if (url && url.searchParams.has('lat')) return amPunkt(url, holen);
   try {
     const { alerts, quelle } = await meldungen(holen), kreise = {};
     for (const a of alerts) {
