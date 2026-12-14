@@ -21,14 +21,16 @@ from shapely.validation import make_valid
 
 ZIEL = pathlib.Path(__file__).resolve().parents[2] / 'public' / 'data' / 'wasserschutz_bfg'
 X0, Y0, KANTE = 5.8, 47.2, 0.05
-# Länder ohne eigenen Dienst in lib/wasserrecht.js (Kürzel der BfG -> Kennziffer des Landes)
-LAENDER = {'DEHB': '04', 'DEBW': '08', 'DEMV': '13', 'DEST': '15'}
+# Kürzel der BfG -> Kennziffer des Landes. Wasserschutzgebiete nur für Länder ohne eigenen Dienst in lib/wasserrecht.js,
+# Überschwemmungsgebiete auch für Berlin, Brandenburg und Schleswig-Holstein, deren Landesdienste dort nur Wasserschutzgebiete liefern
+LAENDER = {'DEHB': '04', 'DEBW': '08', 'DEMV': '13', 'DEST': '15', 'DEBE': '11', 'DEBB': '12', 'DESH': '01'}
+NUR_WSG = ('DEHB', 'DEBW', 'DEMV', 'DEST')
 STATUS_WSG = {'F': 'festgesetzt', 'P': 'in Planung oder im Verfahren'}
 STATUS_UESG = {'1': 'festgesetzt (§ 76 Abs. 2 WHG)', '2': 'vorläufig gesichert (§ 76 Abs. 3 WHG)'}
 
 
-def lade(gdb, ebene):
-    wo = 'LAND_CD IN (%s)' % ','.join("'%s'" % k for k in LAENDER)
+def lade(gdb, ebene, laender):
+    wo = 'LAND_CD IN (%s)' % ','.join("'%s'" % k for k in laender)
     with tempfile.TemporaryDirectory() as t:
         ziel = pathlib.Path(t) / 'w.geojson'
         subprocess.run(['ogr2ogr', '-f', 'GeoJSON', '-t_srs', 'EPSG:4326', '-dim', 'XY', '-makevalid', '-nlt', 'MULTIPOLYGON', '-where', wo,
@@ -36,9 +38,15 @@ def lade(gdb, ebene):
         return json.loads(ziel.read_text(encoding='utf-8'))['features']
 
 
+# In der Quelle sind einzelne Umlaute zerstört (Ersatzzeichen U+FFFD); bekannte Namen hier richtiggestellt, übrige Ersatzzeichen entfernt
+KAPUTT = {'Tegeler Flie\ufffd': 'Tegeler Fließ', 'M\ufffdggelspree': 'Müggelspree'}
+
+
 def t(v):
     v = re.sub(r'\s+', ' ', str(v)).strip() if v is not None else ''
-    return v or None
+    for a, b in KAPUTT.items():
+        v = v.replace(a, b)
+    return v.replace('\ufffd', '') or None
 
 
 def datum(v):
@@ -49,10 +57,10 @@ def datum(v):
     return '%s-%s-%s' % m.groups() if m else None
 
 
-def uesg_name(v):
+def uesg_name(v, bemerkung=None):
     v = t(v)
-    if v and re.match(r'^DE[A-Z]{2}_', v):  # Bremen meldet nur Kennungen (z. B. DEHB_UESG_GE), keinen Gewässernamen
-        return 'Kennung ' + v
+    if v and re.match(r'^DE[A-Z]{2,6}_', v):  # Kennungen wie DEBB_92 oder DEUESG_DESH_1: Gewässer aus der Bemerkung, sonst die Kennung
+        return t(bemerkung) or 'Kennung ' + v
     return re.sub(r'^UE(GEB|SG)_', '', v).replace('_', ' ').strip() if v else None
 
 
@@ -63,12 +71,12 @@ def main(ordner):
                (ordner / 'AM_waterProtectionArea-DE.gdb', 'AM_mineralSpringProtectionArea_DE', 'H'),
                (ordner / 'AM_floodplain-DE.gdb', 'AM_floodplain_DE', 'U')]
     for gdb, ebene, art in quellen:
-        for ft in lade(gdb, ebene):
+        for ft in lade(gdb, ebene, LAENDER if art == 'U' else NUR_WSG):
             g, p = ft.get('geometry'), ft.get('properties') or {}
             if not g or g['type'] != 'MultiPolygon':
                 continue
             if art == 'U':
-                e = [art, uesg_name(p.get('ESTFL_AREA')), None, STATUS_UESG.get(t(p.get('EFLATYPE'))), datum(p.get('INS_WHEN')), None]
+                e = [art, uesg_name(p.get('ESTFL_AREA'), p.get('COMMENTS')), None, STATUS_UESG.get(t(p.get('EFLATYPE'))), datum(p.get('INS_WHEN')), None]
             else:
                 url = t(p.get('URL'))
                 zone = t(p.get('WSG_ZONE'))
