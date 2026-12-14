@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle. Quellen mit nutzung \"nur nicht kommerziell\" dürfen nur nicht kommerziell genutzt werden (Bedingung in nutzungsbedingung); die Schnittstelle gibt sie nur mit nutzung=nichtkommerziell aus.",
- "anzahl": 99,
+ "anzahl": 100,
  "quellen": [
   {
    "id": "vergabe",
@@ -588,6 +588,18 @@
    "stand": "Pollen einmal täglich gegen 11 Uhr, UV-Index morgens; je für heute, morgen und übermorgen",
    "verarbeitung": "Pollen: Geodienst des DWD (WFS dwd:Pollenflug) mit dem Punkt als Filter; daraus das Pollenflug-Teilgebiet und die Stufe je Pollenart. Als belastet gilt jede Stufe außer „keine“. UV: Vorhersage für 38 Orte (uvi.json), deren Lage aus dem Dienst dwd:Uv_Stationen; gezeigt wird der nächste Ort unter 800 m Höhe. Stufen nach WHO: 0–2 niedrig, 3–5 mäßig, 6–7 hoch, 8–10 sehr hoch, ab 11 extrem. Biowetter: WFS dwd:Biowettervorhersage mit dem Punkt als Filter; je Tag und Tageshälfte die Beschwerdebilder mit geringer oder hoher Gefährdung.",
    "grenzen": "Pollenflug-Teilgebiete sind groß (meist mehrere Kreise). Der UV-Index ist der vorhergesagte Tageshöchstwert bei wolkenlosem Himmel am Messort; in Bergregionen und weit vom Messort entfernt kann er abweichen. Biowettergebiete umfassen mehrere Länder. Keine medizinische Beratung.",
+   "nutzung": "offen"
+  },
+  {
+   "id": "waldbrand",
+   "titel": "Waldbrand- und Graslandfeuergefahr",
+   "gruppe": "Jetzt vor Ort",
+   "url": "https://opendata.dwd.de/climate_environment/CDC/derived_germany/fire_danger_index/",
+   "herausgeber": "Deutscher Wetterdienst, Climate Data Center",
+   "lizenz": "CC BY 4.0",
+   "stand": "Täglich am frühen Morgen berechnet, Vorhersage für heute und die sechs folgenden Tage",
+   "verarbeitung": "Waldbrand-Gefahrenindex (WBI, 482 Stationen) und Graslandfeuerindex (GLFI) der nächsten Station; bei fehlender Datei die zweit- oder drittnächste. Übernommen wird die letzte Zeile der Stationsdatei, Stufe 1 (sehr geringe) bis 5 (sehr hohe Gefahr).",
+   "grenzen": "Der Index wird aus dem Wetter berechnet und beschreibt die Gefahr an der Station, nicht den Wald am Punkt. Außerhalb der Saison sind die Werte meist niedrig. Waldbetretungs- und Grillverbote verfügen Länder und Kreise; sie stehen nicht in der Quelle.",
    "nutzung": "offen"
   },
   {
