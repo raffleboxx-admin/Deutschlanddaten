@@ -281,3 +281,19 @@ import { ctx } from './hilfe.mjs';
   g = await gueteklasseAm(ctx('/x'), 9.99, 53.55); assert.equal(g.abgedeckt, false);
   const h = await (await (await import('../functions/api/v1/haltestellen.js')).onRequestGet(ctx('/api/v1/haltestellen?lat=48.7784&lon=9.18'))).json(); assert.equal(h.gueteklasse.klasse, 'A'); }
 console.log('oevguete ok');
+
+// Leihräder (nextbike GBFS)
+{ const sh = await import('../lib/sharing.js');
+  const a = sh.auswerten([{ station_id: '1', name: 'Markt', lat: 51.3400, lon: 12.3740, is_virtual_station: true, rental_uris: { web: 'https://nxtb.it/p/1' } }, { station_id: '2', name: 'Fern', lat: 51.40, lon: 12.40 }],
+    [{ station_id: '1', num_bikes_available: 3, num_docks_available: 5, vehicle_types_available: [{ vehicle_type_id: 'e', count: 1 }, { vehicle_type_id: 'c', count: 1 }, { vehicle_type_id: 'f', count: 1 }] }],
+    [{ lat: 51.3398, lon: 12.3732, vehicle_type_id: 'e' }, { lat: 51.3400, lon: 12.3740, station_id: '1', vehicle_type_id: 'f' }, { lat: 51.3398, lon: 12.3733, is_disabled: true }],
+    [{ vehicle_type_id: 'e', form_factor: 'bicycle', propulsion_type: 'electric_assist' }, { vehicle_type_id: 'c', form_factor: 'cargo_bicycle', propulsion_type: 'human' }, { vehicle_type_id: 'f', form_factor: 'bicycle', propulsion_type: 'human' }], 12.3731, 51.3397, 500);
+  assert.equal(a.stationen.length, 1); assert.equal(a.stationen[0].raeder_frei, 3); assert.equal(a.stationen[0].davon_pedelecs, 1); assert.equal(a.stationen[0].davon_lastenraeder, 1);
+  assert.deepEqual([a.frei_abgestellt.anzahl, a.frei_abgestellt.pedelecs], [1, 1]);
+  const m = await import('../functions/api/v1/sharing.js'), urls = [];
+  const holen = async (u) => { urls.push(u); const n = u.split('/').pop().replace('.json', ''); return new Response(JSON.stringify({ data: n === 'station_information' ? { stations: [{ station_id: '1', name: 'Thomaskirche', lat: 51.3396, lon: 12.3731 }] } : n === 'station_status' ? { stations: [{ station_id: '1', num_bikes_available: 2 }] } : n === 'free_bike_status' ? { bikes: [] } : { vehicle_types: [] } })); };
+  const j = await (await m.onRequestGet(ctx('/api/v1/sharing?lat=51.3397&lon=12.3731'), holen)).json();
+  assert.ok(j.abgedeckt && j.systeme[0].id === 'nextbike_le' && j.stationen[0].name === 'Thomaskirche' && j.raeder_an_stationen === 2 && j.lizenz === 'CC0-1.0' && urls.every((u) => u.startsWith('https://gbfs.nextbike.net/')));
+  const k = await (await m.onRequestGet(ctx('/api/v1/sharing?lat=54.0&lon=10.0'), holen)).json(); assert.equal(k.abgedeckt, false);
+  assert.equal((await m.onRequestGet(ctx('/api/v1/sharing?lat=51.3&lon=12.3&umkreis=5000'), holen)).status, 400);
+  console.log('sharing ok'); }
