@@ -53,6 +53,7 @@ export const THEMEN = [
   ['standort.radon', 'Radon-Vorsorgegebiet', 'Baugrund und Wasser', '/api/v1/standort', (j) => teil(j.radon)],
   // Umwelt und Lärm
   ['emissionen', 'Industriebetriebe mit Emissionen (PRTR)', 'Umwelt und Lärm', '/api/v1/emissionen', (j) => abg(j, j.anzahl > 0)],
+  ['klima', 'Klima 1991–2020 und Bodenfrost', 'Umwelt und Lärm', '/api/v1/klima', (j) => (j.klima_1991_2020 && j.klima_1991_2020.werte && j.klima_1991_2020.werte.temperatur_jahr.wert != null ? ['ja', j.boden_aktuell && j.boden_aktuell.fehler ? 'Bodenwerte fehlen' : ''] : ['fehler', 'kein Klimawert'])],
   ['laerm.schiene', 'Lärm Schiene', 'Umwelt und Lärm', '/api/v1/laerm', (j) => (j.schiene && j.schiene.fehler ? ['fehler', j.schiene.fehler] : ['ja', ''])],
   ['laerm.strasse', 'Lärm Straße', 'Umwelt und Lärm', '/api/v1/laerm', (j) => (!j.strasse ? ['fehler', ''] : j.strasse.fehler ? ['fehler', j.strasse.fehler] : abg(j.strasse))],
   ['baeume', 'Straßenbäume', 'Umwelt und Lärm', '/api/v1/baeume', (j) => abg(j, j.anzahl > 0)],
@@ -114,7 +115,7 @@ export const BLICKWINKEL = [
   ['miete', 'Mieter und Umziehende', 'Wie laut ist es, was gibt es in der Nähe, wie komme ich weg, wie schnell ist das Netz?',
     ['laerm.strasse', 'laerm.schiene', 'umfeld', 'haltestellen', 'breitband', 'unfaelle', 'gesundheit', 'baeume', 'gemeinde', 'schulen', 'wohnlage', 'emissionen']],
   ['bau', 'Bauunternehmen', 'Wo gibt es Aufträge, kann ich morgen arbeiten, was steckt im Boden, wie komme ich hin?',
-    ['vergabe', 'bauwetter', 'boden', 'grundwasser', 'bohrungen', 'altlasten', 'georisiko', 'anfahrt', 'ort.baustellen', 'zaehlstellen', 'flurstueck', 'bebauungsplan', 'bauprojekte']],
+    ['vergabe', 'bauwetter', 'boden', 'grundwasser', 'bohrungen', 'altlasten', 'georisiko', 'anfahrt', 'ort.baustellen', 'zaehlstellen', 'flurstueck', 'bebauungsplan', 'bauprojekte', 'klima']],
   ['plan', 'Architekten und Planungsbüros', 'Was gilt planungsrechtlich, welche Satzungen, welcher Baugrund, welche Wassergefahr?',
     ['bebauungsplan', 'flurstueck', 'satzungen', 'denkmal', 'boden', 'grundwasser', 'georisiko', 'wasserrecht', 'waerme', 'standort.starkregen', 'bohrungen', 'standort.geologie']],
   ['energie', 'Energieberater und Installateure', 'Geht Erdwärme, gibt es ein Wärmenetz, wie alt und wie beheizt sind die Gebäude?',

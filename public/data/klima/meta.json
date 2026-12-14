@@ -1,0 +1,98 @@
+{
+ "quelle": "Deutscher Wetterdienst, Climate Data Center: vieljährige Mittel 1991–2020 auf dem 1-km-Raster",
+ "quelle_url": "https://opendata.dwd.de/climate_environment/CDC/grids_germany/multi_annual/",
+ "lizenz": "CC BY 4.0",
+ "zeitraum": "1991–2020",
+ "stand": "2026-12-14",
+ "raster": {
+  "x0": 4031000,
+  "y0": 2689000,
+  "zelle_m": 1000,
+  "spalten": 672,
+  "zeilen": 864,
+  "block": 32
+ },
+ "leer": -32768,
+ "bloecke": 418,
+ "felder": [
+  {
+   "id": "temperatur_jahr",
+   "name": "Lufttemperatur, Jahresmittel",
+   "einheit": "°C",
+   "faktor": 10
+  },
+  {
+   "id": "temperatur_januar",
+   "name": "Lufttemperatur, Mittel im Januar",
+   "einheit": "°C",
+   "faktor": 10
+  },
+  {
+   "id": "temperatur_juli",
+   "name": "Lufttemperatur, Mittel im Juli",
+   "einheit": "°C",
+   "faktor": 10
+  },
+  {
+   "id": "niederschlag_jahr",
+   "name": "Niederschlag im Jahr",
+   "einheit": "mm",
+   "faktor": 1
+  },
+  {
+   "id": "niederschlag_sommer",
+   "name": "Niederschlag Juni bis August",
+   "einheit": "mm",
+   "faktor": 1
+  },
+  {
+   "id": "niederschlag_winter",
+   "name": "Niederschlag Dezember bis Februar",
+   "einheit": "mm",
+   "faktor": 1
+  },
+  {
+   "id": "sonnenstunden_jahr",
+   "name": "Sonnenscheindauer im Jahr",
+   "einheit": "h",
+   "faktor": 1
+  },
+  {
+   "id": "globalstrahlung_jahr",
+   "name": "Globalstrahlung im Jahr (horizontale Fläche)",
+   "einheit": "kWh/m²",
+   "faktor": 1
+  },
+  {
+   "id": "frosttage",
+   "name": "Frosttage (Tiefstwert unter 0 °C)",
+   "einheit": "Tage im Jahr",
+   "faktor": 10
+  },
+  {
+   "id": "eistage",
+   "name": "Eistage (Höchstwert unter 0 °C)",
+   "einheit": "Tage im Jahr",
+   "faktor": 10
+  },
+  {
+   "id": "sommertage",
+   "name": "Sommertage (Höchstwert ab 25 °C)",
+   "einheit": "Tage im Jahr",
+   "faktor": 10
+  },
+  {
+   "id": "heisse_tage",
+   "name": "Heiße Tage (Höchstwert ab 30 °C)",
+   "einheit": "Tage im Jahr",
+   "faktor": 10
+  },
+  {
+   "id": "schneedeckentage",
+   "name": "Tage mit Schneedecke",
+   "einheit": "Tage im Jahr",
+   "faktor": 10
+  }
+ ],
+ "hinweis": "Rasterwerte des DWD aus Messungen interpoliert (1 km); Mittel über 30 Jahre, kein Wetter eines bestimmten Jahres. Zugeordnet ist die DWD-Zelle, in der die Mitte der Zensus-Gitterzelle liegt."
+}

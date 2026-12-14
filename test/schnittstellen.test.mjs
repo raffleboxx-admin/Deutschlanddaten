@@ -75,7 +75,7 @@ const ort = await import('../functions/api/v1/ort.js');
     assert.deepEqual(paketFuer('/data/umfeld/t/10_11.json'), { paket: '/data/umfeld/t/pack-3_3.bin', name: '10_11.json' }); assert.equal(paketFuer('/data/umfeld/meta.json'), null);
     assert.equal(paketFuer('/data/gemeinden/02000.json').paket, '/data/gemeinden/pack-020.bin');
     console.log('buendel ok:', pakete, 'Pakete'); }
-  const st = await (await (await import('../functions/api/status.js')).onRequestGet(ctx('/api/status'))).json(); assert.equal(st.datensaetze.length, 48); assert.ok(st.datensaetze.every((d) => !d.fehler && d.stand), 'Status: jede Datei lesbar und mit Stand');
+  const st = await (await (await import('../functions/api/status.js')).onRequestGet(ctx('/api/status'))).json(); assert.equal(st.datensaetze.length, 49); assert.ok(st.datensaetze.every((d) => !d.fehler && d.stand), 'Status: jede Datei lesbar und mit Stand');
   const api = readFileSync(new URL('../public/doku.html', import.meta.url), 'utf8'); assert.ok(api.includes('api/openapi.json') && api.includes('id="eps"'));
   const ber = readFileSync(new URL('../public/bericht.html', import.meta.url), 'utf8'); for (const a of ['api/v1/ort', 'api/v1/standort', 'api/v1/bauprojekte', 'api/v1/energie']) assert.ok(ber.includes(a), 'Bericht ohne ' + a);
   assert.ok(readFileSync(new URL('../public/app/app.js', import.meta.url), 'utf8').includes('bericht.html?lat='), 'Ortsauskunft ohne Verweis auf den Bericht');
@@ -105,6 +105,16 @@ const ort = await import('../functions/api/v1/ort.js');
       assert.ok(j.betriebe.every((b, i, a) => !i || a[i - 1].entfernung_m <= b.entfernung_m) && /thru\.de/.test(j.lizenz));
       j = await (await em.onRequestGet(ctx('/api/v1/emissionen?lat=54.2&lon=7.6'))).json(); assert.equal(j.anzahl, 0);
       assert.equal((await em.onRequestGet(ctx('/api/v1/emissionen?lat=50&lon=8&radius=90000'))).status, 400); }
+    // Klima: Garmisch kälter als Köln, Werte plausibel; Bodenwerte aus einer nachgebauten Tagesdatei (gzip), Fehlwert -999 wird null; Nordsee ohne Klimawert
+    { const kl = await import('../functions/api/v1/klima.js'), { gzipSync } = await import('node:zlib'), rufe = [];
+      const tag = 'Stationsindex;Datum;TS05;TS10;TS20;TS50;TS100;ZFUMI;ZTUMI;BFGS_AG;BFGL_AG;eor\n 1550;20261211; 0.5; 0.8; 1.4; 3.3; 6.1; 0; 0; 90; 101;eor\n 1550;20261212; -0.4; 0.6; 1.3; 3.2; 6.1; 4; -999; 92; 102;eor\n';
+      const holen = async (u) => { rufe.push(u); return new Response(gzipSync(Buffer.from(tag))); };
+      let j = await (await kl.onRequestGet(ctx('/api/v1/klima?lat=47.49&lon=11.09'), holen)).json(); const g = j.klima_1991_2020.werte;
+      assert.ok(g.temperatur_jahr.wert > 5 && g.temperatur_jahr.wert < 9 && g.temperatur_januar.wert < 0 && g.niederschlag_jahr.wert > 1000 && g.schneedeckentage.wert > 50 && j.klima_1991_2020.lizenz === 'CC BY 4.0', 'Klima Garmisch');
+      const b = j.boden_aktuell; assert.ok(b.datum === '2026-12-12' && b.frosteindringtiefe_cm === 4 && b.auftauschicht_cm === null && b.bodentemperatur_c['5_cm'] === -0.4 && b.station.name.includes('Garmisch') && /_1550\.txt\.gz$/.test(rufe[0]), 'Bodenwerte');
+      j = await (await kl.onRequestGet(ctx('/api/v1/klima?lat=50.94&lon=6.96'), holen)).json(); assert.ok(j.klima_1991_2020.werte.temperatur_jahr.wert > g.temperatur_jahr.wert + 2 && j.klima_1991_2020.werte.heisse_tage.wert > 5, 'Klima Köln');
+      j = await (await kl.onRequestGet(ctx('/api/v1/klima?lat=54.9&lon=6.2'), async () => new Response('', { status: 404 }))).json();
+      assert.ok(j.klima_1991_2020.werte.temperatur_jahr.wert === null && j.klima_1991_2020.hinweis_zelle && j.boden_aktuell.fehler, 'Klima außerhalb'); }
     // Grundstücksmarktdaten NRW je Gemeinde: Bonn mit Baulandpreisen und Kaufpreisen aus mindestens drei Kauffällen; außerhalb NRW null
     { const m = await ir.marktdatenNrw(ctx('/api/v1/immobilienrichtwert'), 7.0982, 50.7374); assert.ok(m && m.gefunden && m.gemeinde === 'Bonn' && m.ags === '05314000' && m.lizenz === 'dl-de/zero-2-0', 'Marktdaten Bonn');
       assert.ok(m.baulandpreise_eur_je_m2.mehrfamilienhaus.mittel > 0 && m.kaufpreise.length && m.kaufpreise.every((k) => k.anzahl >= 3 && k.eur_je_m2_wohnflaeche > 0 && k.baujahr));
