@@ -1,4 +1,4 @@
-// GET /api/live/baustellen  ->  gemeldete Baustellen und Sperrungen aus Hamburg, Baden-Württemberg, Berlin, Brandenburg, Sachsen, Schleswig-Holstein und den Städten Rostock, München, Ingolstadt, Aachen, Dortmund und Münster
+// GET /api/live/baustellen  ->  gemeldete Baustellen und Sperrungen aus Hamburg, Baden-Württemberg, Berlin, Brandenburg, Sachsen, Schleswig-Holstein und den Städten Rostock, München, Ingolstadt, Aachen, Dortmund, Münster, Köln und Frankfurt am Main
 // Nur diese sechs Länder bieten die Daten offen lizenziert und ohne Anmeldung an (docs/recherche/bauprojekte.md, Abschnitt 4).
 // Hamburg, Baden-Württemberg, Berlin und Brandenburg werden bei jedem Aufruf gefragt; Sachsen (Datei zum Herunterladen) und Schleswig-Holstein
 // (langsamer WFS, mehrere Punkte je Baustelle), München (5 MB Flächen) und Ingolstadt (UTM-Koordinaten) kommen aus Dateien, die der Workflow zweimal täglich erneuert.
@@ -10,6 +10,11 @@ const ok = c => Array.isArray(c) && Number.isFinite(c[0]) && Number.isFinite(c[1
 const tagDe = s => { const m = /^(\d{2})\.(\d{2})\.(\d{4})/.exec(s || ''); return m ? m[3] + '-' + m[2] + '-' + m[1] : null; };
 const tagIso = s => /^\d{4}-\d{2}-\d{2}/.test(s || '') ? s.slice(0, 10) : null;
 const mitte = l => l[Math.floor(l.length / 2)];
+// Kalendertag in deutscher Zeit (Köln liefert Millisekunden, Frankfurt UTC-Zeitpunkte wie 2026-12-21T22:59:59Z)
+const tagBerlin = v => { if (v == null || v === '') return null; const d = new Date(v); return isNaN(d) ? null : d.toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' }); };
+const flaecheMitte = g => { const r = g.type === 'MultiPolygon' ? (g.coordinates[0] || [])[0] : g.type === 'Polygon' ? g.coordinates[0] : g.type === 'MultiLineString' ? g.coordinates[0] : g.type === 'LineString' ? g.coordinates : g.type === 'Point' ? [g.coordinates] : g.type === 'GeometryCollection' ? null : null;
+  if (!r) { const x = (g.geometries || []).map(flaecheMitte).find(ok); return x || null; }
+  const p = r.filter(ok); if (!p.length) return null; return [p.reduce((a, c) => a + c[0], 0) / p.length, p.reduce((a, c) => a + c[1], 0) / p.length]; };
 // Dateien aus tools/baustellen_*: Felder sind schon im Zielformat
 function ausDatei(b) { return ok(b.punkt) ? { titel: b.titel, art: b.art, sperrung: b.sperrung, von: b.von, bis: b.bis, text: b.text, traeger: null, punkt: b.punkt, linie: null } : null; }
 
@@ -44,6 +49,14 @@ export const QUELLEN = {
     quelle: 'Stadt Münster, Amt für Mobilität und Tiefbau (Baustellen)', lizenz: 'dl-de/by-2-0',
     lies(f) { const p = f.properties || {}, g = f.geometry || {}; const l = (g.type === 'LineString' ? g.coordinates : g.type === 'MultiLineString' ? g.coordinates.flat() : []).filter(ok).map(r5), c = l.length ? mitte(l) : null; if (!ok(c)) return null; // Ansprechpartner und Firmen bleiben weg
       return { titel: kurz(p.bezeichnung, 160), art: 'Baustelle', sperrung: kurz(p.typ_bez, 60), von: tagIso(p.beginntam), bis: tagIso(p.endetam), text: kurz(p.information), traeger: null, punkt: c, linie: l.length > 1 && g.type === 'LineString' ? l : null }; } },
+  K: { land: 'Köln', stadt: true, url: 'https://geoportal.stadt-koeln.de/arcgis/rest/services/verkehr/verkehrskalender/MapServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson',
+    quelle: 'Stadt Köln, Amt für Verkehrsmanagement (Verkehrskalender: Baustellen)', lizenz: 'dl-de/zero-2-0',
+    lies(f) { const p = f.properties || {}, c = f.geometry && f.geometry.type === 'Point' && f.geometry.coordinates; if (!ok(c) || ![2, 3].includes(p.typ) || p.anzeige === 0) return null; // nur Baustellen; Veranstaltungen, Stau, Glätte bleiben weg
+      const b = String(p.beschreibung || ''); return { titel: kurz(p.name, 160), art: 'Baustelle', sperrung: p.typ === 2 ? 'Verbot der Einfahrt' : /voll\s*gesperrt|vollsperr/i.test(b) ? 'Vollsperrung' : /gesperrt|sperrung/i.test(b) ? 'Sperrung' : null, von: tagBerlin(p.datum_von), bis: tagBerlin(p.datum_bis), text: kurz(b), traeger: null, punkt: r5(c), linie: null }; } },
+  F: { land: 'Frankfurt am Main', stadt: true, url: 'https://mainziel.de/geoserver/opendata_verkehr/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=opendata_verkehr:Baustellen&outputFormat=application/json&srsName=EPSG:4326',
+    quelle: 'Stadt Frankfurt am Main, Straßenverkehrsamt (Baustellen, über mainziel.de)', lizenz: 'dl-de/by-2-0',
+    lies(f) { const p = f.properties || {}, c = f.geometry && flaecheMitte(f.geometry); if (!ok(c)) return null; const tx = String(p.textlong || '');
+      return { titel: kurz(p.name || p.address, 160), art: /gesperrt/i.test(p.meldung || '') ? 'Sperrung' : 'Baustelle', sperrung: /Vollsperrung der Fahrbahn/i.test(tx) ? 'Vollsperrung der Fahrbahn' : /Teilsperrung der Fahrbahn/i.test(tx) ? 'Teilsperrung der Fahrbahn' : /\bSperrung der Fahrbahn/.test(tx) ? 'Sperrung der Fahrbahn' : p.sperrung === 1 ? 'Sperrung' : null, von: tagBerlin(p.startevent), bis: tagBerlin(p.endevent), text: kurz(tx), traeger: null, punkt: r5(c), linie: null }; } },
   BB: { land: 'Brandenburg', url: 'https://ogc-api.geobasis-bb.de/datasets/baustelleninfo/collections/baustelleninfo/items?f=json&limit=2000',
     quelle: '© Landesbetrieb Straßenwesen Brandenburg (Baustelleninformationen an Bundes-, Landes- und Kreisstraßen), Daten geändert', lizenz: 'dl-de/by-2-0',
     lies(f) { const p = f.properties || {}, g = f.geometry || {}; const l = (g.type === 'LineString' ? g.coordinates : g.type === 'MultiLineString' ? g.coordinates.flat() : []).filter(ok).map(r5), c = l.length ? mitte(l) : null; if (!ok(c)) return null;
@@ -89,7 +102,7 @@ export async function onRequestGet(ctx) {
   if (!baustellen.length) return json({ error: 'Keiner der Baustellendienste antwortet gerade.', quellen }, 502, 60);
   return json({
     abgerufen: new Date().toISOString(), stand: 'laufend gepflegt von den Ländern; Hamburg, Baden-Württemberg, Berlin und Brandenburg hier höchstens 15 Minuten zwischengespeichert, Sachsen, Schleswig-Holstein, München und Ingolstadt zweimal täglich abgeholt (Feld datei_vom)',
-    hinweis: 'Nur Hamburg, Baden-Württemberg, Berlin, Brandenburg, Sachsen, Schleswig-Holstein und die Städte Rostock, München, Ingolstadt, Aachen, Dortmund und Münster: Andere Länder bieten ihre Baustellen nicht offen und ohne Anmeldung an. Jedes Land meldet nach eigenen Regeln (Hamburg größere Maßnahmen als Punkt, Baden-Württemberg, Berlin, Brandenburg und Sachsen Abschnitte als Linie, Schleswig-Holstein, Rostock, Ingolstadt, Aachen und Dortmund einen Punkt je Baustelle, Münster nur größere Maßnahmen als Linie, München eine Fläche, hier als ihr Mittelpunkt; Rostock, Ingolstadt und Aachen melden auch Baustellen an Gebäuden und Leitungen im Straßenraum; Sachsen meldet Sperrungen und Verkehrsbeschränkungen, auch aus anderem Anlass als Bauarbeiten). Abgelaufene Meldungen sind ausgelassen; "geplant" heißt Beginn in der Zukunft. Autobahnen sind nicht vollständig enthalten.',
+    hinweis: 'Nur Hamburg, Baden-Württemberg, Berlin, Brandenburg, Sachsen, Schleswig-Holstein und die Städte Rostock, München, Ingolstadt, Aachen, Dortmund, Münster, Köln und Frankfurt am Main: Andere Länder bieten ihre Baustellen nicht offen und ohne Anmeldung an. Jedes Land meldet nach eigenen Regeln (Hamburg größere Maßnahmen als Punkt, Baden-Württemberg, Berlin, Brandenburg und Sachsen Abschnitte als Linie, Schleswig-Holstein, Rostock, Ingolstadt, Aachen und Dortmund einen Punkt je Baustelle, Münster nur größere Maßnahmen als Linie, München und Frankfurt am Main eine Fläche, hier als ihr Mittelpunkt, Köln einen Punkt je Baustelle aus dem Verkehrskalender; Rostock, Ingolstadt und Aachen melden auch Baustellen an Gebäuden und Leitungen im Straßenraum; Sachsen meldet Sperrungen und Verkehrsbeschränkungen, auch aus anderem Anlass als Bauarbeiten). Abgelaufene Meldungen sind ausgelassen; "geplant" heißt Beginn in der Zukunft. Autobahnen sind nicht vollständig enthalten.',
     quellen, anzahl: baustellen.length, baustellen,
   }, 200, 900);
 }

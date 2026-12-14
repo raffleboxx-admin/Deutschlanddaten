@@ -128,6 +128,7 @@ Drei Nachsuchen (Nord: SH, HH, HB, NI, MV; Ost: BE, BB, SN, ST, TH; Süd/West: B
 - Denkmäler Sachsen: `cardomap3.idu.de/lfds/public/ogc.ashx?PKGID=5` (L1–L3, mit Name, Datierung, Flurstück; geprüft an der Frauenkirche) unter **CC BY 3.0 DE**. Verlangt wie CC BY 4.0 nur Namensnennung, steht aber nicht auf der Liste der zugelassenen Lizenzen.
 - Denkmalatlas Niedersachsen: Metadaten CC BY 4.0, Schnittstelle CC BY-SA – widersprüchlich, erst klären.
 - Bremen: „CC-BY“ ohne Versionsangabe.
+- Baustellen Duisburg (ArcGIS `MP_Verkehrsportal/MapServer/2`, 56 Baustellen am 14.12.2026): CC BY 3.0 DE laut Open.NRW; wie Sachsen eine ältere CC-BY-Fassung.
 - Bebauungspläne Landkreis Regensburg: GovData CC0, GDI-DE CC BY-ND.
 
 ### Gesucht, nichts Offenes gefunden

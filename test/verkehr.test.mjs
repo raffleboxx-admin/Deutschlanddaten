@@ -41,6 +41,11 @@ import { ctx } from './hilfe.mjs';
   { const b = bs.QUELLEN.BB.lies({ geometry: { type: 'LineString', coordinates: [[14.4241, 52.2349], [14.4238, 52.2351], [14.4235, 52.2352]] }, properties: { Art: 'Sperrung', Baustellen_Beginn: '2026-11-16', Baustellen_Ende: '2999-12-31', Ortsangabe: 'Siehdichum (Oder-Spree) 50 m.', 'Straßenummner': 'L37', Verkehrsinformation: 'Deckensanierung = und gt; Fräsflickung\n\nRadweg gesperrt.', Anzahl_Fahrstreifen_gesperrt: 1 } });
     assert.ok(b.titel === 'L37, Siehdichum (Oder-Spree)' && b.art === 'Sperrung' && b.sperrung === '1 Fahrstreifen gesperrt' && b.bis === null && b.von === '2026-11-16' && b.text === 'Deckensanierung → Fräsflickung. Radweg gesperrt.' && b.linie.length === 3, 'Baustellen Brandenburg');
     assert.equal(bs.QUELLEN.BB.lies({ geometry: { type: 'LineString', coordinates: [[13.25, 51.69], [13.26, 51.70]] }, properties: { Art: 'Bauabschnitt', Baustellen_Ende: '2027-01-31', 'Straßenummner': 'B87' } }).sperrung, null); }
+  { const k = bs.QUELLEN.K.lies({ geometry: { type: 'Point', coordinates: [6.9476, 50.9368] }, properties: { name: 'Richmodstraße (Altstadt/Nord)', datum_von: 1767574800000, datum_bis: 1861833600000, typ: 3, anzeige: 1, beschreibung: 'Die Richmodstraße ist zwischen Neumarkt und Wolfsstraße in beide Fahrtrichtungen gesperrt.' } });
+    assert.ok(k.titel === 'Richmodstraße (Altstadt/Nord)' && k.von === '2026-01-05' && k.bis === '2028-12-31' && k.sperrung === 'Sperrung' && k.punkt[0] === 6.9476, 'Baustellen Köln');
+    assert.equal(bs.QUELLEN.K.lies({ geometry: { type: 'Point', coordinates: [6.95, 50.94] }, properties: { name: 'Weihnachtsmarkt', typ: 15, anzeige: 1 } }), null);
+    const f = bs.QUELLEN.F.lies({ geometry: { type: 'MultiPolygon', coordinates: [[[[8.64, 50.12], [8.65, 50.12], [8.65, 50.13], [8.64, 50.13]]]] }, properties: { startevent: '2026-02-08T23:00:00Z', endevent: '2026-12-21T22:59:59Z', name: 'Adalbertstraße 3', textlong: 'Bockenheim, Teilsperrung der Fahrbahn in Richtung Ost.', sperrung: 0, meldung: 'Baustelle' } });
+    assert.ok(f.titel === 'Adalbertstraße 3' && f.von === '2026-02-09' && f.bis === '2026-12-21' && f.sperrung === 'Teilsperrung der Fahrbahn' && Math.abs(f.punkt[0] - 8.645) < 1e-6 && Math.abs(f.punkt[1] - 50.125) < 1e-6, 'Baustellen Frankfurt'); }
   { const h = bs.QUELLEN.HRO.lies({ geometry: { type: 'Point', coordinates: [12.1459725, 54.0879148] }, properties: { strasse_name: 'Am Wendländer Schilde', von: '8', nach: '11', sparte: 'Fernwärmeleitung', baubeginn: '2026-11-16T07:00:00+01:00', bauende: '2026-12-18T16:00:00+01:00', verkehrsbeeintraechtigungen: 'Sicherungsmaßnahmen entlang der Straße, Vollsperrung', baumassnahme: 'Herstellung Hausanschluss Fernwärme' } });
     assert.ok(h.titel === 'Am Wendländer Schilde 8 bis 11' && h.sperrung === 'Vollsperrung' && h.von === '2026-11-16' && h.bis === '2026-12-18' && /^Fernwärmeleitung\. Herstellung/.test(h.text) && h.traeger === null); }
   { // Fluglärm Hamburg: Punkt in Tag-Schutzzone 1, außerhalb des Hamburger Umlands null, Fehler des Dienstes wirft
@@ -61,7 +66,7 @@ import { ctx } from './hilfe.mjs';
     const g1 = await an.schwertransportAm(10.005, 53.551, async (u) => { assert.ok(/grossraum_schwertransport_netz\/items\?f=json&limit=1000&bbox=9\.98/.test(u)); return new Response(JSON.stringify(gj)); }); assert.ok(g1.strecke_im_umkreis && g1.lizenz === 'dl-de/by-2-0');
     assert.ok((await an.schwertransportAm(10.005, 53.551, async () => new Response('x', { status: 500 }))).fehler); }
   let r = await bs.onRequestGet(), j = await r.json();
-  assert.equal(r.status, 200); assert.equal(j.anzahl, 2); assert.equal(j.quellen.length, 12); assert.ok(['HRO', 'MUC', 'IN', 'AC', 'DO', 'MS'].every((k) => j.quellen.find((q) => q.kuerzel === k).nur_stadt));
+  assert.equal(r.status, 200); assert.equal(j.anzahl, 2); assert.equal(j.quellen.length, 14); assert.ok(['HRO', 'MUC', 'IN', 'AC', 'DO', 'MS', 'K', 'F'].every((k) => j.quellen.find((q) => q.kuerzel === k).nur_stadt));
   assert.ok(j.quellen.every(q => /^(dl-de\/by-2-0|dl-de\/zero-2-0|CC BY 4\.0|CC0 1\.0)$/.test(q.lizenz) && q.quelle)); assert.ok(j.quellen.find(q => q.kuerzel === 'SN').fehler); assert.ok(j.quellen.find(q => q.kuerzel === 'BE').fehler);
   const hh = j.baustellen.find(b => b.land === 'HH'), bw = j.baustellen.find(b => b.land === 'BW');
   assert.equal(hh.titel, 'Brücke'); assert.equal(hh.von, '2020-01-01'); assert.equal(hh.geplant, false); assert.equal(hh.linie, null);
@@ -97,7 +102,7 @@ import { ctx } from './hilfe.mjs';
   let r = await ort.onRequestGet(ctx('/api/v1/ort?lat=53.5503&lon=9.9925')), j = await r.json();
   assert.equal(j.baustellen.land.abgedeckt, true); assert.deepEqual(j.baustellen.land.meldungen.map(m => m.titel), ['Nah']); assert.ok(j.baustellen.land.meldungen[0].entfernung_km <= 1); assert.equal(j.baustellen.land.lizenz, 'dl-de/by-2-0');
   assert.equal(j.baustellen.autobahn.lizenz, 'CC BY 4.0'); assert.ok(Array.isArray(j.baustellen.autobahn.meldungen)); assert.ok(j.baustellen.autobahn.meldungen.every(m => m.entfernung_km <= ort.UMKREIS_AUTOBAHN_KM));
-  r = await ort.onRequestGet(ctx('/api/v1/ort?lat=50.9413&lon=6.9583')); j = await r.json();
+  r = await ort.onRequestGet(ctx('/api/v1/ort?lat=51.2277&lon=6.7735')); j = await r.json();   // Düsseldorf: kein offener Dienst
   assert.equal(j.baustellen.land.abgedeckt, false); assert.ok(/Nordrhein-Westfalen/.test(j.baustellen.land.hinweis));
   globalThis.fetch = realFetch; console.log('ort-baustellen ok'); }
 
