@@ -41,6 +41,7 @@ export const DATENSAETZE = [
   { id: 'fluglaerm', name: 'Lärmschutzbereiche BER und Münster/Osnabrück', datei: '/data/fluglaerm.json', takt_tage: 400, quelle: 'fluglaerm' },
   { id: 'emissionen', name: 'Schadstofffreisetzungen der Industriebetriebe (PRTR)', datei: '/data/emissionen.json', takt_tage: 400, quelle: 'emissionen' },
   { id: 'oevguete', name: 'ÖPNV-Güteklassen Baden-Württemberg', datei: '/data/oevguete/meta.json', takt_tage: 365, quelle: 'oevguete' },
+  { id: 'sharing', name: 'Leihrad-Systeme (nextbike)', datei: '/data/sharing/systeme.json', takt_tage: 31, quelle: 'sharing' },
   { id: 'waermesh', name: 'Wärmebedarfskarte Schleswig-Holstein (100 m)', datei: '/data/waermesh/meta.json', takt_tage: null, quelle: 'waermesh' },
   { id: 'krankenhaus', name: 'Krankenhausstandorte mit Notfallstufen', datei: '/data/krankenhaeuser.json', takt_tage: 400, quelle: 'krankenhaus' },
   { id: 'wahl', name: 'Bundestagswahl 2025 je Gemeinde und Kreis', datei: '/data/wahl/btw2025/meta.json', takt_tage: 1500, quelle: 'wahl' },
