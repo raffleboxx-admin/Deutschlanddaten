@@ -49,3 +49,7 @@ Ausgelagert aus `CLAUDE.md` am 13. Dezember 2026, Text unverändert. Nach jeder 
 ## Karte: Flächen und Punkte im Ausschnitt (14. Dezember 2026, 1.139.0)
 
 `v1/karte?ebene=…&bbox=W,S,O,N` (`lib/karte.js`, Register `EBENEN`): windgebiete, regionalplan (NRW, TH), wasserschutz (BfG-Meldung), laden, krankenhaus, industrie, lkwparken, erdbeben. Flächen kommen aus denselben Blöcken wie die Punktabfragen (zugeschnittene Blöcke werden nicht zusammengefügt, deshalb nur Füllung ohne Rand), höchstens 6.000 Features, größte Ausschnittsseite je Ebene (`max_grad`). Im Browser: Register `KE` in `app.js`, `drawKE()` bei `moveend`, Ausschnitt auf 0,25 Grad gerundet, `keKlick()` für das Fenster. Bestandsaufnahme: `docs/analyse/sichtbarkeit.md`.
+
+## Karte: Bilder der Länderdienste (14. Dezember 2026, 1.140.0)
+
+`v1/wms` (`lib/wmskarte.js`): ohne Parameter das Verzeichnis (Themen, Dienste mit Kachel-Vorlage, `minzoom`, `maxzoom`, `bounds`, Quelle, Lizenz); mit `dienst&z&x&y` die Kachel, mit `dienst&legende=i` die Legende. Ein neuer Dienst ist ein Eintrag `E(...)` in `DIENSTE`; Quelle und Lizenz aus dem Register der Punktabfrage übernehmen, Zoomgrenzen aus der Dienstbeschreibung lesen und mit einem Kachelabruf prüfen. Quellen der Klasse „nur nicht kommerziell“ nicht aufnehmen (der Test prüft das an der Lizenz). Im Browser: Register `LT` in `app.js`, `wmsAn()`, `wmsLegende()`.

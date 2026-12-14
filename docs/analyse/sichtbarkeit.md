@@ -36,10 +36,23 @@ Stand 14. Dezember 2026 (Wunsch des Nutzers: „überprüfe, ob alles auswählba
   - Krankenhäuser, Industriebetriebe, Lkw-Parkplätze, Erdbeben: ganz Deutschland
 - Auf dem Handy rollen die Reiter waagerecht, der gewählte Reiter rückt in die Mitte.
 
+## Länderkarten als Bildebene (14. Dezember 2026, 1.140.0)
+
+- Neue Schnittstelle **`v1/wms`** (`lib/wmskarte.js`, Register `DIENSTE` und `THEMEN`): reicht Kartenbilder der Länder als Kacheln weiter (WMS GetMap oder ArcGIS export, Web-Mercator, 256 Bildpunkte, Tagescache). Nur Dienste aus dem Register, frei sind nur z, x, y. Liefert ein Dienst kein Bild, kommt eine leere Kachel (Kopf `x-kachel` nennt den Grund). Dazu Legenden (`legende=<Nummer der Ebene>`).
+- 45 Dienste in fünf Themen, dieselben wie in den Punktabfragen, mit deren Quelle und Lizenz:
+  - Regionalplan: Bayern, Baden-Württemberg, Sachsen (fünf Themendienste), Saarland
+  - Hochwasser und Wasserschutz: BY, NW (nur Überschwemmungsgebiete), RP, SL, TH, BE, BB, NI, HE, SN
+  - Straßenlärm 2022 (Lden): NW, BY, NI, HE, SN, BB, TH, BE
+  - Georisiken und Bergbau: BY, BW, NW (Erdbebenzonen), SL, BB, SN
+  - Bodenrichtwerte (mit Werten beschriftet): NW, BB, SN, ST
+- Zoomstufen je Dienst aus den Maßstabsgrenzen der Dienstbeschreibung (`MaxScaleDenominator`, ArcGIS `minScale`); darunter zeichnen die Dienste nichts. Geprüft am 14. Dezember 2026 mit Kachelabrufen an zwei bis fünf Orten je Land.
+- Menü ☰, Abschnitt „Karten der Länder“: Register `LT` in `app.js`, anfangs aus; die Quellen erst beim Einschalten (`wmsAn()`), Ebenen unter der Beschriftung der Grundkarte, Deckkraft 0,78. „Legende der Länderkarten“ zeigt für die eingeschalteten Themen die Legenden der Länder im Ausschnitt (`wmsLegende()`). Antippen öffnet wie bisher die Ortsauskunft mit den Angaben am Punkt.
+- Nicht aufgenommen: Wasserschutzgebiete NRW (nur nicht kommerziell), Bodenrichtwerte Rheinland-Pfalz (der Dienst schreibt einen Schriftzug in jedes Bild, auf der Karte stünde er in jeder Kachel). Bekannte Schwäche: Beschriftungen der Dienste können am Kachelrand abgeschnitten sein.
+
 ## Weiter offen
 
-- **Regionalplan Bayern, Baden-Württemberg, Sachsen, Saarland:** nur am Punkt, weil die Daten aus Landesdiensten (WMS) kommen. Auf der Karte ginge das als Rasterbild der Dienste.
-- **Landesdienste am Punkt** (Bebauungspläne, Denkmäler, Hochwassergefahr, Altlasten, Boden): ebenfalls nur am Punkt. Als Rasterebene je Land wären sie sichtbar, aber je Land verschieden.
+- **Weitere Landesdienste am Punkt** (Bebauungspläne, Denkmäler, Altlasten, Boden, Grundwasser, Erdwärme): weiter nur am Punkt. Als Bildebene ginge es wie bei den fünf Themen unten (Eintrag in `DIENSTE` in `lib/wmskarte.js`, Thema in `THEMEN` und `LT`).
+- **Regionalplan Rheinland-Pfalz, Bodenrichtwerte Rheinland-Pfalz, Wasserschutzgebiete NRW:** nicht als Bildebene (siehe unten).
 - **Pollenflug und UV** (`live/gesundheit`) **und Waldbrandgefahr** (`live/waldbrand`): nur am Punkt, nicht als Ebene im Reiter „Jetzt“. Die Werte gelten je Wetterregion bzw. Station, nicht je Kreis.
 - **Bundestagswahl und Schulstatistik je Kreis:** nur am Punkt. Eine Kreiskarte der Wahl wäre möglich, sie zeigt aber Parteianteile und braucht eine sorgfältige Darstellung.
 - **Leihräder, Parkhäuser, Radzählstellen, Verkehrsstärken:** nur Listen am Punkt, auf einzelne Länder oder Städte beschränkt.

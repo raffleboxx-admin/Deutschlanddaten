@@ -238,3 +238,24 @@ const ort = await import('../functions/api/v1/ort.js');
   for (const e of ['wasserschutz', 'industrie', 'lkwparken', 'erdbeben']) { const [st, d] = await hol('?ebene=' + e + '&bbox=12.9,52.3,13.8,52.7'); assert.equal(st, 200, e); assert.ok(Array.isArray(d.features) && d.quelle && d.lizenz, e); }
   assert.equal((await hol('?ebene=laden&bbox=6,48,12,54'))[0], 400); assert.equal((await hol('?ebene=xyz&bbox=9,53,10,54'))[0], 400); assert.equal((await hol('?ebene=laden&bbox=0,0,1,1'))[0], 400);
   console.log('karte ok'); }
+
+{ const w = await import('../lib/wmskarte.js'), fn = await import('../functions/api/v1/wms.js');
+  const v = w.verzeichnis(); assert.equal(v.dienste.length, w.DIENSTE.length); assert.equal(new Set(w.DIENSTE.map((d) => d.id)).size, w.DIENSTE.length, 'Kennung doppelt');
+  for (const d of w.DIENSTE) { assert.ok(w.THEMEN[d.thema] && w.LAND[d.land], d.id); assert.ok(typeof d.quelle === 'string' && d.quelle.length > 10 && d.lizenz, d.id + ': Quelle und Lizenz');
+    assert.ok(!/Nutzungsbedingungen|kommerziell/i.test(d.lizenz), d.id + ': keine NK-Quelle'); assert.ok(d.minzoom >= 7 && d.maxzoom <= 18 && d.minzoom < d.maxzoom, d.id); }
+  // Kachel 14/8510/5469 liegt im Bergischen Land; Rechteck in Web-Mercator und Adresse
+  const r = w.kachelRechteck(14, 8510, 5469); assert.ok(Math.abs(r[2] - r[0] - 2445.98) < 0.1 && r[0] > 770000 && r[0] < 780000 && r[1] > 6650000 && r[1] < 6670000);
+  const u = w.kachelUrl(w.DIENST.nw_uesg, 14, 8510, 5469); assert.ok(/REQUEST=GetMap&LAYERS=6&STYLES=&CRS=EPSG:3857&BBOX=[\d.]+,[\d.]+,[\d.]+,[\d.]+&WIDTH=256/.test(u), u);
+  assert.ok(/\/export\?bbox=.*bboxSR=3857.*layers=show:5,7&f=image$/.test(w.kachelUrl(w.DIENST.ni_wsg, 12, 2160, 1340)));
+  const u4 = w.kachelUrl({ ...w.DIENST.nw_uesg, crs: '4326' }, 14, 8510, 5469), bb = /BBOX=([^&]+)/.exec(u4)[1].split(',').map(Number); assert.ok(bb[0] > 51.1 && bb[0] < 51.3 && bb[1] > 6.9 && bb[1] < 7.1, u4);
+  // Bild wird weitergereicht; ohne Bild zweiter Versuch mit Zusatz, dann leere Kachel
+  const png = new Uint8Array([137, 80, 78, 71]), gefragt = [];
+  let k = await w.kachel(w.DIENST.nw_uesg, 14, 8510, 5469, async (a) => { gefragt.push(a); return new Response(png, { headers: { 'content-type': 'image/png' } }); });
+  assert.equal(k.headers.get('content-type'), 'image/png'); assert.deepEqual(new Uint8Array(await k.arrayBuffer()), png); assert.equal(gefragt.length, 1);
+  k = await w.kachel(w.DIENST.nw_uesg, 14, 8510, 5469, async (a) => { gefragt.push(a); return new Response('<ServiceException/>', { headers: { 'content-type': 'text/xml' } }); });
+  assert.equal(gefragt.length, 3); assert.ok(gefragt[2].endsWith('&_v=1')); assert.ok(k.headers.get('x-kachel') && (await k.arrayBuffer()).byteLength < 100);
+  const hol = (q) => fn.onRequestGet(ctx('/api/v1/wms' + q));
+  let a = await hol(''); assert.equal(a.status, 200); const j = await a.json(); assert.ok(j.themen.length === 5 && j.dienste[0].kachel.includes('{z}'));
+  assert.equal((await hol('?dienst=gibtsnicht&z=1&x=0&y=0')).status, 400); assert.equal((await hol('?dienst=nw_uesg&z=3&x=9&y=0')).status, 400);
+  a = await hol('?dienst=nw_brw&z=8&x=133&y=85'); assert.equal(a.status, 200); assert.ok(/Zoomstufe/.test(a.headers.get('x-kachel')));
+  console.log('wms ok:', w.DIENSTE.length, 'Dienste'); }
