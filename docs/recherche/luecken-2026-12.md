@@ -50,7 +50,7 @@ Nicht nutzbar: Autobahn-API (keine Lizenz; GeoNutzV nur am App-Eintrag – bei d
 | Grundstücksmarktdaten NRW | …/boris/GMD/GMDNRW_CSV.zip | dl-de/zero-2-0 | Preise je Gemeinde | klein | eingebaut 14.12.2026 (`v1/immobilienrichtwert`, Block `marktdaten_gemeinde`) |
 | Wohnlagen Mietspiegel Berlin | WFS `gdi.berlin.de/services/wfs/wohnlagenadr2026` | dl-de/zero-2-0 | Wohnlage an der Adresse | klein | ja |
 | Bundestagswahl 2025 (Wahlbezirke, Kreise; eingebunden 14.12.2026 als `v1/wahl`) | bundeswahlleiterin.de Open Data | Verbreitung mit Quellenangabe gestattet | Ergebnis je Gemeinde/Kreis | klein–mittel | ja |
-| Krankenhausverzeichnis 2024 (Destatis) | destatis.de xlsx | mit Quellenangabe gestattet | Notfallstufe, Betten | mittel (Geokodierung) | ja |
+| Krankenhausverzeichnis 2024 (Destatis; eingebunden 14.12.2026 mit Stand 31.12.2025 als `v1/krankenhaus`) | destatis.de xlsx | mit Quellenangabe gestattet | Notfallstufe, Betten | mittel (Geokodierung) | ja |
 | Regionalstatistik: Pkw nach Kraftstoff/E-Autos, Tourismus, Pflegeplätze, Kinderbetreuung, Schulen, Wohngeld, Flächennutzung | `regionalstatistik.de/genesisws/downloader/…` | dl-de/by-2-0 | neue Kreisebenen | klein | ja |
 | Schulverzeichnis Berlin | WFS `gdi.berlin.de/services/wfs/schulen` | dl-de/zero-2-0 | amtliche Schulen | klein | ja |
 

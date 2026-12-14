@@ -75,7 +75,7 @@ const ort = await import('../functions/api/v1/ort.js');
     assert.deepEqual(paketFuer('/data/umfeld/t/10_11.json'), { paket: '/data/umfeld/t/pack-3_3.bin', name: '10_11.json' }); assert.equal(paketFuer('/data/umfeld/meta.json'), null);
     assert.equal(paketFuer('/data/gemeinden/02000.json').paket, '/data/gemeinden/pack-020.bin');
     console.log('buendel ok:', pakete, 'Pakete'); }
-  const st = await (await (await import('../functions/api/status.js')).onRequestGet(ctx('/api/status'))).json(); assert.equal(st.datensaetze.length, 50); assert.ok(st.datensaetze.every((d) => !d.fehler && d.stand), 'Status: jede Datei lesbar und mit Stand');
+  const st = await (await (await import('../functions/api/status.js')).onRequestGet(ctx('/api/status'))).json(); assert.equal(st.datensaetze.length, 51); assert.ok(st.datensaetze.every((d) => !d.fehler && d.stand), 'Status: jede Datei lesbar und mit Stand');
   const api = readFileSync(new URL('../public/doku.html', import.meta.url), 'utf8'); assert.ok(api.includes('api/openapi.json') && api.includes('id="eps"'));
   const ber = readFileSync(new URL('../public/bericht.html', import.meta.url), 'utf8'); for (const a of ['api/v1/ort', 'api/v1/standort', 'api/v1/bauprojekte', 'api/v1/energie']) assert.ok(ber.includes(a), 'Bericht ohne ' + a);
   assert.ok(readFileSync(new URL('../public/app/app.js', import.meta.url), 'utf8').includes('bericht.html?lat='), 'Ortsauskunft ohne Verweis auf den Bericht');
@@ -123,6 +123,12 @@ const ort = await import('../functions/api/v1/ort.js');
       assert.ok(j.kreis.ags === '05315' && j.land.name === 'Nordrhein-Westfalen' && /Quellenangabe/.test(j.lizenz));
       j = await w(54.12, 10.9); assert.ok(j.gemeinde.verbund && j.gemeinde.mitglieder.length > 1 && j.gemeinde.mitglieder.some((m) => m.ags === j.gemeinde.ags), 'BTW Briefwahlverbund');
       j = await w(53.55, 9.99); assert.ok(j.gemeinde.ags === '02000000' && j.gemeinde.wahlberechtigte === j.kreis.wahlberechtigte && j.gemeinde.wahlberechtigte > 1.2e6, 'BTW Hamburg'); }
+    // Krankenhäuser: Hamburg-Mitte mit Notaufnahme in der Nähe, Stufe 3 und Kindermodul; Liste aufsteigend; Lage benannt; Radius geprüft
+    { const kh = await import('../functions/api/v1/krankenhaus.js'); let j = await (await kh.onRequestGet(ctx('/api/v1/krankenhaus?lat=53.55&lon=9.99'))).json();
+      assert.ok(j.naechste_notaufnahme && j.naechste_notaufnahme.notfallstufe >= 1 && j.naechste_notaufnahme.entfernung_m < 5000 && ['osm', 'plz'].includes(j.naechste_notaufnahme.lage), 'Notaufnahme Hamburg');
+      assert.ok(j.naechste_stufe_3.notfallstufe === 3 && j.naechste_mit_modul.kinder && j.anzahl > 20 && j.standorte.length === 10 && j.standorte.every((x, i, a) => !i || a[i - 1].entfernung_m <= x.entfernung_m), 'Krankenhäuser Hamburg');
+      assert.ok(/Quellenangabe/.test(j.lizenz) && /112/.test(j.hinweis));
+      assert.equal((await kh.onRequestGet(ctx('/api/v1/krankenhaus?lat=53.55&lon=9.99&radius=500'))).status, 400); }
     // Grundstücksmarktdaten NRW je Gemeinde: Bonn mit Baulandpreisen und Kaufpreisen aus mindestens drei Kauffällen; außerhalb NRW null
     { const m = await ir.marktdatenNrw(ctx('/api/v1/immobilienrichtwert'), 7.0982, 50.7374); assert.ok(m && m.gefunden && m.gemeinde === 'Bonn' && m.ags === '05314000' && m.lizenz === 'dl-de/zero-2-0', 'Marktdaten Bonn');
       assert.ok(m.baulandpreise_eur_je_m2.mehrfamilienhaus.mittel > 0 && m.kaufpreise.length && m.kaufpreise.every((k) => k.anzahl >= 3 && k.eur_je_m2_wohnflaeche > 0 && k.baujahr));
