@@ -48,7 +48,7 @@ Danach möglich (nicht gebaut): `vergabe.json` nicht mehr ins Repo schreiben, Ta
 
 Die Suche (`public/app/suche.js`, Schnittstelle `v1/suche`) erkennt Thema und Ort mit festen Regeln. Fragen, die die Regeln nicht verstehen („Wo kann mein Kind in Kiel lernen?“), kann ein Sprachmodell von Cloudflare (Workers AI, Modell `@cf/meta/llama-3.1-8b-instruct`) einem Thema zuordnen. Die Seite fragt es nur, wenn die Regeln kein Thema finden, Photon für den ganzen Text keinen Ort findet und die Eingabe mindestens drei Wörter hat. Einrichten (vom Nutzer, die Sitzung legt bei Cloudflare nichts an):
 
-1. In `wrangler.toml` den Block `[ai]` mit `binding = "AI"` einkommentieren (bei Pages ist die Datei für Bindungen maßgeblich).
+1. (Erledigt am 14. Dezember 2026 auf Wunsch des Nutzers.) In `wrangler.toml` den Block `[ai]` mit `binding = "AI"` einkommentieren (bei Pages ist die Datei für Bindungen maßgeblich).
 2. Nach dem Deploy prüfen: `/api/v1/suche?q=wo%20kann%20mein%20kind%20lernen%20in%20kiel` meldet `sprachmodell.eingerichtet: true` und `verstanden_durch: "sprachmodell"`.
 
 Kosten: Workers AI rechnet in „Neurons“ ab und hat ein freies Tageskontingent; Höhe und Preise vor dem Einschalten in der Cloudflare-Doku nachsehen (in dieser Sitzung nicht geprüft). Die Anfrage ist kurz (rund 300 Token Eingabe, höchstens 60 Ausgabe). Das Projekt speichert die Suchanfrage nicht; was Cloudflare mit Eingaben an Workers AI macht, steht in deren Bedingungen und ist nicht geprüft. Der Datenschutzhinweis nennt den Weg schon.
