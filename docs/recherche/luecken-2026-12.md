@@ -34,7 +34,7 @@ Nicht nutzbar: NINA/MoWaS (keine Lizenz gefunden), UFZ-Dürremonitor (nur wissen
 | ParkAPI MobiData BW | `api.mobidata-bw.de/park-api/…` | je Quelle (nur offene filtern) | Parken | mittel | ja |
 | GBFS Sharing (MobiData BW 106 Systeme, nextbike CC0) | `api.mobidata-bw.de/sharing/gbfs`, `gbfs.nextbike.net` | dl-de/by bzw. CC0 | Leihrad/Carsharing | mittel | ja |
 | Radzählstellen (München, Hamburg, BW) | Stadtportale | dl-de/by | Radverkehr | mittel | Lizenz |
-| ÖPNV-Güteklassen BW | MobiData BW | dl-de/by | Anbindungsgüte | klein | Lizenz |
+| ÖPNV-Güteklassen BW (eingebunden 14.12.2026 als Block `gueteklasse` in `v1/haltestellen`) | MobiData BW | dl-de/by | Anbindungsgüte | klein | ja |
 | Tankerkönig | `creativecommons.tankerkoenig.de` | CC BY 4.0 | Spritpreise | klein, Schlüssel nötig | Lizenz |
 | DB StaDa/FaSta (Aufzüge) | API-Marketplace | CC BY 4.0 | Aufzug defekt? | mittel, Schlüssel | Lizenz |
 | GTFS-Realtime (gtfs.de) | `realtime.gtfs.de/realtime-free.pb` | unklar | Verspätungen | groß | erreichbar |

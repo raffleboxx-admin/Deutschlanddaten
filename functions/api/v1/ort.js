@@ -17,6 +17,7 @@ import * as hochwasser from '../live/hochwasser.js';
 import * as baustellen from '../live/baustellen.js';
 import { unfaelleAusAssets } from '../../../lib/unfaelle.js';
 import { haltestellenAusAssets } from '../../../lib/haltestellen.js';
+import { gueteklasseAm } from '../../../lib/oevguete.js';
 import { umfeldAusAssets } from '../../../lib/umfeld.js';
 
 const km = (lat1, lon1, lat2, lon2) => { const r = Math.PI / 180, x = (lon2 - lon1) * r * Math.cos(((lat1 + lat2) / 2) * r), y = (lat2 - lat1) * r; return Math.round(Math.sqrt(x * x + y * y) * 6371 * 10) / 10; };
@@ -44,7 +45,7 @@ export async function onRequestGet(ctx) {
   if (!ags) return json({ error: 'Für diese Koordinate wurde kein Kreis gefunden.' }, 404, 3600);
   const ruf = async (mod, pfad) => { try { const r = await mod.onRequestGet({ ...ctx, request: new Request(new URL(pfad, url)) }); const j = await r.json(); return r.ok ? j : { fehler: j.error || 'Dienst nicht erreichbar.' }; } catch (e) { return { fehler: 'Dienst nicht erreichbar.' }; } };
   const q = `?lat=${c.lat}&lon=${c.lon}`;
-  const [GS, W, WA, R, L, H, B, AS, U, HS, G, BB, MF, GM] = await Promise.all([ruf(gesundheit, '/api/live/gesundheit' + q), ruf(wetter, '/api/live/wetter' + q), ruf(warnungen, '/api/live/warnungen'), ruf(radar, '/api/live/radar' + q), ruf(luft, '/api/live/luft'), ruf(hochwasser, '/api/live/hochwasser'), ruf(baustellen, '/api/live/baustellen'), asset(ctx, '/data/arbeitsstellen.json').catch(() => null), unfaelleAusAssets(ctx, c.lon, c.lat, undefined, false, ags).catch(() => ({ fehler: 'Unfalldaten nicht erreichbar.' })), haltestellenAusAssets(ctx, c.lon, c.lat, 1000, 8).catch(() => ({ fehler: 'Haltestellendaten nicht erreichbar.' })),
+  const [GS, W, WA, R, L, H, B, AS, U, HS, G, BB, MF, GM] = await Promise.all([ruf(gesundheit, '/api/live/gesundheit' + q), ruf(wetter, '/api/live/wetter' + q), ruf(warnungen, '/api/live/warnungen'), ruf(radar, '/api/live/radar' + q), ruf(luft, '/api/live/luft'), ruf(hochwasser, '/api/live/hochwasser'), ruf(baustellen, '/api/live/baustellen'), asset(ctx, '/data/arbeitsstellen.json').catch(() => null), unfaelleAusAssets(ctx, c.lon, c.lat, undefined, false, ags).catch(() => ({ fehler: 'Unfalldaten nicht erreichbar.' })), Promise.all([haltestellenAusAssets(ctx, c.lon, c.lat, 1000, 8), gueteklasseAm(ctx, c.lon, c.lat).catch(() => null)]).then(([h, g]) => (g && g.abgedeckt ? { ...h, gueteklasse: g } : h)).catch(() => ({ fehler: 'Haltestellendaten nicht erreichbar.' })),
     zelleAusAssets(ctx, c.lon, c.lat).catch(() => ({ fehler: 'Gitterdaten nicht erreichbar.' })),
     breitbandAusAssets(ctx, c.lon, c.lat).catch(() => ({ fehler: 'Breitbanddaten nicht erreichbar.' })),
     mobilfunkAusAssets(ctx, c.lon, c.lat).catch(() => ({ fehler: 'Mobilfunkdaten nicht erreichbar.' })),

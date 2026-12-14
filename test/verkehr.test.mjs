@@ -271,3 +271,13 @@ import { ctx } from './hilfe.mjs';
   assert.equal(u.ort, 'Leipzig', 'Bergstation Fichtelberg bleibt außen vor, Leipzig liegt näher als Dresden'); assert.deepEqual([u.heute, u.morgen.stufe, u.uebermorgen.stufe], [{ index: 7, stufe: 'hoch' }, 'mäßig', 'extrem']);
   assert.deepEqual([0, 2, 3, 5, 6, 8, 10, 11].map(g.uvStufe), ['niedrig', 'niedrig', 'mäßig', 'mäßig', 'hoch', 'sehr hoch', 'sehr hoch', 'extrem']);
   console.log('gesundheit ok'); }
+
+// ÖPNV-Güteklassen Baden-Württemberg: Lauflängen richtig gelesen; Stuttgart-Mitte A, Schwarzwald ohne Klasse, Hamburg nicht abgedeckt; Block in v1/haltestellen
+{ const { zelleAusLaeufen, gueteklasseAm } = await import('../lib/oevguete.js');
+  const b = new ArrayBuffer(9), dv = new DataView(b); dv.setUint8(0, 0); dv.setUint16(1, 5, true); dv.setUint8(3, 3); dv.setUint16(4, 2, true); dv.setUint8(6, 9); dv.setUint16(7, 10, true);
+  assert.deepEqual([0, 4, 5, 6, 7, 16, 17].map((p) => zelleAusLaeufen(b, p)), [0, 0, 3, 3, 9, 9, 0]);
+  let g = await gueteklasseAm(ctx('/x'), 9.18, 48.7784); assert.ok(g.abgedeckt && g.klasse === 'A' && g.lizenz === 'dl-de/by-2-0', 'Güteklasse Stuttgart');
+  g = await gueteklasseAm(ctx('/x'), 8.2, 47.95); assert.ok(g.abgedeckt && g.klasse === null && g.text, 'Güteklasse Schwarzwald');
+  g = await gueteklasseAm(ctx('/x'), 9.99, 53.55); assert.equal(g.abgedeckt, false);
+  const h = await (await (await import('../functions/api/v1/haltestellen.js')).onRequestGet(ctx('/api/v1/haltestellen?lat=48.7784&lon=9.18'))).json(); assert.equal(h.gueteklasse.klasse, 'A'); }
+console.log('oevguete ok');

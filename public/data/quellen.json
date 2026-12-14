@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle. Quellen mit nutzung \"nur nicht kommerziell\" dürfen nur nicht kommerziell genutzt werden (Bedingung in nutzungsbedingung); die Schnittstelle gibt sie nur mit nutzung=nichtkommerziell aus.",
- "anzahl": 91,
+ "anzahl": 92,
  "quellen": [
   {
    "id": "vergabe",
@@ -908,6 +908,18 @@
    "stand": "Wöchentlich; gezählt an einem Dienstag, Samstag und Sonntag",
    "verarbeitung": "Je Haltestelle zählen alle Steige und Richtungen zusammen; jede Abfahrt außer dem letzten Halt einer Fahrt.",
    "grenzen": "Soll-Fahrplan, keine Echtzeit. Entfernung in Luftlinie. S-Bahn, Regional- und Fernverkehr heißen in den Daten nur „Bahn“. Große Knoten bestehen aus mehreren getrennten Haltestellen.",
+   "nutzung": "offen"
+  },
+  {
+   "id": "oevguete",
+   "titel": "ÖPNV-Güteklassen Baden-Württemberg",
+   "gruppe": "An der Adresse",
+   "url": "https://mobidata-bw.de/dataset/opnv-guteklassen",
+   "herausgeber": "Verkehrsministerium Baden-Württemberg (berechnet von Ramboll Management Consultants), über MobiData BW",
+   "lizenz": "dl-de/by-2-0",
+   "stand": "Datensatz aktualisiert am 1. Oktober 2026 (Dateien vom März 2026)",
+   "verarbeitung": "Die rund 24.000 Flächen um Haltestellen (je mit Güteklasse A bis I aus Haltestellenkategorie und Entfernung) werden je Klasse verschmolzen und auf Zellen von rund 58 m × 56 m gerastert; je Zelle gilt die beste Klasse am Zellmittelpunkt. Flächen „innerhalb von 1.260 m um eine Haltestelle der Kategorie VII“ erscheinen als „keine Güteklasse“ mit diesem Zusatz. Die Wörter zur Klasse (sehr gut bis schwach) setzt diese Seite; die Methode steht im ÖPNV-Report Baden-Württemberg 2024 des Verkehrsministeriums.",
+   "grenzen": "Nur Baden-Württemberg. Laut Land ist die Klasse immer zusammen mit Lage und Siedlungsstruktur zu bewerten. Durch das Raster kann am Rand einer Fläche die Nachbarklasse gelten. Die Klassen beruhen auf dem Fahrplan zum Zeitpunkt der Berechnung.",
    "nutzung": "offen"
   },
   {
