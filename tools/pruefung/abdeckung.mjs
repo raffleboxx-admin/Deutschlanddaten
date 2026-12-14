@@ -75,6 +75,7 @@ export const THEMEN = [
   ['breitband', 'Breitband', 'Wohnen und Umfeld', '/api/v1/breitband', (j) => (j.in_den_daten ? ['ja', ''] : ['leer', ''])],
   ['umfeld', 'Nahversorgung (OSM)', 'Wohnen und Umfeld', '/api/v1/umfeld', (j) => ['ja', '']],
   ['verkehrsmeldungen', 'Verkehrsmeldungen (BW)', 'Wohnen und Umfeld', '/api/live/verkehrsmeldungen', (j) => (j.abgedeckt === false ? ['fehlt', 'nur Baden-Württemberg'] : zahl(j.anzahl, 'Meldungen'))],
+  ['radzaehlung', 'Fahrradzählstellen (BW)', 'Wohnen und Umfeld', '/api/v1/radzaehlung', (j) => (j.abgedeckt === false ? ['fehlt', 'nur Baden-Württemberg'] : zahl(j.anzahl, 'Zählstellen'))],
   ['parken', 'Parkhäuser (ParkAPI BW)', 'Wohnen und Umfeld', '/api/v1/parken', (j) => (j.abgedeckt === false ? ['fehlt', 'nur Baden-Württemberg'] : zahl(j.auto.anzahl + j.fahrrad.anzahl, 'Anlagen'))],
   ['sharing', 'Leihräder (nextbike)', 'Wohnen und Umfeld', '/api/v1/sharing', (j) => (j.abgedeckt === false ? ['fehlt', j.grund || ''] : zahl(j.anzahl_stationen, 'Stationen'))],
   ['haltestellen', 'Haltestellen', 'Wohnen und Umfeld', '/api/v1/haltestellen', (j) => zahl(j.anzahl, 'Haltestellen')],
@@ -129,7 +130,7 @@ export const BLICKWINKEL = [
   ['energie', 'Energieberater und Installateure', 'Geht Erdwärme, gibt es ein Wärmenetz, wie alt und wie beheizt sind die Gebäude?',
     ['waerme', 'solar', 'regionalplan', 'gebaeude', 'energie', 'standort.geologie', 'grundwasser', 'wasserrecht', 'boden']],
   ['presse', 'Redaktionen und Kommunen', 'Wie steht die Gemeinde da, wo wird gebaut und vergeben, wo passieren Unfälle?',
-    ['gemeinde', 'kennzahlen', 'wirtschaft', 'unfaelle', 'gitter', 'gebaeude', 'vergabe', 'ort.baustellen', 'schulen', 'wahl']],
+    ['gemeinde', 'kennzahlen', 'wirtschaft', 'unfaelle', 'gitter', 'gebaeude', 'vergabe', 'ort.baustellen', 'schulen', 'wahl', 'radzaehlung']],
 ];
 const DA = new Set(['ja', 'leer']);
 // Einwohner je Land aus den Kreisdaten des Projekts (Summe der Kreise; Grundlage der Häufigkeitszahlen, Zensus 2022)

@@ -33,7 +33,7 @@ Nicht nutzbar: NINA/MoWaS (keine Lizenz gefunden), UFZ-Dürremonitor (nur wissen
 | Lärmschutzbereich BER | `inspire.brandenburg.de/services/am_fluglaermschutz_wfs` | dl-de/by-2-0 (geprüft 14.12.2026) | Bauauflage | klein | eingebaut 14.12.2026 (`v1/laerm`, Block `flug`, mit Münster/Osnabrück) |
 | ParkAPI MobiData BW | `api.mobidata-bw.de/park-api/…` | je Quelle (nur offene filtern) | Parken | mittel | eingebaut 14.12.2026 (`v1/parken`): 21 von 71 Quellen mit offener Lizenz (CC BY 4.0, CC0, dl-de/by-2-0), die übrigen werden nur gezählt |
 | GBFS Sharing (MobiData BW 106 Systeme, nextbike CC0) | `api.mobidata-bw.de/sharing/gbfs`, `gbfs.nextbike.net` | dl-de/by bzw. CC0 | Leihrad/Carsharing | mittel | nextbike eingebaut 14.12.2026 (`v1/sharing`, 45 Systeme, CC0-1.0 je `system_information`). MobiData BW geprüft: von 106 Systemen nennen 87 keine Lizenz im Feed, Bird und Lime eigene Nutzungsbedingungen, nur Car-ship dl-de/by-2-0 und Velo Fluo ODbL; deshalb nicht übernommen |
-| Radzählstellen (München, Hamburg, BW) | Stadtportale | dl-de/by | Radverkehr | mittel | Lizenz |
+| Radzählstellen (München, Hamburg, BW) | Stadtportale | dl-de/by | Radverkehr | mittel | BW eingebaut 14.12.2026 (`v1/radzaehlung`, Eco-Counter über MobiData BW, 179 Zählstellen, dl-de/by-2-0) |
 | ÖPNV-Güteklassen BW (eingebunden 14.12.2026 als Block `gueteklasse` in `v1/haltestellen`) | MobiData BW | dl-de/by | Anbindungsgüte | klein | ja |
 | Tankerkönig | `creativecommons.tankerkoenig.de` | CC BY 4.0 | Spritpreise | klein, Schlüssel nötig | Lizenz |
 | DB StaDa/FaSta (Aufzüge) | API-Marketplace | CC BY 4.0 | Aufzug defekt? | mittel, Schlüssel | Lizenz |

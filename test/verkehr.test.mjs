@@ -319,3 +319,10 @@ console.log('oevguete ok');
   assert.equal(j.anzahl, 1); assert.deepEqual(j.meldungen[0].arten, ['Sperrung oder Fahrstreifen gesperrt', 'Veranstaltung']); assert.equal(j.meldungen[0].ueberschrift, 'B27 Stuttgart'); assert.ok(j.meldungen[0].text.includes('& Umleitung')); assert.equal(j.lizenz, 'dl-de/by-2-0');
   assert.equal((await m.onRequestGet(ctx('/api/live/verkehrsmeldungen?lat=48.78&lon=9.18&umkreis=500'), async () => new Response(xml))).status, 400);
   console.log('verkehrsmeldungen ok'); }
+
+// Fahrradzählstellen BW
+{ const m = await import('../functions/api/v1/radzaehlung.js'), j = await (await m.onRequestGet(ctx('/api/v1/radzaehlung?lat=47.668&lon=9.177&umkreis=5'))).json();
+  assert.ok(j.abgedeckt && j.anzahl >= 1 && j.zaehlstellen[0].mittel_tag > 0 && j.zaehlstellen[0].betreiber && j.lizenz === 'dl-de/by-2-0' && j.zeitraum.length === 2);
+  assert.ok(j.zaehlstellen.every((s, i, a) => i === 0 || a[i - 1].entfernung_km <= s.entfernung_km));
+  assert.equal((await m.onRequestGet(ctx('/api/v1/radzaehlung?lat=47.668&lon=9.177&umkreis=90'))).status, 400);
+  console.log('radzaehlung ok', j.zaehlstellen[0].name, j.zaehlstellen[0].mittel_tag); }
