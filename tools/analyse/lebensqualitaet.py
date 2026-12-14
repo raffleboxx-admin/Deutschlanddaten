@@ -196,6 +196,7 @@ def main():
         w.writerows({s: x[s] for s in spalten} for x in aus)
 
     shutil.copyfile(WURZEL / 'docs/analyse/lebensqualitaet.csv', WURZEL / 'public/data/lebensqualitaet.csv')  # für die Seite (Blog, Quellen)
+    kartenebenen(aus)
     # Ausgabe für die Markdown-Datei
     kurz = {'Einkommen und Arbeit': 'Eink.', 'Wohnkosten': 'Wohnk.', 'Sicherheit': 'Sich.', 'Nahversorgung': 'Nahv.', 'Nahverkehr': 'ÖPNV', 'Internet': 'Netz'}
     z = lambda v: '–' if v is None else f'{v:.0f}'  # noqa: E731
@@ -221,6 +222,44 @@ def main():
     print('\nStädte gegen Landkreise (Mittel):', {b: (round(sum(x[b] for x in st if x[b] is not None) / len(st)), round(sum(x[b] for x in lk if x[b] is not None) / len(lk))) for b in ['index', *BEREICHE]})
     print('Kreise mit fehlenden Bereichen:', [(x['name'], x['bereiche_mit_daten']) for x in aus if x['bereiche_mit_daten'] < len(BEREICHE)])
     print('Deutschland gesamt (Einwohner gewichtet):', {s: round(sum(int(x['einwohner']) * x[s] for x in aus if x[s] is not None) / sum(int(x['einwohner']) for x in aus if x[s] is not None), 1) for s in ['oepnv_pct', 'gigabit_pct', 'nah_supermarkt_pct', 'nah_arzt_pct', 'mietlast_pct']})
+
+
+LQ_IDS = {'index': 'lq', 'Einkommen und Arbeit': 'lq_arbeit', 'Wohnkosten': 'lq_wohnkosten', 'Sicherheit': 'lq_sicherheit',
+          'Nahversorgung': 'lq_nahversorgung', 'Nahverkehr': 'lq_nahverkehr', 'Internet': 'lq_internet'}
+
+
+def kartenebenen(aus):
+    """Index und die sechs Bereiche als Kreisebenen der Karte (Gruppe Lebensqualität) in public/data/kreise.json und ebenen.json."""
+    daten = WURZEL / 'public' / 'data'
+    kreise = json.loads((daten / 'kreise.json').read_text(encoding='utf-8'))
+    je = {x['ags']: x for x in aus}
+    for k in kreise:
+        x = je.get(k['ags'])
+        for sp, i in LQ_IDS.items():
+            k['v'][i] = [x.get(sp) if x else None, None, None]
+    def mittel(sp):
+        z = [(x[sp], int(x['einwohner'])) for x in aus if x.get(sp) is not None]
+        return round(sum(v * e for v, e in z) / sum(e for _, e in z), 1)
+    grund = ('Setzung dieser Seite, keine amtliche Kennzahl: je Kennzahl der Perzentilrang des Kreises unter allen Kreisen (0 bis 100, 100 = günstigster Wert), '
+             'je Bereich der Mittelwert seiner Kennzahlen, der Index als Mittel der sechs gleich gewichteten Bereiche. Ein hoher Wert heißt nur: Der Kreis liegt bei diesen Kennzahlen '
+             'weiter vorn als andere. Was jemandem wichtig ist, gewichtet jeder anders; einzelne Adressen bewertet die Seite nicht. Herleitung im Blogbeitrag „Lebensqualität je Kreis“, '
+             'alle Werte in data/lebensqualitaet.csv. ')
+    ebenen = []
+    for sp, i in LQ_IDS.items():
+        if sp == 'index':
+            name, text, extra = 'Lebensqualitäts-Index', 'Mittel der sechs Bereiche Einkommen und Arbeit, Wohnkosten, Sicherheit, Nahversorgung, Nahverkehr und Internet', ''
+        else:
+            name, text = sp, 'Bereich des Lebensqualitäts-Index: ' + '; '.join(t for _, _, t in BEREICHE[sp])
+            extra = 'Kennzahlen: ' + '; '.join(t for _, _, t in BEREICHE[sp]) + '. '
+        ebenen.append({'id': i, 'schluessel': '', 'name': name, 'text': text, 'trend': False, 'gruppe': 'Lebensqualität', 'jahr': 2026, 'wort': '', 'aq': False,
+                       'art': 'wert', 'einheit': 'Punkte von 100', 'dez': 0, 'bund': mittel(sp), 'kuerzel': 'Setzung dieser Seite',
+                       'lizenz': 'aus den Quellen der Kennzahlen (dl-de/by-2-0, CC BY 4.0, ODbL)',
+                       'hinweis': grund + extra + 'Bundesweit steht der nach Einwohnern gewichtete Mittelwert der Kreise.'})
+    meta = json.loads((daten / 'ebenen.json').read_text(encoding='utf-8'))
+    meta['ebenen'] = [e for e in meta['ebenen'] if e['id'] not in LQ_IDS.values()] + ebenen
+    (daten / 'kreise.json').write_text(json.dumps(kreise, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    (daten / 'ebenen.json').write_text(json.dumps(meta, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    print('Kartenebenen Lebensqualität:', len(ebenen))
 
 
 if __name__ == '__main__':
