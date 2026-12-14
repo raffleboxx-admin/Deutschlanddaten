@@ -113,15 +113,15 @@ Drei Nachsuchen (Nord: SH, HH, HB, NI, MV; Ost: BE, BB, SN, ST, TH; Süd/West: B
 | Bebauungspläne (XPlanung) | ST | `xplan2.geodatenportal.sachsen-anhalt.de/xplansyn-wfs/services/xplansynwfs` | dl-de/zero-2-0 (Metadaten) | ja (Halle) | nicht eingebaut: Metadaten verlangen für andere Websites die Zustimmung der Kommune (siehe unten) |
 | Bodenkarte BGK100 | TH | `geoproxy.geoportal-th.de/geoproxy/services/bodengeologie` (`bgk100`) | CC BY 4.0 | ja | `v1/boden` |
 | Bodendaten LAGB (MMK) | ST | ArcGIS `LAGB_Bodendaten_B1_OpenData/MapServer`, Ebene 331 | CC BY 4.0 | ja | eingebaut (im Code geprüft am 14.12.2026: `lib/boden.js`) |
-| Ingenieurgeologische Karte | BE | WMS `gdi.berlin.de/services/wms/ua_ingenieurgeologkarte_2017` | dl-de/zero-2-0 | ja | nur Teilgebiete |
+| Ingenieurgeologische Karte | BE | WMS `gdi.berlin.de/services/wms/ua_ingenieurgeologkarte_2017` | dl-de/zero-2-0 | ja | abgeschlossen 14.12.2026: der WMS enthält nur Bohrpunkte und Blattschnitte, keine Flächen am Punkt |
 | Bodenübersichtskarte BÜK300, Konzeptbodenkarte (WCS `kbk_wcs`) | BB | `inspire.brandenburg.de/services/bokarten_wms` (`grundk_buek300`) | dl-de/by-2-0 | ja | eingebaut (im Code geprüft am 14.12.2026: `lib/boden.js`) |
-| Ingenieurgeologische Karte IGK50 (Baugrund) | NI | `nibis.lbeg.de/net3/public/ogc.ashx?NodeId=193`, Ebene L152 | CC BY 4.0 | ja | `v1/boden` bzw. `v1/georisiko` |
+| Ingenieurgeologische Karte IGK50 (Baugrund) | NI | `nibis.lbeg.de/net3/public/ogc.ashx?NodeId=193`, Ebene L152 | CC BY 4.0 | ja | eingebaut 14.12.2026 (`v1/boden`, Niedersachsen: Baugrundklasse, Bodengruppe DIN 18196, Tragfähigkeit und Hinweis der IGK50 am Punkt) |
 | Grundwasseroberfläche HK50 | NI | wie oben, Ebene L159 | CC BY 4.0 | ja | geschlossen: Höhe in m NN, kein Flurabstand |
 | Bodenkarte BK50 | SH | `umweltgeodienste.schleswig-holstein.de/WMS_BodenkundlicheKarten` (`BK50_Karte`) | CC BY 4.0 | ja | eingebaut (im Code geprüft am 14.12.2026: `lib/boden.js`) |
 | Archäologische Denkmale | SH | CSV (Flächen) | CC0 | Datei | Baudenkmale nur als Adressliste (CC BY 4.0) |
 | Bodenrichtwerte 2026 | HH | GML-Datei im Transparenzportal, OGC-API `uek_normierte_bodenrichtwerte` | dl-de/by-2-0 | ja | eingebaut 14.12.2026 (`v1/bodenrichtwert`, Hamburg aus `OHNE` entfernt; Lizenz dl-de/by-2-0 laut Transparenzportal, normierte Spanne je Baublock) |
 | Baudenkmale, Straßenlärm 2022 | Rostock | WFS der Stadt | CC0 | ja | eingebaut (im Code geprüft am 14.12.2026: `lib/denkmal.js`) |
-| Geologische Karte 1:5.000, Bodenformen | HH | Dienste der Urban Data Platform | dl-de/by-2-0 | ja | Baugrund Hamburg |
+| Geologische Karte 1:5.000, Bodenformen | HH | Dienste der Urban Data Platform | dl-de/by-2-0 | ja | eingebaut 14.12.2026 (`v1/boden`, Hamburg über die OGC-API: Bodenformengesellschaft, Geologische Karte 1:5.000, Versickerungspotential) |
 
 ### Zur Entscheidung
 
@@ -162,4 +162,4 @@ Weiter draußen, mit Grund:
 - Denkmäler Sachsen (keine Lizenz), Bayern (CC BY-ND), Mecklenburg-Vorpommern (CC BY-SA 3.0, nicht geprüft eingebunden).
 - Straßenlärm Bayern: Hauptverkehrsstraßen antworten am selben Punkt abwechselnd mit Pegel und NoData; die Ballungsraum-Ebenen wären nach mehrtägiger Prüfung möglich.
 - Grundwasser: HK100 Bayern, HK50 Baden-Württemberg und HK50 Niedersachsen (L159) nennen keinen Flurabstand; Bohrpunkte RP `gwfa` ohne Messdatum.
-- Bodenkarte Hamburg, Bremen, Mecklenburg-Vorpommern: kein Landesdienst gefunden. NI IGK50 (L152) nur als mögliche Ergänzung.
+- Bodenkarte Bremen, Mecklenburg-Vorpommern: kein Landesdienst gefunden. Hamburg und NI IGK50 (L152) seit 14.12.2026 in `v1/boden`. Ingenieurgeologische Karte Berlin: der WMS enthält nur Bohrpunkte und Blattschnitte, keine Flächen am Punkt; abgeschlossen.
