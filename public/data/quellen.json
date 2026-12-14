@@ -1214,7 +1214,7 @@
    "herausgeber": "OpenFreeMap, © OpenMapTiles, © OpenStreetMap-Mitwirkende",
    "lizenz": "ODbL",
    "stand": "Laufend",
-   "verarbeitung": "Straßen im Bau stammen aus denselben Kacheln.",
+   "verarbeitung": "Einrichtungen (Geschäfte, Ärzte, Schulen und andere) als farbige Punkte nach Art, Flächennutzung, Hausnummern und die Markierung einer gesuchten Straße kommen aus denselben Kacheln. Straßen im Bau stammen aus denselben Kacheln.",
    "nutzung": "offen"
   },
   {

@@ -173,3 +173,15 @@ ul.gbl li small{margin-left:auto}
 #wlgi .wlt{margin:6px 0 4px}#wlgi .wld{margin:6px 0 10px;padding-top:6px;border-top:1px solid var(--line)}#wlgi .wld span{color:var(--mute,#9aa3b5)}#wlgi .wld small{display:block;color:var(--mute,#9aa3b5);margin-top:3px}
 #wlgi .wli{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}#wlgi .wli img{max-width:100%;background:#fff;border-radius:3px}#wlgi .wle{display:flex;align-items:center;gap:6px;width:100%}#wlgi .wle img{background:transparent;flex:none}
 @media (max-width:900px){#wlg{width:auto}}
+
+/* Themen-Fokus: Kasten oben in der Ortsauskunft und Hinweis auf der Karte */
+.fokus{margin:0 0 14px;padding:12px 14px 6px;border:1px solid var(--glow);border-radius:12px;background:#ffd16610}
+.fokus .fkopf{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px;font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.fokus .fkopf b{color:var(--glow);font-weight:600}
+.fkzu{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:0 12px;min-height:36px;font:inherit;font-size:12px;text-transform:none;letter-spacing:0;cursor:pointer}
+.fokus>details.fold{border:0;margin:0}.fokus>details.fold>summary{font-size:16px}
+.fokus h3:first-child{margin-top:4px}
+.fokus .strasse{margin:2px 0 10px;padding:8px 10px;border-left:3px solid #4dd8ff;background:#4dd8ff12;border-radius:0 8px 8px 0;font-size:14px}
+.fokchip{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:6;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--glow);background:#0b1020e6;color:var(--ink);font:inherit;font-size:13px;cursor:pointer;backdrop-filter:blur(6px);white-space:nowrap}
+.fokchip b{color:var(--glow);font-weight:600}
+@media (max-width:900px){.fokchip{top:auto;bottom:10px;left:auto;right:12px;transform:none}}
