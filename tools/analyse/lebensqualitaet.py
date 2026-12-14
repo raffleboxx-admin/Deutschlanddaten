@@ -10,7 +10,7 @@ die Tabellen für docs/analyse/lebensqualitaet.md stehen auf stdout.
 
 Aufruf: python3 tools/analyse/lebensqualitaet.py   (vorher bei neuen Kreisdaten: python3 tools/analyse/regionen.py)
 """
-import csv, gzip, json, pathlib, sys
+import csv, gzip, json, pathlib, shutil, sys
 from collections import defaultdict
 
 import numpy as np
@@ -195,6 +195,7 @@ def main():
         w.writeheader()
         w.writerows({s: x[s] for s in spalten} for x in aus)
 
+    shutil.copyfile(WURZEL / 'docs/analyse/lebensqualitaet.csv', WURZEL / 'public/data/lebensqualitaet.csv')  # für die Seite (Blog, Quellen)
     # Ausgabe für die Markdown-Datei
     kurz = {'Einkommen und Arbeit': 'Eink.', 'Wohnkosten': 'Wohnk.', 'Sicherheit': 'Sich.', 'Nahversorgung': 'Nahv.', 'Nahverkehr': 'ÖPNV', 'Internet': 'Netz'}
     z = lambda v: '–' if v is None else f'{v:.0f}'  # noqa: E731
