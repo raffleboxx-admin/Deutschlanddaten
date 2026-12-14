@@ -193,3 +193,5 @@ ul.gbl li small{margin-left:auto}
 .poileg.zu{gap:0}
 @media (max-width:900px){.poileg{top:56px;left:12px;max-width:190px}.poileg .pl{font-size:11.5px}}
 .maplibregl-popup{z-index:8} /* Fenster über Legenden und Knöpfen der Karte */
+.sum>div.fkz{cursor:pointer;transition:border-color .15s}.sum>div.fkz:hover,.sum>div.fkz:focus-visible{border-color:var(--glow)}
+.sum>div.fkz>span::after{content:' ›';color:var(--dim)}
