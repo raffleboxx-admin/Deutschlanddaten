@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle. Quellen mit nutzung \"nur nicht kommerziell\" dürfen nur nicht kommerziell genutzt werden (Bedingung in nutzungsbedingung); die Schnittstelle gibt sie nur mit nutzung=nichtkommerziell aus.",
- "anzahl": 86,
+ "anzahl": 87,
  "quellen": [
   {
    "id": "vergabe",
@@ -241,6 +241,18 @@
    "stand": "Wöchentlich neu abgerufen im Daten-Workflow (python3 tools/erdbeben/build.py); GEOFON bittet, den Dienst höchstens etwa einmal je Minute abzufragen, deshalb liegt der Katalog als Datei vor",
    "verarbeitung": "Beben ab Magnitude 2 seit dem 1. Januar 2000 in Deutschland und den Grenzgebieten (4,5 bis 16 °O, 46,5 bis 55,5 °N); als Sprengung oder anders gekennzeichnete Ereignisse bleiben weg. Am Punkt: Zahl der Beben im Umkreis von 50 km Luftlinie zum Epizentrum, das stärkste und die fünf jüngsten.",
    "grenzen": "GEOFON ist ein weltweiter Katalog; kleine Beben in Deutschland sind unvollständig erfasst, die Erdbebendienste der Länder verzeichnen mehr. Keine Aussage über die Erdbebenzone nach DIN EN 1998-1/NA und keine Bemessungsgrundlage.",
+   "nutzung": "offen"
+  },
+  {
+   "id": "emissionen",
+   "titel": "Industriebetriebe mit Emissionen (PRTR)",
+   "gruppe": "Für Bauunternehmen",
+   "url": "https://thru.de/downloads/",
+   "herausgeber": "Umweltbundesamt, Schadstofffreisetzungs- und -verbringungsregister PRTR",
+   "lizenz": "Nutzungsbedingungen von thru.de: Herunterladen und sonstige Nutzung frei zugänglicher Inhalte sind erlaubt, wenn auf thru.de als Quelle hingewiesen wird und die Inhalte weder verändert noch verfälscht werden",
+   "stand": "Export vom 16. März 2026, Berichtsjahr 2024; jährlich neu mit python3 tools/emissionen/build.py aus dem CSV-Export",
+   "verarbeitung": "Aus der Datei „Freisetzung“ das jüngste Berichtsjahr: je Betrieb Name, Ort, Branche, Tätigkeit, Lage und alle gemeldeten Freisetzungen (Schadstoff, Luft, Wasser oder Boden, Kilogramm je Jahr, Bestimmungsmethode), Mengen unverändert. 1.385 Betriebe. Am Punkt die Betriebe im Umkreis (Standard 5 km), die nächsten zuerst.",
+   "grenzen": "Nur Betriebe mit Tätigkeiten nach Anhang I der PRTR-Verordnung und nur Mengen über dem Schwellenwert; die übrigen Betriebe melden nicht. Die gemeldete Menge sagt nichts über die Belastung am Punkt. Abfälle und Abwasser, die an Kläranlagen gehen, sind nicht enthalten. Bei wenigen Betrieben ist der Name aus Gründen der Geheimhaltung nicht veröffentlicht.",
    "nutzung": "offen"
   },
   {
