@@ -153,7 +153,7 @@ Fragen: Wie steht die Gemeinde da? Wo wird gebaut und vergeben? Wo passieren Unf
 
 - **Gut:** Gemeindedaten, INKAR mit Zeitreihen, Arbeitsmarkt und Insolvenzen, Unfälle und Vergaben sind überall vorhanden.
 - **Lücken:** Baustellen der Länder.
-- **Wo der Wert liegt:** Diese Gruppe braucht weniger neue Quellen als **Vergleiche und Ausfuhr**: Kreise nebeneinander, Zeitreihen als CSV, die Matrix selbst als Beleg der Datenlage. Die Regionalanalyse und der Lebensqualitäts-Index (`regionen.md`, `lebensqualitaet.md`) gehen in diese Richtung. Eine Seite „Datenlage je Land“ aus `abdeckung.json` wäre für Redaktionen selbst eine Geschichte.
+- **Wo der Wert liegt:** Diese Gruppe braucht weniger neue Quellen als **Vergleiche und Ausfuhr**: Kreise nebeneinander, Zeitreihen als CSV, die Matrix selbst als Beleg der Datenlage. Die Regionalanalyse und der Lebensqualitäts-Index (`regionen.md`, `lebensqualitaet.md`) gehen in diese Richtung. Die Seite „Datenlage je Land“ (`public/datenlage.html`, seit 14. Dezember 2026) zeigt die Matrix, die Werte je Blickwinkel und den Grund jeder Lücke aus `abdeckung.json`, mit CSV-Ausfuhr.
 
 ## Rangliste: Was als Nächstes, nach Wert und Machbarkeit
 
