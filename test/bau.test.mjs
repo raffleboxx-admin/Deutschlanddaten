@@ -194,3 +194,14 @@ print(json.dumps([b(x('VOB', 'WORKS', 'Öffentliche Ausschreibung')), b(x('VOB',
   assert.equal(n.gebaeudeart, 'Nichtwohngebäude'); assert.equal(n.waermerelevanz, 'beheizt'); assert.equal(n.eignung_heute, null);
   assert.equal(l.gefunden, false); assert.equal(w.lizenz, 'dl-de/zero-2-0'); assert.ok(urls[0].includes('typeNames=gebaeudeeignung_waerme:a_waermeversorg_gebaeudedaten_2022') && urls[0].includes(',EPSG:4326'));
   console.log('waerme berlin ok'); }
+
+// Regionalplan Bayern (RISBY): Auswertung der FeatureInfo und Abdeckung; Abruf gestellt
+{ const rp = await import('../lib/regionalplan.js'), urls = [];
+  const xml = '<?xml version="1.0"?><FeatureInfoResponse xmlns="http://www.esri.com/wms"><FIELDS OBJECTID="1" PROJEKTNR="0/110036/00/00" SIGNATUR="R15TRW" TEXT="CHA 36" SUCHNAME="Vorranggebiet für Windenergie - CHA 36 nordwestlich Obernried" Shape="Polygon"></FIELDS><FIELDS OBJECTID="2" PROJEKTNR="0/110005/00/00" SIGNATUR="R11NBL" TEXT="" SUCHNAME="Landschaftliches Vorbehaltsgebiet"></FIELDS><FIELDS OBJECTID="3" PROJEKTNR="0/110005/00/00" SIGNATUR="R11NBL" TEXT="" SUCHNAME="Landschaftliches Vorbehaltsgebiet"></FIELDS><FIELDS OBJECTID="4" PROJEKTNR="0/140416/00/00" SIGNATUR="R21NRG" TEXT="var" SUCHNAME="Regionaler Grünzug 3"></FIELDS><FIELDS OBJECTID="5" SIGNATUR="R99X" SUCHNAME="unbekannt"></FIELDS></FeatureInfoResponse>';
+  const f = rp.festlegungenAusXml(xml);
+  assert.deepEqual(f.map((x) => x.thema + '|' + x.festlegung + '|' + x.nummer + '|' + x.region), ['Windenergie|Vorranggebiet|CHA 36|11', 'Natur und Landschaft|Landschaftliches Vorbehaltsgebiet|null|11', 'Freiraum|Regionaler Grünzug|null|14']);
+  assert.ok(/ausgeschlossen/.test(f[0].bedeutung) && /Gewicht/.test(f[1].bedeutung)); assert.throws(() => rp.festlegungenAusXml('<html>'));
+  const r = await rp.regionalplanAm(ctx('/x'), 12.6605, 49.3275, async (u) => { urls.push(u); return new Response(xml); });
+  assert.ok(r.abgedeckt && r.wind.vorranggebiet && !r.wind.vorbehaltsgebiet && r.anzahl === 3 && r.lizenz === 'CC BY 4.0' && urls[0].startsWith('https://risby.bayern.de/RisGate/servlet/Regionalplanung?') && urls[0].includes('R15TRW_XF') && urls[0].includes('INFO_FORMAT=text/xml'));
+  assert.equal((await rp.regionalplanAm(ctx('/x'), 10.0, 53.55, async () => { throw new Error('kein Abruf'); })).abgedeckt, false);
+  console.log('regionalplan ok'); }
