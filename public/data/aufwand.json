@@ -3,7 +3,7 @@
  "hinweis": "Im Repo gemessen: die Schnittstelle eines Themas mit ihren Dateien in lib/ und die Skripte, die ihre Daten aufbereiten (tools/). Dienste = verschiedene fremde Rechner, die dieser Code anfragt. Änderungen = Commits an diesen Dateien seit Projektbeginn (8. Dezember 2026). Arbeitszeit ist nicht erfasst.",
  "gesamt": {
   "themen": 54,
-  "fremde_rechner": 97,
+  "fremde_rechner": 98,
   "abfragearten": [
    "WMS",
    "WFS",
@@ -30,10 +30,10 @@
    "ODbL",
    "GeoNutzV"
   ],
-  "code_kb": 689,
+  "code_kb": 696,
   "quellen": 107,
   "bildebenen_dienste": 84,
-  "commits": 233
+  "commits": 239
  },
  "themen": [
   {
@@ -687,11 +687,11 @@
     "waerme",
     "waermesh"
    ],
-   "code_kb": 44.1,
+   "code_kb": 50.5,
    "aufbereitung_kb": 6.5,
-   "zeilen": 471,
-   "dienste": 13,
-   "dienste_live": 11,
+   "zeilen": 508,
+   "dienste": 17,
+   "dienste_live": 15,
    "dienste_aufbereitung": 2,
    "rechner": [
     "api.hamburg.de",
@@ -700,12 +700,16 @@
     "geoportal.saarland.de",
     "geoportal.stadt-koeln.de",
     "geoportal.trier.de",
+    "inspire.brandenburg.de",
+    "mapserver.lgb-rlp.de",
     "nibis.lbeg.de",
     "service.gdi-sh.de",
+    "www.deegree.org",
     "www.geodatenportal.sachsen-anhalt.de",
     "www.hamburg.de",
     "www.hamm.de",
     "www.lfu.bayern.de",
+    "www.lgb-rlp.de",
     "www.wms.nrw.de"
    ],
    "abfragearten": [
