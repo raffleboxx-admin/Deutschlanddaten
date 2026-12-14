@@ -1,0 +1,26 @@
+{
+ "quelle": "Verkehrsministerium Baden-Württemberg: ÖPNV-Güteklassen Baden-Württemberg (berechnet von Ramboll Management Consultants), über MobiData BW",
+ "quelle_url": "https://mobidata-bw.de/dataset/opnv-guteklassen",
+ "lizenz": "dl-de/by-2-0",
+ "stand": "Datensatz aktualisiert 1. Oktober 2026 (Dateien vom März 2026)",
+ "abruf": "2026-12-14",
+ "land": "08",
+ "x0": 7.0,
+ "y0": 47.0,
+ "kante_grad": 0.1,
+ "spalten": 125,
+ "zeilen": 200,
+ "kacheln": 506,
+ "klassen": [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "F",
+  "G",
+  "H",
+  "I",
+  "VII"
+ ]
+}
