@@ -5,15 +5,71 @@ Quelle: MobiData BW, Datensatz „Eco-Counter Fahrradzähler“, Stundenwerte je
 https://mobidata-bw.de/daten/eco-counter/v2/fahrradzaehler_stundenwerten_JJJJMM.csv.gz, Lizenz dl-de/by-2-0.
 Gerechnet wird je Zählstelle über die letzten zwölf vollen Monate: Tagessummen (Spalte channels_all) nur aus Tagen mit
 24 gültigen Stunden, daraus Mittel je Tag, je Werktag (Mo–Fr) und Wochenendtag, Mittel je Monat und der stärkste Tag.
+Dazu München: Landeshauptstadt München, Mobilitätsreferat, „Daten der Raddauerzählstellen München“ (Tageswerte je Monat,
+Datensätze daten-der-raddauerzaehlstellen-muenchen-JJJJ auf opendata.muenchen.de, dl-de/by-2-0), Lage aus dem WFS
+mor_wfs:raddauerzaehlstellen; die jüngsten zwölf veröffentlichten Monate (München veröffentlicht mit Verzug).
 Ausgabe: public/data/radzaehl.json. Aufruf: python3 tools/radzaehl/build.py [Ordner mit den .csv.gz] (monatlich).
 """
-import csv, gzip, io, json, pathlib, sys, urllib.request
+import csv, gzip, io, json, pathlib, re, sys, urllib.request
 from collections import defaultdict
 from datetime import date
 
 WURZEL = pathlib.Path(__file__).resolve().parents[2]
 ZIEL = WURZEL / 'public' / 'data' / 'radzaehl.json'
 URL = 'https://mobidata-bw.de/daten/eco-counter/v2/fahrradzaehler_stundenwerten_{m}.csv.gz'
+MUC_CKAN = 'https://opendata.muenchen.de/api/3/action/package_show?id=daten-der-raddauerzaehlstellen-muenchen-{j}'
+MUC_WFS = 'https://geoportal.muenchen.de/geoserver/mor_wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typeName=mor_wfs:raddauerzaehlstellen&outputFormat=application/json&srsName=EPSG:4326'
+
+
+def holen(url):
+    return urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'opendata-client'}), timeout=300).read()
+
+
+def statistik(voll):
+    wt = [v for d, v in voll.items() if date.fromisoformat(d).weekday() < 5]
+    we = [v for d, v in voll.items() if date.fromisoformat(d).weekday() >= 5]
+    jm = defaultdict(list)
+    for d, v in voll.items():
+        jm[d[:7]].append(v)
+    sp = max(voll.items(), key=lambda x: x[1])
+    return {'tage': len(voll), 'mittel_tag': round(sum(voll.values()) / len(voll)), 'mittel_werktag': round(sum(wt) / len(wt)) if wt else None,
+            'mittel_wochenende': round(sum(we) / len(we)) if we else None, 'je_monat': {k: round(sum(v) / len(v)) for k, v in sorted(jm.items())},
+            'staerkster_tag': {'datum': sp[0], 'anzahl': sp[1]}, 'letzter_tag': max(voll)}
+
+
+def muenchen():
+    res = []
+    for j in range(date.today().year - 1, date.today().year + 1):
+        try:
+            pk = json.loads(holen(MUC_CKAN.format(j=j)))['result']
+        except Exception as e:  # noqa: BLE001
+            print('München', j, e, file=sys.stderr)
+            continue
+        if pk.get('license_id') not in ('dl-by-de/2.0', 'dl-de-by-2.0'):
+            sys.exit('München: Lizenz geändert: ' + str(pk.get('license_id')))
+        for r in pk['resources']:
+            m = re.search(r'rad_(\d{4})_(\d{2})_tage\.csv$', r['url'])
+            if m:
+                res.append((m.group(1) + '-' + m.group(2), r['url']))
+    res = sorted(res)[-12:]
+    lage = {f['properties']['zaehlstelle']: f for f in json.loads(holen(MUC_WFS))['features']}
+    tage = defaultdict(dict)
+    for _, url in res:
+        for r in csv.DictReader(io.StringIO(holen(url).decode('utf-8-sig'))):
+            try:
+                tage[r['zaehlstelle'].strip()][r['datum'].replace('.', '-')] = int(float(r['gesamt']))
+            except (ValueError, KeyError):
+                continue
+    aus = []
+    for name, voll in tage.items():
+        f = lage.get(name)
+        if not f or len(voll) < 30:
+            continue
+        p = f['properties']
+        aus.append({'id': 'muc-' + name.lower(), 'name': p.get('zaehlstelle_lang') or name, 'betreiber': 'Landeshauptstadt München', 'lon': round(p['longitude'], 5), 'lat': round(p['latitude'], 5),
+                    **statistik(voll), 'zeitraum': [res[0][0], res[-1][0]], 'quelle': 'Landeshauptstadt München, Mobilitätsreferat: Daten der Raddauerzählstellen', 'lizenz': 'dl-de/by-2-0'})
+    print(len(aus), 'Zählstellen München', res[0][0] if res else '', 'bis', res[-1][0] if res else '')
+    return aus
 
 
 def monate():
@@ -31,7 +87,7 @@ def monate():
 def lies(m, ordner):
     if ordner:
         return (ordner / f'h_{m}.csv.gz').read_bytes()
-    return urllib.request.urlopen(urllib.request.Request(URL.format(m=m), headers={'User-Agent': 'opendata-client'}), timeout=300).read()
+    return holen(URL.format(m=m))
 
 
 def main():
@@ -54,20 +110,12 @@ def main():
         voll = {d: v[0] for d, v in tage[i].items() if v[1] >= 24}
         if len(voll) < 30 or not (5.5 < lon < 15.5 and 47 < lat < 55.2):
             continue
-        wt = [v for d, v in voll.items() if date.fromisoformat(d).weekday() < 5]
-        we = [v for d, v in voll.items() if date.fromisoformat(d).weekday() >= 5]
-        jm = defaultdict(list)
-        for d, v in voll.items():
-            jm[d[:7]].append(v)
-        sp = max(voll.items(), key=lambda x: x[1])
-        aus.append({'id': i, 'name': name, 'betreiber': betr, 'lon': round(lon, 5), 'lat': round(lat, 5), 'tage': len(voll),
-                    'mittel_tag': round(sum(voll.values()) / len(voll)), 'mittel_werktag': round(sum(wt) / len(wt)) if wt else None,
-                    'mittel_wochenende': round(sum(we) / len(we)) if we else None,
-                    'je_monat': {k: round(sum(v) / len(v)) for k, v in sorted(jm.items())}, 'staerkster_tag': {'datum': sp[0], 'anzahl': sp[1]},
-                    'letzter_tag': max(voll)})
+        aus.append({'id': i, 'name': name, 'betreiber': betr, 'lon': round(lon, 5), 'lat': round(lat, 5), **statistik(voll),
+                    'zeitraum': [ms[0][:4] + '-' + ms[0][4:], ms[-1][:4] + '-' + ms[-1][4:]], 'quelle': 'MobiData BW, Eco-Counter Fahrradzähler', 'lizenz': 'dl-de/by-2-0'})
+    aus += muenchen()
     aus.sort(key=lambda x: x['id'])
     ZIEL.write_text(json.dumps({'stand': date.today().isoformat(), 'zeitraum': [ms[0][:4] + '-' + ms[0][4:], ms[-1][:4] + '-' + ms[-1][4:]],
-                                'quelle': 'MobiData BW, Eco-Counter Fahrradzähler (Kommunen und Landkreise in Baden-Württemberg)', 'lizenz': 'dl-de/by-2-0',
+                                'quelle': 'MobiData BW, Eco-Counter Fahrradzähler (Kommunen und Landkreise in Baden-Württemberg); Landeshauptstadt München, Raddauerzählstellen', 'lizenz': 'dl-de/by-2-0',
                                 'stellen': aus}, ensure_ascii=False, separators=(',', ':')))
     print(len(aus), 'Zählstellen', ms[0], 'bis', ms[-1])
 

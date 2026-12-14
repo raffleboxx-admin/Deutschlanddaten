@@ -1008,14 +1008,14 @@
   },
   {
    "id": "radzaehlung",
-   "titel": "Fahrradzählstellen Baden-Württemberg",
+   "titel": "Fahrradzählstellen Baden-Württemberg und München",
    "gruppe": "An der Adresse",
    "url": "https://www.mobidata-bw.de/dataset/eco-counter-fahrradzahler",
    "herausgeber": "Kommunen und Landkreise in Baden-Württemberg (Eco-Counter-Zählstellen), bereitgestellt von MobiData BW",
-   "lizenz": "dl-de/by-2-0",
-   "stand": "Stundenwerte Dezember 2025 bis November 2026 (179 Zählstellen); monatlich neu gerechnet",
-   "verarbeitung": "Tagessummen beider Richtungen je Zählstelle aus den Monatsdateien mit Stundenwerten; nur Tage mit 24 gültigen Stunden. Daraus Mittel je Tag, Werktag (Montag bis Freitag) und Wochenendtag, Mittel je Monat und der stärkste Tag. Stellen mit weniger als 30 vollständigen Tagen fehlen.",
-   "grenzen": "Nur Baden-Württemberg. Einige Stellen zählen Rad- und Fußverkehr gemeinsam. Ausfälle der Zählgeräte senken die Zahl der Tage, nicht das Mittel. Die Zahl gilt für den Querschnitt an der Zählstelle.",
+   "lizenz": "dl-de/by-2-0 (beide)",
+   "stand": "Baden-Württemberg: Stundenwerte Dezember 2025 bis November 2026 (179 Zählstellen); München: Tageswerte Oktober 2025 bis September 2026 (5 Zählstellen, die Stadt veröffentlicht mit Verzug). Monatlich neu gerechnet",
+   "verarbeitung": "Tagessummen beider Richtungen je Zählstelle aus den Monatsdateien mit Stundenwerten (Baden-Württemberg; nur Tage mit 24 gültigen Stunden) oder Tageswerten (München, Lage aus dem WFS der Stadt). Daraus Mittel je Tag, Werktag (Montag bis Freitag) und Wochenendtag, Mittel je Monat und der stärkste Tag. Stellen mit weniger als 30 vollständigen Tagen fehlen.",
+   "grenzen": "Nur Baden-Württemberg und München. Einige Stellen zählen Rad- und Fußverkehr gemeinsam. Ausfälle der Zählgeräte senken die Zahl der Tage, nicht das Mittel. Die Zahl gilt für den Querschnitt an der Zählstelle.",
    "nutzung": "offen"
   },
   {
