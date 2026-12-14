@@ -297,3 +297,15 @@ console.log('oevguete ok');
   const k = await (await m.onRequestGet(ctx('/api/v1/sharing?lat=54.0&lon=10.0'), holen)).json(); assert.equal(k.abgedeckt, false);
   assert.equal((await m.onRequestGet(ctx('/api/v1/sharing?lat=51.3&lon=12.3&umkreis=5000'), holen)).status, 400);
   console.log('sharing ok'); }
+
+// Parken (ParkAPI MobiData BW, nur offene Lizenzen)
+{ const pk = await import('../lib/parken.js');
+  assert.equal(pk.offeneLizenz('dl-de/by-2-0'), 'dl-de/by-2-0'); assert.equal(pk.offeneLizenz('Datenlizenz Deutschland – Namensnennung – Version 2.0'), 'dl-de/by-2-0'); assert.equal(pk.offeneLizenz('CC 0 1.0'), 'CC0-1.0');
+  assert.equal(pk.offeneLizenz('Creative Commons Namensnennung - 4.0 International (CC-BY 4.0)'), 'CC BY 4.0'); assert.equal(pk.offeneLizenz('Nutzungsbedingungen der Toll Collect GmbH'), null); assert.equal(pk.offeneLizenz(null), null);
+  const holen = async (u) => new Response(JSON.stringify(u.endsWith('/sources') ? { items: [{ id: 1, uid: 'freiburg', name: 'Stadt Freiburg', attribution_license: 'dl-de/by-2-0' }, { id: 2, uid: 'pbw', name: 'PBW', attribution_license: null }, { id: 3, uid: 'freiburg_disabled', name: 'Stadt Freiburg', attribution_license: 'CC BY 4.0' }] }
+    : { items: [{ source_id: 1, name: 'P4', type: 'CAR_PARK', purpose: 'CAR', lat: 47.999, lon: 7.8429, capacity: 158, has_realtime_data: true, realtime_free_capacity: 69, realtime_opening_status: 'OPEN' }, { source_id: 2, name: 'Geheim', type: 'UNDERGROUND', purpose: 'CAR', lat: 47.999, lon: 7.843 }, { source_id: 3, name: 'BP', type: 'ON_STREET', purpose: 'CAR', lat: 47.9991, lon: 7.843 }, { source_id: 1, name: 'Bügel', type: 'STANDS', purpose: 'BIKE', lat: 47.9992, lon: 7.843 }] }));
+  const m = await import('../functions/api/v1/parken.js'), j = await (await m.onRequestGet(ctx('/api/v1/parken?lat=47.999&lon=7.8429'), holen)).json();
+  assert.deepEqual([j.auto.anzahl, j.auto.liste[0].frei, j.auto.liste[0].art, j.fahrrad.anzahl, j.behindertenparkplaetze.anzahl, j.zurueckgehalten.anzahl], [1, 69, 'Parkhaus', 1, 1, 1]);
+  assert.ok(!JSON.stringify(j).includes('Geheim')); assert.equal(j.auto.liste[0].lizenz, 'dl-de/by-2-0');
+  assert.equal((await m.onRequestGet(ctx('/api/v1/parken?lat=47.999&lon=7.8429&umkreis=9000'), holen)).status, 400);
+  console.log('parken ok'); }
