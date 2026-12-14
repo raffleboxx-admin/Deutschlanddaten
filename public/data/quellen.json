@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle. Quellen mit nutzung \"nur nicht kommerziell\" dürfen nur nicht kommerziell genutzt werden (Bedingung in nutzungsbedingung); die Schnittstelle gibt sie nur mit nutzung=nichtkommerziell aus.",
- "anzahl": 95,
+ "anzahl": 96,
  "quellen": [
   {
    "id": "vergabe",
@@ -120,6 +120,18 @@
    "stand": "Jahreswerte 2025; erscheint jährlich, wird von Hand erneuert",
    "verarbeitung": "Aus der Jahresdatei werden je Zählstelle Lage, Straße, der durchschnittliche tägliche Verkehr aller Kraftfahrzeuge und des Schwerverkehrs (Montag bis Sonntag), der Werktagswert, die Spitzenstunde je Richtung, die Veränderung zum Vorjahr und die Anmerkungen der BASt unverändert übernommen. Die Entfernung zum Ort ist Luftlinie.",
    "grenzen": "1.592 von 2.362 Zählstellen haben für 2025 einen Jahreswert; die übrigen fehlen. Gezählt wird nur an Autobahnen und Bundesstraßen, und der Wert gilt für den Querschnitt an der Zählstelle, nicht für die ganze Straße. Anmerkungen wie „Baustelle zeitweise“ oder „Datenprobleme“ stehen am Eintrag.",
+   "nutzung": "offen"
+  },
+  {
+   "id": "waermesh",
+   "titel": "Wärmebedarfskarte Schleswig-Holstein",
+   "gruppe": "Für Bauunternehmen",
+   "url": "https://service.gdi-sh.de/SH_OpenGBD/feeds/Waerme/Waermebedarf.xml",
+   "herausgeber": "Landesamt für Vermessung und Geoinformation Schleswig-Holstein; erstellt im Projekt Kommunales Gebäudeenergiemanagement (KGE) der Universität Kiel",
+   "lizenz": "CC BY 4.0, Quellenvermerk „© GeoBasis-DE/LVermGeo SH/CC BY 4.0“; das zugrunde liegende 100-m-Gitter des Zensus dl-de/by-2-0, „© Statistische Ämter des Bundes und der Länder“",
+   "stand": "Bezugsjahr 2019, veröffentlicht im November 2022",
+   "verarbeitung": "Wärmebedarf der Wohn- und der Nichtwohngebäude je 100-m-Zelle in MWh im Jahr, auf ganze MWh gerundet; Summen je Gemeinde aus den Zellen. Zellen ohne Bedarf werden nicht gespeichert.",
+   "grenzen": "Nur Schleswig-Holstein. Rechnerischer Bedarf aus einem Gebäudemodell, kein gemessener Verbrauch; Stand 2019.",
    "nutzung": "offen"
   },
   {

@@ -488,3 +488,10 @@ import { ctx } from './hilfe.mjs';
   assert.ok(B.ergaenzung.jahr >= 2023 && B.ergaenzung.felder.length === 6 && Object.keys(B.ergaenzung.kreise).length === 400 && Object.values(B.ergaenzung.kreise).every((r) => r.length === 6), 'Ergänzung Neubau je Kreis');
   if (B.ergaenzung.jahr === 2023) assert.deepEqual(B.ergaenzung.kreise['02000'], [85, 275, 1092, 5620, 72, 166.8]);
   console.log('standort ok:', B.jahre[0], 'bis', B.jahre[B.jahre.length - 1]); }
+
+// Wärmebedarfskarte Schleswig-Holstein (v1/waerme, nur Dateien)
+{ const wp = await import('../lib/waerme.js');
+  const k = await wp.waermeAm(ctx('/api/v1/waerme'), 10.127, 54.322, async () => { throw new Error('kein Abruf erwartet'); });
+  assert.ok(k.abgedeckt && k.land === 'Schleswig-Holstein' && k.nur_waermebedarf && /CC BY 4\.0/.test(k.lizenz));
+  assert.ok(!k.waermebedarf_gitter.zelle.leer && k.waermebedarf_gitter.zelle.wohngebaeude_mwh_jahr > 0 && /Kiel/.test(k.waermebedarf_gitter.gemeinde.name) && k.waermebedarf_gitter.gemeinde.wohngebaeude_mwh_jahr > 1e6);
+  console.log('waerme sh ok'); }

@@ -40,6 +40,8 @@ export const DATENSAETZE = [
   { id: 'dwd-stationen', name: 'Stationen des DWD (Rückfall für Wetter und Bauwetter)', datei: '/data/dwd_stationen.json', takt_tage: 7, quelle: 'bauwetter' },
   { id: 'fluglaerm', name: 'Lärmschutzbereiche BER und Münster/Osnabrück', datei: '/data/fluglaerm.json', takt_tage: 400, quelle: 'fluglaerm' },
   { id: 'emissionen', name: 'Schadstofffreisetzungen der Industriebetriebe (PRTR)', datei: '/data/emissionen.json', takt_tage: 400, quelle: 'emissionen' },
+  { id: 'oevguete', name: 'ÖPNV-Güteklassen Baden-Württemberg', datei: '/data/oevguete/meta.json', takt_tage: 365, quelle: 'oevguete' },
+  { id: 'waermesh', name: 'Wärmebedarfskarte Schleswig-Holstein (100 m)', datei: '/data/waermesh/meta.json', takt_tage: null, quelle: 'waermesh' },
   { id: 'krankenhaus', name: 'Krankenhausstandorte mit Notfallstufen', datei: '/data/krankenhaeuser.json', takt_tage: 400, quelle: 'krankenhaus' },
   { id: 'wahl', name: 'Bundestagswahl 2025 je Gemeinde und Kreis', datei: '/data/wahl/btw2025/meta.json', takt_tage: 1500, quelle: 'wahl' },
   { id: 'klima', name: 'Klimamittel 1991–2020 je 1-km-Zelle (DWD)', datei: '/data/klima/meta.json', takt_tage: 3650, quelle: 'klima' },
