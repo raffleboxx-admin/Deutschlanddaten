@@ -768,14 +768,14 @@
   },
   {
    "id": "fluglaerm",
-   "titel": "Lärmschutzbereich Flughafen Hamburg",
+   "titel": "Lärmschutzbereiche an Flughäfen",
    "gruppe": "An der Adresse",
    "url": "https://api.hamburg.de/datasets/v1/fluglaermschutzzonen",
-   "herausgeber": "Freie und Hansestadt Hamburg, Behörde für Umwelt, Klima, Energie und Agrarwirtschaft: „Lärmschutzbereich Flughafen Hamburg“",
-   "lizenz": "dl-de/by-2-0 (laut Transparenzportal Hamburg)",
-   "stand": "Datensatz vom 16. Juli 2026; abgefragt wird bei jeder Anfrage, die Antwort wird einen Tag zwischengespeichert",
-   "verarbeitung": "Am Punkt wird geprüft, ob er in der Tag-Schutzzone 1, der Tag-Schutzzone 2 oder der Nacht-Schutzzone liegt.",
-   "grenzen": "Nur der Flughafen Hamburg; für andere Flughäfen ist kein offener, am Punkt abfragbarer Dienst eingebunden. Die Folgen für ein Bauvorhaben (Bauverbote, Schallschutz nach §§ 5 und 6 Fluglärmgesetz) klärt die Bauaufsicht.",
+   "herausgeber": "Hamburg: Freie und Hansestadt Hamburg, Behörde für Umwelt, Klima, Energie und Agrarwirtschaft, „Lärmschutzbereich Flughafen Hamburg“",
+   "lizenz": "Hamburg dl-de/by-2-0 (laut Transparenzportal), BER dl-de/by-2-0 (Quellenvermerk: Landesamt für Umwelt Brandenburg), Münster/Osnabrück dl-de/zero-2-0 (jeweils laut Metadaten im Geodatenkatalog der GDI-DE)",
+   "stand": "Hamburg: Datensatz vom 16. Juli 2026, bei jeder Anfrage abgefragt, einen Tag zwischengespeichert. BER und Münster/Osnabrück: abgerufen am 14. Dezember 2026 mit python3 tools/fluglaerm/build.py (Münster/Osnabrück: Zonen vom 22. Januar 2019)",
+   "verarbeitung": "Am Punkt wird geprüft, ob er in der Tag-Schutzzone 1, der Tag-Schutzzone 2 oder der Nacht-Schutzzone liegt. Für BER und Münster/Osnabrück sind die Flächen auf 5 m vereinfacht; beantwortet wird bis etwa 5 km um die Zonen.",
+   "grenzen": "Nur diese drei Flughäfen. Der Kartendienst NRW mit den übrigen Flughäfen des Landes verlangt für jede Nutzung über die Einsichtnahme hinaus eine Genehmigung und ist deshalb nicht eingebunden; für Bayern fand sich kein abrufbarer Dienst. Die Folgen für ein Bauvorhaben (Bauverbote, Schallschutz nach §§ 5 und 6 Fluglärmgesetz) klärt die Bauaufsicht.",
    "nutzung": "offen"
   },
   {

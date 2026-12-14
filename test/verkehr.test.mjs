@@ -48,7 +48,13 @@ import { ctx } from './hilfe.mjs';
     const f = await la.fluglaermAm(9.95, 53.63, async (u) => new Response(JSON.stringify({ features: /tsz1_area/.test(u) ? [{ geometry: sq, properties: {} }] : [] })));
     assert.ok(f.im_laermschutzbereich && f.zonen.join() === 'Tag-Schutzzone 1' && f.lizenz === 'dl-de/by-2-0', 'Fluglärm Hamburg');
     assert.equal(await la.fluglaermAm(11.57, 48.14, async () => { throw new Error('darf nicht abfragen'); }), null);
-    await assert.rejects(la.fluglaermAm(9.95, 53.63, async () => new Response('x', { status: 500 }))); }
+    await assert.rejects(la.fluglaermAm(9.95, 53.63, async () => new Response('x', { status: 500 })));
+    // BER und Münster/Osnabrück aus der Datei, ohne Abruf; weit weg null
+    const nie = async () => { throw new Error('darf nicht abfragen'); }, c = ctx('/api/v1/laerm');
+    const b = await la.fluglaermAm(13.50, 52.365, nie, c); assert.ok(b.flughafen.includes('BER') && b.zonen.includes('Tag-Schutzzone 1') && b.lizenz === 'dl-de/by-2-0' && /BER/.test(b.hinweis), 'BER Tag-Schutzzone 1');
+    const b2 = await la.fluglaermAm(13.52, 52.392, nie, c); assert.ok(b2.im_laermschutzbereich === false);
+    const fm = await la.fluglaermAm(7.684, 52.134, nie, c); assert.ok(fm.flughafen === 'Münster/Osnabrück' && fm.zonen.length === 3 && fm.lizenz === 'dl-de/zero-2-0');
+    assert.equal(await la.fluglaermAm(13.40, 52.50, nie, c), null); }
   { const an = await import('../lib/anfahrt.js'); const gj = { features: [{ geometry: { type: 'LineString', coordinates: [[10.0, 53.55], [10.01, 53.55]] }, properties: { strassenname: 'Teststraße', wegenummer: '75', wegeart: 'Bundesstraße' } }] };
     const n = an.gstAusJson(gj, 10.005, 53.551); assert.ok(n.strasse === 'Teststraße' && Math.abs(n.entfernung_m - 111) < 3); assert.equal(an.gstAusJson(gj, 10.005, 53.60), null); assert.throws(() => an.gstAusJson({}, 10, 53.5));
     assert.equal(await an.schwertransportAm(13.4, 52.5, async () => { throw new Error('darf nicht abfragen'); }), null);
