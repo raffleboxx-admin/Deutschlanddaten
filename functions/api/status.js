@@ -37,6 +37,7 @@ export const DATENSAETZE = [
   { id: 'kostra', name: 'Bemessungsregen KOSTRA-DWD-2020', datei: '/data/kostra/meta.json', takt_tage: null, quelle: 'bemessungsregen' },
   { id: 'anfahrt', name: 'Beschränkungen für Lkw (OpenStreetMap)', datei: '/data/anfahrt/meta.json', takt_tage: 240, quelle: 'anfahrt' },
   { id: 'grundstuecksmarkt-nrw', name: 'Grundstücksmarktdaten Nordrhein-Westfalen', datei: '/data/grundstuecksmarkt_nrw.json', takt_tage: 400, quelle: 'grundstuecksmarkt' },
+  { id: 'dwd-stationen', name: 'Stationen des DWD (Rückfall für Wetter und Bauwetter)', datei: '/data/dwd_stationen.json', takt_tage: 7, quelle: 'bauwetter' },
   { id: 'emissionen', name: 'Schadstofffreisetzungen der Industriebetriebe (PRTR)', datei: '/data/emissionen.json', takt_tage: 400, quelle: 'emissionen' },
   { id: 'erdbeben', name: 'Erdbebenkatalog GEOFON (Deutschland und Grenzgebiete)', datei: '/data/erdbeben.json', takt_tage: 7, quelle: 'erdbeben' },
   { id: 'lkwparken', name: 'Lkw-Parkplätze an Bundesautobahnen', datei: '/data/lkwparken.json', takt_tage: 200, quelle: 'lkwparken' },

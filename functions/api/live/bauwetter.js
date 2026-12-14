@@ -1,5 +1,6 @@
 // GET /api/live/bauwetter?lat=&lon=  ->  Vorhersage für die nächsten sieben Tage, ausgewertet für die Arbeitszeit auf der Baustelle (DWD über Bright Sky)
 import { json, coords } from '../../../lib/core.js';
+import { mosmixAm } from '../../../lib/dwd.js';
 
 export const ARBEIT_VON = 6, ARBEIT_BIS = 18, TAGE = 7;
 export const MERKMALE = ['frost', 'kalt', 'nachtfrost', 'regen', 'boeen', 'sturm'];
@@ -49,21 +50,24 @@ export function sonne(tag, lat, lon) {
   return { sonnenaufgang: uhr(720 - 4 * (lon + ha) - eq), sonnenuntergang: uhr(720 - 4 * (lon - ha) - eq), tageslicht_stunden: r1(8 * ha / 60) };
 }
 
-export async function onRequestGet(ctx) {
+export async function onRequestGet(ctx, holen = fetch) {
   const c = coords(new URL(ctx.request.url));
   if (c.error) return json({ error: c.error }, 400, 0);
   const lat = c.lat.toFixed(2), lon = c.lon.toFixed(2), jetzt = new Date(), heute = fmtTag.format(jetzt), ende = fmtTag.format(new Date(jetzt.getTime() + (TAGE + 1) * 864e5));
+  const antwort = (stunden, station, entfernung, quelle) => json({
+    anfrage: { lat: c.lat, lon: c.lon }, gilt_fuer: `Vorhersagepunkt des DWD in der Nähe, Arbeitszeit ${ARBEIT_VON} bis ${ARBEIT_BIS} Uhr`,
+    station, entfernung_m: entfernung, tage: auswerten(stunden, heute).filter((t) => t.stunden_arbeitszeit > 0).map((t) => ({ ...t, ...(sonne(t.tag, c.lat, c.lon) || {}) })), schwellen: SCHWELLEN, merkmale: HINWEIS,
+    hinweis: 'Vorhersage, kein Messwert; je weiter der Tag entfernt ist, desto unsicherer. Die Merkmale sind feste Schwellen und ersetzen keine Entscheidung vor Ort. Grenzwerte für Kran, Gerüst und Hebebühne stehen in der jeweiligen Betriebsanleitung.',
+    quelle, lizenz: 'CC BY 4.0', abgerufen: jetzt.toISOString(),
+  }, 200, 1800);
   try {
-    const res = await fetch(`https://api.brightsky.dev/weather?lat=${lat}&lon=${lon}&date=${heute}&last_date=${ende}&tz=Europe/Berlin`, { cf: { cacheTtl: 1800, cacheEverything: true } });
-    if (!res.ok) return json({ error: 'Der Wetterdienst antwortet gerade nicht.', status: res.status }, 502, 30);
-    const d = await res.json(), tage = auswerten(d.weather || [], heute).filter((t) => t.stunden_arbeitszeit > 0).map((t) => ({ ...t, ...(sonne(t.tag, c.lat, c.lon) || {}) })), s = (d.sources || []).find((x) => x.observation_type === 'forecast') || (d.sources || [])[0] || {};
-    return json({
-      anfrage: { lat: c.lat, lon: c.lon }, gilt_fuer: `Vorhersagepunkt des DWD in der Nähe, Arbeitszeit ${ARBEIT_VON} bis ${ARBEIT_BIS} Uhr`,
-      station: s.station_name || null, entfernung_m: s.distance ?? null, tage, schwellen: SCHWELLEN, merkmale: HINWEIS,
-      hinweis: 'Vorhersage, kein Messwert; je weiter der Tag entfernt ist, desto unsicherer. Die Merkmale sind feste Schwellen und ersetzen keine Entscheidung vor Ort. Grenzwerte für Kran, Gerüst und Hebebühne stehen in der jeweiligen Betriebsanleitung.',
-      quelle: 'Deutscher Wetterdienst (Vorhersage MOSMIX und Messungen) über Bright Sky', lizenz: 'CC BY 4.0', abgerufen: jetzt.toISOString(),
-    }, 200, 1800);
+    const res = await holen(`https://api.brightsky.dev/weather?lat=${lat}&lon=${lon}&date=${heute}&last_date=${ende}&tz=Europe/Berlin`, { cf: { cacheTtl: 1800, cacheEverything: true } });
+    if (!res.ok) throw new Error('Bright Sky ' + res.status);
+    const d = await res.json(), s = (d.sources || []).find((x) => x.observation_type === 'forecast') || (d.sources || [])[0] || {};
+    return antwort(d.weather || [], s.station_name || null, s.distance ?? null, 'Deutscher Wetterdienst (Vorhersage MOSMIX und Messungen) über Bright Sky');
   } catch (e) {
-    return json({ error: 'Der Wetterdienst ist nicht erreichbar.' }, 502, 30);
+    // Rückfall: MOSMIX der nächsten Station unmittelbar vom Open-Data-Server des DWD
+    try { const m = await mosmixAm(ctx, c.lon, c.lat, holen); return antwort(m.stunden, m.station.name, m.station.entfernung_m, 'Deutscher Wetterdienst (Vorhersage MOSMIX_L, opendata.dwd.de)'); }
+    catch (e2) { return json({ error: 'Der Wetterdienst ist nicht erreichbar.' }, 502, 30); }
   }
 }
