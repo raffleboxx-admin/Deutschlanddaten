@@ -211,6 +211,10 @@ console.log('ort ok');
   j = await (await f.onRequestGet(c)).json(); assert.equal(j.thema.id, 'schulen'); assert.equal(j.ort, 'Kiel'); assert.equal(j.verstanden_durch, 'sprachmodell');
   const c2 = ctx('/api/v1/suche?q=' + encodeURIComponent('wo kann mein kind lernen in kiel')); c2.env.AI = { run: async () => ({ response: '{"thema":"erfunden","ort":"Paris"}' }) };
   j = await (await f.onRequestGet(c2)).json(); assert.equal(j.thema, null); assert.notEqual(j.ort, 'Paris');
+  { const c3 = ctx('/api/v1/suche?q=' + encodeURIComponent('wo kann mein kind lernen in kiel')); c3.env.AI = { run: async () => ({ response: { thema: 'schulen', ort: 'Kiel' } }) };
+    const j3 = await (await f.onRequestGet(c3)).json(); assert.ok(j3.thema.id === 'schulen' && j3.ort === 'Kiel' && j3.sprachmodell.ergebnis === 'zugeordnet', 'Antwort als Objekt');
+    const c4 = ctx('/api/v1/suche?q=' + encodeURIComponent('wo kann mein kind lernen in kiel')); c4.env.AI = { run: async () => { throw new Error('weg'); } };
+    assert.equal((await (await f.onRequestGet(c4)).json()).sprachmodell.ergebnis, 'nicht erreichbar'); }
   console.log('suche ok');
 }
 
