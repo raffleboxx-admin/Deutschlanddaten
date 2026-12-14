@@ -29,14 +29,14 @@ export async function onRequestGet(ctx) {
   const url = new URL(ctx.request.url), q = (url.searchParams.get('q') || '').trim();
   if (q.length < 2 || q.length > 200) return json({ error: 'Parameter q: Suchtext mit 2 bis 200 Zeichen, zum Beispiel „Schulen in Leipzig“.' }, 400, 0);
   const v = verstehen(q);
-  let thema = v.thema, ort = v.ort, durch = thema ? 'regeln' : null, mg = null;
+  let thema = v.thema, ort = v.ort, durch = thema ? 'regeln' : null, mg = null, mf = null;
   if (!thema && ctx.env && ctx.env.AI && v.woerter >= 2) {
-    try { const k = await modell(ctx.env.AI, q); if (k) { thema = k.thema; ort = k.ort || ort; durch = k.thema ? 'sprachmodell' : null; } mg = k && k.thema ? 'zugeordnet' : 'kein Thema erkannt'; } catch (e) { mg = 'nicht erreichbar'; /* ohne Modell weiter */ }
+    try { const k = await modell(ctx.env.AI, q); if (k) { thema = k.thema; ort = k.ort || ort; durch = k.thema ? 'sprachmodell' : null; } mg = k && k.thema ? 'zugeordnet' : 'kein Thema erkannt'; } catch (e) { mg = 'nicht erreichbar'; mf = String((e && e.message) || e).slice(0, 160); /* ohne Modell weiter */ }
   }
   return json({
     anfrage: { q }, thema: kurz(thema), ort: ort || null, verstanden_durch: durch,
     vorschlaege: (thema ? [] : themenZu(q)).map(kurz),
-    sprachmodell: ctx.env && ctx.env.AI ? { eingerichtet: true, modell: MODELL, ...(mg ? { ergebnis: mg } : {}) } : { eingerichtet: false },
+    sprachmodell: ctx.env && ctx.env.AI ? { eingerichtet: true, modell: MODELL, ...(mg ? { ergebnis: mg } : {}), ...(mf ? { fehler: mf } : {}) } : { eingerichtet: false },
     themen: THEMEN.map((t) => ({ id: t.id, name: t.name, beispiel: t.beispiel })),
     hinweis: 'Die Suche erkennt das Thema mit festen Regeln; nur wenn diese nichts finden und ein Sprachmodell eingerichtet ist, ordnet das Modell zu. Den Ort sucht die Seite danach beim Dienst Photon. Suchanfragen werden nicht gespeichert.',
   }, 200, 3600);
