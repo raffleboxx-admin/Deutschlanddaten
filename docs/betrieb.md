@@ -46,7 +46,7 @@ Danach möglich (nicht gebaut): `vergabe.json` nicht mehr ins Repo schreiben, Ta
 
 ## Sprachmodell für die Suche einrichten (vorbereitet am 13. Dezember 2026)
 
-Die Suche (`public/app/suche.js`, Schnittstelle `v1/suche`) erkennt Thema und Ort mit festen Regeln. Fragen, die die Regeln nicht verstehen („Wo kann mein Kind in Kiel lernen?“), kann ein Sprachmodell von Cloudflare (Workers AI, Modell `@cf/meta/llama-3.1-8b-instruct`) einem Thema zuordnen. Die Seite fragt es nur, wenn die Regeln kein Thema finden, Photon für den ganzen Text keinen Ort findet und die Eingabe mindestens drei Wörter hat. Einrichten (vom Nutzer, die Sitzung legt bei Cloudflare nichts an):
+Die Suche (`public/app/suche.js`, Schnittstelle `v1/suche`) erkennt Thema und Ort mit festen Regeln. Fragen, die die Regeln nicht verstehen („Wo kann mein Kind in Kiel lernen?“), kann ein Sprachmodell von Cloudflare (Workers AI, Modell `@cf/mistralai/mistral-small-3.1-24b-instruct`, bei Fehler `@cf/google/gemma-4-26b-a4b-it`; das frühere Llama 3.1 8B ist seit 30. Mai 2026 abgekündigt) einem Thema zuordnen. Die Seite fragt es nur, wenn die Regeln kein Thema finden, Photon für den ganzen Text keinen Ort findet und die Eingabe mindestens drei Wörter hat. Einrichten (vom Nutzer, die Sitzung legt bei Cloudflare nichts an):
 
 1. (Erledigt am 14. Dezember 2026 auf Wunsch des Nutzers.) In `wrangler.toml` den Block `[ai]` mit `binding = "AI"` einkommentieren (bei Pages ist die Datei für Bindungen maßgeblich).
 2. Nach dem Deploy prüfen: `/api/v1/suche?q=wo%20kann%20mein%20kind%20lernen%20in%20kiel` meldet `sprachmodell.eingerichtet: true` und `verstanden_durch: "sprachmodell"`.
