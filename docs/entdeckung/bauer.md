@@ -1,0 +1,29 @@
+# Bauer: Warteschlange abarbeiten
+
+Eingerichtet am 14. Dezember 2026 auf Wunsch des Nutzers: Ein Sucher findet offene Daten aller Ebenen, ein Bauer baut sie automatisch ein.
+
+- **Sucher:** `python3 tools/entdeckung/suche.py` liest GovData (Kataloge von Bund, Ländern, Kommunen und GDI-DE) und schreibt `docs/entdeckung/warteschlange.json` und `warteschlange.md`. Einträge behalten ihren Status über Läufe hinweg. Läuft zu Beginn jedes Bauer-Laufs, wenn der Stand der Schlange älter als 7 Tage ist.
+- **Bauer:** eine geplante Aufgabe startet regelmäßig eine neue Sitzung mit dem Auftrag, diese Datei zu befolgen.
+
+## Ablauf eines Bauer-Laufs
+
+1. `CLAUDE.md` lesen, dann diese Datei. Zweig auf `origin/main` bringen (`git fetch origin main && git merge --ff-only origin/main`, sonst neu von `origin/main`).
+2. Ist `stand` in `warteschlange.json` älter als 7 Tage: `python3 tools/entdeckung/suche.py`.
+3. Die obersten **höchstens 3** Einträge mit `status: offen` und `punkte > 0` nehmen. Je Eintrag:
+   - Dienst selbst prüfen: GetCapabilities, eine Abfrage am Punkt (WMS GetFeatureInfo, WFS GetFeature mit kleiner BBOX, OGC API items) an zwei Orten im Gebiet. Antwortet der Dienst nicht oder liefert nichts Brauchbares: `status: zurückgestellt`, `notiz` mit Grund.
+   - Lizenz im Metadatensatz (GDI-DE-Katalog, `gmd:otherConstraints`) oder in den Capabilities wörtlich prüfen. Zulässig nach den Regeln in `CLAUDE.md` (offen, CC BY ohne Version, Klasse „nur nicht kommerziell“ mit allem, was dazugehört). Sonst `status: abgelehnt`, `notiz` mit Wortlaut.
+   - Personennamen und Kontaktdaten in den Feldern nie ausgeben.
+   - Passt der Dienst zu einer vorhandenen Schnittstelle (`themen`), dort als Land, Kreis oder Stadt eintragen, wie die vorhandenen Einträge es vormachen (Register `LAENDER`, `STAEDTE` usw.; `OHNE`-Texte anpassen). Ein neues Thema (`neu:…`) nur, wenn es einer Nutzerfrage an der Adresse dient (`docs/recherche/bedarf.md`) und als Punkt oder Fläche über `v1/karte` (Register `EBENEN`, `KE`) passt; sonst `status: zurückgestellt` mit Begründung.
+   - Test in der Datei des Bereichs, Eintrag in `public/quellen.html` (danach `python3 tools/quellen/build.py`), Doku im passenden `docs/`-Abschnitt, bei Lücken `docs/recherche/luecken-2026-12.md`.
+   - In `warteschlange.json` `status: eingebaut`, `bearbeitet: <Datum>`, `notiz: <Schnittstelle, was>`.
+4. Doppelte oder gleichartige Einträge (gleicher Rechner, gleiches Thema) gleich mit erledigen oder auf denselben Status setzen.
+5. `npm test` muss grün sein. Version in `lib/openapi.js` anheben (`VERSION` und ein Eintrag in `AENDERUNGEN`), committen, pushen und mit `bash tools/betrieb/zusammenfuehren.sh "Titel" text.txt <Version>` zusammenführen. Danach den neuen Punkt auf der Produktion abfragen.
+6. Auch wenn nichts eingebaut wurde: die geänderte `warteschlange.json` (Status, Notizen) zusammenführen, damit der nächste Lauf nicht dieselben Einträge prüft.
+
+## Grenzen
+
+- Nichts bei Cloudflare anlegen, keine Geheimnisse, keine Workflows starten.
+- Keine Quelle ohne Lizenz, mit Anmeldung oder Einbindungsverbot. hvv-Echtzeitdaten nicht.
+- Nichts erfinden: Was der Dienst nicht liefert, bleibt leer.
+- Schlägt ein Test fehl, der nichts mit dem Eintrag zu tun hat, nicht zusammenführen und den Fehler in der Zusammenfassung nennen.
+- Höchstens drei Einträge je Lauf, damit jede Änderung prüfbar bleibt.
