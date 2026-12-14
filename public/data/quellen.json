@@ -172,14 +172,14 @@
   },
   {
    "id": "regionalplan",
-   "titel": "Regionalplanung Bayern (RISBY)",
+   "titel": "Regionalplanung Bayern (RISBY) und Windenergiebereiche NRW",
    "gruppe": "Für Bauunternehmen",
    "url": "https://risby.bayern.de",
-   "herausgeber": "Bayerisches Staatsministerium für Wirtschaft, Landesentwicklung und Energie, Rauminformationssystem Bayern",
-   "lizenz": "CC BY 4.0, Namensnennung „Datenquelle: Bayerisches Staatsministerium für Wirtschaft, Landesentwicklung und Energie - www.stmwi.bayern.de“ (Metadaten des Dienstes im Geoportal Bayern, geprüft am 14. Dezember 2026)",
-   "stand": "laufend beim Dienst abgefragt (Tagescache)",
-   "verarbeitung": "Abfrage der zwölf flächenhaften Festlegungen des WMS „Regionalplanung“ am Punkt; Thema und Art der Festlegung aus dem Layer, Bezeichnung, Nummer und Planungsregion aus den Attributen. Die Erläuterung zu Vorrang- und Vorbehaltsgebiet setzt diese Seite nach dem Raumordnungsgesetz.",
-   "grenzen": "Nur Bayern und nur die im Dienst enthaltenen Festlegungen. Bezugsmaßstab 1:100.000; verbindlich ist allein die Originalfassung der Regionalpläne mit ihren textlichen Festlegungen. Laufende Änderungsverfahren (etwa neue Windflächen) können fehlen.",
+   "herausgeber": "Bayerisches Staatsministerium für Wirtschaft, Landesentwicklung und Energie, Rauminformationssystem Bayern · risby.bayern.de · Nordrhein-Westfalen: Landesamt für Natur, Umwelt und Klima NRW (LANUK), „Windenergiebereiche der Regionalplanung NRW“ (opengeodata.nrw.de)",
+   "lizenz": "CC BY 4.0, Namensnennung „Datenquelle: Bayerisches Staatsministerium für Wirtschaft, Landesentwicklung und Energie - www.stmwi.bayern.de“ (Metadaten des Dienstes im Geoportal Bayern, geprüft am 14. Dezember 2026); Nordrhein-Westfalen: dl-de/zero-2-0 (Open.NRW, geprüft am 14. Dezember 2026)",
+   "stand": "Bayern: laufend beim Dienst abgefragt (Tagescache). Nordrhein-Westfalen: Datei vom 9. September 2026, Stand je Planungsregion zwischen April 2025 und Juli 2026 (steht an der Antwort), von Hand erneuert mit tools/regionalplan_nw/build.py",
+   "verarbeitung": "Abfrage der zwölf flächenhaften Festlegungen des WMS „Regionalplanung“ am Punkt; Thema und Art der Festlegung aus dem Layer, Bezeichnung, Nummer und Planungsregion aus den Attributen. Die Erläuterung zu Vorrang- und Vorbehaltsgebiet setzt diese Seite nach dem Raumordnungsgesetz. Nordrhein-Westfalen: Prüfung, ob der Punkt in einer der rund 1.480 Flächen liegt; neun Einträge ohne lesbare Fläche bleiben weg.",
+   "grenzen": "Bayern: nur die im Dienst enthaltenen Festlegungen; Nordrhein-Westfalen: nur Windenergiebereiche, rechtsverbindlich ist die vom Regionalrat beschlossene Festlegung 1:50.000, zusätzliche Flächen der Gemeinden fehlen. Andere Länder fehlen. Bezugsmaßstab 1:100.000; verbindlich ist allein die Originalfassung der Regionalpläne mit ihren textlichen Festlegungen. Laufende Änderungsverfahren (etwa neue Windflächen) können fehlen.",
    "nutzung": "offen"
   },
   {

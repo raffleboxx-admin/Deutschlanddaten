@@ -204,6 +204,9 @@ print(json.dumps([b(x('VOB', 'WORKS', 'Öffentliche Ausschreibung')), b(x('VOB',
   const r = await rp.regionalplanAm(ctx('/x'), 12.6605, 49.3275, async (u) => { urls.push(u); return new Response(xml); });
   assert.ok(r.abgedeckt && r.wind.vorranggebiet && !r.wind.vorbehaltsgebiet && r.anzahl === 3 && r.lizenz === 'CC BY 4.0' && urls[0].startsWith('https://risby.bayern.de/RisGate/servlet/Regionalplanung?') && urls[0].includes('R15TRW_XF') && urls[0].includes('INFO_FORMAT=text/xml'));
   assert.equal((await rp.regionalplanAm(ctx('/x'), 10.0, 53.55, async () => { throw new Error('kein Abruf'); })).abgedeckt, false);
+  const blk = [['Münster', 'April 2025', 22.1, [[[0, 0, 1000, 0, 1000, 1000, 0, 1000, 0, 0]]]], ['Detmold', 'April 2025', 5, [[[5000, 5000, 6000, 5000, 6000, 6000, 5000, 5000]]]]];
+  const nw = rp.nwImBlock(blk, 500, 500);
+  assert.equal(nw.length, 1); assert.equal(nw[0].region, 'Münster'); assert.equal(nw[0].festlegung, 'Windenergiebereich'); assert.equal(rp.nwImBlock(blk, 2000, 2000).length, 0);
   console.log('regionalplan ok'); }
 
 // Solarkataster NRW (v1/solar): GML auswerten, Gebäude am Punkt summieren; Abruf gestellt
