@@ -80,7 +80,7 @@ Nicht nutzbar: Hausumringe/Hauskoordinaten des BKG (nur an Behörden), Wassersto
 |---|---|---|---|---|
 | Windenergiegebiete (Regional- und Bauleitplanung) | alle | UBA `gis.uba.de/daten2/KoopA_Veroeffentlichung_2026.zip` | CC0 (GDI-DE) | eingebaut 14.12.2026 (`v1/regionalplan`, Block `windgebiete`) |
 | Festlegungen der Regionalpläne | BW, HE (Süd), RP, SN, SL, TH, BB (Havelland-Fläming), NI (Kreise) | WMS bzw. OGC-API, Einzelheiten in `docs/bau.md` | dl-de/by-2-0 bzw. CC BY 4.0 | geprüft, offen |
-| Wasserschutz- und Überschwemmungsgebiete | bundesweit | BfG-Downloads (WasserBLIcK) | CC BY 4.0 (Download-Feed), GeoNutzV (WMS) | in Arbeit |
+| Wasserschutz- und Überschwemmungsgebiete | bundesweit | BfG-Downloads (WasserBLIcK) | CC BY 4.0 (Download-Feed), GeoNutzV (WMS) | eingebaut am 14.12.2026 (1.135.0) für HB, BW, MV, ST in `v1/wasserrecht` (`tools/wasserschutz_bfg/build.py`) |
 | Wasserschutz- und Überschwemmungsgebiete | HB | `gis-hub.bremen.de`, `geodienste.bremen.de` | „CC BY“ ohne Version | zur Entscheidung wie Bremen oben |
 | Wasserschutz- und Überschwemmungsgebiete | MV | `umweltkarten.lung-mv.de/dienste/wg_schutzgebiete` | Capabilities CC BY-SA, Portal CC BY 4.0 | widersprüchlich, nicht eingebaut |
 | Wasserschutzgebiete, Straßenlärm 2022 | BW | LUBW | eigene Nutzungsvereinbarung (Quellenvermerk) | zur Entscheidung |
