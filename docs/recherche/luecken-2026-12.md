@@ -138,6 +138,13 @@ Drei Nachsuchen (Nord: SH, HH, HB, NI, MV; Ost: BE, BB, SN, ST, TH; Süd/West: B
 | Baudenkmale, Straßenlärm 2022 | Rostock | WFS der Stadt | CC0 | ja | eingebaut (im Code geprüft am 14.12.2026: `lib/denkmal.js`) |
 | Geologische Karte 1:5.000, Bodenformen | HH | Dienste der Urban Data Platform | dl-de/by-2-0 | ja | eingebaut 14.12.2026 (`v1/boden`, Hamburg über die OGC-API: Bodenformengesellschaft, Geologische Karte 1:5.000, Versickerungspotential) |
 
+| Erlaubnisfähigkeit von Erdwärmesonden (EWA) | RP | WMS `mapserver.lgb-rlp.de/cgi-bin/mc_ewa_pruef`, Ebene `EWA-Karte` | dl-de/by-2-0 | ja (Mainz, Koblenz, Kaiserslautern; 36 Stichproben: Stufen A01 bis A04) | eingebaut 14.12.2026 (`v1/waerme`, 1.147.0); Ebenen Kollektoren und Grundwasser-Wärmepumpen ohne Felder am Punkt |
+| Thermische Bodeneigenschaften (Erdwärmekollektoren, BÜK300) | BB | WFS `inspire.brandenburg.de/services/bogeothermie_wfs` | dl-de/by-2-0 | ja (Potsdam, Cottbus, Prignitz) | eingebaut 14.12.2026 (`v1/waerme`, 1.147.0) |
+| Oberflächennahe Geothermie | HB | WMS `geodienste.bremen.de/wms_oberflaechennahe_geothermie` | „CC BY“ ohne Version | – | zur Entscheidung wie Bremen unten |
+| Erdwärmeauskunft | MV | WMS/WFS `umweltkarten.mv-regierung.de/script/mv_a7_geothermie_erdwaerme_*` | „CC BY-SA“ ohne Version | – | zur Entscheidung (Version fehlt) |
+| Geothermiepotential Rostock | Rostock | INSPIRE-WFS `geo.sv.rostock.de/inspire/er-v-geothermalenergypotential` | CC0 | GetFeature antwortet 400 | nicht eingebaut |
+| ISONG (oberflächennahe Geothermie) | BW | WMS `services.lgrb-bw.de/ms/lgrb_isong` | ohne Lizenzangabe im Katalog; Auskunft laut LGRB kostenpflichtig | – | nicht eingebaut |
+
 ### Zur Entscheidung
 
 - Denkmäler Sachsen: `cardomap3.idu.de/lfds/public/ogc.ashx?PKGID=5` (L1–L3, mit Name, Datierung, Flurstück; geprüft an der Frauenkirche) unter **CC BY 3.0 DE**. Verlangt wie CC BY 4.0 nur Namensnennung, steht aber nicht auf der Liste der zugelassenen Lizenzen.
