@@ -66,3 +66,7 @@ Kosten: Workers AI rechnet in „Neurons“ ab und hat ein freies Tageskontingen
 6. Echte Schatten und Dachformen brauchen eine eigene 3D-Ebene (three.js als MapLibre-Custom-Layer);
    ein funktionierender Ansatz mit Sonnenstand und Schattenwurf liegt in `tools/pipeline/hamburg_ausschnitt.py`
    (Datenaufbereitung) und wurde als eigenständige three.js-Seite gebaut.
+
+## Wetterwarnungen ohne Bright Sky (14. Dezember 2026)
+
+Am 14. Dezember 2026 antwortete `api.brightsky.dev/alerts` mit 500 und 502; die Warnungen der Karte fielen damit aus. Seither liest `functions/api/live/warnungen.js` bei einem Fehler von Bright Sky die Datei `Z_CAP_C_EDZW_LATEST_PVW_STATUS_PREMIUMDWD_COMMUNEUNION_DE.zip` von opendata.dwd.de (rund 200 KB, CAP 1.2 je Meldung, Warnzellen der Gemeinden; ZIP-Leser `lib/zip.js`, Aufhebungen mit `msgType` Cancel bleiben weg). Der WFS `maps.dwd.de` (`dwd:Warnungen_Gemeinden`) wurde als Rückfall verworfen: Antworten brauchten 15 bis 60 Sekunden und kamen abgeschnitten an. Wetter, Bauwetter und Radar hängen weiter allein an Bright Sky.

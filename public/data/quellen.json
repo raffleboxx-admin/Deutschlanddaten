@@ -478,7 +478,7 @@
    "herausgeber": "Deutscher Wetterdienst, abgerufen über Bright Sky",
    "lizenz": "CC BY 4.0",
    "stand": "Wetter alle 10 Minuten, Warnungen alle 5 Minuten",
-   "verarbeitung": "Warnungen werden je Kreis auf die höchste Stufe zusammengefasst.",
+   "verarbeitung": "Warnungen werden je Kreis auf die höchste Stufe zusammengefasst. Antwortet Bright Sky nicht, liest die Seite die Warnungen unmittelbar aus den CAP-Dateien des DWD auf opendata.dwd.de (Gemeinde-Warnzellen, aktueller Stand); aufgehobene Meldungen bleiben weg. Das Feld quelle der Schnittstelle nennt den genutzten Weg.",
    "grenzen": "Warnungen gelten für Gemeinden; ein Kreis ist gefärbt, sobald eine seiner Gemeinden betroffen ist.",
    "nutzung": "offen"
   },
