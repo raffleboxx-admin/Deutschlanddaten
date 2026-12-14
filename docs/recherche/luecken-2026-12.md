@@ -65,7 +65,7 @@ Seit 13. Dezember 2026 eingebunden: INKAR (`v1/kennzahlen`; die Nutzungshinweise
 | Solarkataster NRW (Dach, Freifläche, Strahlung) | opengeodata.nrw.de …/solarkataster/ | dl-de/zero-2-0 | PV je Dach in NRW | mittel–groß | ja |
 | Wärmestudie NRW, Gründachkataster NRW, Windpotenzialflächen NRW | opengeodata.nrw.de, wms.nrw.de | dl-de/zero-2-0 | Wärme, Wind | klein–groß | ja |
 | Geothermie NRW (IS GT) | WMS `wms.nrw.de/gd/wms_nw_inspire-gt50` | dl-de/by-2-0 | Erdwärme in `v1/waerme` | klein | Lizenz |
-| Berlin Umweltatlas: Gebäudeeignung Wärme, Fernwärme, Gas, Solaranlagen, Gründächer | WFS `gdi.berlin.de/services/wfs/…` | dl-de/zero-2-0 | Wärme, Solar | klein | Lizenz |
+| Berlin Umweltatlas: Gebäudeeignung Wärme, Fernwärme, Gas, Solaranlagen, Gründächer | WFS `gdi.berlin.de/services/wfs/…` | dl-de/zero-2-0 | Wärme, Solar | klein | Gebäudeeignung Wärme eingebaut 14.12.2026 (`v1/waerme`, Block `gebaeude_waerme`, dl-de/zero-2-0 laut Capabilities); für Solaranlagen, Gründächer, Fernwärme und Gas fand sich unter den naheliegenden WFS-Namen kein Dienst |
 | Wärmeatlas Saarland, Wärmebedarf SH (100 m) | geoportal.saarland.de, service.gdi-sh.de | CC BY 4.0 | Wärmebedarf | klein | ja / Lizenz |
 | Freiflächen-PV-Kulisse und Wind-Vorranggebiete Bayern | LfU-WMS, RISBY-WFS | CC BY 4.0 | Windpotenzial (Regionalplanung) | klein | Lizenz |
 | LoD2 weiterer Länder | NRW, BY, NI, HE, ST, BB, RP, SL, HB, SN | dl-de bzw. CC BY 4.0 | 3D außerhalb Hamburgs | groß | Lizenz |
