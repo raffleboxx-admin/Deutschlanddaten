@@ -60,4 +60,4 @@ git log --no-merges --oneline -- lib/bodenrichtwert.js lib/bebauungsplan.js … 
 grep -ohE "https?://[a-z0-9.-]+" lib/*.js -r functions | sort -u | wc -l
 ```
 
-Blogbeitrag dazu: `public/blog-sechzehnmal.html`.
+Blogbeitrag dazu: `public/blog-sechzehnmal.html`. Die Messung je Thema (Dienste, Abfragearten, Koordinatensysteme, Lizenzen, Code, Commits) rechnet seit 14. Dezember 2026 `node tools/analyse/aufwand.mjs` nach `public/data/aufwand.json`; die Seite `datenlage.html` zeigt sie als Tabelle.

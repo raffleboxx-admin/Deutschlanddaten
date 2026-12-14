@@ -1,0 +1,2137 @@
+{
+ "stand": "2026-12-14",
+ "hinweis": "Im Repo gemessen: die Schnittstelle eines Themas mit ihren Dateien in lib/ und die Skripte, die ihre Daten aufbereiten (tools/). Dienste = verschiedene fremde Rechner, die dieser Code anfragt. Änderungen = Commits an diesen Dateien seit Projektbeginn (8. Dezember 2026). Arbeitszeit ist nicht erfasst.",
+ "gesamt": {
+  "themen": 54,
+  "fremde_rechner": 97,
+  "abfragearten": [
+   "WMS",
+   "WFS",
+   "ArcGIS-REST",
+   "OGC-API",
+   "eigene JSON-Schnittstelle",
+   "aufbereitete Datei"
+  ],
+  "koordinatensysteme": [
+   "25832",
+   "25833",
+   "3035",
+   "4258",
+   "4326",
+   "4647"
+  ],
+  "lizenzen": [
+   "dl-de/by-2-0",
+   "dl-de/zero-2-0",
+   "CC BY 4.0",
+   "CC BY-SA",
+   "CC BY-NC",
+   "CC0",
+   "ODbL",
+   "GeoNutzV"
+  ],
+  "code_kb": 689,
+  "quellen": 107,
+  "bildebenen_dienste": 84,
+  "commits": 233
+ },
+ "themen": [
+  {
+   "id": "bodenrichtwert",
+   "ids": [
+    "bodenrichtwert"
+   ],
+   "name": "Bodenrichtwert",
+   "gruppe": "Grundstück und Planung",
+   "pfad": "/api/v1/bodenrichtwert",
+   "dateien": [
+    "functions/api/v1/bodenrichtwert.js",
+    "lib/bodenrichtwert.js"
+   ],
+   "aufbereitung": [],
+   "code_kb": 18.4,
+   "aufbereitung_kb": 0,
+   "zeilen": 119,
+   "dienste": 17,
+   "dienste_live": 17,
+   "dienste_aufbereitung": 0,
+   "rechner": [
+    "api.hamburg.de",
+    "daten.berlin.de",
+    "gdi.berlin.de",
+    "geo5.service24.rlp.de",
+    "isk.geobasis-bb.de",
+    "opendata.lgln.niedersachsen.de",
+    "www.boris.nrw.de",
+    "www.boris.sachsen.de",
+    "www.gds.hessen.de",
+    "www.geodaten-mv.de",
+    "www.geodatenportal.sachsen-anhalt.de",
+    "www.geoportal-th.de",
+    "www.geoportal.rlp.de",
+    "www.geoproxy.geoportal-th.de",
+    "www.landesvermessung.sachsen.de",
+    "www.lvermgeo.sachsen-anhalt.de",
+    "www.wms.nrw.de"
+   ],
+   "abfragearten": [
+    "WMS",
+    "WFS",
+    "OGC-API",
+    "eigene JSON-Schnittstelle"
+   ],
+   "koordinatensysteme": [
+    "25832",
+    "4326"
+   ],
+   "lizenzen": [
+    "dl-de/by-2-0",
+    "dl-de/zero-2-0",
+    "CC BY 4.0"
+   ],
+   "commits": 7
+  },
+  {
+   "id": "immobilienrichtwert",
+   "ids": [
+    "immobilienrichtwert"
+   ],
+   "name": "Immobilienrichtwert (Kaufpreis je m² Wohnfläche)",
+   "gruppe": "Grundstück und Planung",
+   "pfad": "/api/v1/immobilienrichtwert",
+   "dateien": [
+    "functions/api/v1/immobilienrichtwert.js",
+    "lib/immobilienrichtwert.js"
+   ],
+   "aufbereitung": [],
+   "code_kb": 6.5,
+   "aufbereitung_kb": 0,
+   "zeilen": 68,
+   "dienste": 2,
+   "dienste_live": 2,
+   "dienste_aufbereitung": 0,
+   "rechner": [
+    "www.boris.nrw.de",
+    "www.wms.nrw.de"
+   ],
+   "abfragearten": [
+    "WMS",
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [],
+   "lizenzen": [
+    "dl-de/zero-2-0"
+   ],
+   "commits": 2
+  },
+  {
+   "id": "wohnlage",
+   "ids": [
+    "wohnlage"
+   ],
+   "name": "Wohnlage nach Mietspiegel",
+   "gruppe": "Grundstück und Planung",
+   "pfad": "/api/v1/wohnlage",
+   "dateien": [
+    "functions/api/v1/wohnlage.js",
+    "lib/wohnlage.js"
+   ],
+   "aufbereitung": [],
+   "code_kb": 3.6,
+   "aufbereitung_kb": 0,
+   "zeilen": 44,
+   "dienste": 1,
+   "dienste_live": 1,
+   "dienste_aufbereitung": 0,
+   "rechner": [
+    "gdi.berlin.de"
+   ],
+   "abfragearten": [
+    "WFS",
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [
+    "25832",
+    "25833"
+   ],
+   "lizenzen": [
+    "dl-de/zero-2-0"
+   ],
+   "commits": 1
+  },
+  {
+   "id": "bebauungsplan",
+   "ids": [
+    "bebauungsplan"
+   ],
+   "name": "Bebauungsplan",
+   "gruppe": "Grundstück und Planung",
+   "pfad": "/api/v1/bebauungsplan",
+   "dateien": [
+    "functions/api/v1/bebauungsplan.js",
+    "lib/bebauungsplan.js"
+   ],
+   "aufbereitung": [],
+   "code_kb": 38.5,
+   "aufbereitung_kb": 0,
+   "zeilen": 216,
+   "dienste": 16,
+   "dienste_live": 16,
+   "dienste_aufbereitung": 0,
+   "rechner": [
+    "gdi.berlin.de",
+    "geodienste.hamburg.de",
+    "geoportal.freiburg.de",
+    "gis.amberg-sulzbach.de",
+    "gmsck09.kc-systemhaus.de",
+    "kommisdd.dresden.de",
+    "ogc-api.nrw.de",
+    "planas.frankfurt.de",
+    "plis-bb.de",
+    "service.gdi-sh.de",
+    "www.gdi-inspireumsetzer.de",
+    "www.gdi-nordosthessen.de",
+    "www.geodaten-mv.de",
+    "www.geoportal-raumordnung-bw.de",
+    "www.geoportal.rlp.de",
+    "www.geoproxy.geoportal-th.de"
+   ],
+   "abfragearten": [
+    "WMS",
+    "WFS",
+    "OGC-API",
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [
+    "25832",
+    "25833",
+    "4258",
+    "4326"
+   ],
+   "lizenzen": [
+    "dl-de/by-2-0",
+    "dl-de/zero-2-0",
+    "CC BY 4.0",
+    "CC0"
+   ],
+   "commits": 10
+  },
+  {
+   "id": "flurstueck",
+   "ids": [
+    "flurstueck"
+   ],
+   "name": "Flurstück",
+   "gruppe": "Grundstück und Planung",
+   "pfad": "/api/v1/flurstueck",
+   "dateien": [
+    "functions/api/v1/flurstueck.js",
+    "lib/flurstueck.js"
+   ],
+   "aufbereitung": [],
+   "code_kb": 10.3,
+   "aufbereitung_kb": 0,
+   "zeilen": 82,
+   "dienste": 16,
+   "dienste_live": 16,
+   "dienste_aufbereitung": 0,
+   "rechner": [
+    "api.hamburg.de",
+    "gdi.berlin.de",
+    "geodienste.bremen.de",
+    "geodienste.hamburg.de",
+    "geodienste.sachsen.de",
+    "geoportal.saarland.de",
+    "isk.geobasis-bb.de",
+    "ogc-api.nrw.de",
+    "opendata.lgln.niedersachsen.de",
+    "owsproxy.lgl-bw.de",
+    "service.gdi-sh.de",
+    "www.gds.hessen.de",
+    "www.geodaten-mv.de",
+    "www.geodatenportal.sachsen-anhalt.de",
+    "www.geoportal.rlp.de",
+    "www.geoproxy.geoportal-th.de"
+   ],
+   "abfragearten": [
+    "WFS",
+    "OGC-API",
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [
+    "25832",
+    "25833"
+   ],
+   "lizenzen": [
+    "dl-de/by-2-0",
+    "dl-de/zero-2-0",
+    "CC BY 4.0"
+   ],
+   "commits": 5
+  },
+  {
+   "id": "satzungen",
+   "ids": [
+    "satzungen"
+   ],
+   "name": "Satzungen (Stellplatz, Baumschutz)",
+   "gruppe": "Grundstück und Planung",
+   "pfad": "/api/v1/satzungen",
+   "dateien": [
+    "functions/api/v1/satzungen.js",
+    "lib/satzungen.js"
+   ],
+   "aufbereitung": [],
+   "code_kb": 22,
+   "aufbereitung_kb": 0,
+   "zeilen": 163,
+   "dienste": 7,
+   "dienste_live": 7,
+   "dienste_aufbereitung": 0,
+   "rechner": [
+    "api.hamburg.de",
+    "daten-hamburg.de",
+    "gdi.berlin.de",
+    "geo.sv.rostock.de",
+    "geoportal.stadt-koeln.de",
+    "geoportal.trier.de",
+    "planas.frankfurt.de"
+   ],
+   "abfragearten": [
+    "WMS",
+    "WFS",
+    "ArcGIS-REST",
+    "OGC-API",
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [
+    "4326"
+   ],
+   "lizenzen": [
+    "dl-de/by-2-0",
+    "dl-de/zero-2-0",
+    "CC0"
+   ],
+   "commits": 7
+  },
+  {
+   "id": "denkmal",
+   "ids": [
+    "denkmal"
+   ],
+   "name": "Denkmal",
+   "gruppe": "Grundstück und Planung",
+   "pfad": "/api/v1/denkmal",
+   "dateien": [
+    "functions/api/v1/denkmal.js",
+    "lib/denkmal.js"
+   ],
+   "aufbereitung": [
+    "denkmal_sh"
+   ],
+   "code_kb": 28.6,
+   "aufbereitung_kb": 7.9,
+   "zeilen": 324,
+   "dienste": 13,
+   "dienste_live": 12,
+   "dienste_aufbereitung": 1,
+   "rechner": [
+    "gdi.berlin.de",
+    "geo.sv.rostock.de",
+    "geodatendienste.denkmalatlas.niedersachsen.de",
+    "geodienste.bremen.de",
+    "geodienste.denkx.de",
+    "geodienste.hamburg.de",
+    "geoportal.kreis-lup.de",
+    "geoportal.saarland.de",
+    "gis-bldam-brandenburg.de",
+    "opendata.schleswig-holstein.de",
+    "owsproxy.lgl-bw.de",
+    "www.geodatenportal.sachsen-anhalt.de",
+    "www.wfs.nrw.de"
+   ],
+   "abfragearten": [
+    "WMS",
+    "WFS",
+    "ArcGIS-REST",
+    "OGC-API",
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [
+    "25832",
+    "4326"
+   ],
+   "lizenzen": [
+    "dl-de/by-2-0",
+    "dl-de/zero-2-0",
+    "CC BY 4.0",
+    "CC BY-SA",
+    "CC BY-NC",
+    "CC0"
+   ],
+   "commits": 13
+  },
+  {
+   "id": "boden",
+   "ids": [
+    "boden"
+   ],
+   "name": "Bodenkarte des Landes",
+   "gruppe": "Baugrund und Wasser",
+   "pfad": "/api/v1/boden",
+   "dateien": [
+    "functions/api/v1/boden.js",
+    "lib/boden.js"
+   ],
+   "aufbereitung": [],
+   "code_kb": 25.3,
+   "aufbereitung_kb": 0,
+   "zeilen": 203,
+   "dienste": 15,
+   "dienste_live": 15,
+   "dienste_aufbereitung": 0,
+   "rechner": [
+    "api.hamburg.de",
+    "gdi.berlin.de",
+    "geodienste-umwelt.hessen.de",
+    "geoportal.saarland.de",
+    "inspire.brandenburg.de",
+    "luis.sachsen.de",
+    "mapserver.lgb-rlp.de",
+    "nibis.lbeg.de",
+    "services.lgrb-bw.de",
+    "umweltgeodienste.schleswig-holstein.de",
+    "www.geodatenportal.sachsen-anhalt.de",
+    "www.geoproxy.geoportal-th.de",
+    "www.lfu.bayern.de",
+    "www.lgb-rlp.de",
+    "www.wms.nrw.de"
+   ],
+   "abfragearten": [
+    "WMS",
+    "ArcGIS-REST",
+    "OGC-API",
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [
+    "4326"
+   ],
+   "lizenzen": [
+    "dl-de/by-2-0",
+    "dl-de/zero-2-0",
+    "CC BY 4.0"
+   ],
+   "commits": 10
+  },
+  {
+   "id": "grundwasser",
+   "ids": [
+    "grundwasser"
+   ],
+   "name": "Grundwasser-Flurabstand",
+   "gruppe": "Baugrund und Wasser",
+   "pfad": "/api/v1/grundwasser",
+   "dateien": [
+    "functions/api/v1/grundwasser.js",
+    "lib/grundwasser.js"
+   ],
+   "aufbereitung": [
+    "grundwasser"
+   ],
+   "code_kb": 17.3,
+   "aufbereitung_kb": 6.6,
+   "zeilen": 259,
+   "dienste": 6,
+   "dienste_live": 5,
+   "dienste_aufbereitung": 1,
+   "rechner": [
+    "api.hamburg.de",
+    "data.geobasis-bb.de",
+    "gdi.berlin.de",
+    "geodienste.hamburg.de",
+    "mapserver.lgb-rlp.de",
+    "nibis.lbeg.de"
+   ],
+   "abfragearten": [
+    "WMS",
+    "ArcGIS-REST",
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [
+    "25832",
+    "25833",
+    "4326"
+   ],
+   "lizenzen": [
+    "dl-de/by-2-0",
+    "dl-de/zero-2-0",
+    "CC BY 4.0"
+   ],
+   "commits": 9
+  },
+  {
+   "id": "georisiko",
+   "ids": [
+    "georisiko"
+   ],
+   "name": "Georisiken (Erdfall, Bergbau, Rutschung)",
+   "gruppe": "Baugrund und Wasser",
+   "pfad": "/api/v1/georisiko",
+   "dateien": [
+    "functions/api/v1/georisiko.js",
+    "lib/erdbeben.js",
+    "lib/georisiko.js"
+   ],
+   "aufbereitung": [
+    "erdbeben"
+   ],
+   "code_kb": 35.6,
+   "aufbereitung_kb": 2.2,
+   "zeilen": 298,
+   "dienste": 12,
+   "dienste_live": 11,
+   "dienste_aufbereitung": 1,
+   "rechner": [
+    "geodienste.sachsen.de",
+    "geofon.gfz.de",
+    "geoportal.saarland.de",
+    "inspire.brandenburg.de",
+    "mapserver.lgb-rlp.de",
+    "nibis.lbeg.de",
+    "ogc-api.nrw.de",
+    "services.lgrb-bw.de",
+    "www.geodatenportal.sachsen-anhalt.de",
+    "www.lfu.bayern.de",
+    "www.lgb-rlp.de",
+    "www.wms.nrw.de"
+   ],
+   "abfragearten": [
+    "WMS",
+    "WFS",
+    "ArcGIS-REST",
+    "OGC-API",
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [
+    "25832",
+    "4326",
+    "4647"
+   ],
+   "lizenzen": [
+    "dl-de/by-2-0",
+    "CC BY 4.0"
+   ],
+   "commits": 14
+  },
+  {
+   "id": "bohrungen",
+   "ids": [
+    "bohrungen"
+   ],
+   "name": "Bohrungen",
+   "gruppe": "Baugrund und Wasser",
+   "pfad": "/api/v1/bohrungen",
+   "dateien": [
+    "functions/api/v1/bohrungen.js",
+    "lib/bohrungen.js"
+   ],
+   "aufbereitung": [
+    "bohrungen_gbl"
+   ],
+   "code_kb": 19.3,
+   "aufbereitung_kb": 5.4,
+   "zeilen": 226,
+   "dienste": 9,
+   "dienste_live": 8,
+   "dienste_aufbereitung": 1,
+   "rechner": [
+    "download.bgr.de",
+    "gdi.berlin.de",
+    "luis.sachsen.de",
+    "mapserver.lgb-rlp.de",
+    "nibis.lbeg.de",
+    "ogc-api.geobasis-bb.de",
+    "ogc-api.nrw.de",
+    "umweltgeodienste.schleswig-holstein.de",
+    "www.lgb-rlp.de"
+   ],
+   "abfragearten": [
+    "WFS",
+    "ArcGIS-REST",
+    "OGC-API",
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [
+    "4326"
+   ],
+   "lizenzen": [
+    "dl-de/by-2-0",
+    "dl-de/zero-2-0",
+    "CC BY 4.0",
+    "GeoNutzV"
+   ],
+   "commits": 9
+  },
+  {
+   "id": "altlasten",
+   "ids": [
+    "altlasten"
+   ],
+   "name": "Altlasten",
+   "gruppe": "Baugrund und Wasser",
+   "pfad": "/api/v1/altlasten",
+   "dateien": [
+    "functions/api/v1/altlasten.js",
+    "lib/altlasten.js"
+   ],
+   "aufbereitung": [],
+   "code_kb": 9.8,
+   "aufbereitung_kb": 0,
+   "zeilen": 85,
+   "dienste": 2,
+   "dienste_live": 2,
+   "dienste_aufbereitung": 0,
+   "rechner": [
+    "memas02.lbeg.de",
+    "nibis.lbeg.de"
+   ],
+   "abfragearten": [
+    "WMS",
+    "WFS",
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [
+    "4326"
+   ],
+   "lizenzen": [
+    "CC BY 4.0"
+   ],
+   "commits": 3
+  },
+  {
+   "id": "wasserrecht",
+   "ids": [
+    "wasserrecht"
+   ],
+   "name": "Wasserschutz- und Überschwemmungsgebiet",
+   "gruppe": "Baugrund und Wasser",
+   "pfad": "/api/v1/wasserrecht",
+   "dateien": [
+    "functions/api/v1/wasserrecht.js",
+    "lib/wasserrecht.js"
+   ],
+   "aufbereitung": [],
+   "code_kb": 28.1,
+   "aufbereitung_kb": 0,
+   "zeilen": 160,
+   "dienste": 12,
+   "dienste_live": 12,
+   "dienste_aufbereitung": 0,
+   "rechner": [
+    "api.hamburg.de",
+    "gdi.berlin.de",
+    "geodienste-umwelt.hessen.de",
+    "geodienste-wasser.rlp-umwelt.de",
+    "geoportal.saarland.de",
+    "luis.sachsen.de",
+    "maps.brandenburg.de",
+    "umweltgeodienste.schleswig-holstein.de",
+    "www.geoproxy.geoportal-th.de",
+    "www.lfu.bayern.de",
+    "www.umweltkarten-niedersachsen.de",
+    "www.wms.nrw.de"
+   ],
+   "abfragearten": [
+    "WMS",
+    "WFS",
+    "ArcGIS-REST",
+    "OGC-API",
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [
+    "4326"
+   ],
+   "lizenzen": [
+    "dl-de/by-2-0",
+    "dl-de/zero-2-0",
+    "CC BY 4.0"
+   ],
+   "commits": 12
+  },
+  {
+   "id": "waerme",
+   "ids": [
+    "waerme"
+   ],
+   "name": "Erdwärme, Wärmeplanung",
+   "gruppe": "Baugrund und Wasser",
+   "pfad": "/api/v1/waerme",
+   "dateien": [
+    "functions/api/v1/waerme.js",
+    "lib/waerme.js",
+    "lib/waermehh.js"
+   ],
+   "aufbereitung": [
+    "waerme",
+    "waermesh"
+   ],
+   "code_kb": 44.1,
+   "aufbereitung_kb": 6.5,
+   "zeilen": 471,
+   "dienste": 13,
+   "dienste_live": 11,
+   "dienste_aufbereitung": 2,
+   "rechner": [
+    "api.hamburg.de",
+    "daten.wuppertal.de",
+    "gdi.berlin.de",
+    "geoportal.saarland.de",
+    "geoportal.stadt-koeln.de",
+    "geoportal.trier.de",
+    "nibis.lbeg.de",
+    "service.gdi-sh.de",
+    "www.geodatenportal.sachsen-anhalt.de",
+    "www.hamburg.de",
+    "www.hamm.de",
+    "www.lfu.bayern.de",
+    "www.wms.nrw.de"
+   ],
+   "abfragearten": [
+    "WMS",
+    "WFS",
+    "ArcGIS-REST",
+    "OGC-API",
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [
+    "25832",
+    "4326"
+   ],
+   "lizenzen": [
+    "dl-de/by-2-0",
+    "dl-de/zero-2-0",
+    "CC BY 4.0"
+   ],
+   "commits": 19
+  },
+  {
+   "id": "regionalplan",
+   "ids": [
+    "regionalplan"
+   ],
+   "name": "Regionalplan",
+   "gruppe": "Baugrund und Wasser",
+   "pfad": "/api/v1/regionalplan",
+   "dateien": [
+    "functions/api/v1/regionalplan.js",
+    "lib/regionalplan.js"
+   ],
+   "aufbereitung": [
+    "regionalplan_nw",
+    "regionalplan_th"
+   ],
+   "code_kb": 25.1,
+   "aufbereitung_kb": 11.8,
+   "zeilen": 379,
+   "dienste": 7,
+   "dienste_live": 5,
+   "dienste_aufbereitung": 2,
+   "rechner": [
+    "geodienste.sachsen.de",
+    "geoportal.saarland.de",
+    "geoportal.sachsen.de",
+    "risby.bayern.de",
+    "www.geoportal-raumordnung-bw.de",
+    "www.geoproxy.geoportal-th.de",
+    "www.opengeodata.nrw.de"
+   ],
+   "abfragearten": [
+    "WMS",
+    "ArcGIS-REST",
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [
+    "25832",
+    "4326"
+   ],
+   "lizenzen": [
+    "dl-de/by-2-0",
+    "dl-de/zero-2-0",
+    "CC BY 4.0",
+    "CC0"
+   ],
+   "commits": 6
+  },
+  {
+   "id": "solar",
+   "ids": [
+    "solar"
+   ],
+   "name": "Solarpotenzial Dach",
+   "gruppe": "Baugrund und Wasser",
+   "pfad": "/api/v1/solar",
+   "dateien": [
+    "functions/api/v1/solar.js",
+    "lib/solar.js"
+   ],
+   "aufbereitung": [],
+   "code_kb": 7.4,
+   "aufbereitung_kb": 0,
+   "zeilen": 67,
+   "dienste": 3,
+   "dienste_live": 3,
+   "dienste_aufbereitung": 0,
+   "rechner": [
+    "api.hamburg.de",
+    "www.energieatlas.nrw.de",
+    "www.wms.nrw.de"
+   ],
+   "abfragearten": [
+    "WMS",
+    "OGC-API",
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [
+    "4326"
+   ],
+   "lizenzen": [
+    "dl-de/by-2-0",
+    "dl-de/zero-2-0"
+   ],
+   "commits": 2
+  },
+  {
+   "id": "standort.geologie",
+   "ids": [
+    "standort.geologie",
+    "standort.hochwassergefahr",
+    "standort.starkregen",
+    "standort.radon"
+   ],
+   "name": "Geologie (Bund, 1:250.000), Hochwassergefahrenfläche, Starkregen-Gefahrenkarte, Radon-Vorsorgegebiet",
+   "gruppe": "Baugrund und Wasser",
+   "pfad": "/api/v1/standort",
+   "dateien": [
+    "functions/api/v1/standort.js",
+    "lib/kostra.js",
+    "lib/ueberflutung.js"
+   ],
+   "aufbereitung": [
+    "kostra",
+    "ueberflutung"
+   ],
+   "code_kb": 23.1,
+   "aufbereitung_kb": 19.5,
+   "zeilen": 510,
+   "dienste": 6,
+   "dienste_live": 5,
+   "dienste_aufbereitung": 2,
+   "rechner": [
+    "geodienste.bfn.de",
+    "geoportal.bafg.de",
+    "opendata.dwd.de",
+    "services.bgr.de",
+    "sgx.geodatenzentrum.de",
+    "www.imis.bfs.de"
+   ],
+   "abfragearten": [
+    "WMS",
+    "ArcGIS-REST",
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [
+    "3035",
+    "4258",
+    "4326"
+   ],
+   "lizenzen": [
+    "dl-de/by-2-0",
+    "CC BY 4.0",
+    "GeoNutzV"
+   ],
+   "commits": 13
+  },
+  {
+   "id": "emissionen",
+   "ids": [
+    "emissionen"
+   ],
+   "name": "Industriebetriebe mit Emissionen (PRTR)",
+   "gruppe": "Umwelt und Lärm",
+   "pfad": "/api/v1/emissionen",
+   "dateien": [
+    "functions/api/v1/emissionen.js",
+    "lib/emissionen.js"
+   ],
+   "aufbereitung": [
+    "emissionen"
+   ],
+   "code_kb": 2.7,
+   "aufbereitung_kb": 2.8,
+   "zeilen": 91,
+   "dienste": 1,
+   "dienste_live": 0,
+   "dienste_aufbereitung": 1,
+   "rechner": [
+    "thru.de"
+   ],
+   "abfragearten": [
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [],
+   "lizenzen": [],
+   "commits": 1
+  },
+  {
+   "id": "klima",
+   "ids": [
+    "klima"
+   ],
+   "name": "Klima 1991–2020 und Bodenfrost",
+   "gruppe": "Umwelt und Lärm",
+   "pfad": "/api/v1/klima",
+   "dateien": [
+    "functions/api/v1/klima.js",
+    "lib/klima.js"
+   ],
+   "aufbereitung": [
+    "klima"
+   ],
+   "code_kb": 5.4,
+   "aufbereitung_kb": 8.2,
+   "zeilen": 239,
+   "dienste": 1,
+   "dienste_live": 1,
+   "dienste_aufbereitung": 1,
+   "rechner": [
+    "opendata.dwd.de"
+   ],
+   "abfragearten": [
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [
+    "3035",
+    "31467"
+   ],
+   "lizenzen": [
+    "CC BY 4.0"
+   ],
+   "commits": 1
+  },
+  {
+   "id": "laerm.schiene",
+   "ids": [
+    "laerm.schiene",
+    "laerm.strasse"
+   ],
+   "name": "Lärm Schiene, Lärm Straße",
+   "gruppe": "Umwelt und Lärm",
+   "pfad": "/api/v1/laerm",
+   "dateien": [
+    "functions/api/v1/laerm.js",
+    "lib/laerm.js"
+   ],
+   "aufbereitung": [
+    "laerm_hh"
+   ],
+   "code_kb": 26.2,
+   "aufbereitung_kb": 8,
+   "zeilen": 375,
+   "dienste": 14,
+   "dienste_live": 12,
+   "dienste_aufbereitung": 2,
+   "rechner": [
+    "api.hamburg.de",
+    "archiv.transparenz.hamburg.de",
+    "gdi.berlin.de",
+    "geodienste-umwelt.hessen.de",
+    "geoinformation.eisenbahn-bundesamt.de",
+    "geoportal.saarland.de",
+    "inspire.brandenburg.de",
+    "suche.transparenz.hamburg.de",
+    "www.eba.bund.de",
+    "www.geoproxy.geoportal-th.de",
+    "www.lfu.bayern.de",
+    "www.luis.sachsen.de",
+    "www.umweltkarten-niedersachsen.de",
+    "www.wms.nrw.de"
+   ],
+   "abfragearten": [
+    "WMS",
+    "WFS",
+    "ArcGIS-REST",
+    "OGC-API",
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [
+    "25832",
+    "4326"
+   ],
+   "lizenzen": [
+    "dl-de/by-2-0",
+    "dl-de/zero-2-0",
+    "CC BY 4.0"
+   ],
+   "commits": 12
+  },
+  {
+   "id": "baeume",
+   "ids": [
+    "baeume"
+   ],
+   "name": "Straßenbäume",
+   "gruppe": "Umwelt und Lärm",
+   "pfad": "/api/v1/baeume",
+   "dateien": [
+    "functions/api/v1/baeume.js",
+    "lib/baeume.js"
+   ],
+   "aufbereitung": [
+    "baeume"
+   ],
+   "code_kb": 4.2,
+   "aufbereitung_kb": 10.6,
+   "zeilen": 246,
+   "dienste": 2,
+   "dienste_live": 0,
+   "dienste_aufbereitung": 2,
+   "rechner": [
+    "gdi.berlin.de",
+    "geodienste.leipzig.de"
+   ],
+   "abfragearten": [
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [
+    "4326"
+   ],
+   "lizenzen": [
+    "dl-de/by-2-0",
+    "dl-de/zero-2-0"
+   ],
+   "commits": 3
+  },
+  {
+   "id": "waldbrand",
+   "ids": [
+    "waldbrand"
+   ],
+   "name": "Waldbrand- und Graslandfeuergefahr",
+   "gruppe": "Umwelt und Lärm",
+   "pfad": "/api/live/waldbrand",
+   "dateien": [
+    "functions/api/live/waldbrand.js",
+    "lib/waldbrand.js"
+   ],
+   "aufbereitung": [],
+   "code_kb": 4.7,
+   "aufbereitung_kb": 0,
+   "zeilen": 59,
+   "dienste": 1,
+   "dienste_live": 1,
+   "dienste_aufbereitung": 0,
+   "rechner": [
+    "opendata.dwd.de"
+   ],
+   "abfragearten": [
+    "eigene JSON-Schnittstelle"
+   ],
+   "koordinatensysteme": [],
+   "lizenzen": [
+    "CC BY 4.0"
+   ],
+   "commits": 1
+  },
+  {
+   "id": "gesundheit",
+   "ids": [
+    "gesundheit"
+   ],
+   "name": "Pollen und UV",
+   "gruppe": "Umwelt und Lärm",
+   "pfad": "/api/live/gesundheit",
+   "dateien": [
+    "functions/api/live/gesundheit.js"
+   ],
+   "aufbereitung": [],
+   "code_kb": 9.9,
+   "aufbereitung_kb": 0,
+   "zeilen": 99,
+   "dienste": 2,
+   "dienste_live": 2,
+   "dienste_aufbereitung": 0,
+   "rechner": [
+    "maps.dwd.de",
+    "opendata.dwd.de"
+   ],
+   "abfragearten": [
+    "WFS",
+    "eigene JSON-Schnittstelle"
+   ],
+   "koordinatensysteme": [],
+   "lizenzen": [
+    "CC BY 4.0"
+   ],
+   "commits": 3
+  },
+  {
+   "id": "ort.baustellen",
+   "ids": [
+    "ort.baustellen"
+   ],
+   "name": "Baustellen des Landes",
+   "gruppe": "Bau und Aufträge",
+   "pfad": "/api/v1/ort",
+   "dateien": [
+    "functions/api/live/baustellen.js"
+   ],
+   "aufbereitung": [
+    "baustellen_in",
+    "baustellen_muc",
+    "baustellen_sh"
+   ],
+   "code_kb": 16.5,
+   "aufbereitung_kb": 11.8,
+   "zeilen": 325,
+   "dienste": 13,
+   "dienste_live": 10,
+   "dienste_aufbereitung": 3,
+   "rechner": [
+    "api.mobidata-bw.de",
+    "api.viz.berlin.de",
+    "bsis.aachen.de",
+    "dienste.gdi-sh.de",
+    "geo.stadt-muenster.de",
+    "geo.sv.rostock.de",
+    "geodienste.hamburg.de",
+    "geoportal.muenchen.de",
+    "geoportal.stadt-koeln.de",
+    "mainziel.de",
+    "ogc-api.geobasis-bb.de",
+    "open-data.dortmund.de",
+    "www.ingolstadt.de"
+   ],
+   "abfragearten": [
+    "WFS",
+    "ArcGIS-REST",
+    "OGC-API",
+    "eigene JSON-Schnittstelle"
+   ],
+   "koordinatensysteme": [
+    "25832",
+    "4326"
+   ],
+   "lizenzen": [
+    "dl-de/by-2-0",
+    "dl-de/zero-2-0",
+    "CC BY 4.0",
+    "CC0"
+   ],
+   "commits": 9
+  },
+  {
+   "id": "zwangsversteigerung",
+   "ids": [
+    "zwangsversteigerung"
+   ],
+   "name": "Zwangsversteigerung (Verweis)",
+   "gruppe": "Bau und Aufträge",
+   "pfad": "/api/v1/zwangsversteigerung",
+   "dateien": [
+    "functions/api/v1/zwangsversteigerung.js",
+    "lib/zwangsversteigerung.js"
+   ],
+   "aufbereitung": [],
+   "code_kb": 4.7,
+   "aufbereitung_kb": 0,
+   "zeilen": 56,
+   "dienste": 3,
+   "dienste_live": 3,
+   "dienste_aufbereitung": 0,
+   "rechner": [
+    "photon.komoot.io",
+    "www.justizadressen.nrw.de",
+    "www.zvg-portal.de"
+   ],
+   "abfragearten": [
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [],
+   "lizenzen": [
+    "ODbL"
+   ],
+   "commits": 1
+  },
+  {
+   "id": "vergabe",
+   "ids": [
+    "vergabe"
+   ],
+   "name": "Ausschreibungen 50 km",
+   "gruppe": "Bau und Aufträge",
+   "pfad": "/api/v1/vergabe",
+   "dateien": [
+    "functions/api/v1/vergabe.js",
+    "lib/vergabe.js",
+    "lib/vergabedb.js"
+   ],
+   "aufbereitung": [
+    "vergabe"
+   ],
+   "code_kb": 18.4,
+   "aufbereitung_kb": 24.8,
+   "zeilen": 529,
+   "dienste": 12,
+   "dienste_live": 8,
+   "dienste_aufbereitung": 11,
+   "rechner": [
+    "download.geonames.org",
+    "evergabe.blb.nrw.de",
+    "gisco-services.ec.europa.eu",
+    "oeffentlichevergabe.de",
+    "opendefinition.org",
+    "www.evergabe.nrw.de",
+    "www.govdata.de",
+    "www.vergabe-westfalen.de",
+    "www.vergabe.metropoleruhr.de",
+    "www.vergabe.nrw.de",
+    "www.vergaben-wirtschaftsregion-aachen.de",
+    "www.vmp-rheinland.de"
+   ],
+   "abfragearten": [
+    "eigene JSON-Schnittstelle"
+   ],
+   "koordinatensysteme": [],
+   "lizenzen": [
+    "dl-de/zero-2-0",
+    "CC BY 4.0",
+    "CC0"
+   ],
+   "commits": 11
+  },
+  {
+   "id": "bauprojekte",
+   "ids": [
+    "bauprojekte"
+   ],
+   "name": "Arbeitsstellen Autobahn",
+   "gruppe": "Bau und Aufträge",
+   "pfad": "/api/v1/bauprojekte",
+   "dateien": [
+    "functions/api/v1/bauprojekte.js"
+   ],
+   "aufbereitung": [],
+   "code_kb": 3.6,
+   "aufbereitung_kb": 0,
+   "zeilen": 42,
+   "dienste": 0,
+   "dienste_live": 0,
+   "dienste_aufbereitung": 0,
+   "rechner": [],
+   "abfragearten": [
+    "eigene JSON-Schnittstelle"
+   ],
+   "koordinatensysteme": [],
+   "lizenzen": [],
+   "commits": 8
+  },
+  {
+   "id": "energie",
+   "ids": [
+    "energie"
+   ],
+   "name": "Energieanlagen in Planung",
+   "gruppe": "Bau und Aufträge",
+   "pfad": "/api/v1/energie",
+   "dateien": [
+    "functions/api/v1/energie.js",
+    "lib/energie.js"
+   ],
+   "aufbereitung": [
+    "energieanlagen"
+   ],
+   "code_kb": 3.8,
+   "aufbereitung_kb": 7.9,
+   "zeilen": 175,
+   "dienste": 1,
+   "dienste_live": 0,
+   "dienste_aufbereitung": 1,
+   "rechner": [
+    "www.marktstammdatenregister.de"
+   ],
+   "abfragearten": [
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [],
+   "lizenzen": [
+    "dl-de/by-2-0"
+   ],
+   "commits": 3
+  },
+  {
+   "id": "anfahrt",
+   "ids": [
+    "anfahrt"
+   ],
+   "name": "Anfahrt Schwertransport",
+   "gruppe": "Bau und Aufträge",
+   "pfad": "/api/v1/anfahrt",
+   "dateien": [
+    "functions/api/v1/anfahrt.js",
+    "lib/anfahrt.js"
+   ],
+   "aufbereitung": [
+    "anfahrt"
+   ],
+   "code_kb": 7.8,
+   "aufbereitung_kb": 5.6,
+   "zeilen": 176,
+   "dienste": 3,
+   "dienste_live": 1,
+   "dienste_aufbereitung": 2,
+   "rechner": [
+    "api.hamburg.de",
+    "download.geofabrik.de",
+    "www.openstreetmap.org"
+   ],
+   "abfragearten": [
+    "OGC-API",
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [],
+   "lizenzen": [
+    "dl-de/by-2-0",
+    "ODbL",
+    "GeoNutzV"
+   ],
+   "commits": 4
+  },
+  {
+   "id": "zaehlstellen",
+   "ids": [
+    "zaehlstellen"
+   ],
+   "name": "Verkehrsstärken",
+   "gruppe": "Bau und Aufträge",
+   "pfad": "/api/v1/zaehlstellen",
+   "dateien": [
+    "functions/api/v1/zaehlstellen.js",
+    "lib/zaehlstellen.js"
+   ],
+   "aufbereitung": [
+    "zaehlstellen"
+   ],
+   "code_kb": 3,
+   "aufbereitung_kb": 3.8,
+   "zeilen": 100,
+   "dienste": 1,
+   "dienste_live": 0,
+   "dienste_aufbereitung": 1,
+   "rechner": [
+    "www.bast.de"
+   ],
+   "abfragearten": [
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [],
+   "lizenzen": [
+    "CC BY 4.0"
+   ],
+   "commits": 2
+  },
+  {
+   "id": "bauwetter",
+   "ids": [
+    "bauwetter"
+   ],
+   "name": "Bauwetter 7 Tage",
+   "gruppe": "Bau und Aufträge",
+   "pfad": "/api/live/bauwetter",
+   "dateien": [
+    "functions/api/live/bauwetter.js",
+    "lib/dwd.js"
+   ],
+   "aufbereitung": [
+    "dwd"
+   ],
+   "code_kb": 10.5,
+   "aufbereitung_kb": 2.7,
+   "zeilen": 182,
+   "dienste": 3,
+   "dienste_live": 2,
+   "dienste_aufbereitung": 2,
+   "rechner": [
+    "api.brightsky.dev",
+    "opendata.dwd.de",
+    "www.dwd.de"
+   ],
+   "abfragearten": [
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [],
+   "lizenzen": [
+    "CC BY 4.0"
+   ],
+   "commits": 4
+  },
+  {
+   "id": "gitter",
+   "ids": [
+    "gitter"
+   ],
+   "name": "Zensus 1 km und 100 m",
+   "gruppe": "Wohnen und Umfeld",
+   "pfad": "/api/v1/gitter",
+   "dateien": [
+    "functions/api/v1/gitter.js"
+   ],
+   "aufbereitung": [
+    "gitter"
+   ],
+   "code_kb": 0.7,
+   "aufbereitung_kb": 16.4,
+   "zeilen": 236,
+   "dienste": 1,
+   "dienste_live": 0,
+   "dienste_aufbereitung": 1,
+   "rechner": [
+    "www.destatis.de"
+   ],
+   "abfragearten": [
+    "eigene JSON-Schnittstelle"
+   ],
+   "koordinatensysteme": [
+    "3035"
+   ],
+   "lizenzen": [
+    "dl-de/by-2-0"
+   ],
+   "commits": 5
+  },
+  {
+   "id": "gebaeude",
+   "ids": [
+    "gebaeude"
+   ],
+   "name": "Gebäude, Heizung, Baujahr",
+   "gruppe": "Wohnen und Umfeld",
+   "pfad": "/api/v1/gebaeude",
+   "dateien": [
+    "functions/api/v1/gebaeude.js",
+    "lib/gebaeude.js"
+   ],
+   "aufbereitung": [],
+   "code_kb": 4.7,
+   "aufbereitung_kb": 0,
+   "zeilen": 65,
+   "dienste": 0,
+   "dienste_live": 0,
+   "dienste_aufbereitung": 0,
+   "rechner": [],
+   "abfragearten": [
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [],
+   "lizenzen": [],
+   "commits": 1
+  },
+  {
+   "id": "breitband",
+   "ids": [
+    "breitband"
+   ],
+   "name": "Breitband",
+   "gruppe": "Wohnen und Umfeld",
+   "pfad": "/api/v1/breitband",
+   "dateien": [
+    "functions/api/v1/breitband.js",
+    "lib/breitband.js"
+   ],
+   "aufbereitung": [
+    "breitband"
+   ],
+   "code_kb": 4.6,
+   "aufbereitung_kb": 5.7,
+   "zeilen": 165,
+   "dienste": 2,
+   "dienste_live": 0,
+   "dienste_aufbereitung": 2,
+   "rechner": [
+    "data.bundesnetzagentur.de",
+    "gigabitgrundbuch.bund.de"
+   ],
+   "abfragearten": [
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [
+    "25832"
+   ],
+   "lizenzen": [
+    "dl-de/by-2-0"
+   ],
+   "commits": 4
+  },
+  {
+   "id": "umfeld",
+   "ids": [
+    "umfeld"
+   ],
+   "name": "Nahversorgung (OSM)",
+   "gruppe": "Wohnen und Umfeld",
+   "pfad": "/api/v1/umfeld",
+   "dateien": [
+    "functions/api/v1/umfeld.js",
+    "lib/umfeld.js"
+   ],
+   "aufbereitung": [
+    "umfeld"
+   ],
+   "code_kb": 3.6,
+   "aufbereitung_kb": 6.5,
+   "zeilen": 163,
+   "dienste": 2,
+   "dienste_live": 0,
+   "dienste_aufbereitung": 2,
+   "rechner": [
+    "download.geofabrik.de",
+    "www.openstreetmap.org"
+   ],
+   "abfragearten": [
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [],
+   "lizenzen": [
+    "ODbL"
+   ],
+   "commits": 3
+  },
+  {
+   "id": "verkehrsmeldungen",
+   "ids": [
+    "verkehrsmeldungen"
+   ],
+   "name": "Verkehrsmeldungen (BW, HH)",
+   "gruppe": "Wohnen und Umfeld",
+   "pfad": "/api/live/verkehrsmeldungen",
+   "dateien": [
+    "functions/api/live/verkehrsmeldungen.js",
+    "lib/verkehrsmeldungen.js"
+   ],
+   "aufbereitung": [],
+   "code_kb": 11.7,
+   "aufbereitung_kb": 0,
+   "zeilen": 117,
+   "dienste": 3,
+   "dienste_live": 3,
+   "dienste_aufbereitung": 0,
+   "rechner": [
+    "api.hamburg.de",
+    "api.mobidata-bw.de",
+    "www.mobidata-bw.de"
+   ],
+   "abfragearten": [
+    "OGC-API",
+    "eigene JSON-Schnittstelle"
+   ],
+   "koordinatensysteme": [],
+   "lizenzen": [
+    "dl-de/by-2-0"
+   ],
+   "commits": 2
+  },
+  {
+   "id": "radzaehlung",
+   "ids": [
+    "radzaehlung"
+   ],
+   "name": "Fahrradzählstellen (BW, München)",
+   "gruppe": "Wohnen und Umfeld",
+   "pfad": "/api/v1/radzaehlung",
+   "dateien": [
+    "functions/api/v1/radzaehlung.js",
+    "lib/radzaehl.js"
+   ],
+   "aufbereitung": [
+    "radzaehl"
+   ],
+   "code_kb": 2.3,
+   "aufbereitung_kb": 6.3,
+   "zeilen": 151,
+   "dienste": 4,
+   "dienste_live": 2,
+   "dienste_aufbereitung": 3,
+   "rechner": [
+    "geoportal.muenchen.de",
+    "mobidata-bw.de",
+    "opendata.muenchen.de",
+    "www.mobidata-bw.de"
+   ],
+   "abfragearten": [
+    "WFS",
+    "eigene JSON-Schnittstelle"
+   ],
+   "koordinatensysteme": [
+    "4326"
+   ],
+   "lizenzen": [
+    "dl-de/by-2-0"
+   ],
+   "commits": 2
+  },
+  {
+   "id": "hamburg",
+   "ids": [
+    "hamburg"
+   ],
+   "name": "Hamburg: Tempo, Parkhäuser, WC",
+   "gruppe": "Wohnen und Umfeld",
+   "pfad": "/api/v1/hamburg",
+   "dateien": [
+    "functions/api/v1/hamburg.js",
+    "lib/hamburg.js"
+   ],
+   "aufbereitung": [
+    "hamburg"
+   ],
+   "code_kb": 6.8,
+   "aufbereitung_kb": 35.5,
+   "zeilen": 822,
+   "dienste": 5,
+   "dienste_live": 1,
+   "dienste_aufbereitung": 4,
+   "rechner": [
+    "api.hamburg.de",
+    "daten-hamburg.de",
+    "daten.transparenz.hamburg.de",
+    "geodienste.hamburg.de",
+    "suche.transparenz.hamburg.de"
+   ],
+   "abfragearten": [
+    "eigene JSON-Schnittstelle"
+   ],
+   "koordinatensysteme": [
+    "25832"
+   ],
+   "lizenzen": [
+    "dl-de/by-2-0"
+   ],
+   "commits": 6
+  },
+  {
+   "id": "parken",
+   "ids": [
+    "parken"
+   ],
+   "name": "Parkhäuser mit freien Plätzen (ParkAPI)",
+   "gruppe": "Wohnen und Umfeld",
+   "pfad": "/api/v1/parken",
+   "dateien": [
+    "functions/api/v1/parken.js",
+    "lib/parken.js"
+   ],
+   "aufbereitung": [],
+   "code_kb": 5.9,
+   "aufbereitung_kb": 0,
+   "zeilen": 59,
+   "dienste": 2,
+   "dienste_live": 2,
+   "dienste_aufbereitung": 0,
+   "rechner": [
+    "api.mobidata-bw.de",
+    "mobidata-bw.de"
+   ],
+   "abfragearten": [
+    "eigene JSON-Schnittstelle"
+   ],
+   "koordinatensysteme": [],
+   "lizenzen": [
+    "dl-de/by-2-0",
+    "dl-de/zero-2-0",
+    "CC BY 4.0",
+    "CC0"
+   ],
+   "commits": 1
+  },
+  {
+   "id": "sharing",
+   "ids": [
+    "sharing"
+   ],
+   "name": "Leihräder (nextbike)",
+   "gruppe": "Wohnen und Umfeld",
+   "pfad": "/api/v1/sharing",
+   "dateien": [
+    "functions/api/v1/sharing.js",
+    "lib/sharing.js"
+   ],
+   "aufbereitung": [
+    "sharing"
+   ],
+   "code_kb": 5.7,
+   "aufbereitung_kb": 2.8,
+   "zeilen": 119,
+   "dienste": 2,
+   "dienste_live": 1,
+   "dienste_aufbereitung": 2,
+   "rechner": [
+    "gbfs.nextbike.net",
+    "maps.nextbike.net"
+   ],
+   "abfragearten": [
+    "eigene JSON-Schnittstelle"
+   ],
+   "koordinatensysteme": [],
+   "lizenzen": [
+    "CC0"
+   ],
+   "commits": 1
+  },
+  {
+   "id": "haltestellen",
+   "ids": [
+    "haltestellen"
+   ],
+   "name": "Haltestellen",
+   "gruppe": "Wohnen und Umfeld",
+   "pfad": "/api/v1/haltestellen",
+   "dateien": [
+    "functions/api/v1/haltestellen.js",
+    "lib/haltestellen.js",
+    "lib/oevguete.js"
+   ],
+   "aufbereitung": [
+    "haltestellen",
+    "oevguete"
+   ],
+   "code_kb": 5.9,
+   "aufbereitung_kb": 16.8,
+   "zeilen": 397,
+   "dienste": 4,
+   "dienste_live": 0,
+   "dienste_aufbereitung": 4,
+   "rechner": [
+    "creativecommons.org",
+    "download.gtfs.de",
+    "gtfs.de",
+    "mobidata-bw.de"
+   ],
+   "abfragearten": [
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [],
+   "lizenzen": [
+    "dl-de/by-2-0",
+    "CC BY 4.0"
+   ],
+   "commits": 4
+  },
+  {
+   "id": "unfaelle",
+   "ids": [
+    "unfaelle"
+   ],
+   "name": "Unfälle im Umkreis",
+   "gruppe": "Wohnen und Umfeld",
+   "pfad": "/api/v1/unfaelle",
+   "dateien": [
+    "functions/api/v1/unfaelle.js",
+    "lib/unfaelle.js"
+   ],
+   "aufbereitung": [
+    "unfaelle"
+   ],
+   "code_kb": 4.2,
+   "aufbereitung_kb": 13.8,
+   "zeilen": 264,
+   "dienste": 2,
+   "dienste_live": 0,
+   "dienste_aufbereitung": 2,
+   "rechner": [
+    "www.govdata.de",
+    "www.opengeodata.nrw.de"
+   ],
+   "abfragearten": [
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [],
+   "lizenzen": [
+    "dl-de/by-2-0"
+   ],
+   "commits": 6
+  },
+  {
+   "id": "schulen",
+   "ids": [
+    "schulen"
+   ],
+   "name": "Schulen (Umkreis, Kreis, Land)",
+   "gruppe": "Wohnen und Umfeld",
+   "pfad": "/api/v1/schulen",
+   "dateien": [
+    "functions/api/v1/schulen.js",
+    "lib/schulen.js"
+   ],
+   "aufbereitung": [
+    "schulen"
+   ],
+   "code_kb": 8.3,
+   "aufbereitung_kb": 13.6,
+   "zeilen": 327,
+   "dienste": 5,
+   "dienste_live": 0,
+   "dienste_aufbereitung": 5,
+   "rechner": [
+    "apps.schulministerium.nrw.de",
+    "gdi.berlin.de",
+    "www.kmk.org",
+    "www.regionalstatistik.de",
+    "www.schulministerium.nrw"
+   ],
+   "abfragearten": [
+    "WFS",
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [
+    "25832",
+    "4326"
+   ],
+   "lizenzen": [
+    "dl-de/by-2-0",
+    "dl-de/zero-2-0"
+   ],
+   "commits": 2
+  },
+  {
+   "id": "laden",
+   "ids": [
+    "laden"
+   ],
+   "name": "Ladesäulen",
+   "gruppe": "Wohnen und Umfeld",
+   "pfad": "/api/v1/laden",
+   "dateien": [
+    "functions/api/v1/laden.js",
+    "lib/laden.js"
+   ],
+   "aufbereitung": [],
+   "code_kb": 2.9,
+   "aufbereitung_kb": 0,
+   "zeilen": 37,
+   "dienste": 0,
+   "dienste_live": 0,
+   "dienste_aufbereitung": 0,
+   "rechner": [],
+   "abfragearten": [
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [],
+   "lizenzen": [
+    "CC BY 4.0"
+   ],
+   "commits": 2
+  },
+  {
+   "id": "bahn",
+   "ids": [
+    "bahn"
+   ],
+   "name": "Bahnstrecken",
+   "gruppe": "Wohnen und Umfeld",
+   "pfad": "/api/v1/bahn",
+   "dateien": [
+    "functions/api/v1/bahn.js",
+    "lib/bahn.js"
+   ],
+   "aufbereitung": [
+    "bahn",
+    "bahnbau"
+   ],
+   "code_kb": 5.6,
+   "aufbereitung_kb": 9.6,
+   "zeilen": 240,
+   "dienste": 2,
+   "dienste_live": 0,
+   "dienste_aufbereitung": 2,
+   "rechner": [
+    "creativecommons.org",
+    "mobilithek.info"
+   ],
+   "abfragearten": [
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [
+    "25832"
+   ],
+   "lizenzen": [
+    "CC BY 4.0"
+   ],
+   "commits": 4
+  },
+  {
+   "id": "gemeinde",
+   "ids": [
+    "gemeinde"
+   ],
+   "name": "Gemeindedaten",
+   "gruppe": "Gemeinde und Kreis",
+   "pfad": "/api/v1/gemeinde",
+   "dateien": [
+    "functions/api/v1/gemeinde.js",
+    "lib/gemeinde.js"
+   ],
+   "aufbereitung": [
+    "gemeinden"
+   ],
+   "code_kb": 6.4,
+   "aufbereitung_kb": 8,
+   "zeilen": 247,
+   "dienste": 2,
+   "dienste_live": 0,
+   "dienste_aufbereitung": 2,
+   "rechner": [
+    "daten.gdz.bkg.bund.de",
+    "www.regionalstatistik.de"
+   ],
+   "abfragearten": [
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [
+    "25832"
+   ],
+   "lizenzen": [
+    "dl-de/by-2-0"
+   ],
+   "commits": 5
+  },
+  {
+   "id": "krankenhaus",
+   "ids": [
+    "krankenhaus"
+   ],
+   "name": "Nächste Notaufnahme",
+   "gruppe": "Gemeinde und Kreis",
+   "pfad": "/api/v1/krankenhaus",
+   "dateien": [
+    "functions/api/v1/krankenhaus.js",
+    "lib/krankenhaus.js"
+   ],
+   "aufbereitung": [
+    "krankenhaus"
+   ],
+   "code_kb": 3.8,
+   "aufbereitung_kb": 7.6,
+   "zeilen": 182,
+   "dienste": 2,
+   "dienste_live": 0,
+   "dienste_aufbereitung": 2,
+   "rechner": [
+    "download.geonames.org",
+    "www.statistikportal.de"
+   ],
+   "abfragearten": [
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [],
+   "lizenzen": [
+    "CC BY 4.0",
+    "ODbL"
+   ],
+   "commits": 1
+  },
+  {
+   "id": "wahl",
+   "ids": [
+    "wahl"
+   ],
+   "name": "Bundestagswahl 2025 (Gemeinde)",
+   "gruppe": "Gemeinde und Kreis",
+   "pfad": "/api/v1/wahl",
+   "dateien": [
+    "functions/api/v1/wahl.js",
+    "lib/wahl.js"
+   ],
+   "aufbereitung": [
+    "wahl"
+   ],
+   "code_kb": 4,
+   "aufbereitung_kb": 6.7,
+   "zeilen": 167,
+   "dienste": 1,
+   "dienste_live": 0,
+   "dienste_aufbereitung": 1,
+   "rechner": [
+    "www.bundeswahlleiterin.de"
+   ],
+   "abfragearten": [
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [],
+   "lizenzen": [],
+   "commits": 1
+  },
+  {
+   "id": "kennzahlen",
+   "ids": [
+    "kennzahlen"
+   ],
+   "name": "INKAR-Kennzahlen",
+   "gruppe": "Gemeinde und Kreis",
+   "pfad": "/api/v1/kennzahlen",
+   "dateien": [
+    "functions/api/v1/kennzahlen.js",
+    "lib/inkar.js"
+   ],
+   "aufbereitung": [
+    "inkar"
+   ],
+   "code_kb": 7.4,
+   "aufbereitung_kb": 9.3,
+   "zeilen": 247,
+   "dienste": 4,
+   "dienste_live": 0,
+   "dienste_aufbereitung": 4,
+   "rechner": [
+    "www.bbr-server.de",
+    "www.bbsr.bund.de",
+    "www.govdata.de",
+    "www.inkar.de"
+   ],
+   "abfragearten": [
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [],
+   "lizenzen": [
+    "dl-de/by-2-0"
+   ],
+   "commits": 2
+  },
+  {
+   "id": "wirtschaft",
+   "ids": [
+    "wirtschaft"
+   ],
+   "name": "Arbeitsmarkt, Insolvenzen",
+   "gruppe": "Gemeinde und Kreis",
+   "pfad": "/api/v1/wirtschaft",
+   "dateien": [
+    "functions/api/v1/wirtschaft.js",
+    "lib/wirtschaft.js"
+   ],
+   "aufbereitung": [
+    "wirtschaft"
+   ],
+   "code_kb": 3.8,
+   "aufbereitung_kb": 7.6,
+   "zeilen": 158,
+   "dienste": 1,
+   "dienste_live": 0,
+   "dienste_aufbereitung": 1,
+   "rechner": [
+    "www.regionalstatistik.de"
+   ],
+   "abfragearten": [
+    "eigene JSON-Schnittstelle"
+   ],
+   "koordinatensysteme": [],
+   "lizenzen": [
+    "dl-de/by-2-0"
+   ],
+   "commits": 3
+  }
+ ],
+ "bildebenen": [
+  {
+   "thema": "regionalplan",
+   "name": "Regionalplan (Kartendienste der Länder)",
+   "dienste": 8,
+   "herausgeber": 4,
+   "rechner": 4,
+   "laender": 4
+  },
+  {
+   "thema": "wasser",
+   "name": "Hochwasser und Wasserschutz (Kartendienste der Länder)",
+   "dienste": 18,
+   "herausgeber": 10,
+   "rechner": 10,
+   "laender": 10
+  },
+  {
+   "thema": "laerm",
+   "name": "Straßenlärm (Lärmkartierung 2022 der Länder)",
+   "dienste": 9,
+   "herausgeber": 8,
+   "rechner": 8,
+   "laender": 8
+  },
+  {
+   "thema": "georisiko",
+   "name": "Georisiken und Bergbau (Kartendienste der Länder)",
+   "dienste": 6,
+   "herausgeber": 6,
+   "rechner": 6,
+   "laender": 6
+  },
+  {
+   "thema": "bodenrichtwert",
+   "name": "Bodenrichtwerte (Kartendienste der Länder)",
+   "dienste": 4,
+   "herausgeber": 4,
+   "rechner": 4,
+   "laender": 4
+  },
+  {
+   "thema": "bebauungsplan",
+   "name": "Bebauungspläne (Kartendienste der Länder, Kreise und Städte)",
+   "dienste": 29,
+   "herausgeber": 23,
+   "rechner": 12,
+   "laender": 10
+  },
+  {
+   "thema": "denkmal",
+   "name": "Denkmäler (Kartendienste der Länder)",
+   "dienste": 10,
+   "herausgeber": 9,
+   "rechner": 9,
+   "laender": 9
+  }
+ ]
+}
