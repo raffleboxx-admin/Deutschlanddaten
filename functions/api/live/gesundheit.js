@@ -42,22 +42,40 @@ export function uvAm(uvi, stationen, lat, lon) {
   return { ort: best.ort, entfernung_km: best.entfernung_km, hoehe_m: best.hoehe_m, vorhersage_fuer: uvi.forecast_day, heute: tag('today'), morgen: tag('tomorrow'), uebermorgen: tag('dayafter_to') };
 }
 
+// Biowetter: Gefahrenindex für Wetterfühlige je Biowettergebiet, je Tag Vormittag (FORECAST_TIME 0) und Nachmittag (12)
+const STUFE_BIO = { 'kein Einfluss': 0, 'geringe Gefährdung': 1, 'hohe Gefährdung': 2 };
+/** Biowetter aus den WFS-Merkmalen: je Tag und Tageshälfte die Beschwerden mit Gefährdung, ab heute. */
+export function biowetterAus(features, heute = new Date().toISOString().slice(0, 10)) {
+  if (!features.length) return null;
+  const m = new Map();
+  for (const f of features) {
+    const p = f.properties, tag = String(p.FORECAST_DATE || '').slice(0, 10); if (!tag || tag < heute) continue;
+    const k = tag + '|' + (Number(p.FORECAST_TIME) >= 12 ? 'nachmittags' : 'vormittags');
+    const e = m.get(k) || m.set(k, { tag, tageszeit: k.split('|')[1], gefaehrdung: [] }).get(k);
+    const st = STUFE_BIO[p.PARAMETER_VALUE]; if (st > 0) e.gefaehrdung.push({ beschwerde: p.PARAMETER_NAME, stufe: p.PARAMETER_VALUE });
+  }
+  const liste = [...m.values()].sort((a, b) => a.tag.localeCompare(b.tag) || (a.tageszeit === 'vormittags' ? -1 : 1) - (b.tageszeit === 'vormittags' ? -1 : 1)).map((e) => ({ ...e, gefaehrdung: e.gefaehrdung.sort((a, b) => STUFE_BIO[b.stufe] - STUFE_BIO[a.stufe] || a.beschwerde.localeCompare(b.beschwerde)) }));
+  return liste.length ? { gebiet: features[0].properties.GEN, vorhersage: liste } : null;
+}
+
 export async function onRequestGet(ctx) {
   const c = coords(new URL(ctx.request.url));
   if (c.error) return json({ error: c.error }, 400, 0);
   const lat = Math.round(c.lat * 100) / 100, lon = Math.round(c.lon * 100) / 100;  // Gebiete sind groß; gerundet trifft der Cache öfter
   const pUrl = `${WFS}&typeNames=dwd:Pollenflug&propertyName=PARAMETER_NAME,PARAMETER_VALUE,POLLENINT,FORECAST_DATE,GEN&CQL_FILTER=${encodeURIComponent(`INTERSECTS(THE_GEOM,POINT(${lat} ${lon}))`)}`;
+  const bUrl = `${WFS}&typeNames=dwd:Biowettervorhersage&propertyName=PARAMETER_NAME,PARAMETER_VALUE,FORECAST_DATE,FORECAST_TIME,GEN&CQL_FILTER=${encodeURIComponent(`INTERSECTS(THE_GEOM,POINT(${lat} ${lon}))`)}`;
   const sUrl = `${WFS}&typeNames=dwd:Uv_Stationen&propertyName=ALIASNAME,STATIONSHOEHE,GEOGR_BREITE,GEOGR_LAENGE&CQL_FILTER=${encodeURIComponent("ALPHA3_COD='DEU'")}`;
   const holen = async (u, o) => { try { const r = await fetch(u, { ...o, headers: { 'user-agent': 'opendata-client' } }); return r.ok ? await r.json() : null; } catch (e) { return null; } };
-  const [P, U, S] = await Promise.all([holen(pUrl, TAG), holen(UVI, TAG), holen(sUrl, STAMM)]);
+  const [P, U, S, B] = await Promise.all([holen(pUrl, TAG), holen(UVI, TAG), holen(sUrl, STAMM), holen(bUrl, TAG)]);
   if (!P && !U) return json({ error: 'Der Deutsche Wetterdienst antwortet gerade nicht.' }, 502, 60);
   const pollen = P ? pollenAus(P.features || []) : null, uv = U && S ? uvAm(U, (S.features || []).map((f) => f.properties), c.lat, c.lon) : null;
   return json({
     anfrage: { lat: c.lat, lon: c.lon },
     pollen: P ? (pollen || { hinweis: 'Der Punkt liegt in keinem Pollenflug-Gebiet des DWD.' }) : { fehler: 'Der Pollenflug-Dienst antwortet gerade nicht.' },
     uv: U && S ? (uv || { hinweis: 'Kein UV-Messort gefunden.' }) : { fehler: 'Der UV-Index ist gerade nicht abrufbar.' },
-    quelle: 'Deutscher Wetterdienst, Medizin-Meteorologie: Pollenflug-Gefahrenindex und UV-Gefahrenindex; Gebietsgrenzen: Geobasisdaten © Bundesamt für Kartographie und Geodäsie', lizenz: 'CC BY 4.0',
-    hinweis: `Pollen: Stufe je Pollenart für das Pollenflug-Teilgebiet, in dem der Punkt liegt, einmal täglich gegen 11 Uhr. UV: Vorhersage des Tageshöchstwerts am nächsten Messort unter ${BERG_M} m Höhe, bei wolkenlosem Himmel nicht höher; Stufen nach WHO (0–2 niedrig, 3–5 mäßig, 6–7 hoch, 8–10 sehr hoch, ab 11 extrem). Keine medizinische Beratung.`,
+    biowetter: B ? (biowetterAus(B.features || []) || { hinweis: 'Für diesen Punkt liegt keine aktuelle Biowetter-Vorhersage vor.' }) : { fehler: 'Das Biowetter ist gerade nicht abrufbar.' },
+    quelle: 'Deutscher Wetterdienst, Medizin-Meteorologie: Pollenflug-Gefahrenindex, UV-Gefahrenindex und Gefahrenindex für Wetterfühlige (Biowetter); Gebietsgrenzen: Geobasisdaten © Bundesamt für Kartographie und Geodäsie', lizenz: 'CC BY 4.0',
+    hinweis: `Pollen: Stufe je Pollenart für das Pollenflug-Teilgebiet, in dem der Punkt liegt, einmal täglich gegen 11 Uhr. UV: Vorhersage des Tageshöchstwerts am nächsten Messort unter ${BERG_M} m Höhe, bei wolkenlosem Himmel nicht höher; Stufen nach WHO (0–2 niedrig, 3–5 mäßig, 6–7 hoch, 8–10 sehr hoch, ab 11 extrem). Keine medizinische Beratung. Biowetter: Gefahrenindex des DWD für Wetterfühlige im Biowettergebiet, je Tag vormittags und nachmittags; aufgeführt sind Beschwerdebilder mit geringer oder hoher Gefährdung.`,
     abgerufen: new Date().toISOString(),
   }, 200, 1800);
 }
