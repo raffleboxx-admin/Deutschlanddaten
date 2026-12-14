@@ -62,6 +62,19 @@ globalThis.fetch = async () => new Response(JSON.stringify({ alerts: [
 ] }));
 r = await warnungen.onRequestGet(); j = await r.json();
 assert.equal(j.anzahl_kreise, 2); assert.equal(j.kreise['07338'].stufe, 3); assert.equal(j.kreise['07338'].warnungen.length, 2); assert.equal(j.kreise['02000'].warnungen[0].ereignis, 'GLATTEIS'); assert.ok(!j.kreise['11000']);
+// Rückfall: Bright Sky antwortet nicht, dann die CAP-Dateien des DWD (ZIP mit Deflate); Aufhebungen bleiben weg
+{ const { deflateRawSync } = await import('node:zlib');
+  const zip = (dateien) => { const teile = [], zentral = []; let off = 0;
+    for (const [name, text] of dateien) { const n = Buffer.from(name), roh = Buffer.from(text), d = deflateRawSync(roh), h = Buffer.alloc(30); h.writeUInt32LE(0x04034b50, 0); h.writeUInt16LE(8, 8); h.writeUInt32LE(d.length, 18); h.writeUInt32LE(roh.length, 22); h.writeUInt16LE(n.length, 26);
+      const c = Buffer.alloc(46); c.writeUInt32LE(0x02014b50, 0); c.writeUInt16LE(8, 10); c.writeUInt32LE(d.length, 20); c.writeUInt32LE(roh.length, 24); c.writeUInt16LE(n.length, 28); c.writeUInt32LE(off, 42);
+      teile.push(h, n, d); zentral.push(c, n); off += 30 + n.length + d.length; }
+    const z = Buffer.concat(zentral), e = Buffer.alloc(22); e.writeUInt32LE(0x06054b50, 0); e.writeUInt16LE(dateien.length, 8); e.writeUInt16LE(dateien.length, 10); e.writeUInt32LE(z.length, 12); e.writeUInt32LE(off, 16);
+    return Buffer.concat([...teile, z, e]); };
+  const cap = (typ, sev, zelle) => `<alert><status>Actual</status><msgType>${typ}</msgType><info><event>STURMBÖEN</event><severity>${sev}</severity><headline>Amtliche WARNUNG vor STURMBÖEN</headline><onset>2026-12-14T04:00:00+01:00</onset><expires>2026-12-14T10:00:00+01:00</expires><area><geocode><valueName>WARNCELLID</valueName><value>${zelle}</value></geocode></area></info></alert>`;
+  const z = zip([['a.xml', cap('Alert', 'Moderate', 814521440)], ['b.xml', cap('Cancel', 'Severe', 809162000)], ['liesmich.txt', 'x']]);
+  const rufe = []; r = await warnungen.onRequestGet({}, async (u) => { rufe.push(u); return /brightsky/.test(u) ? new Response('Bad Gateway', { status: 502 }) : new Response(z); }); j = await r.json();
+  assert.ok(rufe.length === 2 && /opendata\.dwd\.de/.test(rufe[1]) && /CAP-Dateien/.test(j.quelle), 'Rückfall DWD');
+  assert.ok(j.anzahl_kreise === 1 && j.kreise['14521'].stufe === 2 && j.kreise['14521'].warnungen[0].ereignis === 'STURMBÖEN' && !j.kreise['09162'], 'CAP gelesen, Aufhebung weggelassen'); }
 globalThis.fetch = realFetch;
 console.log('warnungen ok (mit Platzhalter)');
 
