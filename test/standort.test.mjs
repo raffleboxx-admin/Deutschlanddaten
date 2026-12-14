@@ -182,7 +182,10 @@ import { ctx } from './hilfe.mjs';
     // BfG-Flächen (Länder ohne eigenen Dienst): Treffer aus den Blöcken, Zone wo gemeldet, Baden-Württemberg ohne Zone und ohne Überschwemmungsgebiete
     { const nie = async () => { throw new Error('darf nicht abfragen'); };
       const st = await wr.wasserrechtAm(ctx('/api/v1/wasserrecht'), 12.15986, 52.8139, nie); assert.ok(st.in_ueberschwemmungsgebiet === true && st.gebiete[0].name === 'Havel 1' && /festgesetzt/.test(st.gebiete[0].status) && st.gebiete[0].stand_meldung === '1995-11-01');
-      const hb = await wr.wasserrechtAm(ctx('/api/v1/wasserrecht'), 8.61574, 53.51018, nie); assert.ok(hb.land === 'Bremen' && hb.in_wasserschutzgebiet === true && hb.gebiete[0].name === 'Wulsdorf' && hb.gebiete[0].zone === 'II' && /bremen\.de/.test(hb.gebiete[0].verweis));
+      // Bremen seit 1.149.0 aus dem Landesdienst (geodienste.bremen.de), nicht mehr aus der BfG-Zusammenstellung
+      const hbFc = '<FeatureCollection xmlns:gml="http://www.opengis.net/gml"><gml:featureMember><feature fid="Wasserschutzgebiete_Land_Bremen1_esri_1"><Schutzzone>II</Schutzzone><Schutzgebiet>Wulsdorf</Schutzgebiet><Wasserwerk>Wulsdorf</Wasserwerk><Bemerkung>VO vom 01.01.2000</Bemerkung></feature></gml:featureMember></FeatureCollection>';
+      const hb = await wr.wasserrechtAm(ctx('/api/v1/wasserrecht'), 8.61574, 53.51018, async (u) => new Response(/wasserschutz/.test(u) ? hbFc : '<FeatureCollection></FeatureCollection>'));
+      assert.ok(hb.land === 'Bremen' && hb.in_wasserschutzgebiet === true && hb.gebiete[0].zone === 'II' && /Wulsdorf/.test(hb.gebiete[0].name) && hb.in_ueberschwemmungsgebiet === false && /ohne Versionsangabe/.test(hb.lizenz), JSON.stringify(hb));
       const bw = await wr.wasserrechtAm(ctx('/api/v1/wasserrecht'), 9.86, 48.69, nie); assert.ok(bw.land === 'Baden-Württemberg' && bw.in_wasserschutzgebiet === true && bw.gebiete[0].zone === null && bw.in_ueberschwemmungsgebiet === null && /§ 65/.test(bw.luecke) && /ohne Schutzzone/.test(bw.geprueft[0]));
       const mv = await wr.wasserrechtAm(ctx('/api/v1/wasserrecht'), 12.1, 54.09, nie); assert.ok(mv.land === 'Mecklenburg-Vorpommern' && mv.in_wasserschutzgebiet === false && /fünf/.test(mv.luecke));
       assert.deepEqual(wr.bfgImBlock([['U', 'Holtemme', null, 'festgesetzt', '2008-08-01', null, [[[0, 0, 100, 0, 100, 100, 0, 100, 0, 0]]]]], 50, 50).map((g) => [g.art, g.name, g.stand_meldung]), [['Überschwemmungsgebiet', 'Holtemme', '2008-08-01']]);
@@ -550,3 +553,28 @@ import { ctx } from './hilfe.mjs';
   assert.ok(bp.STAEDTE['04011'] && bp.STAEDTE['04012'] && !bp.OHNE['04']);
   console.log('Bebauungspläne Bremen ok');
 }
+
+// Bremen: Wasserschutz und Überschwemmung, Baugrund, Erdwärme, Straßenlärm Bremerhaven (GetFeatureInfo als text/xml)
+{ const fc = (m) => `<FeatureCollection xmlns:gml="http://www.opengis.net/gml">${m}</FeatureCollection>`, fm = (tag, fid, felder) => `<gml:featureMember><${tag} fid="${fid}">${Object.entries(felder).map(([k, v]) => `<${k}>${v}</${k}>`).join('')}</${tag}></gml:featureMember>`;
+  const wr = await import('../lib/wasserrecht.js');
+  const w = wr.bremenWsg(fc(fm('feature', 'Wasserschutzgebiete_Land_Bremen33142_esri_1', { Schutzzone: 'III a', Schutzgebiet: 'Vegesack', Wasserwerk: 'Blumenthal', Bemerkung: 'VO vom 30.03.2023' })));
+  assert.equal(w.length, 1); assert.equal(w[0].zone, 'III a'); assert.ok(/Vegesack \(Wasserwerk Blumenthal\)/.test(w[0].name));
+  const u = wr.bremenUesg(fc(fm('app:hochwassergefaehrdete_gebiete_im_land_bremen', 'APP_HOCHWASSERGEFAEHRDETE_GEBIETE_IM_LAND_BREMEN_HB_UESG_1000', { 'app:gewaesser': 'Weser / Unterweser', 'app:verordnung': '26.09.2017', 'app:art': 'hochwassergefährdete Gebiete (tidebeeinflusst)' })
+    + fm('app:ueberschwemmungsgebiete_im_land_bremen', 'APP_UEBERSCHWEMMUNGSGEBIETE_IM_LAND_BREMEN_7', { 'app:gewaesser': 'Wümme', 'app:verordnung': '01.01.2015' })));
+  assert.equal(u.length, 2); assert.equal(u[0].art, wr.HB_HWG); assert.equal(u[1].status, 'festgesetzt'); assert.ok(u[1].art !== wr.HB_HWG);
+  const geo = await import('../lib/georisiko.js');
+  const b = geo.bremenBaugrund(fc(fm('Baugrundkarte_Tragfaehigkeit', 'Baugrundkarte_Tragfaehigkeit.8', { auffuell: 'Auffuellung ohne Materialangabe', boden1: 'Sand, gleichförmig.', boden2: 'NULL', trag1: 'mittel bis gut', trag2: 'NULL', gruend1: 'Gründungen aller Art möglich.', gruend2: 'NULL' })));
+  assert.equal(b.length, 1); assert.equal(b[0].text, 'Tragfähigkeit mittel bis gut'); assert.ok(/^Auffüllung ohne Materialangabe · Sand/.test(b[0].einzelheit), b[0].einzelheit);
+  assert.equal(geo.bremenBaugrund(fc('')).length, 0);
+  const wm = await import('../lib/waerme.js');
+  const v = wm.bremenGeoVerweis(fc(fm('Geothermie_WL_31467', 'Geothermie_WL_31467.18731', { waermeleitfaehigkeit_html: 'https://gdfbgis.marum.de/geothermie/waermeleitfaehigkeit?id_0=18731' }) + fm('Salzstruktur', 'Salzstruktur.3', { name: 'x' })));
+  assert.equal(v.url, 'https://gdfbgis.marum.de/geothermie/waermeleitfaehigkeit?id_0=18731'); assert.equal(v.salz, true);
+  assert.equal(wm.bremenGeoVerweis(fc(fm('G', 'G.1', { waermeleitfaehigkeit_html: 'https://anderswo.test/x' }))).url, null, 'nur Verweise auf den Dienst des Geologischen Dienstes');
+  const e = wm.bremenGeothermie('<h1>Interpolierte Wärmeleitfähigkeiten</h1><div>40 m Erdwärmesonde<br>2,10 W/(mK)</div><div>140 m Erdwärmesonde<br>1,50 W/(mK)</div><p>Am Standort ist eine geothermische Anlage<b>grundsätzlich erlaubnisfähig.</b></p>');
+  assert.equal(e.length, 2); assert.ok(/40 m: 2,10 · 140 m: 1,50/.test(JSON.stringify(e))); assert.ok(/grundsätzlich erlaubnisfähig/.test(JSON.stringify(e)));
+  assert.throws(() => wm.bremenGeothermie('<p>Fehler</p>'));
+  const l = await import('../lib/laerm.js');
+  const r = l.bremerhavenAusXml(fc(fm('laermkartierung_strasse_tag', 'laermkartierung_strasse_tag.1', { lden: '60' }) + fm('laermkartierung_strasse_tag', 'laermkartierung_strasse_tag.2', { lden: '75' }) + fm('laermkartierung_strasse_nacht', 'laermkartierung_strasse_nacht.1', { lngt: '50' })));
+  assert.deepEqual(r.lden, [75, null]); assert.deepEqual(r.lnight, [50, 54]);
+  assert.deepEqual(l.LAENDER_STRASSE['04'].nur_kreise, ['04012']);
+  console.log('bremen ok'); }

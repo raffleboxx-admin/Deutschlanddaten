@@ -132,7 +132,7 @@ import { ctx } from './hilfe.mjs';
   const laut = s.lden.text;
   s = await strassenlaermAusAssets(ctx('/api/v1/laerm'), 10.045, 53.625);         // Friedhof Ohlsdorf, abseits der Straßen
   assert.ok(s.abgedeckt && !s.ueber_kartierschwelle && s.lden === null && s.lnight === null);
-  s = await strassenlaermAusAssets(ctx('/api/v1/laerm'), 9.18, 48.78, async () => { throw new Error('kein Abruf erwartet'); }); assert.ok(s.abgedeckt === false && s.hinweis && !('lden' in s) && s.gebiete.includes('Berlin') && s.gebiete.includes('Hessen') && s.gebiete.includes('Bayern') && s.gebiete.length === 10 && s.gebiete.includes('Saarland'), 'Stuttgart: nicht abgedeckt');
+  s = await strassenlaermAusAssets(ctx('/api/v1/laerm'), 9.18, 48.78, async () => { throw new Error('kein Abruf erwartet'); }); assert.ok(s.abgedeckt === false && s.hinweis && !('lden' in s) && s.gebiete.includes('Berlin') && s.gebiete.includes('Hessen') && s.gebiete.includes('Bayern') && s.gebiete.length === 11 && s.gebiete.includes('Bremerhaven') && s.gebiete.includes('Saarland'), 'Stuttgart: nicht abgedeckt');
   { const { saarlandAusGml } = await import('../lib/laerm.js'), g = (w) => '<wfs:FeatureCollection>' + w.map((x) => '<wfs:member><Laerm2022_WFS:Pegelwerte>' + x + '</Laerm2022_WFS:Pegelwerte></wfs:member>').join('') + '</wfs:FeatureCollection>';
     const a = saarlandAusGml([g(['ab 55 bis 59 dB(A)', 'ab 60 bis 64 dB(A)']), g(['ab 70 dB(A)'])]); assert.deepEqual(a.lden, [60, 64]); assert.deepEqual(a.lnight, [70, null]);
     assert.ok(saarlandAusGml([g([]), g([])]).lden === null, 'Saarland: Lärm'); }
@@ -171,7 +171,7 @@ import { ctx } from './hilfe.mjs';
     await assert.rejects(strassenlaermAusAssets(ctx('/api/v1/laerm'), 12.3, 49.1, async (u) => new Response('x', { status: /ballungsraeume/.test(u) ? 200 : 400 })), 'Bayern: Hauptverkehrsstraßen müssen antworten');
     s = await strassenlaermAusAssets(ctx('/api/v1/laerm'), 6.7828, 51.2128, dienst('@str_isof_denClassify.Pixel Value;NoData;')); assert.ok(s.abgedeckt && s.gebiet === 'Nordrhein-Westfalen' && !s.ueber_kartierschwelle && s.lden === null && /nicht kartiert/.test(s.hinweis));
     await assert.rejects(strassenlaermAusAssets(ctx('/api/v1/laerm'), 13.7385, 51.044, dienst('<ServiceExceptionReport/>')), 'Sachsen: Fehlerantwort');
-    assert.deepEqual(Object.keys(LAENDER_STRASSE).sort(), ['03', '05', '06', '09', '10', '12', '14', '16']);
+    assert.deepEqual(Object.keys(LAENDER_STRASSE).sort(), ['03', '04', '05', '06', '09', '10', '12', '14', '16']);
     for (const d of ['quellen', 'datenschutz']) assert.ok((await (await ctx('/' + d + '.html').env.ASSETS.fetch(new URL('http://x/' + d + '.html'))).text()).includes(d === 'quellen' ? 'id="strassenlaerm-laender"' : 'Thüringen'), d + ' nennt die Länderdienste');
   }
   console.log('strassenlaerm ok: Willy-Brandt-Straße', laut, '· Friedhof Ohlsdorf unter der Schwelle');

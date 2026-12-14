@@ -509,9 +509,13 @@ let oseq=0;
 // Die Koordinate geht dabei an Photon (siehe Datenschutz); gespeichert wird sie hier nicht.
 // Photon antwortet gelegentlich nicht (Last, Netz): ein zweiter Versuch nach kurzer Pause, bevor die Suche als nicht erreichbar gilt
 const nochmal=async(u)=>{try{const r=await fetch(u);if(r.ok)return r}catch(e){}await new Promise(z=>setTimeout(z,700));return fetch(u)};
+// Antwortet Photon im Browser nicht (Ausfall, Sperre im Netz), fragt die eigene Schnittstelle v1/adresse: sie versucht Photon vom Server aus und weicht auf Nominatim aus.
+// Nach dem ersten Fehlschlag geht jede weitere Suche dieser Sitzung gleich dorthin.
+let PH_AUS=false;
+const ortsuche=async(direkt,ersatz)=>{if(!PH_AUS){try{const r=await fetch(direkt,{signal:AbortSignal.timeout(5000)});if(r.ok)return r}catch(e){}PH_AUS=true}return nochmal(ersatz)};
 const ADR=new Map();
 function adresseZu(pt){const k=pt.lat.toFixed(5)+','+pt.lon.toFixed(5);if(!ADR.has(k))ADR.set(k,adresseHol(pt));return ADR.get(k)}
-async function adresseHol(pt){const h=async(l,r)=>{try{const x=await nochmal('https://photon.komoot.io/reverse?lat='+pt.lat.toFixed(5)+'&lon='+pt.lon.toFixed(5)+'&lang=de&layer='+l+'&radius='+r+'&limit=1');if(!x.ok)return null;const j=await x.json();return (j.features||[])[0]||null}catch(e){return null}};
+async function adresseHol(pt){const h=async(l,r)=>{try{const x=await ortsuche('https://photon.komoot.io/reverse?lat='+pt.lat.toFixed(5)+'&lon='+pt.lon.toFixed(5)+'&lang=de&layer='+l+'&radius='+r+'&limit=1','api/v1/adresse?lat='+pt.lat.toFixed(5)+'&lon='+pt.lon.toFixed(5)+'&ebene='+l+'&radius='+r);if(!x.ok)return null;const j=await x.json();return (j.features||[])[0]||null}catch(e){return null}};
   const f=await h('house',0.05);if(f){const p=f.properties;if(p.street)return {name:p.street+(p.housenumber?' '+p.housenumber:''),ort:[p.postcode,p.city||p.district].filter(Boolean).join(' '),art:'nächste Adresse'}}
   const g=await h('street',0.3);if(g){const p=g.properties;if(p.name)return {name:p.name,ort:[p.postcode,p.city||p.district].filter(Boolean).join(' '),art:'nächste Straße'}}
   return null}
@@ -735,7 +739,7 @@ function select(i,pin,fly){
 }
 // Suche: versteht Thema und Ort („Schulen in Leipzig“), Orte über Photon; Vorschläge beim Tippen, Beispiele im leeren Feld
 const q=$('#q'),hits=$('#hits'); let res=[],act=0,seq=0,tmr=null,fail=false,ZIEL=null;
-const photon=async(t)=>{const r=await nochmal('https://photon.komoot.io/api/?q='+encodeURIComponent(t)+'&lang=de&limit=8&bbox=5.8,47.2,15.1,55.1');if(!r.ok)throw new Error(r.status);const j=await r.json();
+const photon=async(t)=>{const r=await ortsuche('https://photon.komoot.io/api/?q='+encodeURIComponent(t)+'&lang=de&limit=8&bbox=5.8,47.2,15.1,55.1','api/v1/adresse?q='+encodeURIComponent(t));if(!r.ok)throw new Error(r.status);const j=await r.json();
   return j.features.filter(f=>f.properties.countrycode==='DE').map(f=>{const p=f.properties,[lon,lat]=f.geometry.coordinates,str=p.street?p.street+(p.housenumber?' '+p.housenumber:''):'';
     const fine=!!(p.housenumber||p.street||['house','street'].includes(p.type)), a=[p.name,str].filter(Boolean).join(', ')||p.city||p.county||t;
     return {a:a,b:[p.postcode,p.city&&p.city!==a?p.city:(p.county||''),p.state].filter(Boolean).join(' · '),pin:{lon:lon,lat:lat,label:a,z:fine?16.2:(p.type==='city'||p.type==='county'?10.5:13)}}}).slice(0,7)};
