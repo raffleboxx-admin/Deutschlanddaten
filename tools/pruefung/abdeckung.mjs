@@ -78,6 +78,7 @@ export const THEMEN = [
   ['bahn', 'Bahnstrecken', 'Wohnen und Umfeld', '/api/v1/bahn', (j) => ['ja', '']],
   // Gemeinde und Kreis
   ['gemeinde', 'Gemeindedaten', 'Gemeinde und Kreis', '/api/v1/gemeinde', (j) => (j.gefunden ? ['ja', ''] : ['leer', j.hinweis_punkt || ''])],
+  ['krankenhaus', 'Nächste Notaufnahme', 'Gemeinde und Kreis', '/api/v1/krankenhaus', (j) => (j.naechste_notaufnahme ? ['ja', Math.round(j.naechste_notaufnahme.entfernung_m / 1000) + ' km'] : ['leer', 'keine im Umkreis'])],
   ['wahl', 'Bundestagswahl 2025 (Gemeinde)', 'Gemeinde und Kreis', '/api/v1/wahl', (j) => (j.gemeinde && j.gemeinde.zweitstimmen ? ['ja', j.gemeinde.verbund ? 'Briefwahlverbund' : ''] : j.kreis && j.kreis.zweitstimmen ? ['leer', 'nur Kreis'] : ['fehler', ''])],
   ['kennzahlen', 'INKAR-Kennzahlen', 'Gemeinde und Kreis', '/api/v1/kennzahlen', (j) => (j.gemeinde && j.gemeinde.mit_werten ? ['ja', ''] : ['ja', 'nur Kreis'])],
   ['wirtschaft', 'Arbeitsmarkt, Insolvenzen', 'Gemeinde und Kreis', '/api/v1/wirtschaft', (j) => ['ja', '']],
@@ -114,7 +115,7 @@ export const BLICKWINKEL = [
   ['kauf', 'Hauskäufer und Eigentümer', 'Was darf ich hier bauen, was ist der Boden wert, droht Wasser, wie werde ich heizen?',
     ['bodenrichtwert', 'immobilienrichtwert', 'bebauungsplan', 'flurstueck', 'denkmal', 'standort.hochwassergefahr', 'standort.starkregen', 'wasserrecht', 'altlasten', 'waerme', 'laerm.strasse', 'laerm.schiene', 'standort.radon', 'gebaeude']],
   ['miete', 'Mieter und Umziehende', 'Wie laut ist es, was gibt es in der Nähe, wie komme ich weg, wie schnell ist das Netz?',
-    ['laerm.strasse', 'laerm.schiene', 'umfeld', 'haltestellen', 'breitband', 'unfaelle', 'gesundheit', 'baeume', 'gemeinde', 'schulen', 'wohnlage', 'emissionen']],
+    ['laerm.strasse', 'laerm.schiene', 'umfeld', 'haltestellen', 'breitband', 'unfaelle', 'gesundheit', 'baeume', 'gemeinde', 'schulen', 'wohnlage', 'emissionen', 'krankenhaus']],
   ['bau', 'Bauunternehmen', 'Wo gibt es Aufträge, kann ich morgen arbeiten, was steckt im Boden, wie komme ich hin?',
     ['vergabe', 'bauwetter', 'boden', 'grundwasser', 'bohrungen', 'altlasten', 'georisiko', 'anfahrt', 'ort.baustellen', 'zaehlstellen', 'flurstueck', 'bebauungsplan', 'bauprojekte', 'klima']],
   ['plan', 'Architekten und Planungsbüros', 'Was gilt planungsrechtlich, welche Satzungen, welcher Baugrund, welche Wassergefahr?',

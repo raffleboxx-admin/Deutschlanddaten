@@ -265,6 +265,19 @@ async function loadKz(my,pt){const el=$('#kzb');if(!el||kzPt===pt)return;kzPt=pt
     '<p class="src">Quelle: '+esc(d.quelle)+', '+esc(d.lizenz)+', <a href="https://www.bbsr.bund.de" rel="noopener" style="color:var(--glow)">www.bbsr.bund.de</a>. '+esc(d.veraenderung)+' '+esc(d.hinweis)+' <a href="quellen.html#inkar" style="color:var(--glow)">Stand und Grenzen</a></p>';
   $('#kzq').oninput=kzListe;$('#kzt').onchange=kzListe;kzListe()}
 let schPt=null;
+let khPt=null;
+async function loadKh(my,pt){const el=$('#khb');if(!el||khPt===pt)return;khPt=pt;let d=null;try{const r=await fetch('api/v1/krankenhaus?lat='+pt.lat.toFixed(5)+'&lon='+pt.lon.toFixed(5));if(r.ok)d=await r.json()}catch(e){}
+  if(my!==kern.seq()||!$('#khb'))return;if(!d){el.innerHTML='<p class="note">Die Krankenhausdaten sind gerade nicht erreichbar.</p>';khPt=null;return}
+  const km=m=>m<1000?fmt(m)+' m':String(Math.round(m/100)/10).replace('.',',')+' km',ca=x=>x.lage==='plz'?' (Lage nur nach Postleitzahl)':'',nm=x=>esc(x.standort&&x.standort.length<70?x.standort:x.name);
+  const n=d.naechste_notaufnahme,s3=d.naechste_stufe_3,M=d.naechste_mit_modul||{};let h='<h3>Nächste Notaufnahme</h3>';
+  h+=n?'<p class="plain"><b>'+nm(n)+'</b>, '+esc(n.anschrift)+' · <b>'+km(n.entfernung_m)+'</b> Luftlinie'+ca(n)+'<br><span class="src">'+esc(n.notfallstufe_text)+'</span></p>':'<p class="plain">Im Umkreis von 150 km keine Notaufnahme verzeichnet.</p>';
+  if(s3&&(!n||s3.anschrift!==n.anschrift))h+='<p class="plain">Umfassende Notfallversorgung (Stufe 3): <b>'+nm(s3)+'</b> · '+km(s3.entfernung_m)+ca(s3)+'</p>';
+  const mm=[['kinder','Kinder'],['schlaganfall','Schlaganfall'],['herz','Herzinfarkt und Durchblutungsstörungen am Herzen'],['schwerverletzte','Schwerverletzte']].filter(([k])=>M[k]);
+  if(mm.length)h+='<ul class="read">'+mm.map(([k,t])=>'<li>'+t+': <b>'+nm(M[k])+'</b> · '+km(M[k].entfernung_m)+'</li>').join('')+'</ul>';
+  const L=d.standorte.filter(x=>!x.tagesklinik);
+  if(L.length)h+='<h3>Krankenhäuser im Umkreis von '+km(d.radius_m)+'</h3><ul class="read">'+L.slice(0,6).map(x=>'<li><b>'+nm(x)+'</b> · '+km(x.entfernung_m)+' · '+fmt(x.betten)+' Betten'+(x.notfallstufe>0?' · Notfallstufe '+x.notfallstufe:'')+(x.fachabteilungen.length?'<br><span class="src">'+x.fachabteilungen.slice(0,4).map(f=>esc(f.name)).join(', ')+'</span>':'')+'</li>').join('')+'</ul>'+(d.anzahl>L.length?'<p class="src">'+(d.anzahl-L.length)+' weitere Standorte im Umkreis sind Tageskliniken oder nicht unter den zehn nächsten; alle in der Schnittstelle.</p>':'');
+  h+='<p class="note">Im Notfall: 112.</p><p class="src">'+esc(d.hinweis)+' Quelle: Krankenhausverzeichnis der Statistischen Ämter, Stand '+esc(d.stand)+' · <a href="quellen.html#krankenhaus">Einzelheiten</a></p>';
+  el.innerHTML=h}
 let wahlPt=null;
 async function loadWahl(my,pt){const el=$('#wahlb');if(!el||wahlPt===pt)return;wahlPt=pt;let d=null;try{const r=await fetch('api/v1/wahl?lat='+pt.lat.toFixed(5)+'&lon='+pt.lon.toFixed(5));if(r.ok)d=await r.json()}catch(e){}
   if(my!==kern.seq()||!$('#wahlb'))return;if(!d||!d.gefunden){el.innerHTML='<p class="note">'+esc(d&&d.hinweis_punkt||'Die Wahlergebnisse sind gerade nicht erreichbar.')+'</p>';wahlPt=null;return}
@@ -293,5 +306,5 @@ async function loadSch(my,pt){const el=$('#schb');if(!el||schPt===pt)return;schP
     [['Schüler je Klasse, Grundschule',L.schueler_je_klasse.grundschulen,L.deutschland.schueler_je_klasse.grundschulen],['Schüler je Klasse, Klassen 5 bis 10',L.schueler_je_klasse.sekundarstufe_1,L.deutschland.schueler_je_klasse.sekundarstufe_1],['Schüler je Lehrkraft, alle allgemeinbildenden Schulen',L.schueler_je_lehrkraft.allgemeinbildend,L.deutschland.schueler_je_lehrkraft.allgemeinbildend]].map(([n,v,dv])=>'<li><span>'+n+'</span><b>'+z(v)+'</b><small style="color:var(--mute);white-space:nowrap">Deutschland '+z(dv)+'</small></li>').join('')+'</ul>'+
     '<p class="src">'+(L.lehrkraefte_vzle.allgemeinbildend?fmt(L.lehrkraefte_vzle.allgemeinbildend)+' Lehrkräfte in Vollzeit umgerechnet. ':'')+esc(L.hinweis)+' Quelle: '+esc(L.quelle)+'; '+esc(L.lizenz)+'. <a href="quellen.html#schulen" style="color:var(--glow)">Stand und Grenzen</a> · Daten: <code>/api/v1/schulen</code></p>'}
 function setzeOrt(o){OG=o.gemeinde||null;OW=o.wirtschaft||null;OL=o.laden||null;OB=o.bahn||null}
-return {loadBau,loadLB,loadUnf,loadKz,loadGb,loadSch,loadWahl,setzeOrt};
+return {loadBau,loadLB,loadUnf,loadKz,loadGb,loadSch,loadWahl,loadKh,setzeOrt};
 }

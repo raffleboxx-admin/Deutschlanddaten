@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle. Quellen mit nutzung \"nur nicht kommerziell\" dürfen nur nicht kommerziell genutzt werden (Bedingung in nutzungsbedingung); die Schnittstelle gibt sie nur mit nutzung=nichtkommerziell aus.",
- "anzahl": 90,
+ "anzahl": 91,
  "quellen": [
   {
    "id": "vergabe",
@@ -644,6 +644,18 @@
    "stand": "Tabellen 13211-02-05-4 (Arbeitslose, Jahresdurchschnitt 2025), 13111-01-03-4 und 13111-02-02-4 (Beschäftigte am Arbeits- und Wohnort, 30.06.2025), 52111-02-01-4 (Niederlassungen 2024), 52311-01-04-4 (Gewerbeanzeigen 2025), 52411-02-01-4 und 52411-01-01-4 (beantragte Insolvenzen 2025); jede Tabelle liefert ohne Anmeldung nur den jüngsten Stand. Wöchentlich neu abgerufen.",
    "verarbeitung": "Werte je Kreis wie geliefert; der Pendlersaldo ist die Differenz der Beschäftigten am Arbeitsort und am Wohnort. Kartenebenen (Gruppe Wirtschaft): beantragte Unternehmensinsolvenzen je 1.000 Niederlassungen (Insolvenzen des jüngsten Jahres geteilt durch die Niederlassungen laut Unternehmensregister, deren Stand ein Jahr älter ist) und Arbeitslosenquote. Einzelne Insolvenzbekanntmachungen (insolvenzbekanntmachungen.de) werden nicht übernommen: Sie sind nicht zur Weiterverwendung freigegeben und nennen bei Selbständigen Personen.",
    "grenzen": "Gilt für den ganzen Kreis, nicht für den Ort. Beschäftigte nur sozialversicherungspflichtig, ohne Beamte und Selbständige; der Saldo ist deshalb kein vollständiger Pendlersaldo. Insolvenzen nach dem Sitz des Schuldners; Unternehmen mit Sitz anderswo fehlen im Kreis ihrer Baustelle. Insolvenzen im Baugewerbe gibt die Regionalstatistik je Kreis nicht aus. Fehlende Werte sind geheim zu halten oder nicht gemeldet. Keine Rangliste.",
+   "nutzung": "offen"
+  },
+  {
+   "id": "krankenhaus",
+   "titel": "Krankenhäuser und Notfallversorgung",
+   "gruppe": "An der Adresse",
+   "url": "https://www.statistikportal.de/de/veroeffentlichungen/krankenhausverzeichnis",
+   "herausgeber": "Statistische Ämter des Bundes und der Länder (Statistisches Bundesamt): Verzeichnis der Krankenhäuser und Vorsorge- oder Rehabilitationseinrichtungen",
+   "lizenz": "Laut Impressum: „Vervielfältigung und Verbreitung, auch auszugsweise, mit Quellenangabe gestattet.“ Lage: © OpenStreetMap-Mitwirkende (ODbL) bzw. Postleitzahl-Mittelpunkte von GeoNames (CC BY 4.0)",
+   "stand": "31. Dezember 2025 (erschienen im Dezember 2026), jährlich",
+   "verarbeitung": "Übernommen sind alle Krankenhausstandorte des Tabellenblatts KHV mit Anschrift, Träger, Art der Zulassung, Stufe der allgemeinen Notfallversorgung, speziellen Notfallmodulen, aufgestellten Betten und den Betten je Fachabteilung (die zwölf größten). Vorsorge- und Rehabilitationseinrichtungen bleiben weg. Das Verzeichnis nennt keine Koordinaten: Die Seite sucht deshalb nahe dem Mittelpunkt der Postleitzahl (Ausdehnung des Gebiets plus 2 km) ein Krankenhaus gleichen Namens in OpenStreetMap; das gelingt für knapp die Hälfte der Standorte. Für die übrigen gilt der Mittelpunkt der Postleitzahl, und die Schnittstelle sagt das im Feld lage.",
+   "grenzen": "Entfernungen in Luftlinie; bei Lage nach Postleitzahl oft mehrere Kilometer ungenau. Ein Name kann in OpenStreetMap zu einem benachbarten Gebäude desselben Trägers gehören (zum Beispiel Tagesklinik und Hauptklinik). Die Notfallstufen geben den Stand der amtlichen Statistik wieder; ob eine Notaufnahme gerade geöffnet oder aufnahmebereit ist, sagen die Daten nicht. Im Notfall 112.",
    "nutzung": "offen"
   },
   {
