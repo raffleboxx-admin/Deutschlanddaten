@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle. Quellen mit nutzung \"nur nicht kommerziell\" dürfen nur nicht kommerziell genutzt werden (Bedingung in nutzungsbedingung); die Schnittstelle gibt sie nur mit nutzung=nichtkommerziell aus.",
- "anzahl": 105,
+ "anzahl": 106,
  "quellen": [
   {
    "id": "vergabe",
@@ -168,6 +168,18 @@
    "stand": "laufend beim Dienst abgefragt (Tagescache)",
    "verarbeitung": "Am Punkt werden gelesen: spezifischer Nutzwärmebedarf der Wohngebäude im Gebäudecluster (kWh je m² Wohnfläche und Jahr) und Wärmedichte im Baublock (Bedarf aller Gebäude je m² Baublockfläche und Jahr), jeweils unsaniert und nach konventioneller Sanierung (EnEV 2014), sowie der Anteil der Gebäude der Gebietseinheit, die theoretisch mit einer Luft- oder Erdwärmepumpe beheizt werden könnten. Die Einheit der Wärmedichte ergibt sich aus Bedarf geteilt durch Blockfläche; den absoluten Bedarf gibt der Dienst in kWh je Jahr aus, obwohl die Beschreibung MWh nennt.",
    "grenzen": "Nur Hamburg. Rechenwerte für Gebäudegruppen, kein gemessener Verbrauch eines Hauses. Das Wärmepumpenpotenzial ist laut Stadt ein erster Anhaltspunkt und ersetzt keine Planung vor Ort.",
+   "nutzung": "offen"
+  },
+  {
+   "id": "zwangsversteigerung",
+   "titel": "Zwangsversteigerungen (nur Verweise)",
+   "gruppe": "Für Bauunternehmen",
+   "url": "https://www.zvg-portal.de",
+   "herausgeber": "Justizportal des Bundes und der Länder, Zwangsversteigerungstermine (zvg-portal.de, Herausgeber Justizministerium Nordrhein-Westfalen im Auftrag von Bund und Ländern); Orts- und Gerichtsverzeichnis der Justiz (justizadressen.nrw.de); Postleitzahl: Photon (komoot), Daten © OpenStreetMap-Mitwirkende",
+   "lizenz": "Übernommen wird nur die Postleitzahl (ODbL). Die Inhalte des Justizportals dürfen laut rechtlichen Hinweisen nur nach vorheriger Genehmigung vervielfältigt und veröffentlicht werden; die robots.txt des Portals sperrt die Terminseiten. Deshalb stehen hier nur Verweise.",
+   "stand": "Die verlinkten Seiten sind tagesaktuell; die Postleitzahl wird je Punkt abgefragt (Tagescache).",
+   "verarbeitung": "Rückwärtssuche der Koordinate bei Photon, daraus die Postleitzahl (ohne Treffer der Gemeindename aus den Gemeindedaten); Verweis auf die Suche „Zwangsversteigerungssachen“ des Orts- und Gerichtsverzeichnisses mit dieser Postleitzahl und auf die Terminsuche des Portals.",
+   "grenzen": "An Grenzen von Postleitzahlgebieten kann die Postleitzahl eines Nachbargebiets gewählt werden. Im Portal muss man Bundesland und Amtsgericht selbst auswählen. Freihändige Verkäufe durch Insolvenzverwalter werden nicht zentral veröffentlicht; Insolvenzbekanntmachungen sind nicht zur Weiterverwendung freigegeben.",
    "nutzung": "offen"
   },
   {

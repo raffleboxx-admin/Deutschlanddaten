@@ -208,6 +208,12 @@ print(json.dumps([b(x('VOB', 'WORKS', 'Öffentliche Ausschreibung')), b(x('VOB',
   const nw = rp.nwImBlock(blk, 500, 500);
   assert.equal(nw.length, 1); assert.equal(nw[0].region, 'Münster'); assert.equal(nw[0].festlegung, 'Windenergiebereich'); assert.equal(rp.nwImBlock(blk, 2000, 2000).length, 0);
   console.log('regionalplan ok'); }
+{ const zv = await import('../lib/zwangsversteigerung.js'), urls = [];
+  assert.deepEqual(zv.plzAusPhoton({ features: [{ properties: { countrycode: 'DE', postcode: '20251', city: 'Hamburg' } }] }), { plz: '20251', ort: 'Hamburg' });
+  assert.equal(zv.plzAusPhoton({ features: [{ properties: { countrycode: 'AT', postcode: '6020' } }] }), null); assert.equal(zv.plzAusPhoton({ features: [] }), null);
+  const r = await zv.zwangsversteigerungAm(ctx('/x'), 9.979, 53.588, async (u) => { urls.push(u); return new Response(JSON.stringify({ features: [{ properties: { countrycode: 'DE', postcode: '20251' } }] })); });
+  assert.ok(r.abgedeckt && r.plz === '20251' && r.verweise.zustaendiges_gericht.endsWith('ang=zvg&plzort=20251') && r.portal_auswahl.bundesland === 'hh' && urls[0].startsWith('https://photon.komoot.io/reverse?'));
+  console.log('zwangsversteigerung ok'); }
 
 // Solarkataster NRW (v1/solar): GML auswerten, Gebäude am Punkt summieren; Abruf gestellt
 { const sl = await import('../lib/solar.js'), urls = [];

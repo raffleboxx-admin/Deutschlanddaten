@@ -63,6 +63,7 @@ export const THEMEN = [
   ['gesundheit', 'Pollen und UV', 'Umwelt und Lärm', '/api/live/gesundheit', (j) => (j.pollen && j.pollen.gebiet && j.uv && j.uv.ort ? ['ja', ''] : ['fehler', 'Pollen oder UV fehlt'])],
   // Bau und Aufträge
   ['ort.baustellen', 'Baustellen des Landes', 'Bau und Aufträge', '/api/v1/ort', (j) => { const b = j.baustellen && j.baustellen.land; return !b ? ['fehler', ''] : b.fehler ? ['fehler', b.fehler] : b.abgedeckt === false ? ['fehlt', b.hinweis || ''] : ['ja', ''] }],
+  ['zwangsversteigerung', 'Zwangsversteigerung (Verweis)', 'Bau und Aufträge', '/api/v1/zwangsversteigerung', (j) => abg(j, !!j.plz)],
   ['vergabe', 'Ausschreibungen 50 km', 'Bau und Aufträge', '/api/v1/vergabe', (j) => zahl(j.ausschreibungen && j.ausschreibungen.anzahl, 'offen')],
   ['bauprojekte', 'Arbeitsstellen Autobahn', 'Bau und Aufträge', '/api/v1/bauprojekte', (j) => ['ja', '']],
   ['energie', 'Energieanlagen in Planung', 'Bau und Aufträge', '/api/v1/energie', (j) => ['ja', '']],
