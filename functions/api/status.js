@@ -40,6 +40,7 @@ export const DATENSAETZE = [
   { id: 'dwd-stationen', name: 'Stationen des DWD (Rückfall für Wetter und Bauwetter)', datei: '/data/dwd_stationen.json', takt_tage: 7, quelle: 'bauwetter' },
   { id: 'fluglaerm', name: 'Lärmschutzbereiche BER und Münster/Osnabrück', datei: '/data/fluglaerm.json', takt_tage: 400, quelle: 'fluglaerm' },
   { id: 'emissionen', name: 'Schadstofffreisetzungen der Industriebetriebe (PRTR)', datei: '/data/emissionen.json', takt_tage: 400, quelle: 'emissionen' },
+  { id: 'klima', name: 'Klimamittel 1991–2020 je 1-km-Zelle (DWD)', datei: '/data/klima/meta.json', takt_tage: 3650, quelle: 'klima' },
   { id: 'erdbeben', name: 'Erdbebenkatalog GEOFON (Deutschland und Grenzgebiete)', datei: '/data/erdbeben.json', takt_tage: 7, quelle: 'erdbeben' },
   { id: 'lkwparken', name: 'Lkw-Parkplätze an Bundesautobahnen', datei: '/data/lkwparken.json', takt_tage: 200, quelle: 'lkwparken' },
   { id: 'baeume', name: 'Straßenbäume Hamburg', datei: '/data/baeume/meta.json', takt_tage: 400, quelle: 'baeume' },

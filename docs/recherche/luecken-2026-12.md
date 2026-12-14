@@ -13,9 +13,9 @@ Fünf Recherchen je Bereich, danach je Ländergruppe eine gezielte Nachsuche fü
 | DWD Biowetter, gefühlte Temperatur | `…/health/alerts/biowetter.json`, `gt.json` | CC BY 4.0 | Hinweis je Region | klein | ja |
 | DWD Waldbrand- und Graslandfeuerindex | `…/CDC/derived_germany/fire_danger_index/` | CC BY 4.0 | Stufe an nächster Station (Saison) | mittel | ja |
 | DWD Warnungen je Gemeinde | WFS `maps.dwd.de/geoserver/dwd/ows`, `dwd:Warnungen_Gemeinden` | CC BY 4.0 | feiner als Kreiswarnungen | klein | ja (Punktfilter noch klären) |
-| DWD Frosteindringtiefe, Bodenfeuchte (1 km) | `…/CDC/grids_germany/daily/frost_depth/`, `soil_moist/` | CC BY 4.0 | Frosttiefe für den Bau | mittel | ja |
-| DWD Klimakennwerte 1 km (Hitze-, Frost-, Eistage, Dürreindex) | `…/CDC/grids_germany/multi_annual/` | CC BY 4.0 | Klimaprofil der Adresse | mittel | ja |
-| DWD Globalstrahlung 1 km | `…/CDC/grids_germany/annual/radiation_global/` | CC BY 4.0 | grober PV-Ertrag überall | mittel | ja |
+| DWD Frosteindringtiefe, Bodenfeuchte (eingebunden 14.12.2026 als Stationswert der berechneten Bodendaten `derived_germany/soil/daily/recent/` in `v1/klima`; das 1-km-Raster erscheint nur monatlich) | `…/CDC/grids_germany/daily/frost_depth/`, `soil_moist/` | CC BY 4.0 | Frosttiefe für den Bau | mittel | ja |
+| DWD Klimakennwerte 1 km (Hitze-, Frost-, Eistage, Dürreindex; eingebunden 14.12.2026 in `v1/klima` ohne Dürreindex) | `…/CDC/grids_germany/multi_annual/` | CC BY 4.0 | Klimaprofil der Adresse | mittel | ja |
+| DWD Globalstrahlung 1 km (Mittel 1991–2020 eingebunden 14.12.2026 in `v1/klima`) | `…/CDC/grids_germany/annual/radiation_global/` | CC BY 4.0 | grober PV-Ertrag überall | mittel | ja |
 | Erdbeben GFZ GEOFON | FDSN `geofon.gfz.de/fdsnws/event/1/query` | CC BY 4.0 | Beben im Umkreis | klein | eingebaut 14.12.2026 (`v1/georisiko`, Block `erdbeben`) |
 | PRTR (UBA) | `thru.de/downloads/` CSV-Export | Nutzungsbedingungen thru.de (Quelle nennen, nicht verändern; nicht CC BY, geprüft 14.12.2026) | Industriebetriebe mit Emissionen im Umkreis | mittel | eingebaut 14.12.2026 (`v1/emissionen`) |
 | Badegewässer (EEA) | discodata.eea.europa.eu, WISE_BWD | CC BY 4.0 | nächste Badestelle mit Klasse | klein | Lizenz ja, Dienst 503 |
