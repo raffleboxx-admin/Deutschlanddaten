@@ -309,3 +309,13 @@ console.log('oevguete ok');
   assert.ok(!JSON.stringify(j).includes('Geheim')); assert.equal(j.auto.liste[0].lizenz, 'dl-de/by-2-0');
   assert.equal((await m.onRequestGet(ctx('/api/v1/parken?lat=47.999&lon=7.8429&umkreis=9000'), holen)).status, 400);
   console.log('parken ok'); }
+
+// Verkehrsmeldungen BW (DATEX II)
+{ const vm = await import('../lib/verkehrsmeldungen.js');
+  const rec = (typ, text, lat, lon, status = 'active') => `<situationRecord id="x" version="1" xsi:type="${typ}"><validity><validityStatus>${status}</validityStatus><validityTimeSpecification><overallStartTime>2026-12-14T06:00:00Z</overallStartTime></validityTimeSpecification></validity><generalPublicComment><comment><values><value lang="de-DE">${text}</value></values></comment><commentType>description</commentType></generalPublicComment><groupOfLocations xsi:type="Linear"><locationForDisplay><latitude>${lat}</latitude><longitude>${lon}</longitude></locationForDisplay></groupOfLocations></situationRecord>`;
+  const xml = '<d2LogicalModel>' + rec('RoadOrCarriagewayOrLaneManagement', 'B27 Stuttgart\nrechter Fahrstreifen gesperrt &amp; Umleitung', 48.781, 9.177) + rec('PublicEvent', 'B27 Stuttgart\nrechter Fahrstreifen gesperrt &amp; Umleitung', 48.781, 9.177) + rec('AbnormalTraffic', 'A8 geräumt', 48.70, 9.20, 'suspended') + rec('MaintenanceWorks', 'Fern', 49.5, 8.5) + '</d2LogicalModel>';
+  assert.equal(vm.meldungenAusDatex(xml).length, 3);
+  const m = await import('../functions/api/live/verkehrsmeldungen.js'), j = await (await m.onRequestGet(ctx('/api/live/verkehrsmeldungen?lat=48.78&lon=9.18'), async () => new Response(xml))).json();
+  assert.equal(j.anzahl, 1); assert.deepEqual(j.meldungen[0].arten, ['Sperrung oder Fahrstreifen gesperrt', 'Veranstaltung']); assert.equal(j.meldungen[0].ueberschrift, 'B27 Stuttgart'); assert.ok(j.meldungen[0].text.includes('& Umleitung')); assert.equal(j.lizenz, 'dl-de/by-2-0');
+  assert.equal((await m.onRequestGet(ctx('/api/live/verkehrsmeldungen?lat=48.78&lon=9.18&umkreis=500'), async () => new Response(xml))).status, 400);
+  console.log('verkehrsmeldungen ok'); }
