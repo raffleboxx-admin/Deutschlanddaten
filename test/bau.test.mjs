@@ -203,7 +203,12 @@ print(json.dumps([b(x('VOB', 'WORKS', 'Öffentliche Ausschreibung')), b(x('VOB',
   assert.ok(/ausgeschlossen/.test(f[0].bedeutung) && /Gewicht/.test(f[1].bedeutung)); assert.throws(() => rp.festlegungenAusXml('<html>'));
   const r = await rp.regionalplanAm(ctx('/x'), 12.6605, 49.3275, async (u) => { urls.push(u); return new Response(xml); });
   assert.ok(r.abgedeckt && r.wind.vorranggebiet && !r.wind.vorbehaltsgebiet && r.anzahl === 3 && r.lizenz === 'CC BY 4.0' && urls[0].startsWith('https://risby.bayern.de/RisGate/servlet/Regionalplanung?') && urls[0].includes('R15TRW_XF') && urls[0].includes('INFO_FORMAT=text/xml'));
-  assert.equal((await rp.regionalplanAm(ctx('/x'), 10.0, 53.55, async () => { throw new Error('kein Abruf'); })).abgedeckt, false);
+  { const h = await rp.regionalplanAm(ctx('/x'), 10.0, 53.55, async () => { throw new Error('kein Abruf'); });   // Hamburg: nur Windenergiegebiete aus der Datei, ohne Abruf
+    assert.ok(h.abgedeckt && h.land === 'Hamburg' && h.lizenz === 'CC0 1.0' && Array.isArray(h.windgebiete.bauleitplanung)); }
+  { const m = await rp.regionalplanAm(ctx('/x'), 13.154, 53.908, async () => { throw new Error('kein Abruf'); });   // Gebiet aus dem Datensatz (Mecklenburg-Vorpommern)
+    assert.ok(m.wind.windenergiegebiet && m.festlegungen[0].thema === 'Windenergie' && /Eignung/.test(m.festlegungen[0].festlegung) && /nicht gemeldet/.test(m.hinweis)); }
+  const wb = [['R', 'sh', 'Teilplan Wind', 'Planungsraum II', null, 'Vorranggebiet', '2020-12-31', 20.4, 'nein', [[[0, 0, 1000, 0, 1000, 1000, 0, 1000, 0, 0]]]], ['B', 'sh', 'FNP X', 'Nordfriesland', null, 'Flächennutzungsplan', null, 3, null, [[[5000, 5000, 6000, 5000, 6000, 6000, 5000, 5000]]]]];
+  assert.deepEqual(rp.windImBlock(wb, 500, 500).map((e) => e.ebene + '|' + e.kategorie), ['Regionalplanung|Vorranggebiet']); assert.equal(rp.windImBlock(wb, 5500, 5500)[0].ebene, 'Bauleitplanung'); assert.equal(rp.windImBlock(wb, 3000, 3000).length, 0);
   const blk = [['Münster', 'April 2025', 22.1, [[[0, 0, 1000, 0, 1000, 1000, 0, 1000, 0, 0]]]], ['Detmold', 'April 2025', 5, [[[5000, 5000, 6000, 5000, 6000, 6000, 5000, 5000]]]]];
   const nw = rp.nwImBlock(blk, 500, 500);
   assert.equal(nw.length, 1); assert.equal(nw[0].region, 'Münster'); assert.equal(nw[0].festlegung, 'Windenergiebereich'); assert.equal(rp.nwImBlock(blk, 2000, 2000).length, 0);
