@@ -47,7 +47,7 @@ Nicht nutzbar: Autobahn-API (keine Lizenz; GeoNutzV nur am App-Eintrag – bei d
 |---|---|---|---|---|---|
 | Weitere Zensus-2022-Gitter (Heizungsart, Energieträger, Baujahr, Gebäudetyp, Wohnfläche, Haushaltsgröße, Eigentumsform …) | destatis.de/static/DE/zensus/gitterdaten/ | dl-de/by-2-0 | „Energie am Haus“ im 100-m-Gitter | klein (wie `build100.py`) | ja |
 | Immobilienrichtwerte NRW | opengeodata.nrw.de …/boris/IRW/ | dl-de/zero-2-0 | €/m² Wohnfläche für Haus/Wohnung | mittel | ja |
-| Grundstücksmarktdaten NRW | …/boris/GMD/GMDNRW_CSV.zip | dl-de/zero-2-0 | Preise je Gemeinde | klein | ja |
+| Grundstücksmarktdaten NRW | …/boris/GMD/GMDNRW_CSV.zip | dl-de/zero-2-0 | Preise je Gemeinde | klein | eingebaut 14.12.2026 (`v1/immobilienrichtwert`, Block `marktdaten_gemeinde`) |
 | Wohnlagen Mietspiegel Berlin | WFS `gdi.berlin.de/services/wfs/wohnlagenadr2026` | dl-de/zero-2-0 | Wohnlage an der Adresse | klein | ja |
 | Bundestagswahl 2025 (Wahlbezirke, Kreise) | bundeswahlleiterin.de Open Data | Verbreitung mit Quellenangabe gestattet | Ergebnis je Gemeinde/Kreis | klein–mittel | ja |
 | Krankenhausverzeichnis 2024 (Destatis) | destatis.de xlsx | mit Quellenangabe gestattet | Notfallstufe, Betten | mittel (Geokodierung) | ja |
