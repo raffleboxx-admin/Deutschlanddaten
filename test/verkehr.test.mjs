@@ -270,6 +270,11 @@ import { ctx } from './hilfe.mjs';
   const u = g.uvAm(uvi, st, 50.9, 12.6);
   assert.equal(u.ort, 'Leipzig', 'Bergstation Fichtelberg bleibt außen vor, Leipzig liegt näher als Dresden'); assert.deepEqual([u.heute, u.morgen.stufe, u.uebermorgen.stufe], [{ index: 7, stufe: 'hoch' }, 'mäßig', 'extrem']);
   assert.deepEqual([0, 2, 3, 5, 6, 8, 10, 11].map(g.uvStufe), ['niedrig', 'niedrig', 'mäßig', 'mäßig', 'hoch', 'sehr hoch', 'sehr hoch', 'extrem']);
+  const tr = { AUI: { Name: 'Kreis Aurich - Binnenland', Bundesland: '3', Trend: [1, 2, 0, 4, 5, 6, 7, 0] } };
+  const h = g.hitzeAus(tr, 'AUI', '2027-07-01', '2027-07-02');
+  assert.equal(h.warnkreis, 'Kreis Aurich - Binnenland'); assert.equal(h.tage.length, 7, 'Tag vor heute fällt weg'); assert.equal(h.tage[0].tag, '2027-07-02');
+  assert.equal(h.tage[0].art, 'warnung'); assert.equal(h.warnung_heute, true); assert.equal(h.tage[2].art, 'trend'); assert.equal(h.tage[1].art, null); assert.equal(h.tage_mit_hinweis, 5);
+  assert.match(h.tage[0].text, /extremer/); assert.equal(g.hitzeAus(tr, 'XXX', '2027-07-01'), null);
   console.log('gesundheit ok'); }
 
 // ÖPNV-Güteklassen Baden-Württemberg: Lauflängen richtig gelesen; Stuttgart-Mitte A, Schwarzwald ohne Klasse, Hamburg nicht abgedeckt; Block in v1/haltestellen

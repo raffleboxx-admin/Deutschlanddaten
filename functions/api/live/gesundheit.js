@@ -1,5 +1,6 @@
 // GET /api/live/gesundheit?lat=53.55&lon=9.99  ->  Pollenflug-Gefahrenindex im Pollenflug-Teilgebiet am Punkt und UV-Index am nächsten Messort (Deutscher Wetterdienst)
 // Pollen: WFS dwd:Pollenflug mit Punktfilter (Gebiet und Stufe je Pollenart für heute, morgen, übermorgen).
+// Hitze: Warnkreis am Punkt aus dem WFS dwd:Warngebiete_Kreise (Kennung CCC), Stufen aus hwtrend_JJJJMMTT.json (8 Tage).
 // UV: uvi.json (38 Orte nach Namen) und die Lage der Orte aus dem WFS dwd:Uv_Stationen; Bergstationen über 800 m bleiben außen vor.
 import { json, coords } from '../../../lib/core.js';
 
@@ -58,6 +59,17 @@ export function biowetterAus(features, heute = new Date().toISOString().slice(0,
   return liste.length ? { gebiet: features[0].properties.GEN, vorhersage: liste } : null;
 }
 
+// Hitzewarnung und Hitzetrend: Stufen laut Datensatzbeschreibung des DWD (Stand 21.03.2025); 3 wird nicht mehr verwendet
+export const HITZE = { 0: null, 1: 'Warnung vor starker Wärmebelastung', 2: 'Warnung vor extremer Wärmebelastung', 3: 'Hitzetrend: Warnung möglich', 4: 'Hitzetrend: Warnung vor starker Wärmebelastung gering wahrscheinlich', 5: 'Hitzetrend: Warnung vor starker Wärmebelastung wahrscheinlich', 6: 'Hitzetrend: Warnung vor extremer Wärmebelastung gering wahrscheinlich', 7: 'Hitzetrend: Warnung vor extremer Wärmebelastung wahrscheinlich' };
+const plusTage = (iso, n) => new Date(Date.parse(iso + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+/** Hitzetrend für einen Warnkreis: je Tag ab dem Datum der Datei Stufe und Text; Tage vor heute fallen weg. */
+export function hitzeAus(trend, ccc, dateitag, heute = dateitag) {
+  const e = trend && trend[ccc]; if (!e || !Array.isArray(e.Trend)) return null;
+  const tage = e.Trend.map((s, i) => ({ tag: plusTage(dateitag, i), stufe: s, art: s === 1 || s === 2 ? 'warnung' : s >= 3 ? 'trend' : null, text: HITZE[s] ?? null })).filter((t) => t.tag >= heute);
+  return { warnkreis: e.Name, kennung: ccc, stand: dateitag, tage, warnung_heute: tage[0] && tage[0].tag === heute ? tage[0].art === 'warnung' : null, tage_mit_hinweis: tage.filter((t) => t.stufe > 0).length };
+}
+const berlinTag = (d = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin' }).format(d);
+
 export async function onRequestGet(ctx) {
   const c = coords(new URL(ctx.request.url));
   if (c.error) return json({ error: c.error }, 400, 0);
@@ -65,17 +77,22 @@ export async function onRequestGet(ctx) {
   const pUrl = `${WFS}&typeNames=dwd:Pollenflug&propertyName=PARAMETER_NAME,PARAMETER_VALUE,POLLENINT,FORECAST_DATE,GEN&CQL_FILTER=${encodeURIComponent(`INTERSECTS(THE_GEOM,POINT(${lat} ${lon}))`)}`;
   const bUrl = `${WFS}&typeNames=dwd:Biowettervorhersage&propertyName=PARAMETER_NAME,PARAMETER_VALUE,FORECAST_DATE,FORECAST_TIME,GEN&CQL_FILTER=${encodeURIComponent(`INTERSECTS(THE_GEOM,POINT(${lat} ${lon}))`)}`;
   const sUrl = `${WFS}&typeNames=dwd:Uv_Stationen&propertyName=ALIASNAME,STATIONSHOEHE,GEOGR_BREITE,GEOGR_LAENGE&CQL_FILTER=${encodeURIComponent("ALPHA3_COD='DEU'")}`;
+  const kUrl = `${WFS}&typeNames=dwd:Warngebiete_Kreise&propertyName=NAME,CCC&CQL_FILTER=${encodeURIComponent(`INTERSECTS(SHAPE,POINT(${lat} ${lon}))`)}`;
   const holen = async (u, o) => { try { const r = await fetch(u, { ...o, headers: { 'user-agent': 'opendata-client' } }); return r.ok ? await r.json() : null; } catch (e) { return null; } };
-  const [P, U, S, B] = await Promise.all([holen(pUrl, TAG), holen(UVI, TAG), holen(sUrl, STAMM), holen(bUrl, TAG)]);
+  const heute = berlinTag(), gestern = plusTage(heute, -1), HW = (d) => `https://opendata.dwd.de/climate_environment/health/forecasts/heat/hwtrend_${d.replace(/-/g, '')}.json`;
+  const [P, U, S, B, K, H0, H1] = await Promise.all([holen(pUrl, TAG), holen(UVI, TAG), holen(sUrl, STAMM), holen(bUrl, TAG), holen(kUrl, STAMM), holen(HW(heute), TAG), holen(HW(gestern), TAG)]);
+  const ccc = K && K.features && K.features[0] ? K.features[0].properties.CCC : null;
+  const hitze = !K ? { fehler: 'Die Warnkreise des DWD sind gerade nicht abrufbar.' } : !ccc ? { hinweis: 'Der Punkt liegt in keinem Warnkreis des DWD.' } : !(H0 || H1) ? { fehler: 'Der Hitzetrend ist gerade nicht abrufbar.' } : (hitzeAus(H0 || H1, ccc, H0 ? heute : gestern, heute) || { hinweis: 'Für diesen Warnkreis liegt kein Hitzetrend vor.' });
   if (!P && !U) return json({ error: 'Der Deutsche Wetterdienst antwortet gerade nicht.' }, 502, 60);
   const pollen = P ? pollenAus(P.features || []) : null, uv = U && S ? uvAm(U, (S.features || []).map((f) => f.properties), c.lat, c.lon) : null;
   return json({
     anfrage: { lat: c.lat, lon: c.lon },
     pollen: P ? (pollen || { hinweis: 'Der Punkt liegt in keinem Pollenflug-Gebiet des DWD.' }) : { fehler: 'Der Pollenflug-Dienst antwortet gerade nicht.' },
     uv: U && S ? (uv || { hinweis: 'Kein UV-Messort gefunden.' }) : { fehler: 'Der UV-Index ist gerade nicht abrufbar.' },
+    hitze,
     biowetter: B ? (biowetterAus(B.features || []) || { hinweis: 'Für diesen Punkt liegt keine aktuelle Biowetter-Vorhersage vor.' }) : { fehler: 'Das Biowetter ist gerade nicht abrufbar.' },
-    quelle: 'Deutscher Wetterdienst, Medizin-Meteorologie: Pollenflug-Gefahrenindex, UV-Gefahrenindex und Gefahrenindex für Wetterfühlige (Biowetter); Gebietsgrenzen: Geobasisdaten © Bundesamt für Kartographie und Geodäsie', lizenz: 'CC BY 4.0',
-    hinweis: `Pollen: Stufe je Pollenart für das Pollenflug-Teilgebiet, in dem der Punkt liegt, einmal täglich gegen 11 Uhr. UV: Vorhersage des Tageshöchstwerts am nächsten Messort unter ${BERG_M} m Höhe, bei wolkenlosem Himmel nicht höher; Stufen nach WHO (0–2 niedrig, 3–5 mäßig, 6–7 hoch, 8–10 sehr hoch, ab 11 extrem). Keine medizinische Beratung. Biowetter: Gefahrenindex des DWD für Wetterfühlige im Biowettergebiet, je Tag vormittags und nachmittags; aufgeführt sind Beschwerdebilder mit geringer oder hoher Gefährdung.`,
+    quelle: 'Deutscher Wetterdienst, Medizin-Meteorologie: Pollenflug-Gefahrenindex, UV-Gefahrenindex und Gefahrenindex für Wetterfühlige (Biowetter), Hitzewarnungen und Hitzetrend je Warnkreis; Gebietsgrenzen: Geobasisdaten © Bundesamt für Kartographie und Geodäsie', lizenz: 'CC BY 4.0',
+    hinweis: `Pollen: Stufe je Pollenart für das Pollenflug-Teilgebiet, in dem der Punkt liegt, einmal täglich gegen 11 Uhr. UV: Vorhersage des Tageshöchstwerts am nächsten Messort unter ${BERG_M} m Höhe, bei wolkenlosem Himmel nicht höher; Stufen nach WHO (0–2 niedrig, 3–5 mäßig, 6–7 hoch, 8–10 sehr hoch, ab 11 extrem). Keine medizinische Beratung. Biowetter: Gefahrenindex des DWD für Wetterfühlige im Biowettergebiet, je Tag vormittags und nachmittags; aufgeführt sind Beschwerdebilder mit geringer oder hoher Gefährdung. Hitze: amtliche Hitzewarnung des DWD für heute und morgen, ab dem dritten Tag Hitzetrendvorhersage, je Warnkreis des DWD (nicht immer identisch mit dem Verwaltungskreis); laut DWD nicht für Aussagen über langjährige Entwicklungen geeignet.`,
     abgerufen: new Date().toISOString(),
   }, 200, 1800);
 }
