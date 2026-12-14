@@ -67,7 +67,7 @@ Seit 13. Dezember 2026 eingebunden: INKAR (`v1/kennzahlen`; die Nutzungshinweise
 | Geothermie NRW (IS GT) | WMS `wms.nrw.de/gd/wms_nw_inspire-gt50` | dl-de/by-2-0 | Erdwärme in `v1/waerme` | klein | eingebaut (im Code geprüft am 14.12.2026: `lib/waerme.js`) |
 | Berlin Umweltatlas: Gebäudeeignung Wärme, Fernwärme, Gas, Solaranlagen, Gründächer | WFS `gdi.berlin.de/services/wfs/…` | dl-de/zero-2-0 | Wärme, Solar | klein | Gebäudeeignung Wärme eingebaut 14.12.2026 (`v1/waerme`, Block `gebaeude_waerme`, dl-de/zero-2-0 laut Capabilities); für Solaranlagen, Gründächer, Fernwärme und Gas fand sich unter den naheliegenden WFS-Namen kein Dienst |
 | Wärmeatlas Saarland, Wärmebedarf SH (100 m) | geoportal.saarland.de, service.gdi-sh.de | CC BY 4.0 | Wärmebedarf | klein | SH eingebaut 14.12.2026 (`v1/waerme`, Block `waermebedarf_gitter`; Lizenz CC BY 4.0 laut license.txt im Paket); Saarland: kein Dienst und kein Download gefunden, nur Viewer und Bericht |
-| Freiflächen-PV-Kulisse und Wind-Vorranggebiete Bayern | LfU-WMS, RISBY-WFS | CC BY 4.0 | Windpotenzial (Regionalplanung) | klein | Regionalplan eingebaut 14.12.2026 (`v1/regionalplan`: WMS `risby.bayern.de/RisGate/servlet/Regionalplanung`, zwölf Festlegungen, CC BY 4.0 laut Metadaten Geoportal Bayern); die Freiflächen-PV-Kulisse des LfU steht noch aus |
+| Freiflächen-PV-Kulisse und Wind-Vorranggebiete Bayern | LfU-WMS, RISBY-WFS | CC BY 4.0 | Windpotenzial (Regionalplanung) | klein | Regionalplan eingebaut 14.12.2026 (`v1/regionalplan`: WMS `risby.bayern.de/RisGate/servlet/Regionalplanung`, zwölf Festlegungen, CC BY 4.0 laut Metadaten Geoportal Bayern); die Freiflächen-PV-Kulisse des LfU geschlossen 14.12.2026: im GDI-Server des LfU kein abfragbarer Dienst gefunden (nur der Kartenviewer des Energie-Atlas), die Kulisse ist eine Kriterienliste mit Ausschluss- und Restriktionsflächen, regionale Planungshilfen liegen nur als PDF vor |
 | LoD2 weiterer Länder | NRW, BY, NI, HE, ST, BB, RP, SL, HB, SN | dl-de bzw. CC BY 4.0 | 3D außerhalb Hamburgs | groß | zurückgestellt 14.12.2026: Lizenzen offen, aber je Land Kachelung, Umrechnung und Speicher im Umfang des Hamburger Stadtmodells; eigenes Vorhaben, Bibliotheken in `3d-darstellung.md` |
 | Baumkataster Berlin, Köln, Leipzig | WFS der Städte | dl-de/zero bzw. dl-de/by | Bäume wie Hamburg | klein | eingebaut 13.12.2026 (Straßenbäume Berlin, Köln, Leipzig) |
 | Hamburg Stadtmöblierung (WC mit Trinkbrunnen, Spielplätze, Grün) | OGC-API | dl-de/by bzw. dl-de/zero | Nahumfeld | klein | WC und Spielplätze eingebaut 14.12.2026 (`v1/hamburg`); Grün steht über OSM in `v1/umfeld` |
@@ -138,9 +138,9 @@ Drei Nachsuchen (Nord: SH, HH, HB, NI, MV; Ost: BE, BB, SN, ST, TH; Süd/West: B
 - Bebauungspläne: SL (Rechte bei den Gemeinden), SN (ohne Lizenz); Nürnberg trotz CC BY 4.0 „Service not found“.
 - Georisiken und Bohrungen HE: nur private Nutzung bzw. ohne Lizenz.
 - Wasserschutzgebiete NW (Gewinnzweck nur mit Genehmigung; offen nur geplante Gebiete), BW (LUBW-Nutzungsvereinbarung).
-- Denkmäler ST (NC-ND), MV (LUNG CC BY-SA 3.0).
+- Denkmäler ST (NC-ND; seit 13.12.2026 als „nur nicht kommerziell“ eingebunden), MV: kein Landesdienst; die CC BY-SA 3.0 gilt für die Umweltdienste des LUNG, nicht für Denkmäler. Kreisdienst gefunden: WFS `geoportal.kreis-lup.de/deegree/services/baudenkmale` (Ludwigslust-Parchim, INSPIRE `ps:ProtectedSite`, EPSG:25833), Capabilities ohne Lizenz; laut Suchergebnis nennt der Katalogeintrag dl-de/by-2-0, GDI-DE- und INSPIRE-Katalog waren am 14.12.2026 nicht erreichbar (503/502). Einbau erst nach Prüfung der Lizenz im Katalog.
 - Überschwemmungsgebiete ST (eigene Bedingungen); Bohrungen BW, SL (nur Landesnetz).
-- Straßenlärm 2022: RP (im Katalog nur 2012 und 2017), SH (ungeprüft).
+- Straßenlärm 2022: RP (im Katalog nur 2012 und 2017), SH (geprüft 14.12.2026: im Open-Data-Portal kein Lärmdatensatz, kein Dienst für 2022 gefunden).
 
 ## Stand der Einbindung, 13. Dezember 2026 (Versionen 1.77.0 bis 1.83.0)
 
