@@ -260,3 +260,21 @@ const ort = await import('../functions/api/v1/ort.js');
   a = await hol('?dienst=nw_brw&z=8&x=133&y=85'); assert.equal(a.status, 200); assert.ok(/Zoomstufe/.test(a.headers.get('x-kachel')));
   assert.deepEqual(v.dienste.find((x) => x.id === 'dd_bplan').bounds, [13.58, 50.97, 13.97, 51.18]); assert.equal(w.DIENST.he_bplan_06432005.kreis, '06432'); assert.ok(/CRS=EPSG:4326&BBOX=5/.test(w.kachelUrl(w.DIENST.bb_dk, 14, 8786, 5390)));
   console.log('wms ok:', w.DIENSTE.length, 'Dienste'); }
+
+// Ortssuche v1/adresse: Photon zuerst, bei Ausfall Nominatim im Format von Photon; Umkehrsuche grenzt Entfernung und Hausnummer ein
+{ const a = await import('../functions/api/v1/adresse.js');
+  const nomi = { type: 'FeatureCollection', features: [{ type: 'Feature', geometry: { type: 'Point', coordinates: [13.4132, 52.5219] }, properties: { name: 'Alexanderplatz', addresstype: 'square', type: 'square', address: { road: 'Alexanderplatz', postcode: '10178', city: 'Berlin', state: 'Berlin', country_code: 'de' } } },
+    { type: 'Feature', geometry: { type: 'Point', coordinates: [19.9, 50.0] }, properties: { name: 'Krakau', address: { city: 'Kraków', country_code: 'pl' } } }] };
+  const holen = (photonGeht) => async (u) => { if (u.startsWith('https://photon')) { if (!photonGeht) throw new Error('weg'); return new Response(JSON.stringify({ features: [{ geometry: { type: 'Point', coordinates: [13.41, 52.52] }, properties: { name: 'Alexanderplatz', countrycode: 'DE' } }] })); }
+    if (u.startsWith('https://nominatim')) return new Response(JSON.stringify(nomi)); throw new Error(u); };
+  let r = await a.onRequestGet(ctx('/api/v1/adresse?q=Alexanderplatz'), holen(true)), j = await r.json();
+  assert.equal(j.dienst, 'Photon (komoot)'); assert.equal(j.features.length, 1);
+  r = await a.onRequestGet(ctx('/api/v1/adresse?q=Alexanderplatz'), holen(false)); j = await r.json();
+  assert.equal(r.status, 200); assert.equal(j.dienst, 'Nominatim (OpenStreetMap)'); assert.equal(j.ausgefallen.length, 1); assert.equal(j.features.length, 1, 'nur Deutschland');
+  const p = j.features[0].properties; assert.equal(p.street, 'Alexanderplatz'); assert.equal(p.city, 'Berlin'); assert.equal(p.countrycode, 'DE'); assert.equal(p.postcode, '10178');
+  r = await a.onRequestGet(ctx('/api/v1/adresse?lat=52.5219&lon=13.4132&ebene=street&radius=0.3'), holen(false)); j = await r.json(); assert.equal(j.features.length, 1);
+  r = await a.onRequestGet(ctx('/api/v1/adresse?lat=52.5219&lon=13.4132&ebene=house&radius=0.05'), holen(false)); j = await r.json(); assert.equal(j.features.length, 0, 'ohne Hausnummer keine Adresse');
+  r = await a.onRequestGet(ctx('/api/v1/adresse?lat=52.60&lon=13.4132&ebene=street&radius=0.3'), holen(false)); j = await r.json(); assert.equal(j.features.length, 0, 'zu weit');
+  assert.equal((await a.onRequestGet(ctx('/api/v1/adresse?q=x'), holen(true))).status, 400); assert.equal((await a.onRequestGet(ctx('/api/v1/adresse?lat=40&lon=2'), holen(true))).status, 400);
+  r = await a.onRequestGet(ctx('/api/v1/adresse?q=Berlin'), async () => { throw new Error('offline'); }); assert.equal(r.status, 502); assert.equal((await r.json()).ausgefallen.length, 2);
+  console.log('adresse ok'); }

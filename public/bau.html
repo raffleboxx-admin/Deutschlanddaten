@@ -105,9 +105,11 @@ let qt0=0;$('#qs').value=S.q;$('#qs').oninput=e=>{clearTimeout(qt0);qt0=setTimeo
 $('#gw').onclick=e=>{const b=e.target.closest('[data-gw]');if(!b)return;S.gw=b.dataset.gw;localStorage.setItem('bauGw',S.gw);lade()};
 $('#um').onchange=e=>{S.um=+e.target.value;localStorage.setItem('bauUm',S.um);lade()};$('#so').onchange=e=>{S.so=e.target.value;localStorage.setItem('bauSo',S.so);zeige()};
 $('#geo').onclick=()=>{if(!navigator.geolocation){$('#msg').textContent='Dieser Browser gibt keinen Standort heraus. Bitte einen Ort eingeben.';return}$('#msg').textContent='Standort wird ermittelt …';navigator.geolocation.getCurrentPosition(p=>{$('#msg').textContent='';setOrt({lat:p.coords.latitude,lon:p.coords.longitude,label:'Mein Standort'})},()=>{$('#msg').textContent='Der Standort wurde nicht freigegeben. Bitte einen Ort eingeben.'},{timeout:10000,maximumAge:60000})};
-let tmr=null,sseq=0,res=[];
+let tmr=null,sseq=0,res=[],phAus=false;
+// Antwortet Photon nicht, fragt die eigene Schnittstelle v1/adresse (Photon vom Server aus, sonst Nominatim)
+const ortsuche=async q=>{if(!phAus){try{const r=await fetch('https://photon.komoot.io/api/?q='+encodeURIComponent(q)+'&lang=de&limit=8&bbox=5.8,47.2,15.1,55.1',{signal:AbortSignal.timeout(5000)});if(r.ok)return r}catch(e){}phAus=true}return fetch('api/v1/adresse?q='+encodeURIComponent(q))};
 $('#q').oninput=()=>{clearTimeout(tmr);tmr=setTimeout(async()=>{const raw=$('#q').value.trim(),my=++sseq;if(raw.length<3){$('#hits').innerHTML='';return}
-  try{const r=await fetch('https://photon.komoot.io/api/?q='+encodeURIComponent(raw)+'&lang=de&limit=8&bbox=5.8,47.2,15.1,55.1');if(!r.ok)throw 0;const j=await r.json();if(my!==sseq)return;
+  try{const r=await ortsuche(raw);if(!r.ok)throw 0;const j=await r.json();if(my!==sseq)return;
     res=j.features.filter(f=>f.properties.countrycode==='DE').slice(0,6).map(f=>{const p=f.properties,str=p.street?p.street+(p.housenumber?' '+p.housenumber:''):'',a=[p.name,str].filter(Boolean).join(', ')||p.city||p.county||raw;return{a,b:[p.postcode,p.city&&p.city!==a?p.city:(p.county||''),p.state].filter(Boolean).join(' · '),lon:f.geometry.coordinates[0],lat:f.geometry.coordinates[1]}});
     $('#hits').innerHTML=res.length?res.map((x,i)=>'<li><button data-i="'+i+'">'+esc(x.a)+'<small>'+esc(x.b)+'</small></button></li>').join(''):'<li><button disabled>Nichts gefunden</button></li>'}
   catch(e){if(my===sseq)$('#hits').innerHTML='<li><button disabled>Die Adresssuche ist gerade nicht erreichbar. „Meinen Standort verwenden“ geht trotzdem.</button></li>'}},280)};
