@@ -325,4 +325,5 @@ console.log('oevguete ok');
   assert.ok(j.abgedeckt && j.anzahl >= 1 && j.zaehlstellen[0].mittel_tag > 0 && j.zaehlstellen[0].betreiber && j.lizenz === 'dl-de/by-2-0' && j.zeitraum.length === 2);
   assert.ok(j.zaehlstellen.every((s, i, a) => i === 0 || a[i - 1].entfernung_km <= s.entfernung_km));
   assert.equal((await m.onRequestGet(ctx('/api/v1/radzaehlung?lat=47.668&lon=9.177&umkreis=90'))).status, 400);
+  const mu = await (await m.onRequestGet(ctx('/api/v1/radzaehlung?lat=48.13&lon=11.58&umkreis=5'))).json(); assert.ok(mu.anzahl >= 1 && mu.zaehlstellen[0].betreiber === 'Landeshauptstadt München');
   console.log('radzaehlung ok', j.zaehlstellen[0].name, j.zaehlstellen[0].mittel_tag); }
