@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle. Quellen mit nutzung \"nur nicht kommerziell\" dürfen nur nicht kommerziell genutzt werden (Bedingung in nutzungsbedingung); die Schnittstelle gibt sie nur mit nutzung=nichtkommerziell aus.",
- "anzahl": 98,
+ "anzahl": 99,
  "quellen": [
   {
    "id": "vergabe",
@@ -120,6 +120,18 @@
    "stand": "Jahreswerte 2025; erscheint jährlich, wird von Hand erneuert",
    "verarbeitung": "Aus der Jahresdatei werden je Zählstelle Lage, Straße, der durchschnittliche tägliche Verkehr aller Kraftfahrzeuge und des Schwerverkehrs (Montag bis Sonntag), der Werktagswert, die Spitzenstunde je Richtung, die Veränderung zum Vorjahr und die Anmerkungen der BASt unverändert übernommen. Die Entfernung zum Ort ist Luftlinie.",
    "grenzen": "1.592 von 2.362 Zählstellen haben für 2025 einen Jahreswert; die übrigen fehlen. Gezählt wird nur an Autobahnen und Bundesstraßen, und der Wert gilt für den Querschnitt an der Zählstelle, nicht für die ganze Straße. Anmerkungen wie „Baustelle zeitweise“ oder „Datenprobleme“ stehen am Eintrag.",
+   "nutzung": "offen"
+  },
+  {
+   "id": "waermenrw",
+   "titel": "Wärmekataster Nordrhein-Westfalen",
+   "gruppe": "Für Bauunternehmen",
+   "url": "https://www.energieatlas.nrw.de",
+   "herausgeber": "Landesamt für Natur, Umwelt und Verbraucherschutz NRW (LANUV)",
+   "lizenz": "dl-de/zero-2-0",
+   "stand": "Wärmebedarf Stand 1. September 2024 (Bezugsjahr 2022, Szenario 2045); Wärmenetze nach Meldungen der Versorger, Stand 31. Dezember 2020",
+   "verarbeitung": "Am Punkt werden der Baublock (Raumwärme- und Warmwasserbedarf je m², Wärmebedarf insgesamt, Zahl der Gebäude) heute und im Szenario „moderat“ 2045 gelesen sowie Leitungen von Wärmenetzen im Umkreis von rund 10 bis 15 m (Versorger).",
+   "grenzen": "Nur Nordrhein-Westfalen. Rechenwerte für Baublöcke, kein gemessener Verbrauch. Die Netzdaten sind älter und sagen nichts über freie Anschlusskapazität.",
    "nutzung": "offen"
   },
   {
