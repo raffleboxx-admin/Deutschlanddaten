@@ -226,6 +226,12 @@ print(json.dumps([b(x('VOB', 'WORKS', 'Öffentliche Ausschreibung')), b(x('VOB',
     await assert.rejects(rp.regionalplanAm(ctx('/x'), 6.99, 49.24, async () => new Response('kaputt', { status: 500 })));
     const s2 = [], sa = await rp.regionalplanAm(ctx('/x'), 13.5517, 50.8142, async (u) => { s2.push(u); if (u.includes('wasser')) return new Response('x', { status: 503 }); return new Response('{"type":"FeatureCollection","features":[]}'); });
     assert.ok(sa.land === 'Sachsen' && sa.anzahl === 0 && sa.teilweise_ausgefallen && s2.length >= 5); }
+  { // Thüringen aus der Datei
+    const th = await rp.regionalplanAm(ctx('/x'), 11.792, 50.706, async () => { throw new Error('kein Abruf'); });
+    assert.ok(th.abgedeckt && th.land === 'Thüringen' && !th.nur_wind && th.lizenz === 'CC BY 4.0' && th.wind.festlegung_windenergie);
+    assert.deepEqual(th.festlegungen.map((x) => x.thema + '|' + x.nummer + '|' + x.bezeichnung + '|' + x.bindung), ['Windenergie|W-24|Schmieritz|Ziel der Raumordnung']);
+    const blk = [['N', 'Rohstoffe', 'Vorbehaltsgebiet', 'K-1', 'X', [[[0, 0, 1000, 0, 1000, 1000, 0, 1000, 0, 0]]]]];
+    assert.equal(rp.thImBlock(blk, 500, 500, { N: 'Regionalplan Nordthüringen (2012)' })[0].region, 'Regionalplan Nordthüringen (2012)'); assert.equal(rp.thImBlock(blk, 500, 500)[0].bindung, 'Grundsatz der Raumordnung'); assert.equal(rp.thImBlock(blk, 2000, 2000).length, 0); }
   console.log('regionalplan ok'); }
 { const zv = await import('../lib/zwangsversteigerung.js'), urls = [];
   assert.deepEqual(zv.plzAusPhoton({ features: [{ properties: { countrycode: 'DE', postcode: '20251', city: 'Hamburg' } }] }), { plz: '20251', ort: 'Hamburg' });
