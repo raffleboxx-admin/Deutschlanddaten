@@ -76,9 +76,9 @@ export const THEMEN = [
   ['breitband', 'Breitband', 'Wohnen und Umfeld', '/api/v1/breitband', (j) => (j.in_den_daten ? ['ja', ''] : ['leer', ''])],
   ['umfeld', 'Nahversorgung (OSM)', 'Wohnen und Umfeld', '/api/v1/umfeld', (j) => ['ja', '']],
   ['verkehrsmeldungen', 'Verkehrsmeldungen (BW, HH)', 'Wohnen und Umfeld', '/api/live/verkehrsmeldungen', (j) => (j.abgedeckt === false ? ['fehlt', 'nur Baden-Württemberg und Hamburg'] : zahl(j.anzahl, 'Meldungen'))],
-  ['radzaehlung', 'Fahrradzählstellen (BW)', 'Wohnen und Umfeld', '/api/v1/radzaehlung', (j) => (j.abgedeckt === false ? ['fehlt', 'nur Baden-Württemberg und Hamburg'] : zahl(j.anzahl, 'Zählstellen'))],
+  ['radzaehlung', 'Fahrradzählstellen (BW, München)', 'Wohnen und Umfeld', '/api/v1/radzaehlung', (j) => (j.abgedeckt === false ? ['fehlt', 'nur Baden-Württemberg und München'] : zahl(j.anzahl, 'Zählstellen'))],
   ['hamburg', 'Hamburg: Tempo, Parkhäuser, WC', 'Wohnen und Umfeld', '/api/v1/hamburg', (j) => (j.abgedeckt === false ? ['fehlt', 'nur Hamburg'] : j.hoechstgeschwindigkeit && j.hoechstgeschwindigkeit.fehler ? ['fehler', j.hoechstgeschwindigkeit.fehler] : ['ja', ''])],
-  ['parken', 'Parkhäuser (ParkAPI BW)', 'Wohnen und Umfeld', '/api/v1/parken', (j) => (j.abgedeckt === false ? ['fehlt', 'nur Baden-Württemberg und Hamburg'] : zahl(j.auto.anzahl + j.fahrrad.anzahl, 'Anlagen'))],
+  ['parken', 'Parkhäuser mit freien Plätzen (ParkAPI)', 'Wohnen und Umfeld', '/api/v1/parken', (j) => (j.abgedeckt === false ? ['fehlt', 'keine Anlage mit offener Lizenz im Umkreis'] : zahl(j.auto.anzahl + j.fahrrad.anzahl, 'Anlagen'))],
   ['sharing', 'Leihräder (nextbike)', 'Wohnen und Umfeld', '/api/v1/sharing', (j) => (j.abgedeckt === false ? ['fehlt', j.grund || ''] : zahl(j.anzahl_stationen, 'Stationen'))],
   ['haltestellen', 'Haltestellen', 'Wohnen und Umfeld', '/api/v1/haltestellen', (j) => zahl(j.anzahl, 'Haltestellen')],
   ['unfaelle', 'Unfälle im Umkreis', 'Wohnen und Umfeld', '/api/v1/unfaelle', (j) => (j.vollstaendigkeit && j.vollstaendigkeit.anteil_pct < 90 ? ['ja', 'Atlas ' + j.vollstaendigkeit.anteil_pct + ' % vollständig'] : ['ja', ''])],
@@ -119,12 +119,12 @@ export async function pruefen() {
   return ergebnis;
 }
 
-// Blickwinkel: wer fragt, was, und welche Themen beantworten das. Setzung, keine Messung; dient nur der Rangfolge der Lücken.
+// Blickwinkel: wer fragt, was, und welche Themen beantworten das. Schnittstellen nur für eine Stadt (v1/hamburg) zählen nicht mit. Setzung, keine Messung; dient nur der Rangfolge der Lücken.
 export const BLICKWINKEL = [
   ['kauf', 'Hauskäufer und Eigentümer', 'Was darf ich hier bauen, was ist der Boden wert, droht Wasser, wie werde ich heizen?',
     ['bodenrichtwert', 'immobilienrichtwert', 'bebauungsplan', 'flurstueck', 'denkmal', 'standort.hochwassergefahr', 'standort.starkregen', 'wasserrecht', 'altlasten', 'waerme', 'laerm.strasse', 'laerm.schiene', 'standort.radon', 'gebaeude']],
   ['miete', 'Mieter und Umziehende', 'Wie laut ist es, was gibt es in der Nähe, wie komme ich weg, wie schnell ist das Netz?',
-    ['laerm.strasse', 'laerm.schiene', 'umfeld', 'haltestellen', 'sharing', 'parken', 'hamburg', 'breitband', 'unfaelle', 'gesundheit', 'waldbrand', 'baeume', 'gemeinde', 'schulen', 'wohnlage', 'emissionen', 'krankenhaus']],
+    ['laerm.strasse', 'laerm.schiene', 'umfeld', 'haltestellen', 'sharing', 'parken', 'breitband', 'unfaelle', 'gesundheit', 'waldbrand', 'baeume', 'gemeinde', 'schulen', 'wohnlage', 'emissionen', 'krankenhaus']],
   ['bau', 'Bauunternehmen', 'Wo gibt es Aufträge, kann ich morgen arbeiten, was steckt im Boden, wie komme ich hin?',
     ['vergabe', 'bauwetter', 'boden', 'grundwasser', 'bohrungen', 'altlasten', 'georisiko', 'anfahrt', 'ort.baustellen', 'zaehlstellen', 'verkehrsmeldungen', 'flurstueck', 'bebauungsplan', 'bauprojekte', 'klima']],
   ['plan', 'Architekten und Planungsbüros', 'Was gilt planungsrechtlich, welche Satzungen, welcher Baugrund, welche Wassergefahr?',
