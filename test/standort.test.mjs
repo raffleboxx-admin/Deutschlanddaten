@@ -486,7 +486,7 @@ import { ctx } from './hilfe.mjs';
       b = await pl.bebauungsplanAm(ctx('/api/v1/bebauungsplan'), 10.0545, 51.1856, async (u) => { assert.ok(/vs_plu_bplan_lkwm.*vs_plu_LKWM_BPlaene/.test(u)); return new Response(nh); }, { nk: true });
       assert.ok(b.abgedeckt && b.land === 'Werra-Meißner-Kreis' && b.nutzung === 'nur nicht kommerziell' && b.nur_nicht_kommerziell.bestaetigt && b.plaene[0].in_kraft_seit === '1967-12-07' && b.plaene[0].nummer === '636003_2141_001_000' && /GetGCMedia&REQUEST|REQUEST=GetGCMedia&FID/.test(b.plaene[0].dokument), 'Nordosthessen mit Bestätigung');
       assert.ok(pl.imGeo({ type: 'Polygon', coordinates: [[[0, 0], [4, 0], [4, 4], [0, 4], [0, 0]], [[1, 1], [2, 1], [2, 2], [1, 2], [1, 1]]] }, 3, 3) && !pl.imGeo({ type: 'Polygon', coordinates: [[[0, 0], [4, 0], [4, 4], [0, 4], [0, 0]], [[1, 1], [2, 1], [2, 2], [1, 2], [1, 1]]] }, 1.5, 1.5)); }
-    assert.equal(Object.keys(pl.LAENDER).length + Object.keys(pl.OHNE).length, 16); }
+    assert.equal(Object.keys(pl.LAENDER).length + Object.keys(pl.OHNE).length + (pl.STAEDTE['04011'] && pl.STAEDTE['04012'] ? 1 : 0), 16); }
   { const bs = await import('../functions/api/v1/baustoffpreise.js'); let r = await bs.onRequestGet(ctx('/api/v1/baustoffpreise')), j = await r.json();
     assert.equal(r.status, 200); assert.equal(j.reihen.length, 28); assert.equal(j.monate[0], '2015-01'); assert.ok(/Quellenangabe gestattet/.test(j.lizenz) && /keine Einkaufspreise/.test(j.hinweis));
     const ze = j.reihen.find((x) => x.id === 'zement'); assert.equal(ze.werte.length, j.monate.length); assert.ok(ze.index > 100 && ze.veraenderung_vorjahr_prozent != null);
@@ -535,3 +535,18 @@ import { ctx } from './hilfe.mjs';
   assert.ok(e.waermenetz_in_der_naehe.versorger === 'RheinEnergie AG' && e.waermenetz_in_der_naehe.stand === '2020-12-31' && e.quellen_nrw.lizenz === 'dl-de/zero-2-0');
   const o = await nwWaermeExtra(6.9603, 50.9375, async (u) => new Response(/wk_waermenetze/.test(u) ? '<msGMLOutput></msGMLOutput>' : bl)); assert.equal(o.waermenetz_in_der_naehe, null);
   console.log('waerme nrw ok'); }
+
+// Bebauungspläne Bremen und Bremerhaven (GetFeatureInfo text/xml, CC BY)
+{
+  const bp = await import('../lib/bebauungsplan.js');
+  const f = (inhalt, fid) => `<?xml version='1.0'?><FeatureCollection xmlns:gml="http://www.opengis.net/gml"><gml:featureMember><feature fid="${fid}_esri_1">${inhalt}</feature></gml:featureMember></FeatureCollection>`;
+  const r = bp.bremenAusXml([f('<name>Bebauungsplan 909</name><nummer>909</nummer><beschreibung>Bebauungsplan für ein Gebiet in Vegesack</beschreibung><rechtsstandWert>InkraftGetreten</rechtsstandWert><inkrafttretensDatum>1982-12-21</inkrafttretensDatum><kommentar>Null</kommentar>', 'Bebauungsplaene_Stadt_Bremen')
+    + f('<name>Bebauungsplan 2380</name><nummer>2380</nummer><beschreibung>Bebauungsplan für die Überseestadt</beschreibung><rechtsstandWert>OeffentlicheAuslegung</rechtsstandWert>', 'Bebauungsplaene_Stadt_Bremen_in_Aufstellung')
+    + f('<name>Bebauungsplan 2374</name><beschreibung>Bebauungsplan zur Aufhebung von Bebauungsplänen</beschreibung><rechtsstandWert>InkraftGetreten</rechtsstandWert>', 'Bebauungsplaene_Stadt_Bremen')]);
+  assert.equal(r.plaene.length, 1); assert.equal(r.plaene[0].in_kraft_seit, '1982-12-21'); assert.equal(r.plaene[0].nummer, '909');
+  assert.equal(r.im_verfahren.length, 1); assert.equal(r.im_verfahren[0].stand, 'öffentliche Auslegung');
+  const h = bp.bremerhavenAusXml([`<FeatureCollection xmlns:gml="http://www.opengis.net/gml"><gml:featureMember><app:bebauungsplaene_bhv xmlns:app="x" fid="APP_BEBAUUNGSPLAENE_BHV_87"><app:titel>Deichstraße/Geeste</app:titel><app:bplannr>329</app:bplannr><app:planwerk>BPLAN</app:planwerk><app:inkraftset>1998-05-04</app:inkraftset></app:bebauungsplaene_bhv></gml:featureMember></FeatureCollection>`]);
+  assert.equal(h.plaene[0].name, 'Deichstraße/Geeste'); assert.equal(h.plaene[0].in_kraft_seit, '1998-05-04');
+  assert.ok(bp.STAEDTE['04011'] && bp.STAEDTE['04012'] && !bp.OHNE['04']);
+  console.log('Bebauungspläne Bremen ok');
+}

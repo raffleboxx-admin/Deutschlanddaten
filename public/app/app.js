@@ -746,8 +746,13 @@ async function search(){
   const v=verstehen(raw),T=v.thema,ortq=T?v.ort:raw,tz=T?[]:themenZu(raw),themaVor=t=>({a:t.name+' …',b:'Thema: Ort dazuschreiben, z. B. „'+t.beispiel+'“',fill:t.name+' in ',thema:t});
   if(ortq.length<3){res=T?[{a:T.name+' an welchem Ort?',b:'Ort oder Adresse dazuschreiben, z. B. „'+T.beispiel+'“',fill:raw.replace(/\s*$/,' '),thema:T},{a:T.name+' an meinem Standort',b:'Standort des Geräts verwenden',geo:true,thema:T}]:tz.map(themaVor);draw();return}
   const my=++seq;if(tz.length){res=tz.map(themaVor);draw()}
-  try{let r=await photon(ortq),K=T;if(T&&v.zusammengesetzt){const g=await photon(raw).catch(()=>[]);if(g.length){r=g;K=null}}
-    if(!r.length&&!T&&v.woerter>=3){try{const k=await (await fetch('api/v1/suche?q='+encodeURIComponent(raw))).json();if(k.thema&&k.ort){K=THEMEN.find(t=>t.id===k.thema.id)||null;r=await photon(k.ort)}}catch(e){}}
+  // Ganze Fragen ohne erkanntes Thema („wo kann mein kind lernen in kiel“) fragt die Seite gleich bei /api/v1/suche (Sprachmodell) an,
+  // parallel zu Photon: Photon findet zu ganzen Sätzen oft irgendeine Straße, die dann die richtige Antwort verdrängte.
+  const kiP=!T&&v.woerter>=3?fetch('api/v1/suche?q='+encodeURIComponent(raw)).then(x=>x.ok?x.json():null).catch(()=>null):null;
+  try{let r=await photon(ortq).catch(e=>{if(!kiP)throw e;return null}),K=T;if(T&&v.zusammengesetzt){const g=await photon(raw).catch(()=>[]);if(g.length){r=g;K=null}}
+    const k=kiP&&await kiP;
+    if(k&&k.thema&&k.ort){const KT=THEMEN.find(t=>t.id===k.thema.id)||null,g=await photon(k.ort).catch(()=>[]);if(g.length){r=g.map(x=>({...x,thema:KT})).concat((r||[]).slice(0,2));K=null}}
+    if(!r)throw new Error('Photon');
     if(my!==seq)return;
     res=r.map(x=>K?{...x,thema:K}:x).concat(tz.slice(0,2).map(themaVor));
   }catch(e){if(my!==seq)return;fail=!tz.length;res=tz.map(themaVor)}
