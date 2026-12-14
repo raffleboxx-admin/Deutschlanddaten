@@ -78,6 +78,7 @@ export const THEMEN = [
   ['bahn', 'Bahnstrecken', 'Wohnen und Umfeld', '/api/v1/bahn', (j) => ['ja', '']],
   // Gemeinde und Kreis
   ['gemeinde', 'Gemeindedaten', 'Gemeinde und Kreis', '/api/v1/gemeinde', (j) => (j.gefunden ? ['ja', ''] : ['leer', j.hinweis_punkt || ''])],
+  ['wahl', 'Bundestagswahl 2025 (Gemeinde)', 'Gemeinde und Kreis', '/api/v1/wahl', (j) => (j.gemeinde && j.gemeinde.zweitstimmen ? ['ja', j.gemeinde.verbund ? 'Briefwahlverbund' : ''] : j.kreis && j.kreis.zweitstimmen ? ['leer', 'nur Kreis'] : ['fehler', ''])],
   ['kennzahlen', 'INKAR-Kennzahlen', 'Gemeinde und Kreis', '/api/v1/kennzahlen', (j) => (j.gemeinde && j.gemeinde.mit_werten ? ['ja', ''] : ['ja', 'nur Kreis'])],
   ['wirtschaft', 'Arbeitsmarkt, Insolvenzen', 'Gemeinde und Kreis', '/api/v1/wirtschaft', (j) => ['ja', '']],
 ];
@@ -121,7 +122,7 @@ export const BLICKWINKEL = [
   ['energie', 'Energieberater und Installateure', 'Geht Erdwärme, gibt es ein Wärmenetz, wie alt und wie beheizt sind die Gebäude?',
     ['waerme', 'gebaeude', 'energie', 'standort.geologie', 'grundwasser', 'wasserrecht', 'boden']],
   ['presse', 'Redaktionen und Kommunen', 'Wie steht die Gemeinde da, wo wird gebaut und vergeben, wo passieren Unfälle?',
-    ['gemeinde', 'kennzahlen', 'wirtschaft', 'unfaelle', 'gitter', 'gebaeude', 'vergabe', 'ort.baustellen', 'schulen']],
+    ['gemeinde', 'kennzahlen', 'wirtschaft', 'unfaelle', 'gitter', 'gebaeude', 'vergabe', 'ort.baustellen', 'schulen', 'wahl']],
 ];
 const DA = new Set(['ja', 'leer']);
 // Einwohner je Land aus den Kreisdaten des Projekts (Summe der Kreise; Grundlage der Häufigkeitszahlen, Zensus 2022)

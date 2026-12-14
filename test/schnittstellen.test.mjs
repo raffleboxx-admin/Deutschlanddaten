@@ -75,7 +75,7 @@ const ort = await import('../functions/api/v1/ort.js');
     assert.deepEqual(paketFuer('/data/umfeld/t/10_11.json'), { paket: '/data/umfeld/t/pack-3_3.bin', name: '10_11.json' }); assert.equal(paketFuer('/data/umfeld/meta.json'), null);
     assert.equal(paketFuer('/data/gemeinden/02000.json').paket, '/data/gemeinden/pack-020.bin');
     console.log('buendel ok:', pakete, 'Pakete'); }
-  const st = await (await (await import('../functions/api/status.js')).onRequestGet(ctx('/api/status'))).json(); assert.equal(st.datensaetze.length, 49); assert.ok(st.datensaetze.every((d) => !d.fehler && d.stand), 'Status: jede Datei lesbar und mit Stand');
+  const st = await (await (await import('../functions/api/status.js')).onRequestGet(ctx('/api/status'))).json(); assert.equal(st.datensaetze.length, 50); assert.ok(st.datensaetze.every((d) => !d.fehler && d.stand), 'Status: jede Datei lesbar und mit Stand');
   const api = readFileSync(new URL('../public/doku.html', import.meta.url), 'utf8'); assert.ok(api.includes('api/openapi.json') && api.includes('id="eps"'));
   const ber = readFileSync(new URL('../public/bericht.html', import.meta.url), 'utf8'); for (const a of ['api/v1/ort', 'api/v1/standort', 'api/v1/bauprojekte', 'api/v1/energie']) assert.ok(ber.includes(a), 'Bericht ohne ' + a);
   assert.ok(readFileSync(new URL('../public/app/app.js', import.meta.url), 'utf8').includes('bericht.html?lat='), 'Ortsauskunft ohne Verweis auf den Bericht');
@@ -115,6 +115,14 @@ const ort = await import('../functions/api/v1/ort.js');
       j = await (await kl.onRequestGet(ctx('/api/v1/klima?lat=50.94&lon=6.96'), holen)).json(); assert.ok(j.klima_1991_2020.werte.temperatur_jahr.wert > g.temperatur_jahr.wert + 2 && j.klima_1991_2020.werte.heisse_tage.wert > 5, 'Klima Köln');
       j = await (await kl.onRequestGet(ctx('/api/v1/klima?lat=54.9&lon=6.2'), async () => new Response('', { status: 404 }))).json();
       assert.ok(j.klima_1991_2020.werte.temperatur_jahr.wert === null && j.klima_1991_2020.hinweis_zelle && j.boden_aktuell.fehler, 'Klima außerhalb'); }
+    // Bundestagswahl 2025: Bund wie amtliches Endergebnis; Köln eigene Gemeinde, Summen stimmen; Schashagen im Briefwahlverbund; Hamburg als eine Gemeinde
+    { const wa = await import('../functions/api/v1/wahl.js'), w = async (lat, lon) => (await wa.onRequestGet(ctx(`/api/v1/wahl?lat=${lat}&lon=${lon}`))).json();
+      let j = await w(50.94, 6.96); const g = j.gemeinde, b = j.bund;
+      assert.ok(b.wahlberechtigte === 60510631 && b.wahlbeteiligung_prozent === 82.5 && b.zweitstimmen[0].partei === 'CDU' && b.zweitstimmen[0].anteil_prozent === 22.6, 'BTW Bund');
+      assert.ok(g.name === 'Köln' && g.gilt_fuer === 'ganze Gemeinde' && g.zweitstimmen.reduce((a, x) => a + x.stimmen, 0) === g.gueltige_zweitstimmen && g.erststimmen.reduce((a, x) => a + x.stimmen, 0) === g.gueltige_erststimmen, 'BTW Köln');
+      assert.ok(j.kreis.ags === '05315' && j.land.name === 'Nordrhein-Westfalen' && /Quellenangabe/.test(j.lizenz));
+      j = await w(54.12, 10.9); assert.ok(j.gemeinde.verbund && j.gemeinde.mitglieder.length > 1 && j.gemeinde.mitglieder.some((m) => m.ags === j.gemeinde.ags), 'BTW Briefwahlverbund');
+      j = await w(53.55, 9.99); assert.ok(j.gemeinde.ags === '02000000' && j.gemeinde.wahlberechtigte === j.kreis.wahlberechtigte && j.gemeinde.wahlberechtigte > 1.2e6, 'BTW Hamburg'); }
     // Grundstücksmarktdaten NRW je Gemeinde: Bonn mit Baulandpreisen und Kaufpreisen aus mindestens drei Kauffällen; außerhalb NRW null
     { const m = await ir.marktdatenNrw(ctx('/api/v1/immobilienrichtwert'), 7.0982, 50.7374); assert.ok(m && m.gefunden && m.gemeinde === 'Bonn' && m.ags === '05314000' && m.lizenz === 'dl-de/zero-2-0', 'Marktdaten Bonn');
       assert.ok(m.baulandpreise_eur_je_m2.mehrfamilienhaus.mittel > 0 && m.kaufpreise.length && m.kaufpreise.every((k) => k.anzahl >= 3 && k.eur_je_m2_wohnflaeche > 0 && k.baujahr));
