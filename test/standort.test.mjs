@@ -180,6 +180,11 @@ import { ctx } from './hilfe.mjs';
       const mv = await wr.wasserrechtAm(ctx('/api/v1/wasserrecht'), 12.1, 54.09, nie); assert.ok(mv.land === 'Mecklenburg-Vorpommern' && mv.in_wasserschutzgebiet === false && /fünf/.test(mv.luecke));
       assert.deepEqual(wr.bfgImBlock([['U', 'Holtemme', null, 'festgesetzt', '2008-08-01', null, [[[0, 0, 100, 0, 100, 100, 0, 100, 0, 0]]]]], 50, 50).map((g) => [g.art, g.name, g.stand_meldung]), [['Überschwemmungsgebiet', 'Holtemme', '2008-08-01']]);
       assert.equal(wr.bfgImBlock([['W', 'X', 'I', 'festgesetzt', null, null, [[[0, 0, 100, 0, 100, 100, 0, 100, 0, 0]]]]], 150, 50).length, 0); }
+    // Berlin, Brandenburg: Wasserschutzgebiete aus dem Landesdienst, Überschwemmungsgebiete aus der Zusammenstellung der BfG
+    { const be = await wr.wasserrechtAm(ctx('/api/v1/wasserrecht'), 13.32361, 52.61947, async () => new Response('{"type":"FeatureCollection","features":[]}'));
+      assert.ok(be.land === 'Berlin' && be.in_ueberschwemmungsgebiet === true && /Tegeler Fließ/.test(be.gebiete.find((g) => g.art === 'Überschwemmungsgebiet').name) && /BfG/.test(be.quelle) && /CC BY 4.0/.test(be.lizenz) && be.geprueft.some((g) => /BfG/.test(g)), 'Berlin mit Überschwemmungsgebiet');
+      const bb = await wr.wasserrechtAm(ctx('/api/v1/wasserrecht'), 12.46933, 52.37018, async () => new Response('<FeatureInfoResponse></FeatureInfoResponse>'));
+      assert.ok(bb.land === 'Brandenburg' && bb.in_ueberschwemmungsgebiet === true && bb.gebiete.some((g) => /Havel/.test(g.name) && /vorläufig/.test(g.status)) && bb.luecke === null); }
     // Nordrhein-Westfalen: Wasserschutzgebiete gehören zur Klasse „nur nicht kommerziell“ und werden ohne Bestätigung nicht abgefragt
     w = await wr.wasserrechtAm(ctx('/api/v1/wasserrecht'), 6.975, 50.925, async (u) => { assert.ok(!/wasser\/wsg/.test(u), 'ohne Bestätigung nicht abfragen'); return new Response('{"features":[{"properties":{"name":"Rhein","datum":"16.3.2015"}}]}'); });
     assert.ok(w.land === 'Nordrhein-Westfalen' && w.in_wasserschutzgebiet === null && w.in_ueberschwemmungsgebiet === true && w.geprueft.length === 1 && w.nur_nicht_kommerziell.bestaetigt === false && w.nur_nicht_kommerziell.zurueckgehalten[0] === 'Wasserschutzgebiete' && /Genehmigung/.test(w.nur_nicht_kommerziell.bedingung) && /nutzung=nichtkommerziell/.test(w.nur_nicht_kommerziell.freischalten));

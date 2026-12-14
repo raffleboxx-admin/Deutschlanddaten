@@ -464,10 +464,21 @@ async function loadZelle(){const el=$('#zelle'),my=++zseq;if(!el||S.sel==null||!
 
 // Ortsauskunft: alles, was an einer Adresse oder einem angetippten Punkt gilt, aus /api/v1/ort
 let oseq=0;
+// Kommt der Ort aus einem Link oder einem Klick in die Karte, fehlt die Adresse: nächste Hausnummer (50 m) oder Straße (300 m) aus OpenStreetMap über Photon.
+// Die Koordinate geht dabei an Photon (siehe Datenschutz); gespeichert wird sie hier nicht.
+// Photon antwortet gelegentlich nicht (Last, Netz): ein zweiter Versuch nach kurzer Pause, bevor die Suche als nicht erreichbar gilt
+const nochmal=async(u)=>{try{const r=await fetch(u);if(r.ok)return r}catch(e){}await new Promise(z=>setTimeout(z,700));return fetch(u)};
+const ADR=new Map();
+function adresseZu(pt){const k=pt.lat.toFixed(5)+','+pt.lon.toFixed(5);if(!ADR.has(k))ADR.set(k,adresseHol(pt));return ADR.get(k)}
+async function adresseHol(pt){const h=async(l,r)=>{try{const x=await nochmal('https://photon.komoot.io/reverse?lat='+pt.lat.toFixed(5)+'&lon='+pt.lon.toFixed(5)+'&lang=de&layer='+l+'&radius='+r+'&limit=1');if(!x.ok)return null;const j=await x.json();return (j.features||[])[0]||null}catch(e){return null}};
+  const f=await h('house',0.05);if(f){const p=f.properties;if(p.street)return {name:p.street+(p.housenumber?' '+p.housenumber:''),ort:[p.postcode,p.city||p.district].filter(Boolean).join(' '),art:'nächste Adresse'}}
+  const g=await h('street',0.3);if(g){const p=g.properties;if(p.name)return {name:p.name,ort:[p.postcode,p.city||p.district].filter(Boolean).join(' '),art:'nächste Straße'}}
+  return null}
 function ortPanel(){const k=K[S.sel];
-  file.innerHTML='<button class="back" id="back">← Deutschland</button><p class="eyebrow">Ortsauskunft · '+esc(k.name)+' · '+esc(k.land)+'</p><h2>'+esc(S.pin&&S.pin.label?S.pin.label:'Ort in '+k.name)+'</h2>'+
+  file.innerHTML='<button class="back" id="back">← Deutschland</button><p class="eyebrow">Ortsauskunft · '+esc(k.name)+' · '+esc(k.land)+'</p><h2 id="ortname">'+esc(S.pin&&S.pin.label?S.pin.label:'Ort in '+k.name)+'</h2><p class="src" id="ortadr" hidden></p>'+
     '<div id="ortb"><p class="plain" style="margin-top:16px">Die Angaben zu diesem Ort werden geladen.</p></div><div id="live"></div>'+
     '<button class="share" id="share">Link zu diesem Ort kopieren</button><details class="fold"><summary>Werte für den ganzen Kreis '+esc(k.name)+'</summary>'+rowsHtml(k,false)+'</details><details class="fold"><summary>So liest man diese Seite</summary>'+READ+'</details>';
+  if((!(S.pin&&S.pin.label)||S.pin.label==='Mein Standort')&&S.pt){const pt=S.pt;adresseZu(pt).then(a=>{if(!a||S.pt!==pt||!$('#ortname'))return;$('#ortname').textContent=a.name;const z=$('#ortadr');z.textContent=(a.ort?a.ort+' · ':'')+a.art+' zum Punkt laut OpenStreetMap';z.hidden=false;const l=$('#berl');if(l&&!/[?&]ort=/.test(l.href))l.href+='&ort='+encodeURIComponent(a.name)})}
   loadOrt();loadLive();loadStrom()}
 const UCOL={1:'#ff3b3b',2:'#ff9f1c',3:'#ffe066'};
 // Flächige Überlagerungen (Regenradar, Starkregen, Zensus-Gitter) gehören über die 3D-Gebäude, sonst verdecken die Häuser sie in der Stadtansicht.
@@ -540,7 +551,7 @@ async function loadOrt(){const my=++oseq,pt=S.pt;let o=null;try{const r=await fe
     (()=>{const b=o.breitband,w=b&&!b.fehler&&b.in_den_daten?b.werte:null,x=w&&(w.hh_1000.wert!=null?['hh','der Haushalte']:w.gew_1000.wert!=null?['gew','der Gewerbestandorte']:null);if(!x)return'';const g=w[x[0]+'_1000'].wert,f=w[x[0]+'_glasfaser_1000'].wert;return row(NEU,'Internet: Gigabit für <b>'+g+' %</b> '+x[1]+(f!=null?', Glasfaser bis ins Haus für '+f+' %':'')+' (Zelle 100 m)','BNetzA')})()+
     (()=>{const m=o.mobilfunk;if(!m||m.fehler||!m.in_den_daten)return'';const n=m.netze,g=m.netzbetreiber_gesamt,a=n['4g'].anzahl,b=n['5g'].anzahl;return row(a?NEU:'#e6ff3d','Mobilfunk: '+(a?'4G in <b>'+a+' von '+g+'</b> Netzen':'<b>kein 4G</b>')+', '+(b?'5G in '+b:'kein 5G')+(a||b?'':'; 2G in '+n['2g'].anzahl)+' (im Freien, Zelle 100 m)','BNetzA')})()+
     (UM&&umK(['supermarkt','apotheke','kita','schule'])?row(NEU,'In der Nähe: '+umK(['supermarkt','apotheke','kita','schule']),'OSM'):'')+
-    '<div id="rbr" hidden></div><div id="rsl" hidden></div><div id="rla" hidden></div>'+
+    '<div id="rbr" hidden></div><div id="rgs" hidden></div><div id="rsl" hidden></div><div id="rla" hidden></div>'+
     (!HS||HS.fehler?'':row(NEU,h0?'Nächste Haltestelle: <b>'+esc(h0.name)+'</b> ('+fmt(h0.entfernung_m)+' m) · '+esc(h0.verkehrsmittel.join(', '))+' · '+fmt(h0.abfahrten.werktag)+' Abfahrten am Werktag'+(hmehr.length?'; in 1 km auch '+esc(hmehr.join(', ')):''):'<b>Keine Haltestelle</b> mit Fahrplan im Umkreis von 1 km','DELFI'))+'<div id="rsh" hidden></div><div id="rpk" hidden></div><div id="rvm" hidden></div><div id="rrz" hidden></div><div id="rhh" hidden></div>'+
     (!o.baustellen?'':row(bn+an?'#e6ff3d':bl.abgedeckt&&!bl.fehler?OK:GR,(bl.fehler?'Baustellen des Landes gerade nicht abrufbar':bl.abgedeckt?(bn?'<b>'+bn+' Baustelle'+(bn>1?'n':'')+'</b> im Umkreis von 1 km'+(bm.length>bn?', '+(bm.length-bn)+' geplant':''):'<b>Keine gemeldete Baustelle</b> im Umkreis von 1 km'+(bm.length?' ('+bm.length+' geplant)':'')):'Baustellen: für '+esc(o.kreis.land)+' gibt es keine offenen Daten')+(an?'; <b>'+an+' Arbeitsstelle'+(an>1?'n':'')+' auf der Autobahn</b> in 3 km':''),bl.abgedeckt?'Land, BASt':'BASt'))+
     (!U||U.fehler?'':row(NEU,U.anzahl?'<b>'+fmt(U.anzahl)+' '+(U.anzahl===1?'Unfall':'Unfälle')+' mit Verletzten</b> im Umkreis von '+U.radius_m+' m ('+U.jahre[0]+' bis '+U.jahre[U.jahre.length-1]+')'+(us?', davon '+us+' mit Schwerverletzten oder Getöteten':'')+(U.beteiligung.Fahrrad||U.beteiligung['zu Fuß']?'; '+[U.beteiligung.Fahrrad?U.beteiligung.Fahrrad+' mit Fahrrad':'',U.beteiligung['zu Fuß']?U.beteiligung['zu Fuß']+' mit Fußgängern':''].filter(Boolean).join(', '):''):'<b>Kein Unfall mit Verletzten</b> im Umkreis von '+U.radius_m+' m erfasst ('+U.jahre[0]+' bis '+U.jahre[U.jahre.length-1]+')','Unfallatlas'))+
@@ -674,7 +685,7 @@ function select(i,pin,fly){
 }
 // Suche: versteht Thema und Ort („Schulen in Leipzig“), Orte über Photon; Vorschläge beim Tippen, Beispiele im leeren Feld
 const q=$('#q'),hits=$('#hits'); let res=[],act=0,seq=0,tmr=null,fail=false,ZIEL=null;
-const photon=async(t)=>{const r=await fetch('https://photon.komoot.io/api/?q='+encodeURIComponent(t)+'&lang=de&limit=8&bbox=5.8,47.2,15.1,55.1');if(!r.ok)throw new Error(r.status);const j=await r.json();
+const photon=async(t)=>{const r=await nochmal('https://photon.komoot.io/api/?q='+encodeURIComponent(t)+'&lang=de&limit=8&bbox=5.8,47.2,15.1,55.1');if(!r.ok)throw new Error(r.status);const j=await r.json();
   return j.features.filter(f=>f.properties.countrycode==='DE').map(f=>{const p=f.properties,[lon,lat]=f.geometry.coordinates,str=p.street?p.street+(p.housenumber?' '+p.housenumber:''):'';
     const fine=!!(p.housenumber||p.street||['house','street'].includes(p.type)), a=[p.name,str].filter(Boolean).join(', ')||p.city||p.county||t;
     return {a:a,b:[p.postcode,p.city&&p.city!==a?p.city:(p.county||''),p.state].filter(Boolean).join(' · '),pin:{lon:lon,lat:lat,label:a,z:fine?16.2:(p.type==='city'||p.type==='county'?10.5:13)}}}).slice(0,7)};
