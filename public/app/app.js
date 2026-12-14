@@ -45,13 +45,13 @@ const KE=[['wg','Windenergiegebiete','⌁','windgebiete',8,2.5,'f',['match',['ge
   ['eb','Erdbeben seit 2000','◎','erdbeben',5,30,'p','#d98cff',p=>'<strong>Erdbeben, Magnitude '+String(p.magnitude).replace('.',',')+'</strong><br>'+dz(p.zeit)+(p.tiefe_km!=null?' · Tiefe '+String(p.tiefe_km).replace('.',',')+' km':''),'Erdbeben: GFZ, GEOFON, CC BY 4.0']];
 KE.forEach(k=>SCH.push([k[0],k[1],k[2],[k[0]+'-k']]));
 // Kartenbilder der Länder aus v1/wms (lib/wmskarte.js), anfangs aus. Je Thema: Kennung im Menü, Name, Zeichen, Thema der Schnittstelle; die Kartenebenen (wms-<dienst>) kommen nach dem Laden des Verzeichnisses dazu
-const LT=[['lrp','Regionalplan (Karten der Länder)','▤','regionalplan'],['lhw','Hochwasser und Wasserschutz (Karten der Länder)','≋','wasser'],['llae','Straßenlärm 2022 (Karten der Länder)','♪','laerm'],['lgeo','Georisiken und Bergbau (Karten der Länder)','⛰','georisiko'],['lbrw','Bodenrichtwerte (Karten der Länder)','€','bodenrichtwert']];
+const LT=[['lrp','Regionalplan (Karten der Länder)','▤','regionalplan'],['lhw','Hochwasser und Wasserschutz (Karten der Länder)','≋','wasser'],['llae','Straßenlärm 2022 (Karten der Länder)','♪','laerm'],['lgeo','Georisiken und Bergbau (Karten der Länder)','⛰','georisiko'],['lbrw','Bodenrichtwerte (Karten der Länder)','€','bodenrichtwert'],['lbpl','Bebauungspläne (Karten der Länder und Städte)','▦','bebauungsplan'],['ldk','Denkmäler (Karten der Länder)','⌂','denkmal']];
 LT.forEach(t=>SCH.push([t[0],t[1],t[2],[]]));let WV=null,WVp=null;const wmsDa=new Set();
 const wmsVerz=()=>WVp||(WVp=fetch('api/v1/wms').then(r=>r.ok?r.json():Promise.reject()).then(v=>{WV=v;LT.forEach(t=>{const e=SCH.find(x=>x[0]===t[0]);e[3].length=0;v.dienste.filter(d=>d.thema===t[3]).forEach(d=>e[3].push('wms-'+d.id))});ausNeu();return v}).catch(()=>{WVp=null;return null}));
 async function wmsAn(tid){const t=LT.find(x=>x[0]===tid),v=await wmsVerz();if(!v||!ready)return;const st=map.getStyle().layers,sym=st.find(l=>l.type==='symbol'),vor=sym&&sym.id;
   for(const d of v.dienste.filter(d=>d.thema===t[3])){if(wmsDa.has(d.id))continue;wmsDa.add(d.id);
     map.addSource('wms-'+d.id,{type:'raster',tiles:[location.origin+d.kachel],tileSize:256,bounds:d.bounds,minzoom:d.minzoom,maxzoom:d.maxzoom,attribution:hEsc(d.quelle)+' ('+hEsc(d.lizenz)+')'});
-    map.addLayer({id:'wms-'+d.id,type:'raster',source:'wms-'+d.id,minzoom:d.minzoom,paint:{'raster-opacity':.78,'raster-fade-duration':150}},vor)}}
+    map.addLayer({id:'wms-'+d.id,type:'raster',source:'wms-'+d.id,minzoom:d.minzoom,paint:{'raster-opacity':.78,'raster-fade-duration':150,'raster-brightness-min':d.hell||0}},vor)}}
 // Legende der eingeschalteten Länderkarten im sichtbaren Ausschnitt
 async function wmsLegende(){const el=document.getElementById('wlgi');if(!el)return;const v=await wmsVerz();if(!v){el.textContent='Das Verzeichnis der Länderkarten ist gerade nicht abrufbar.';return}
   const b=map.getBounds(),an=LT.filter(t=>!AUSG.has(t[0])),sicht=d=>!(d.bounds[0]>b.getEast()||d.bounds[2]<b.getWest()||d.bounds[1]>b.getNorth()||d.bounds[3]<b.getSouth());

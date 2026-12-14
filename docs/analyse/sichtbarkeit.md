@@ -49,9 +49,19 @@ Stand 14. Dezember 2026 (Wunsch des Nutzers: „überprüfe, ob alles auswählba
 - Menü ☰, Abschnitt „Karten der Länder“: Register `LT` in `app.js`, anfangs aus; die Quellen erst beim Einschalten (`wmsAn()`), Ebenen unter der Beschriftung der Grundkarte, Deckkraft 0,78. „Legende der Länderkarten“ zeigt für die eingeschalteten Themen die Legenden der Länder im Ausschnitt (`wmsLegende()`). Antippen öffnet wie bisher die Ortsauskunft mit den Angaben am Punkt.
 - Nicht aufgenommen: Wasserschutzgebiete NRW (nur nicht kommerziell), Bodenrichtwerte Rheinland-Pfalz (der Dienst schreibt einen Schriftzug in jedes Bild, auf der Karte stünde er in jeder Kachel). Bekannte Schwäche: Beschriftungen der Dienste können am Kachelrand abgeschnitten sein.
 
+## Bebauungspläne und Denkmäler als Bildebene (14. Dezember 2026, 1.141.0)
+
+- `v1/wms` hat zwei weitere Themen, zusammen jetzt 84 Dienste:
+  - Bebauungspläne: Hamburg, Berlin, Brandenburg, Baden-Württemberg (ohne Regierungsbezirk Stuttgart), Thüringen, Mecklenburg-Vorpommern, Schleswig-Holstein; dazu Frankfurt am Main, Dresden, Landkreise Fulda und Amberg-Sulzbach und 18 Kreise und Gemeinden in Südhessen (WMS zum WFS der Punktabfrage)
+  - Denkmäler: Hamburg (Bau- und Bodendenkmale), Berlin, Hessen, Brandenburg (Bodendenkmale), Nordrhein-Westfalen, Baden-Württemberg (Bau- und Kunstdenkmalpflege), Saarland, Bremen, Rostock
+- Dienste von Kreisen und Städten tragen den Kreis- oder Gemeindeschlüssel; ihre Ausdehnung steht in `KREIS` in `lib/wmskarte.js`.
+- Neues Feld `hell`: Untergrenze der Helligkeit (`raster-brightness-min`) für Dienste mit schwarzen Linien, die auf der dunklen Grundkarte sonst kaum zu sehen sind (Südhessen, Bebauungspläne und Regionalplan Baden-Württemberg, Überschwemmungsgebiete Thüringen).
+- Der Denkmaldienst Brandenburg kennt Web-Mercator nicht und wird in EPSG:4326 abgefragt.
+- Nicht aufgenommen: Bebauungspläne Nordosthessen und Denkmäler Sachsen-Anhalt (nur nicht kommerziell).
+
 ## Weiter offen
 
-- **Weitere Landesdienste am Punkt** (Bebauungspläne, Denkmäler, Altlasten, Boden, Grundwasser, Erdwärme): weiter nur am Punkt. Als Bildebene ginge es wie bei den fünf Themen unten (Eintrag in `DIENSTE` in `lib/wmskarte.js`, Thema in `THEMEN` und `LT`).
+- **Weitere Landesdienste am Punkt** (Altlasten, Boden, Grundwasser, Erdwärme): weiter nur am Punkt. Bebauungspläne aus Nordrhein-Westfalen und Rheinland-Pfalz (nur OGC-API bzw. Register ohne Kartenbild), Freiburg (kein WMS gefunden), Denkmäler aus Schleswig-Holstein (Datei, wäre eine Ebene für `v1/karte`) und Niedersachsen (kein WMS gefunden) sind ebenfalls nur am Punkt. Als Bildebene ginge es wie bei den fünf Themen unten (Eintrag in `DIENSTE` in `lib/wmskarte.js`, Thema in `THEMEN` und `LT`).
 - **Regionalplan Rheinland-Pfalz, Bodenrichtwerte Rheinland-Pfalz, Wasserschutzgebiete NRW:** nicht als Bildebene (siehe unten).
 - **Pollenflug und UV** (`live/gesundheit`) **und Waldbrandgefahr** (`live/waldbrand`): nur am Punkt, nicht als Ebene im Reiter „Jetzt“. Die Werte gelten je Wetterregion bzw. Station, nicht je Kreis.
 - **Bundestagswahl und Schulstatistik je Kreis:** nur am Punkt. Eine Kreiskarte der Wahl wäre möglich, sie zeigt aber Parteianteile und braucht eine sorgfältige Darstellung.
