@@ -184,3 +184,13 @@ print(json.dumps([b(x('VOB', 'WORKS', 'Öffentliche Ausschreibung')), b(x('VOB',
   assert.equal(e.waermepumpe.luft_prozent, 56); assert.equal(e.waermepumpe.erdwaerme_prozent, null); assert.deepEqual(e.ausgefallen, ['Wärmepumpenpotenzial']);
   assert.equal(e.quellen_hamburg.lizenz, 'dl-de/by-2-0');
   console.log('waerme hamburg ok'); }
+
+// Gebäudeeignung Wärme Berlin (Teil von v1/waerme); Abruf gestellt
+{ const { berlinGebaeudeWaerme } = await import('../lib/waermehh.js'), urls = [];
+  const g = (x, y, p) => ({ type: 'Feature', geometry: { type: 'MultiPolygon', coordinates: [[[[x, y], [x + 0.0002, y], [x + 0.0002, y + 0.0002], [x, y + 0.0002], [x, y]]]] }, properties: p });
+  const holen = async (u) => { urls.push(u); return new Response(JSON.stringify({ type: 'FeatureCollection', features: [g(13.4198, 52.5400, { typ_ist: 'Wohngebäude - dezentrale Versorgung', typ_mod1: 'Wohngebäude - zentrale Versorgung', k2_w_l: 'K10 - Wohngebäude inkl. Mischnutzungen (nachrichtlich, ohne Beurteilung)', nwbz: 231065 }), g(13.4210, 52.5400, { typ_ist: 'Nichtwohngebäude', typ_mod1: 'Nichtwohngebäude', k2_w_l: 'K01 - beheizt', nwbz: 5000 })] })); };
+  const w = await berlinGebaeudeWaerme(13.4199, 52.5401, holen), n = await berlinGebaeudeWaerme(13.4211, 52.5401, holen), l = await berlinGebaeudeWaerme(13.43, 52.55, holen);
+  assert.equal(w.gefunden, true); assert.equal(w.eignung_heute, 'dezentrale Versorgung'); assert.equal(w.eignung_modernisiert, 'zentrale Versorgung'); assert.equal(w.waermerelevanz, null); assert.equal(w.nutzwaermebedarf_kwh_jahr, 231065);
+  assert.equal(n.gebaeudeart, 'Nichtwohngebäude'); assert.equal(n.waermerelevanz, 'beheizt'); assert.equal(n.eignung_heute, null);
+  assert.equal(l.gefunden, false); assert.equal(w.lizenz, 'dl-de/zero-2-0'); assert.ok(urls[0].includes('typeNames=gebaeudeeignung_waerme:a_waermeversorg_gebaeudedaten_2022') && urls[0].includes(',EPSG:4326'));
+  console.log('waerme berlin ok'); }
