@@ -9,7 +9,7 @@
 <h2>Links</h2>
 <p>Die Seite verlinkt auf Angebote Dritter, etwa auf Bekanntmachungen und Vergabeplattformen. Für deren Inhalte sind die jeweiligen Anbieter verantwortlich.</p>
 <h2>Rechte an den Daten</h2>
-<p>Die Daten gehören ihren Herausgebern und stehen unter den dort genannten Lizenzen, siehe <a href="quellen.html">Quellen</a>. Der Quelltext dieser Seite liegt offen auf GitHub.</p>
+<p>Die Daten gehören ihren Herausgebern und stehen unter den dort genannten Lizenzen, siehe <a href="quellen.html">Quellen</a>.</p>
 </main>
 <script>fetch("data/betreiber.json").then(r=>r.json()).then(b=>{const e=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));document.querySelectorAll("[data-b]").forEach(n=>{const v=b[n.dataset.b];if(v){n.innerHTML=e(v).replace(/\n/g,"<br>");n.closest("[data-wenn]")&&(n.closest("[data-wenn]").hidden=false)}else if(n.dataset.leer){n.innerHTML="<span class=\"warn\" style=\"display:inline-block\">"+e(n.dataset.leer)+"</span>"}})}).catch(()=>{})</script>
 </body></html>
