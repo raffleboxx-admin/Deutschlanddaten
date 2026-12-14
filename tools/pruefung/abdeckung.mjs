@@ -47,7 +47,7 @@ export const THEMEN = [
   ['altlasten', 'Altlasten', 'Baugrund und Wasser', '/api/v1/altlasten', (j) => abg(j, j.anzahl > 0)],
   ['wasserrecht', 'Wasserschutz- und Überschwemmungsgebiet', 'Baugrund und Wasser', '/api/v1/wasserrecht', (j) => abg(j)],
   ['waerme', 'Erdwärme, Wärmeplanung', 'Baugrund und Wasser', '/api/v1/waerme', (j) => abg(j, j.eingestuft !== false)],
-  ['regionalplan', 'Regionalplan', 'Baugrund und Wasser', '/api/v1/regionalplan', (j) => abg(j, j.anzahl > 0)],
+  ['regionalplan', 'Regionalplan', 'Baugrund und Wasser', '/api/v1/regionalplan', (j) => abg(j, j.anzahl > 0 || !!(j.windgebiete && j.windgebiete.im_windenergiegebiet))],
   ['solar', 'Solarpotenzial Dach', 'Baugrund und Wasser', '/api/v1/solar', (j) => abg(j, j.gefunden)],
   ['standort.geologie', 'Geologie (Bund, 1:250.000)', 'Baugrund und Wasser', '/api/v1/standort', (j) => teil(j.geologie)],
   ['standort.hochwassergefahr', 'Hochwassergefahrenfläche', 'Baugrund und Wasser', '/api/v1/standort', (j) => teil(j.hochwassergefahr)],

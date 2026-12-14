@@ -74,6 +74,21 @@ Seit 13. Dezember 2026 eingebunden: INKAR (`v1/kennzahlen`; die Nutzungshinweise
 
 Nicht nutzbar: Hausumringe/Hauskoordinaten des BKG (nur an Behörden), Wasserstoff-Kernnetz (nur Bild), LGRB-BW nur für einzelne kostenpflichtige Reihen (ISONG, BSK, Bergbauberechtigungen; die Kartenwerke selbst stehen laut Metadaten unter dl-de/by-2-0, siehe Nachsuche), Solar-Kataster Hessen (Lizenz ohne Text), Baumdaten Bonn/Düsseldorf (closed), Netzbetreiber je Ort (nichts Offenes).
 
+## Nachsuche 14. Dezember 2026: Regionalplan, Wasserschutz, Straßenlärm, Baustellen
+
+| Thema | Land | Dienst | Lizenz | Folge |
+|---|---|---|---|---|
+| Windenergiegebiete (Regional- und Bauleitplanung) | alle | UBA `gis.uba.de/daten2/KoopA_Veroeffentlichung_2026.zip` | CC0 (GDI-DE) | eingebaut 14.12.2026 (`v1/regionalplan`, Block `windgebiete`) |
+| Festlegungen der Regionalpläne | BW, HE (Süd), RP, SN, SL, TH, BB (Havelland-Fläming), NI (Kreise) | WMS bzw. OGC-API, Einzelheiten in `docs/bau.md` | dl-de/by-2-0 bzw. CC BY 4.0 | geprüft, offen |
+| Wasserschutz- und Überschwemmungsgebiete | bundesweit | BfG-Downloads (WasserBLIcK) | CC BY 4.0 (Download-Feed), GeoNutzV (WMS) | in Arbeit |
+| Wasserschutz- und Überschwemmungsgebiete | HB | `gis-hub.bremen.de`, `geodienste.bremen.de` | „CC BY“ ohne Version | zur Entscheidung wie Bremen oben |
+| Wasserschutz- und Überschwemmungsgebiete | MV | `umweltkarten.lung-mv.de/dienste/wg_schutzgebiete` | Capabilities CC BY-SA, Portal CC BY 4.0 | widersprüchlich, nicht eingebaut |
+| Wasserschutzgebiete, Straßenlärm 2022 | BW | LUBW | eigene Nutzungsvereinbarung (Quellenvermerk) | zur Entscheidung |
+| Straßenlärm 2022 | HB | Download `gdi2.geo.bremen.de/…/Laermkartierung_Strasse_2022_HB.zip` | „CC BY“ ohne Version | zur Entscheidung |
+| Straßenlärm 2022 | MV, ST | – | – | nichts Abfragbares gefunden |
+| Baustellen | Köln, Frankfurt am Main | Verkehrskalender, WFS mainziel.de | dl-de/zero-2-0, dl-de/by-2-0 | eingebaut 14.12.2026 (`live/baustellen`) |
+| Baustellen | NRW, NI, TH, HB (Land) | Mobilithek | Freigabe durch Anbieter nötig | nicht nutzbar |
+
 ## Länderdienste: neue Funde für bestehende Lücken (erste Suche)
 
 | Thema | Land | Dienst | Lizenz | geprüft | Folge |
