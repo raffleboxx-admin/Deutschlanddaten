@@ -213,6 +213,8 @@ const ort = await import('../functions/api/v1/ort.js');
   [s, j] = await hol('?kreis=02000&reihe=nein'); assert.equal(s, 200); assert.ok(j.kennzahlen.length > 400 && j.kennzahlen.every((e) => !e.reihe_kreis), 'ohne Reihe');
   assert.equal((await hol('?kreis=2000'))[0], 400); assert.equal((await hol('?gemeinde=0310100'))[0], 400); assert.equal((await hol('?kreis=99999'))[0], 404); assert.equal((await hol('?kuerzel=gibtsnicht'))[0], 400);
   assert.equal((await hol('?lat=95&lon=10'))[0], 400);
+  { const [st, d] = await hol('?kuerzel=a_fert_wohn&alle_kreise=ja'); assert.equal(st, 200); assert.equal(Object.keys(d.werte).length, 400); assert.ok(d.werte['02000'] > 0 && d.bund && d.jahre.length && /BBSR/.test(d.quelle));
+    assert.equal((await hol('?alle_kreise=ja'))[0], 400); }
   console.log('kennzahlen ok');
 }
 
@@ -226,3 +228,13 @@ const ort = await import('../functions/api/v1/ort.js');
   [s, j] = await hol('?lat=54.5&lon=7.0'); assert.equal(s, 200); assert.equal(j.zelle.in_den_daten, false); assert.equal(j.umgebung.zellen_mit_gebaeuden, 0);
   assert.equal((await hol('?lat=95&lon=7'))[0], 400);
   console.log('gebaeude ok'); }
+
+{ const ka = await import('../functions/api/v1/karte.js'), hol = async (q) => { const r = await ka.onRequestGet(ctx('/api/v1/karte' + q)); return [r.status, await r.json()]; };
+  { const [st, d] = await hol('?ebene=windgebiete&bbox=9.5,53.9,10.5,54.4'); assert.equal(st, 200); assert.equal(d.type, 'FeatureCollection'); assert.ok(d.anzahl > 10 && d.features[0].geometry.type === 'MultiPolygon' && d.lizenz === 'CC0 1.0');
+    const [x, y] = d.features[0].geometry.coordinates[0][0][0]; assert.ok(x > 9 && x < 11 && y > 53.5 && y < 54.7); }
+  { const [st, d] = await hol('?ebene=regionalplan&bbox=11.6,50.6,12.0,50.8'); assert.equal(st, 200); assert.ok(d.features.some((f) => f.properties.nummer === 'W-24')); }
+  { const [st, d] = await hol('?ebene=krankenhaus&bbox=9.8,53.4,10.3,53.7'); assert.equal(st, 200); assert.ok(d.anzahl > 10 && d.features.every((f) => f.geometry.coordinates[0] >= 9.8 && f.geometry.coordinates[0] <= 10.3)); }
+  { const [st, d] = await hol('?ebene=laden&bbox=9.9,53.5,10.1,53.6'); assert.equal(st, 200); assert.ok(d.anzahl > 50 && d.features[0].properties.max_kw > 0); }
+  for (const e of ['wasserschutz', 'industrie', 'lkwparken', 'erdbeben']) { const [st, d] = await hol('?ebene=' + e + '&bbox=12.9,52.3,13.8,52.7'); assert.equal(st, 200, e); assert.ok(Array.isArray(d.features) && d.quelle && d.lizenz, e); }
+  assert.equal((await hol('?ebene=laden&bbox=6,48,12,54'))[0], 400); assert.equal((await hol('?ebene=xyz&bbox=9,53,10,54'))[0], 400); assert.equal((await hol('?ebene=laden&bbox=0,0,1,1'))[0], 400);
+  console.log('karte ok'); }
