@@ -1,7 +1,7 @@
 // Zum Mitnehmen (mitnehmen.html): Besichtigungsbogen zu einer Adresse, fürs Handy und zum Drucken.
 // Dieselben Zeilen wie der Adressvergleich (zeilen.js), dazu Fragen aus den Daten, eigene Notizen und der Vergleich
 // mit den gemerkten Adressen (lokaler Speicher vgListe). Notizen und Häkchen bleiben im Browser (mtNotiz:lat,lon).
-import { esc, zahl, daten, ZEILEN, QUELLE, OSM, WHO } from './zeilen.js';
+import { esc, zahl, daten, zeilen, QUELLE, OSM, WHO } from './zeilen.js';
 const $ = (s) => document.querySelector(s);
 const P = new URLSearchParams(location.search), lat = +P.get('lat'), lon = +P.get('lon');
 const gleich = (a, b) => Math.abs(a.lat - b.lat) < 1e-5 && Math.abs(a.lon - b.lon) < 1e-5;
@@ -58,11 +58,11 @@ function start() {
     { const g = O.gemeinde, k = O.kreis; $('#unter').textContent = [...new Set([g && g.gefunden ? g.name : null, k && k.name, k && k.land].filter(Boolean))].join(', ') + (H.offen ? (k ? ' · ' : '') + 'wird noch geladen …' : ' · erstellt am ' + new Date().toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' })); }
     // Auf einen Blick: die Zeilen des Vergleichs für diese Adresse
     let h = '', gruppe = '';
-    for (const [n, f] of ZEILEN) {
+    for (const [n, f, qu] of zeilen()) {
       if (!f) { gruppe = n; continue; }
       if (gruppe) { h += '<h3>' + esc(gruppe) + '</h3>'; gruppe = ''; }
       const z = zelle(f, H);
-      h += '<div class="z' + (z.w ? ' ach' : '') + '"><div class="n">' + esc(n) + '<small>' + esc(QUELLE[n] || OSM) + '</small></div><div class="w">' + esc(z.t) + (z.s ? '<small>' + esc(z.s) + '</small>' : '') + '</div></div>';
+      h += '<div class="z' + (z.w ? ' ach' : '') + '"><div class="n">' + esc(n) + '<small>' + esc(qu || QUELLE[n] || OSM) + '</small></div><div class="w">' + esc(z.t) + (z.s ? '<small>' + esc(z.s) + '</small>' : '') + '</div></div>';
     }
     $('#blick').innerHTML = h;
     // Fragen
@@ -73,7 +73,7 @@ function start() {
     // Vergleich mit gemerkten Adressen
     if (andere.length) {
       let v = '<p class="leg">' + alle.map((a, i) => '<span><b>' + BU[i] + '</b> ' + esc(i ? a.label : 'diese Adresse') + '</span>').join('') + '</p>', g2 = '';
-      for (const [n, f] of ZEILEN) {
+      for (const [n, f, qu] of zeilen()) {
         if (!f) { g2 = n; continue; }
         if (g2) { v += '<h3>' + esc(g2) + '</h3>'; g2 = ''; }
         v += '<div class="z"><div class="n">' + esc(n) + '</div><ul class="v">' + D.map((d, i) => { const z = zelle(f, d); return '<li' + (z.w ? ' class="ach"' : '') + '><b>' + BU[i] + '</b>' + esc(z.t) + (z.w ? ' · beachten' : '') + '</li>'; }).join('') + '</ul></div>';
@@ -82,7 +82,7 @@ function start() {
       $('#vgl').innerHTML = v;
     } else $('#vgl').innerHTML = '<p>Noch keine andere Adresse gemerkt. Mit „Zum Vergleich merken“ hier und bei weiteren Adressen in der Ortsauskunft stehen bis zu drei Adressen nebeneinander.</p>';
     // Quellen: Kürzel wie an den Zeilen, Stand und Lizenz auf der Seite Quellen
-    $('#quellen').innerHTML = esc([...new Set([...Object.values(QUELLE), OSM])].join(' · ')) + '. Herausgeber, Lizenz, Stand und Grenzen jeder Quelle: <a href="quellen.html">' + esc(location.origin) + '/quellen.html</a>. Lärm neben der Empfehlung der WHO (Umgebungslärm-Leitlinien 2018).';
+    $('#quellen').innerHTML = esc([...new Set([...Object.values(QUELLE), OSM, ...(zeilen().some((z) => z[2]) ? ['DELFI-Fahrplan über gtfs.de (CC BY 4.0), Wege im Browser gerechnet'] : [])])].join(' · ')) + '. Herausgeber, Lizenz, Stand und Grenzen jeder Quelle: <a href="quellen.html">' + esc(location.origin) + '/quellen.html</a>. Lärm neben der Empfehlung der WHO (Umgebungslärm-Leitlinien 2018).';
   };
   const neu = () => { if (!plan) plan = requestAnimationFrame(() => { plan = 0; mal(); }); };
   D = alle.map((a) => daten(a, neu));

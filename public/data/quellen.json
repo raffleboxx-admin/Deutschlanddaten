@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle. Quellen mit nutzung \"nur nicht kommerziell\" dürfen nur nicht kommerziell genutzt werden (Bedingung in nutzungsbedingung); die Schnittstelle gibt sie nur mit nutzung=nichtkommerziell aus.",
- "anzahl": 112,
+ "anzahl": 113,
  "quellen": [
   {
    "id": "vergabe",
@@ -1112,6 +1112,18 @@
    "stand": "Wöchentlich; gezählt an einem Dienstag, Samstag und Sonntag",
    "verarbeitung": "Je Haltestelle zählen alle Steige und Richtungen zusammen; jede Abfahrt außer dem letzten Halt einer Fahrt.",
    "grenzen": "Soll-Fahrplan, keine Echtzeit. Entfernung in Luftlinie. S-Bahn, Regional- und Fernverkehr heißen in den Daten nur „Bahn“. Große Knoten bestehen aus mehreren getrennten Haltestellen.",
+   "nutzung": "offen"
+  },
+  {
+   "id": "wege",
+   "titel": "Wegezeiten mit Bus und Bahn",
+   "gruppe": "An der Adresse",
+   "url": "https://gtfs.de",
+   "herausgeber": "DELFI e. V., Soll-Fahrplandaten Deutschland, als GTFS aufbereitet von gtfs.de",
+   "lizenz": "CC BY 4.0",
+   "stand": "Fahrplan vom 5.12.2026 bis 4.1.2027, gerechnet für Dienstag, 8.12.2026; von Hand erneuert mit python3 tools/wege/build.py",
+   "verarbeitung": "Alle Fahrten, die am Stichtag zwischen 6:50 und 10:00 Uhr von einem Halt abfahren, als Verbindungen von Halt zu Halt (3,2 Millionen); Steige einer Haltestelle zusammengefasst, Umsteigen zu Fuß zu Halten bis 400 m Luftlinie. Die Rechnung läuft im Browser (Connection Scan): Abfahrt von der Haustür alle 10 Minuten zwischen 7 und 9 Uhr, Fußweg zu Haltestellen bis 1 km Luftlinie mal 1,3 bei 4,5 km/h, Umsteigen am selben Halt mindestens 2 Minuten. „Typisch“ ist der Median dieser Abfahrten mit der Wartezeit an der Tür, „schnellste“ die kürzeste Verbindung. Rad (15 km/h) und Fußweg sind aus der Luftlinie mal 1,3 geschätzt. Die aufbereiteten Daten liegen offen unter /data/wege/ (Aufbau in meta.json beschrieben), ebenfalls unter CC BY 4.0.",
+   "grenzen": "Soll-Fahrplan eines einzigen Dienstags außerhalb der Ferien, keine Echtzeit: Verspätungen, Ausfälle und Baustellen nach dem Stand der Daten fehlen. Nur morgens; abends und am Wochenende kann es ganz anders aussehen. Fußwege ohne Straßennetz, also bei Flüssen, Bahnlinien oder Autobahnen ohne Querung zu kurz. Bis 60 km Luftlinie. Tarife, Barrierefreiheit und Fahrradmitnahme sind nicht berücksichtigt. Keine Verbindungsauskunft: vor der Fahrt die Auskunft des Verkehrsverbunds nutzen.",
    "nutzung": "offen"
   },
   {

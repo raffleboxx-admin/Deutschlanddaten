@@ -13,3 +13,6 @@
 /tiles/hhb/14/*
   Content-Type: application/x-protobuf
   Cache-Control: public, max-age=86400
+# Fahrplankacheln für die Wegezeiten (tools/wege/build.py): JSON wird komprimiert ausgeliefert; einen Tag im Browser halten
+/data/wege/*
+  Cache-Control: public, max-age=86400

@@ -373,3 +373,15 @@ console.log('oevguete ok');
   assert.deepEqual(j.kfz_verkehr[0].dtv, { jahr: 2025, wert: 12000 }); assert.ok(j.wc.fehler); assert.equal(j.lizenz, 'dl-de/by-2-0');
   assert.equal((await (await m.onRequestGet(ctx('/api/v1/hamburg?lat=48.1&lon=11.5'), holen)).json()).abgedeckt, false);
   console.log('hamburg ok'); }
+
+// Wegezeiten (public/app/wege.js, im Browser gerechnet): Alexanderplatz -> Hauptbahnhof Berlin mit der S-Bahn, Kacheln von der Platte
+{ const fs = await import('node:fs'), { rechne, kurz } = await import('../public/app/wege.js');
+  const laden = async (p) => { try { return JSON.parse(fs.readFileSync(new URL('../public/data/wege/' + p, import.meta.url), 'utf8')); } catch (e) { return null; } };
+  const w = await rechne({ lat: 52.5219, lon: 13.4132 }, { lat: 52.5251, lon: 13.3694 }, laden);
+  assert.equal(w.lizenz, 'CC BY 4.0'); assert.ok(/DELFI/.test(w.quelle) && /Dienstag/.test(w.stand));
+  assert.ok(w.oepnv && w.oepnv.schnellste_min >= 5 && w.oepnv.schnellste_min <= 20, JSON.stringify(w.oepnv && w.oepnv.schnellste_min));
+  assert.ok(w.oepnv.typisch_min >= w.oepnv.schnellste_min && w.oepnv.verbindungen_7_bis_9 >= 6);
+  const v = w.oepnv.verbindungen[0]; assert.ok(v.abschnitte.some((a) => a.art === 'Zug' && /^S/.test(a.linie)));
+  assert.ok(/^typisch \d+ Min\./.test(kurz(w)));
+  const weit = await rechne({ lat: 52.52, lon: 13.41 }, { lat: 48.14, lon: 11.58 }, laden); assert.equal(weit.oepnv, null); assert.ok(/60 km/.test(weit.grund));
+  console.log('wege ok', kurz(w)); }

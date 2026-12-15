@@ -20,6 +20,13 @@ table.v tbody th small{display:block;font-size:11.5px;font-weight:400;opacity:.7
 table.v td small{display:block;color:var(--mute);font-size:12px}
 table.v td.warn{color:#ffb020}
 table.v thead th a{color:var(--ink)}
+.vz summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--ink)}
+.zfl{display:block;font-size:13.5px;color:var(--mute);margin-bottom:4px}.zfs{position:relative;max-width:560px}
+.zf input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+#zfh{list-style:none;margin:4px 0 0;padding:0;position:absolute;left:0;right:0;z-index:5;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}#zfh:empty{display:none}
+#zfh li{padding:10px 14px;min-height:44px;box-sizing:border-box;cursor:pointer;border-bottom:1px solid var(--line)}#zfh li:hover,#zfh li[aria-selected=true]{background:#1a2244}#zfh li i{display:block;color:var(--mute);font-style:normal;font-size:13px}
+.zl{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px}.zl li{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:999px;padding:0 4px 0 12px;margin:0}
+.zl button{min-width:44px;min-height:44px;border:0;background:none;color:var(--mute);cursor:pointer;font-size:15px}.zfh{font-size:13px;color:var(--mute);margin:6px 0 0}
 table.v thead th small a{display:flex;align-items:center;min-height:44px;font-weight:400;font-size:13px;color:var(--glow)}
 </style></head><body>
 <header><a class="brand" href="./">Deutschland <span>Digital Twin</span></a><nav><a href="./">Karte</a><a href="vergleich.html" aria-current="page">Vergleichen</a><a href="bau.html">Für den Bau</a><a href="quellen.html">Quellen</a><a href="datenlage.html">Datenlage</a><a href="doku.html">API</a><a href="blog.html">Blog</a><a href="wuensche.html">Wünsche</a><a href="ueber.html">Über</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav></header>
@@ -29,6 +36,7 @@ table.v thead th small a{display:flex;align-items:center;min-height:44px;font-we
 <div class="such"><label for="vq" class="klein">Adresse hinzufügen</label><input id="vq" type="search" autocomplete="off" placeholder="Straße, Hausnummer, Ort" aria-controls="vhits" aria-autocomplete="list"><ul id="vhits" role="listbox"></ul></div>
 <div class="chips" id="vchips"></div>
 <p id="vhin" class="klein">Gemerkt wird nur in diesem Browser. Adressen aus der Ortsauskunft kommen über „Zum Vergleich merken“ hierher. Der Link zum Teilen enthält die Adressen; auf dem Server wird nichts gespeichert.</p>
+<details class="karte vz"><summary>Wegezeiten zu deinen Zielen (Arbeit, Schule, Bahnhof)</summary><p class="klein">Mit festgelegten Zielen zeigt der Vergleich je Adresse die Wege mit Bus und Bahn nach dem Fahrplan. Gerechnet wird im Browser; die Ziele bleiben nur hier.</p><div id="vziele"></div></details>
 <div id="vknoepfe"></div>
 <div id="vtab"></div>
 <p class="klein">Quellen mit Stand, Lizenz und Grenzen stehen auf der Seite <a href="quellen.html">Quellen</a>. Dieselben Angaben je Adresse liefert die Schnittstelle (<a href="doku.html">API</a>): <code>/api/v1/ort</code>, <code>/api/v1/laerm</code>, <code>/api/v1/standort</code>, <code>/api/v1/wasserrecht</code>, <code>/api/v1/bodenrichtwert</code>.</p>

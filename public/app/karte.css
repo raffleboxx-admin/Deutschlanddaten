@@ -221,3 +221,12 @@ details.fold.aufan{outline:2px solid var(--glow);outline-offset:2px;border-radiu
 #hero .hlagen{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:2px 0 10px}#hero .hlk{font-size:13px;color:var(--mute);width:100%;text-align:center}#hero .hll{min-height:44px}#hero .hll[aria-pressed=true]{border-color:var(--glow);background:#2a2210}.sum .sumh .lagex{font:500 11px var(--body);letter-spacing:0;text-transform:none;color:var(--glow);margin-left:6px;display:inline-block;padding:6px 0}
 .app.adr #layers,.app.adr #legend,.app.adr .metric{display:none}#ebm .ebruhig{font-size:12px;color:var(--mute);margin:4px 0 8px;line-height:1.4;flex-basis:100%}
 .ladez{margin-top:16px}.ladeb{height:4px;border-radius:2px;background:var(--line);overflow:hidden;margin:10px 0}.ladeb i{display:block;height:100%;width:35%;background:var(--glow);border-radius:2px;animation:ladeb 1.4s ease-in-out infinite}@keyframes ladeb{0%{transform:translateX(-100%)}100%{transform:translateX(290%)}}@media (prefers-reduced-motion:reduce){.ladeb i{animation:none;width:100%;opacity:.4}}
+
+/* Wegezeiten: Ziele und Ergebnisse (wegeort.js, ziele.js) */
+.zf{margin:6px 0 10px}.zfl{display:block;font-size:13px;color:var(--mute,#98a1bd);margin-bottom:4px}.zfs{position:relative}
+.zf input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;background:#0b1020;color:#eef0f7;border:1px solid #2a3352;border-radius:8px;padding:10px 12px;min-height:44px}
+.zf #zfh{list-style:none;margin:4px 0 0;padding:0;position:absolute;left:0;right:0;z-index:30;background:#11172b;border:1px solid #2a3352;border-radius:8px;overflow:hidden}.zf #zfh:empty{display:none}
+.zf #zfh li{padding:9px 12px;min-height:44px;box-sizing:border-box;cursor:pointer;border-bottom:1px solid #232b45}.zf #zfh li[aria-selected=true],.zf #zfh li:hover{background:#1a2244}.zf #zfh li i{display:block;font-style:normal;font-size:12px;color:#98a1bd}
+.zf .zl{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px}.zf .zl li{display:inline-flex;align-items:center;gap:4px;border:1px solid #2a3352;border-radius:999px;padding:0 4px 0 12px}
+.zf .zl button{min-width:44px;min-height:44px;border:0;background:none;color:#98a1bd;cursor:pointer;font-size:15px}.zf .zl button:hover{color:#eef0f7}.zfh{font-size:12px;color:#98a1bd;margin:6px 0 0}
+.wzw{font-size:13.5px}.wzd summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:13.5px}
