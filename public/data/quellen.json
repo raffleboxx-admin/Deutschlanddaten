@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle. Quellen mit nutzung \"nur nicht kommerziell\" dürfen nur nicht kommerziell genutzt werden (Bedingung in nutzungsbedingung); die Schnittstelle gibt sie nur mit nutzung=nichtkommerziell aus.",
- "anzahl": 110,
+ "anzahl": 112,
  "quellen": [
   {
    "id": "vergabe",
@@ -1183,6 +1183,30 @@
    "stand": "Jahr 2024, Berechnungsstand August 2025, erschienen im November 2026; erscheint jährlich",
    "verarbeitung": "Tabelle 2.4 unverändert übernommen: verfügbares Einkommen der privaten Haushalte je Einwohner.",
    "grenzen": "Ein Durchschnitt über alle Einwohner, kein Lohn und kein Haushaltseinkommen; wenige sehr hohe Einkommen heben den Wert eines Kreises deutlich. Die Werte des jüngsten Jahres sind vorläufig und werden bei Revisionen geändert. Nichts unterhalb des Kreises.",
+   "nutzung": "offen"
+  },
+  {
+   "id": "wohnlagen-nrw",
+   "titel": "Wohnlagenkarten Wuppertal und Bielefeld",
+   "gruppe": "Je Kreis",
+   "url": "https://daten.wuppertal.de",
+   "herausgeber": "Gutachterausschuss für Grundstückswerte in der Stadt Wuppertal, Wohnlagenkarte (Stadt Wuppertal, Offene Daten)",
+   "lizenz": "Wuppertal: dl-de/by-2-0; Bielefeld: CC BY 4.0 (Quellenvermerk „© Stadt Bielefeld, Amt für Geoinformation und Kataster (CC BY 4.0)“, Änderung: Koordinaten auf fünf Nachkommastellen gerundet)",
+   "stand": "Wuppertal: Stichtag 1. Januar 2026, beschlossen am 10. März 2026; Bielefeld: Wohnlagenkarte 2025, abgerufen am 15. Dezember 2026",
+   "verarbeitung": "Flächen als Datei (tools/wohnlage/build.py), am Punkt die Fläche, in der er liegt. Stufen Wuppertal: einfach, mittel, gut, exklusiv; Bielefeld: einfach, normal, gut, sehr gut.",
+   "grenzen": "Die Wohnlage gilt für einen zusammenhängenden Wohnbereich; einzelne Grundstücke können abweichen. Die Bielefelder Karte 2026 ist nur als Bild-Dienst ohne Sachdaten veröffentlicht, deshalb hier die Karte 2025. Keine Bewertung von Haus oder Wohnung.",
+   "nutzung": "offen"
+  },
+  {
+   "id": "mietspiegel-do",
+   "titel": "Mietspiegel Dortmund 2025–2026",
+   "gruppe": "Je Kreis",
+   "url": "https://open-data.dortmund.de",
+   "herausgeber": "Stadt Dortmund, Amt für Wohnen: Mietspiegel 2025–2026 (Fortschreibung), Datensatz mit 2.443 erfassten Wohnungen; Stadtbezirke der Stadt Dortmund",
+   "lizenz": "dl-de/zero-2-0",
+   "stand": "Stichtag der Erhebung 1. Mai 2024, Mietspiegel gültig 2025 und 2026; abgerufen am 15. Dezember 2026",
+   "verarbeitung": "Nettokaltmieten je Stadtbezirk zusammengefasst: Median, unteres und oberes Viertel, getrennt für alle erfassten Wohnungen und für Neuverträge, dazu nach Wohnflächenklasse (tools/wohnlage/build.py).",
+   "grenzen": "Die Werte beschreiben die erfassten Wohnungen eines ganzen Stadtbezirks und sind nicht die ortsübliche Vergleichsmiete einer Wohnung; die ergibt sich aus der Tabelle des Mietspiegels mit Mietspiegelgebiet, Baualter, Größe sowie Zu- und Abschlägen. In kleinen Gruppen schwanken die Werte stark.",
    "nutzung": "offen"
   },
   {
