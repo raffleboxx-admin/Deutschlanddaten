@@ -129,3 +129,15 @@ Wunsch des Nutzers: was man anklickt, muss auf der Karte zu finden sein und sich
 - Rechts sind die Zeilen des Themas gelb umrandet (`fokZeilen()`, Klasse `fkan`).
 - Neue Zeilen der Kurzliste: Kaufpreise (`#rkp`: Immobilienrichtwert der Zone oder Kaufpreise der Gemeinde, NRW) und Wohnlage nach Mietspiegel (`#rwl`, Berlin), beide aus `loadLB()` in `ort.js`.
 - Kasten „Woher die Zahlen kommen“ bei Miete und Bodenrichtwert (`HERKUNFT`, `HERFEHLT`): welche offenen Quellen gelten und dass Angebotsmieten und Angebotspreise von Portalen keine offenen Daten sind.
+
+## Fehlende Bereiche in der Kurzliste (1.151.2, 15. Dezember 2026)
+
+Wunsch des Nutzers: Bereiche, die nur aufgeklappt zu sehen waren, stehen jetzt auch in der Kurzliste. `sumMehr()` in `app.js` lädt dafür `v1/gebaeude`, `v1/krankenhaus` und `v1/wahl` gleich mit.
+
+- **Gebäude im Umfeld (300 m):** häufigstes Baujahr, häufigster Gebäudetyp und Energieträger, je mit Anteil.
+- **Notaufnahme:** die nächste Notaufnahme und, falls es eine andere ist, die nächste umfassende Notfallversorgung (Stufe 3), beides in Luftlinie.
+- **Gemeinde:** Hebesätze der Grundsteuer B und der Gewerbesteuer, Einwohner.
+- **Bundestagswahl 2025:** nur die Wahlbeteiligung neben dem Bundeswert.
+- **Zwangsversteigerungen:** Verweis auf das zuständige Amtsgericht, aus `loadLB()` in `ort.js`.
+
+Neue Gruppe „Gemeinde und Kreis“ (`SUMGEM`). Zeilen mit `data-auf` öffnen beim Antippen ihren Abschnitt, rollen hin und umranden ihn kurz (`aufZeile()`).
