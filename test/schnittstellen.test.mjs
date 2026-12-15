@@ -278,3 +278,23 @@ const ort = await import('../functions/api/v1/ort.js');
   assert.equal((await a.onRequestGet(ctx('/api/v1/adresse?q=x'), holen(true))).status, 400); assert.equal((await a.onRequestGet(ctx('/api/v1/adresse?lat=40&lon=2'), holen(true))).status, 400);
   r = await a.onRequestGet(ctx('/api/v1/adresse?q=Berlin'), async () => { throw new Error('offline'); }); assert.equal(r.status, 502); assert.equal((await r.json()).ausgefallen.length, 2);
   console.log('adresse ok'); }
+
+// Vergleich: Ort, Kreis und Deutschland je Thema mit gleichem Maßstab
+{
+  const { vergleichBauen, imBlock } = await import('../lib/vergleich.js');
+  assert.ok(imBlock(13.4214, 52.5206, 13.4232, 52.5219) && !imBlock(13.4214, 52.5206, 13.47, 52.5206));
+  const V = { kreis: { gigabit: 93.8, oepnv: 97.9, supermarkt: 99.8, apotheke: 99.4, arzt: 98.8, kita: 100, schule: 99.9, unfaelle: 14161, flaeche_km2: 891.12 }, bund: { gigabit: 78.3, oepnv: 66.4, supermarkt: 83.9, apotheke: 78, arzt: 76.6, kita: 89.9, schule: 87.3, unfaelle: 297364, flaeche_km2: 357676.98 } };
+  const mod = [{ module: 'miete', status: 'ok', value: 7.67, bund: 7.28 }, { module: 'leerstand', status: 'ok', value: 1.97, bund: 4.33 }];
+  const v = vergleichBauen({ lon: 13.4214, lat: 52.5206, V, mod, Z100: { werte: { miete: { wert: 6.44 }, leerstand: { wert: null } } }, G: { werte: { leerstand: { wert: 1.46 } } },
+    BB: { in_den_daten: true, werte: { hh_1000: { wert: 100 } }, quelle: 'BNetzA', lizenz: 'dl-de/by-2-0', stand: '2026-06-30' },
+    U: { radius_m: 300, jahre: [2023, 2024, 2025], anzahl: 27 }, HS: { radius_m: 1000, abfahrten: { werktag: 14792 }, quelle: 'DELFI', lizenz: 'CC BY 4.0' },
+    UM: { radius_m: 2000, arten: [{ id: 'supermarkt', gesucht_bis_m: 2000, naechste: [{ entfernung_m: 189, lat: 52.52188, lon: 13.42324 }] }, { id: 'apotheke', gesucht_bis_m: 2000, naechste: [] }] } });
+  const t = v.themen;
+  assert.deepEqual(t.miete.map((z) => [z.hier.wert, z.hier.gilt_fuer, z.kreis.wert, z.bund.wert]), [[6.44, '100-m-Zelle', 7.67, 7.28], [1.46, '1-km-Zelle', 1.97, 4.33]]);
+  const u = t.unfaelle[0]; assert.equal(u.hier.wert, 31.8); assert.equal(u.kreis.wert, 15.9); assert.equal(u.bund.wert, 0.8);
+  assert.equal(t.internet[0].hier.wert, 100); assert.equal(t.internet[0].bund.wert, 78.3);
+  assert.match(t.nahverkehr[0].hier.text, /^ja, 14\.792/);
+  assert.deepEqual(t.nahversorgung.map((z) => z.hier.text), ['ja, 189 m', 'nein, keine im Umkreis von 2 km']);
+  assert.ok(!t.bodenrichtwert && !t.schulen, 'ohne INKAR keine Zeilen');
+  for (const zs of Object.values(t)) for (const z of zs) assert.ok(z.quelle && z.lizenz, 'Quelle und Lizenz je Zeile: ' + z.name);
+}

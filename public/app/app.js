@@ -837,10 +837,18 @@ let fokRoll=false;
 function zielOeffnen(){const t=FOKUS;if(!t)return;ortTab(t.ziel[0]);const el=document.getElementById(t.ziel[1]),ob=$('#ortb');if(!el||!ob)return;
   const pd=el.parentNode,d=pd&&pd.tagName==='DETAILS'&&pd.children.length<=2?pd:null,stk=d||el;if(d)d.open=true;
   const box=document.createElement('section');box.className='fokus';box.id='fokb';box.dataset.op=t.ziel[0];
-  box.innerHTML='<div class="fkopf"><span>Gesucht: <b>'+esc(t.name)+'</b></span><button class="fkzu" id="fokzu">Fokus aufheben ✕</button></div><div id="fokstr" hidden></div>';
+  box.innerHTML='<div class="fkopf"><span>Gesucht: <b>'+esc(t.name)+'</b></span><button class="fkzu" id="fokzu">Fokus aufheben ✕</button></div><div id="fokstr" hidden></div>'+vglHtml(t.id);
   fokusZurueck();FOKHER={el:stk,par:stk.parentNode,next:stk.nextSibling};ob.prepend(box);box.appendChild(stk);strasseNeu();
   // Auf dem Handy steht die Karte oben und der Kasten direkt darunter: nicht wegrollen, damit die Karte im Blick bleibt
   if(fokRoll){fokRoll=false;if(!matchMedia('(max-width:900px)').matches)setTimeout(()=>box.scrollIntoView({behavior:'smooth',block:'start'}),150)}}
+// Vergleich je Thema aus v1/ort (Feld vergleich): Wert am Ort neben Kreis und Deutschland, gleicher Maßstab, Abweichungen als Hinweis
+const VGQ={miete:'wohnen',unfaelle:'unfaelle-kreis',internet:'breitband',nahverkehr:'haltestellen',nahversorgung:'umfeld',bodenrichtwert:'inkar',schulen:'inkar'};
+function vglHtml(id){const V=ORT&&ORT.vergleich&&ORT.vergleich.themen&&ORT.vergleich.themen[id];if(!V||!V.length)return'';
+  const z=(w,e)=>w==null?'–':(+w).toLocaleString('de-DE',{maximumFractionDigits:w>=100?0:1})+(/^%/.test(e)?' %':e==='€ je m²'?' €/m²':''),
+    h=x=>x.hier?(x.hier.text?esc(x.hier.text):z(x.hier.wert,x.einheit)):id==='bodenrichtwert'?'<span title="Bodenrichtwert am Ort steht unten">unten</span>':'–',
+    kn=ORT.kreis&&ORT.kreis.name||'Kreis',hw=[...new Set(V.map(x=>x.hinweis&&x.hinweis.replace(/ Den Bodenrichtwert am Ort liefert .*$/,' Den Bodenrichtwert am Ort zeigt der Abschnitt darunter.')).filter(Boolean))];
+  return '<div class="vgl"><table><caption>Vergleich</caption><thead><tr><th></th><th>Hier</th><th>'+esc(kn)+'</th><th>Deutschland</th></tr></thead><tbody>'+V.map((x,i)=>'<tr><th scope="row">'+esc(x.name)+(x.hier&&x.hier.gilt_fuer&&(i===0||!V[i-1].hier||V[i-1].hier.gilt_fuer!==x.hier.gilt_fuer)?'<small>Hier: '+esc(x.hier.gilt_fuer)+'</small>':'')+'</th><td>'+h(x)+'</td><td>'+z(x.kreis&&x.kreis.wert,x.einheit)+'</td><td>'+z(x.bund&&x.bund.wert,x.einheit)+'</td></tr>').join('')+'</tbody></table>'+
+    '<p class="src">'+(hw.length?esc(hw.join(' '))+' ':'')+'Keine Bewertung. '+esc([...new Set(V.map(x=>x.einheit.startsWith('%')&&x.einheit!=='%'?'Kreis und Deutschland in '+x.einheit:null).filter(Boolean))].join(' '))+(V.some(x=>x.einheit.startsWith('%')&&x.einheit!=='%')?'. ':'')+esc(V[0].quelle)+', '+esc(V[0].lizenz)+(V[0].stand?', Stand '+esc(V[0].stand):'')+' · <a href="quellen.html#'+VGQ[id]+'" style="color:var(--glow)">Quelle</a>'+(['unfaelle','internet','nahverkehr','nahversorgung'].includes(id)?' · <a href="quellen.html#lebensqualitaet" style="color:var(--glow)">Rechnung</a>':'')+'</p></div>'}
 // Straßenbezug: Die gesuchte Straße (Name aus der Adresssuche) wird aus den Kacheln der Grundkarte (OpenMapTiles, transportation_name)
 // hell markiert. Beim Thema Unfälle zählt die Seite die Unfälle bis 25 m von der Mittellinie und blendet die übrigen ab.
 const STRF=n=>n?['any',['==',['get','name'],n],['==',['get','name:de'],n]]:['==',['get','name'],'\u0000'];

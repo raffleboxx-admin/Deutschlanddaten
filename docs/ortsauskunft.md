@@ -73,3 +73,19 @@ Wunsch des Nutzers: Der Fokus ist das, was eine Suchmaschine nicht bietet, also 
 - Für die Beispielorte und den Standortknopf setzt `zumOrt()` den Fokus und den Zoom aus `FK`.
 - Ein zweiter Tipp auf den Knopf hebt die Wahl auf. Beim Schließen der Startseite wird `HT` geleert, der Fokus bleibt.
 - Ohne Thema verhält sich alles wie zuvor.
+
+### Vergleich je Thema (1.150.0, 15. Dezember 2026)
+
+Wunsch des Nutzers: Im Fokus steht über dem Abschnitt eine Tabelle „Hier | Kreis | Deutschland“ (`vglHtml()` in `app.js`), gespeist aus dem Feld `vergleich` von `v1/ort` (`lib/vergleich.js`, `vergleichBauen()`, `vergleichAm()`).
+
+- **Regel:** In allen Spalten gilt dieselbe Größe; wo das nicht geht, nennt `hinweis` den Unterschied. Keine Rangfolge, keine Bewertung.
+- **Themen und Werte:**
+  - `miete`: Miete und Leerstand aus dem Zensus 2022, am Ort aus der 100-m-Zelle, sonst aus der 1-km-Zelle.
+  - `unfaelle`: Unfälle je km² und Jahr. Am Ort aus dem Unfallatlas im Umkreis von 300 m, für Kreis und Deutschland aus der amtlichen Zahl 2025 geteilt durch die Katasterfläche.
+  - `internet`: Gigabit-Anteil aus dem Breitbandatlas.
+  - `nahverkehr`: Abfahrten im Umkreis gegen den Einwohneranteil mit mindestens 100 Abfahrten je km².
+  - `nahversorgung`: Einrichtung im eigenen oder angrenzenden km² des Zensus-Gitters (`imBlock()`), genauso gezählt wie in der Kreisrechnung.
+  - `bodenrichtwert`: Baulandpreise aus INKAR, nur für Kreis und Deutschland.
+  - `schulen`: Grundschule bis 1 km aus INKAR, am Ort die nächste Schule jeder Art.
+- **Daten:** Die Kreis- und Bundeswerte stehen in `public/data/vergleich.json`, erzeugt mit `python3 tools/analyse/vergleich.py`. Das Skript neu laufen lassen nach `lebensqualitaet.py`, nach `tools/unfaelle/kreise.py` und nach dem INKAR-Neubau. Deutschland ist das nach Einwohnern gewichtete Mittel der Kreise.
+- **Neues Thema:** Zeile in `vergleichBauen()` ergänzen und die Quelle in `VGQ` in `app.js` eintragen.

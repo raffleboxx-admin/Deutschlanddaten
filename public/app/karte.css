@@ -202,3 +202,7 @@ ul.gbl li small{margin-left:auto}
 #hero .hth[aria-pressed=true]{border-color:var(--glow);background:#2a2210;box-shadow:0 0 0 1px var(--glow) inset}
 #hero #hwahl{color:var(--glow);font-size:13px;min-height:0}#hero #hwahl:empty{display:none}
 @media (max-width:700px){#hero .hthemen{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#hero .hth{min-height:56px;font-size:12px}#hero{justify-content:flex-start;padding-top:18px}}
+.vgl{margin:8px 0 10px}.vgl table{width:100%;border-collapse:collapse;font-size:13px}.vgl caption{text-align:left;font:600 11px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding-bottom:4px}
+.vgl th,.vgl td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top;font-variant-numeric:tabular-nums}.vgl thead th{color:var(--mute);font-weight:600;font-size:12px}
+.vgl tbody th{text-align:left;font-weight:500;color:var(--ink)}.vgl tbody th small{display:block;color:var(--mute);font-size:11px;font-weight:400}.vgl td:nth-child(2){color:var(--glow);font-weight:600}
+.vgl .src{margin-top:6px}.vgl td{white-space:nowrap}
