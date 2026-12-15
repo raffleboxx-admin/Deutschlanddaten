@@ -111,7 +111,7 @@ Häufige Bürgerfragen, die die Seite heute nicht beantwortet:
 | Welche Apotheke hat heute Notdienst? | Daten der Apothekerkammern, nicht offen lizenziert. |
 | Wann wird der Müll abgeholt? | Je Kommune, teils als offene Kalender (z. B. einzelne Städte), keine einheitliche Quelle. |
 | Wie heiß wird es hier im Sommer? | Erledigt in 1.159.0: heiße Tage 1991–2020 (DWD) mit Deutschlandwert, Klimaanalyse NRW, Berlin, Hamburg am Punkt (`v1/gruen`). |
-| Wo ist der nächste Park, Spielplatz, das nächste Schwimmbad? | Park und Wald ab 1 ha seit 1.159.0 in der Kurzliste (WHO-Maßstab 300 m); Spielplatz und Schwimmbad noch offen. |
+| Wo ist der nächste Park, Spielplatz, das nächste Schwimmbad? | Park und Wald ab 1 ha seit 1.159.0 in der Kurzliste (WHO-Maßstab 300 m); Spielplatz und Schwimmbad seit 1.160.0 (Zeile „Spielen und Baden“). |
 | Welche Grundschule ist zuständig (Schulbezirk)? | Einzelne Städte veröffentlichen Schulbezirke offen; nicht angebunden. |
 | Was wird nebenan gebaut? | Bebauungspläne in Aufstellung teils vorhanden; Bauanträge nicht offen. |
 | Wie hart ist das Trinkwasser? | Je Wasserversorger, uneinheitlich. |

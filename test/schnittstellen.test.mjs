@@ -361,3 +361,12 @@ const ort = await import('../functions/api/v1/ort.js');
     console.log('gruen ok:', JSON.stringify(h.gruen).slice(0, 120), h.hitze.heisse_tage, JSON.stringify(h.deutschland));
   }
 }
+// Spielplätze und Schwimmbäder im Umfeld (1.160.0): neue Arten hinten angefügt, Bäder bis 30 km
+{
+  const { umfeldAusAssets } = await import('../lib/umfeld.js');
+  const u = await umfeldAusAssets(ctx('/api/v1/umfeld'), 13.4132, 52.5219), A = Object.fromEntries(u.arten.map((a) => [a.id, a]));
+  assert.ok(A.spielplatz.anzahl_im_umkreis > 20 && A.spielplatz.naechste[0].entfernung_m < 1000, 'Spielplätze am Alexanderplatz');
+  assert.ok(A.schwimmbad.gesucht_bis_m === 30000 && A.schwimmbad.naechste.length && !A.schwimmbad.naechste.some((x) => /ha?mm?am|sauna/i.test(x.name || '')), 'Schwimmbäder ohne Saunen');
+  assert.ok(A.supermarkt.naechste.length && A.kita.naechste.length, 'alte Arten unverändert');
+  console.log('umfeld spielplatz/schwimmbad ok:', A.spielplatz.anzahl_im_umkreis, A.schwimmbad.naechste[0].name);
+}

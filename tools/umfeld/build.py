@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Einrichtungen im Umfeld aus OpenStreetMap: Schulen, Kitas, Praxen, Apotheken, Krankenhäuser, Supermärkte,
-dazu für den Bau Baumärkte, Wertstoffhöfe und Tankstellen. Baustoffhändler fehlen bewusst:
+Spielplätze und Schwimmbäder, dazu für den Bau Baumärkte, Wertstoffhöfe und Tankstellen. Baustoffhändler fehlen bewusst:
 In OpenStreetMap sind bundesweit nur rund 500 als solche erfasst, das wäre irreführend lückenhaft.
 
 Quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0. Auszug Deutschland von Geofabrik (täglich neu):
@@ -24,7 +24,10 @@ ARTEN = [  # Kennung, Name, Mehrzahl, ohne Namen, weit (dünn gesät: eine Datei
     ('krankenhaus', 'Krankenhaus', 'Krankenhäuser', False, True), ('supermarkt', 'Supermarkt', 'Supermärkte', False, False),
     ('baumarkt', 'Baumarkt', 'Baumärkte', False, True),
     ('wertstoffhof', 'Wertstoffhof', 'Wertstoffhöfe', False, True), ('tankstelle', 'Tankstelle', 'Tankstellen', False, False),
+    # seit 1.160.0 (Wunsch des Nutzers): neue Arten nur hinten anfügen, die Nummer steht in den Dateien
+    ('spielplatz', 'Spielplatz', 'Spielplätze', False, False), ('schwimmbad', 'Schwimmbad', 'Schwimmbäder', False, True),
 ]
+NICHT_OEFFENTLICH = ('private', 'no', 'customers', 'members')
 NR = {a[0]: i for i, a in enumerate(ARTEN)}
 
 
@@ -40,6 +43,12 @@ def art(t):
     if a == 'recycling' and t.get('recycling_type') == 'centre': return 'wertstoffhof'
     if s == 'supermarket': return 'supermarkt'
     if s == 'doityourself': return 'baumarkt'
+    l = t.get('leisure')
+    if l == 'playground': return 'spielplatz'
+    # Hallen-, Frei- und Spaßbäder: Sportanlage mit Sportart Schwimmen, Spaßbad, öffentliches Bad; einzelne Becken (leisure=swimming_pool) nicht
+    if a == 'public_bath' and (t.get('bath:type') in ('hammam', 'onsen', 'foot_bath', 'sauna') or re.search(r'ha?mm?am|sauna|banja', (t.get('name') or '').lower())):
+        return None  # Dampfbäder und Saunen sind keine Schwimmbäder
+    if l == 'water_park' or a == 'public_bath' or (l == 'sports_centre' and 'swimming' in (t.get('sport') or '').split(';')): return 'schwimmbad'
     return None
 
 
@@ -54,9 +63,9 @@ def main():
     pbf = sys.argv[1]
     punkte, wege, brauche = [], [], set()
     zeit = None
-    for o in osmium.FileProcessor(pbf, osmium.osm.NODE | osmium.osm.WAY).with_filter(osmium.filter.KeyFilter('amenity', 'shop')):
+    for o in osmium.FileProcessor(pbf, osmium.osm.NODE | osmium.osm.WAY).with_filter(osmium.filter.KeyFilter('amenity', 'shop', 'leisure')):
         k = art(o.tags)
-        if not k or o.tags.get('disused') == 'yes' or o.tags.get('access') == 'private':
+        if not k or o.tags.get('disused') == 'yes' or o.tags.get('access') == 'private' or (k in ('spielplatz', 'schwimmbad') and o.tags.get('access') in NICHT_OEFFENTLICH):
             continue
         if o.is_node():
             punkte.append((o.lon, o.lat, k, name(o.tags, k)))

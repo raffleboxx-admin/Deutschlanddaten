@@ -119,6 +119,10 @@ Die Kurzliste ordnet ihre Zahlen ein, ohne eine Note zu vergeben.
 - Ohne Note und ohne Hervorhebung des Besten; markiert (`warn`) sind nur Lage in Gefahrenflächen, Radon, Starkregen ab 30 cm und Lärm über der WHO-Empfehlung.
 - `v1/standort`: Jeder Block wartet höchstens 15 Sekunden (`versuch`, `BFG_FRIST`). Die Dienste der BfG und das DGM200 des BKG hingen am 15. Dezember 2026 eine Minute und antworteten dann mit 502; vorher dauerte die ganze Antwort deshalb über 60 Sekunden.
 
+## Spielplätze und Schwimmbäder (1.160.0, 15. Dezember 2026)
+
+Wunsch des Nutzers. `tools/umfeld/build.py` kennt zwei neue Arten, hinten in `ARTEN` angefügt (die Nummer steht in den Dateien, deshalb nie umsortieren): `spielplatz` (`leisure=playground`) und `schwimmbad` (Sportanlage mit `sport=swimming`, `leisure=water_park`, `amenity=public_bath` ohne Dampfbäder und Saunen; einzelne Becken nicht; bis 30 km wie Krankenhäuser). Für beide fallen `access=private/no/customers/members` weg. Stand 9.12.2026: 121.018 Spielplätze, 4.957 Bäder. Zeile „Spielen und Baden“ in der Kurzliste (Lebenslage Kinder), beide im Abschnitt „In der Nähe“, im Vergleich und in „Zum Mitnehmen“; die Suche führt „Spielplatz“, „Freibad“, „Hallenbad“ zum Thema `nahversorgung`. Ob ein Bad Hallen- oder Freibad ist und wann es offen hat, steht nicht verlässlich in OpenStreetMap.
+
 ## Hitze und Stadtgrün (1.159.0, 15. Dezember 2026)
 
 Wunsch des Nutzers. Schnittstelle `v1/gruen` (`lib/gruen.js`, `lib/stadtklima.js`), Zeilen `#rgr` („Grün: …“) und `#rhz` („Heiße Tage: …“, nicht „Hitze“, sonst greift `SUMJETZT`) und Abschnitt `#grf` in `app.js` (`gruenZeilen`, `skKurz`, `skHtml`); Zeilen im Vergleich und in „Zum Mitnehmen“ (`zeilen.js`, Fragen `hitze` und `gruen` in `mitnehmen.js`).

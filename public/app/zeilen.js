@@ -77,6 +77,8 @@ export const ZEILEN = [
   ['Kita', (D) => um(D, 'kita')],
   ['Schule', (D) => um(D, 'schule')],
   ['Krankenhaus', (D) => um(D, 'krankenhaus')],
+  ['Spielplatz', (D) => um(D, 'spielplatz')],
+  ['Schwimmbad', (D) => um(D, 'schwimmbad')],
   ['Gemeinde und Kreis'],
   ['Gemeinde', (D) => { const g = D.O.gemeinde; return g && g.gefunden ? { t: g.name, s: D.O.kreis && D.O.kreis.name !== g.name ? D.O.kreis.name : '' } : { t: D.O.kreis ? D.O.kreis.name : '–' }; }],
   ['Grundsteuer B, Hebesatz', (D) => { const g = D.O.gemeinde, w = g && g.werte && g.werte.hebesatz_grundsteuer_b; return w ? { t: zahl(w.wert, 0) + ' %', s: String(w.zeit || '') } : { t: '–' }; }],
