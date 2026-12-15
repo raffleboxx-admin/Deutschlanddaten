@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle. Quellen mit nutzung \"nur nicht kommerziell\" dürfen nur nicht kommerziell genutzt werden (Bedingung in nutzungsbedingung); die Schnittstelle gibt sie nur mit nutzung=nichtkommerziell aus.",
- "anzahl": 108,
+ "anzahl": 109,
  "quellen": [
   {
    "id": "vergabe",
@@ -875,6 +875,18 @@
    "nutzung": "offen"
   },
   {
+   "id": "mietenspiegel-hh",
+   "titel": "Wohnlagen und Mietenspiegel (Hamburg)",
+   "gruppe": "An der Adresse",
+   "url": "https://geodienste.hamburg.de/HH_WFS_Wohnlagen?SERVICE=WFS&amp;REQUEST=GetCapabilities",
+   "herausgeber": "Freie und Hansestadt Hamburg, Behörde für Stadtentwicklung und Wohnen: Wohnlagenverzeichnis (Dienst) und Hamburger Mietenspiegel 2025 (Dienst)",
+   "lizenz": "dl-de/by-2-0, Quellenvermerk „Freie und Hansestadt Hamburg, Behörde für Stadtentwicklung und Wohnen“ (laut Dienst)",
+   "stand": "Mietenspiegel 2025, Erhebungsstand 1. April 2025; abgefragt wird bei jeder Anfrage, die Antwort wird einen Tag zwischengespeichert.",
+   "verarbeitung": "Am Punkt werden die verzeichneten Adressen im Umkreis von 40 m abgefragt; die nächste gilt. Aus der Tabelle des Mietenspiegels werden die Zeilen dieser Wohnlage gezeigt: Mittelwert und Spanne der Nettokaltmiete je Baualter und Wohnfläche. Gespeichert wird nichts.",
+   "grenzen": "Nur Wohnungen mit Bad und Sammelheizung. Die Tabelle lässt sich laut Herausgeber nur mit den Erläuterungen der Broschüre „Hamburger Mietenspiegel 2025“ richtig anwenden (Zu- und Abschläge, Sonderfälle). Bestandsmieten der letzten Jahre, keine Angebotsmieten. Liegt der Punkt zwischen zwei Häusern, kann die Nachbaradresse gemeint sein.",
+   "nutzung": "offen"
+  },
+  {
    "id": "wohnlagen",
    "titel": "Wohnlagen nach Mietspiegel (Berlin)",
    "gruppe": "An der Adresse",
@@ -883,7 +895,7 @@
    "lizenz": "dl-de/zero-2-0 (laut Dienst)",
    "stand": "Mietspiegel 2026; abgefragt wird bei jeder Anfrage, die Antwort wird einen Tag zwischengespeichert.",
    "verarbeitung": "Am Punkt werden die verzeichneten Adressen im Umkreis von 40 m abgefragt; die nächste gilt, mit Wohnlage, Adresse, Bezirk und Planungsraum wie im Verzeichnis. Gespeichert wird nichts.",
-   "grenzen": "Die Wohnlage beschreibt das weitere Wohnumfeld im Vergleich zu allen Berliner Adressen, nicht das Haus. Liegt der Punkt zwischen zwei Häusern, kann die Nachbaradresse gemeint sein; maßgeblich ist der Eintrag der eigenen Hausnummer. Andere Städte sind nicht eingebunden.",
+   "grenzen": "Die Wohnlage beschreibt das weitere Wohnumfeld im Vergleich zu allen Berliner Adressen, nicht das Haus. Liegt der Punkt zwischen zwei Häusern, kann die Nachbaradresse gemeint sein; maßgeblich ist der Eintrag der eigenen Hausnummer. Hamburg steht in einem eigenen Eintrag; andere Städte sind nicht eingebunden.",
    "nutzung": "offen"
   },
   {
@@ -1181,7 +1193,7 @@
    "herausgeber": "Statistische Ämter des Bundes und der Länder, Zensus 2022, Regionaltabelle „Gebäude und Wohnungen“",
    "lizenz": "dl-de/by-2-0",
    "stand": "Stichtag 15. Mai 2022",
-   "verarbeitung": "Nettokaltmiete und Leerstandsquote unverändert aus der Tabelle; die Anteile der Heizenergieträger aus den Wohnungszahlen der Tabelle berechnet (tools/zensus_kreise/build.py).",
+   "verarbeitung": "Je Kreis und seit 15. Dezember 2026 auch je Gemeinde (rund 10.600 Gemeinden mit Mietwert, Feld miete_zensus in den Gemeindedaten). Nettokaltmiete und Leerstandsquote unverändert aus der Tabelle; die Anteile der Heizenergieträger aus den Wohnungszahlen der Tabelle berechnet (tools/zensus_kreise/build.py).",
    "grenzen": "Die Werte gelten für den ganzen Kreis. Das Durchschnittsalter steht nicht in den Regionaltabellen und kommt aus der Bevölkerungsfortschreibung.",
    "nutzung": "offen"
   },

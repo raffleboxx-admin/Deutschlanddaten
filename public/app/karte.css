@@ -215,3 +215,5 @@ ul.gbl li small{margin-left:auto}
 
 details.fold.aufan{outline:2px solid var(--glow);outline-offset:2px;border-radius:10px;transition:outline-color .6s}
 .sum .auf{color:var(--glow)}
+.vgl.mst{overflow-x:auto}.vgl.mst td small{display:block;color:var(--mute);font-size:11px;font-weight:400}.vgl.mst th[scope=row]{white-space:nowrap}
+.vgl.mst td:nth-child(2){color:inherit;font-weight:inherit}.vgl.mst td b{color:var(--ink);font-weight:600}.vgl.mst caption{text-transform:none;letter-spacing:0;font-size:12px}

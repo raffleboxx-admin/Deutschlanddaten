@@ -1,5 +1,5 @@
 {
- "quelle": "Statistische Ämter des Bundes und der Länder, Regionalstatistik; Gemeindegrenzen: © BKG (2026), Verwaltungsgebiete 1:250 000",
+ "quelle": "Statistische Ämter des Bundes und der Länder, Regionalstatistik; Gemeindegrenzen: © BKG (2026), Verwaltungsgebiete 1:250 000; Miete und Leerstand: Zensus 2022, Regionaltabelle Gebäude und Wohnungen",
  "quelle_url": "https://www.regionalstatistik.de",
  "lizenz": "dl-de/by-2-0",
  "abruf": "2026-12-10",
@@ -81,6 +81,26 @@
    "tabelle": "71231-01-03-5",
    "stand_der_tabelle": "27.01.2025",
    "gemeinden_mit_wert": 10746
+  },
+  {
+   "id": "miete_zensus",
+   "name": "Nettokaltmiete (Zensus 2022)",
+   "einheit": "€ je m²",
+   "zeit": "15.05.2022",
+   "tabelle": "Zensus 2022, Regionaltabelle Gebäude und Wohnungen (QMMIETE)",
+   "gemeinden_mit_wert": 10645,
+   "quelle": "Statistische Ämter des Bundes und der Länder, Zensus 2022",
+   "hinweis": "Bestandsmieten am 15. Mai 2022, keine Angebotsmieten."
+  },
+  {
+   "id": "leerstand_zensus",
+   "name": "Leerstandsquote (Zensus 2022)",
+   "einheit": "%",
+   "zeit": "15.05.2022",
+   "tabelle": "Zensus 2022, Regionaltabelle Gebäude und Wohnungen (LEQ)",
+   "gemeinden_mit_wert": 8918,
+   "quelle": "Statistische Ämter des Bundes und der Länder, Zensus 2022",
+   "hinweis": "Bestandsmieten am 15. Mai 2022, keine Angebotsmieten."
   }
  ],
  "gemeinden": 10939,

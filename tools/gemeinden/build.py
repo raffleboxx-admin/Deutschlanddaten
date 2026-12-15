@@ -167,3 +167,5 @@ if __name__ == '__main__':
     sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
     from gemeinsam.buendel import buendeln  # viele kleine Blöcke zu Paketen, siehe lib/dateien.js
     buendeln()
+    from gemeinden.zensus import ergaenzen  # Zensus-Miete und Leerstand je Gemeinde (Regionaltabelle)
+    ergaenzen()
