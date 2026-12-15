@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Zum Mitnehmen · Deutschland Digital Twin</title><meta name="description" content="Besichtigungsbogen zu einer Adresse für das Handy oder zum Drucken: Lärm, Hochwasser, Miete, Internet, Nahverkehr und was in der Nähe ist, Fragen für die Besichtigung, eigene Notizen und der Vergleich mit gemerkten Adressen."><meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef0f3;color:#15202b;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.blatt{max-width:760px;margin:0 auto;background:#fff;padding:24px 30px 40px;min-height:100vh}
+.leiste{max-width:760px;margin:0 auto;padding:10px 30px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.leiste a,.leiste button{display:inline-flex;align-items:center;font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #15202b;background:#fff;color:#15202b;text-decoration:none;cursor:pointer}
+.leiste button.haupt{background:#15202b;color:#fff}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid #0a6;outline-offset:2px}
+h1{font-size:24px;line-height:1.2;margin:0 0 4px}h2{font-size:17px;margin:26px 0 8px;padding-bottom:4px;border-bottom:2px solid #15202b;break-after:avoid}
+h3{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#51606e;margin:16px 0 4px}
+.unter{color:#51606e;margin:0 0 6px}.klein{font-size:13px;color:#51606e;margin:6px 0 0}
+.z{display:grid;grid-template-columns:40% 1fr;gap:2px 14px;padding:8px 0;border-bottom:1px solid #dde2e7;break-inside:avoid}
+.z .n{color:#34414d}.z .n small{display:block;font-size:12px;color:#6b7885}.z .w{font-weight:600;font-variant-numeric:tabular-nums}.z .w small{display:block;font-weight:400;font-size:13px;color:#51606e}
+.z.ach .w{color:#9a4a00}.z.ach .w::after{content:" · beachten";font-weight:400;font-size:13px}
+.v{list-style:none;margin:0;padding:0}.v li{margin:2px 0}.v b{display:inline-block;min-width:1.6em}.v li.ach{color:#9a4a00}
+.leg{font-size:14px;margin:4px 0 8px}.leg span{margin-right:14px;white-space:nowrap}
+ul.fr{list-style:none;padding:0;margin:0}ul.fr li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #dde2e7;break-inside:avoid}
+ul.fr input{width:22px;height:22px;margin:2px 0 0;flex:none}ul.fr label{flex:1}ul.fr small{display:block;font-size:13px;color:#51606e}
+textarea{width:100%;min-height:130px;font:inherit;padding:10px;border:1px solid #9aa6b2;border-radius:8px}
+#ndruck{display:none;white-space:pre-wrap;border:1px solid #dde2e7;padding:8px;min-height:4em}
+.lade{color:#51606e}
+@media print{body{background:#fff;font-size:13.5px}.leiste,.nurbild{display:none!important}.blatt{padding:0;max-width:none}@page{margin:14mm 12mm}a{color:inherit;text-decoration:none}textarea{display:none}#ndruck{display:block}}
+@media(max-width:560px){.blatt,.leiste{padding-left:14px;padding-right:14px}.blatt{padding-top:16px}.z{grid-template-columns:1fr}.z .n{font-size:14px}h1{font-size:22px}.leiste a,.leiste button{flex:1 1 auto;justify-content:center}}
+</style></head><body>
+<div class="leiste"><button class="haupt" id="teilen">Teilen</button><button id="drucken">Drucken oder PDF</button><button id="merken">Zum Vergleich merken</button><a id="zk" href="./">Zur Karte</a><a id="ausf" href="bericht.html">Ausführlicher Bericht</a></div>
+<main class="blatt" id="b">
+<h1 id="titel">Zum Mitnehmen</h1><p class="unter" id="unter">Die Angaben werden zusammengestellt …</p>
+<p class="klein">Sachangaben aus amtlichen und offenen Daten für die Besichtigung. Keine Note, keine Aussage über Bewohner, kein Ersatz für Gutachten oder Auskünfte der Behörden.</p>
+<section><h2>Auf einen Blick</h2><div id="blick"></div></section>
+<section><h2>Bei der Besichtigung fragen</h2><div id="fragen"></div></section>
+<section><h2>Eigene Notizen</h2><textarea id="notiz" aria-label="Eigene Notizen zu dieser Adresse" placeholder="Zum Beispiel: Zustand der Fenster, Heizung, Keller, Geräusche, Licht, Eindruck der Straße"></textarea><div id="ndruck"></div><p class="klein nurbild">Notizen und Häkchen bleiben nur in diesem Browser. Auf dem Server wird nichts gespeichert, im geteilten Link stehen sie nicht.</p></section>
+<section><h2>Im Vergleich</h2><div id="vgl"></div></section>
+<section><h2>Quellen</h2><p class="klein" id="quellen"></p></section>
+</main>
+<script type="module" src="app/mitnehmen.js"></script>
+</body></html>

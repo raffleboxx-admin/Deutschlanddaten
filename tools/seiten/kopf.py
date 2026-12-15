@@ -20,8 +20,8 @@ REITER = [
     ('impressum.html', 'Impressum'),
     ('datenschutz.html', 'Datenschutz'),
 ]
-# Seiten ohne Kopfleiste (Druckblatt)
-OHNE = {'bericht.html'}
+# Seiten ohne Kopfleiste (Druckblätter)
+OHNE = {'bericht.html', 'mitnehmen.html'}
 
 PUB = pathlib.Path(__file__).resolve().parents[2] / 'public'
 

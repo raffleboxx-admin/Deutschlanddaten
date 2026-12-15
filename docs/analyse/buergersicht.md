@@ -98,6 +98,7 @@ Bewertungen in diesem Text sind Einschätzungen [E]. Gemessenes ist mit [M] mark
 
    Das wäre eine Erweiterung der Themenknöpfe auf der Startseite.
 3. **Bericht zum Mitnehmen:** Den Bericht zum Drucken gibt es. Er ist für die Besichtigung gedacht, sollte also auch auf dem Handy gut aussehen und den Vergleich enthalten.
+   **Umgesetzt in 1.157.0:** `mitnehmen.html` („Zum Mitnehmen“): Zeilen des Vergleichs, Fragen für die Besichtigung aus den Daten, eigene Notizen im Browser, Vergleich mit den gemerkten Adressen, Teilen und Drucken; Einzelheiten in `docs/ortsauskunft.md`.
 
 ### G. Was als Daten fehlt (Alltag statt Entscheidung)
 

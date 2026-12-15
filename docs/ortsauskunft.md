@@ -119,6 +119,17 @@ Die Kurzliste ordnet ihre Zahlen ein, ohne eine Note zu vergeben.
 - Ohne Note und ohne Hervorhebung des Besten; markiert (`warn`) sind nur Lage in Gefahrenflächen, Radon, Starkregen ab 30 cm und Lärm über der WHO-Empfehlung.
 - `v1/standort`: Jeder Block wartet höchstens 15 Sekunden (`versuch`, `BFG_FRIST`). Die Dienste der BfG und das DGM200 des BKG hingen am 15. Dezember 2026 eine Minute und antworteten dann mit 502; vorher dauerte die ganze Antwort deshalb über 60 Sekunden.
 
+## Zum Mitnehmen (1.157.0, 15. Dezember 2026)
+
+Wunsch des Nutzers („Bericht zum Mitnehmen“, Bürgersicht F3): ein Bogen für die Besichtigung, der auf dem Handy gut aussieht und den Vergleich enthält. `public/mitnehmen.html` mit `public/app/mitnehmen.js`, ohne Kopfleiste wie `bericht.html` (beide in `OHNE` in `tools/seiten/kopf.py` und im Test ausgenommen).
+
+- Geöffnet über „Zum Mitnehmen“ in der Ortsauskunft (`#mitl`, neben „Bericht drucken“) oder unter jeder Spalte der Seite Vergleichen; Link `mitnehmen.html?lat&lon&ort`.
+- „Auf einen Blick“: dieselben Zeilen wie der Adressvergleich. Register `ZEILEN`, `QUELLE`, Abruf `daten()` stehen dafür jetzt gemeinsam in `public/app/zeilen.js`; eine neue Zeile erscheint in beiden Seiten.
+- „Bei der Besichtigung fragen“: Register `FRAGEN` in `mitnehmen.js`, jede Frage nur, wenn die Daten am Ort es tragen (Lärm über der WHO-Empfehlung, Hochwassergefahrenfläche oder Überschwemmungsgebiet, Starkregen ab 10 cm, Radon-Vorsorgegebiet, unter 50 % Gigabit, unter 150 Abfahrten am Werktag, mehr Unfälle je km² als im Kreis), jeweils mit „Weil: …“.
+- Eigene Notizen und Häkchen im lokalen Speicher `mtNotiz:lat,lon`; nicht im Link, nicht auf dem Server.
+- „Im Vergleich“: bis zu zwei weitere gemerkte Adressen aus `vgListe` als A, B, C je Zeile (auf dem Handy untereinander statt Tabelle).
+- Knöpfe: Teilen (`navigator.share`, sonst Link kopieren), Drucken (wartet bis 30 Sekunden auf ausstehende Abfragen), Zum Vergleich merken, Zur Karte, Ausführlicher Bericht.
+
 ## Kennzahl angeklickt: Karte und Text heben sie hervor (1.151.1, 15. Dezember 2026)
 
 Wunsch des Nutzers: was man anklickt, muss auf der Karte zu finden sein und sich abheben, rechts ebenfalls.
