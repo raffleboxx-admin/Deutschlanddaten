@@ -16,7 +16,7 @@ export function daten(a, neu) {
   const k = a.lat.toFixed(5) + ',' + a.lon.toFixed(5);
   if (!DATEN.has(k)) {
     const q = 'lat=' + a.lat.toFixed(5) + '&lon=' + a.lon.toFixed(5), q4 = 'lat=' + a.lat.toFixed(4) + '&lon=' + a.lon.toFixed(4);
-    const D = { offen: 5, warte: [] }, T = { O: 'ort?' + q4, L: 'laerm?' + q, ST: 'standort?' + q4, WR: 'wasserrecht?' + q, B: 'bodenrichtwert?' + q };
+    const D = { offen: 6, warte: [] }, T = { O: 'ort?' + q4, L: 'laerm?' + q, ST: 'standort?' + q4, WR: 'wasserrecht?' + q, B: 'bodenrichtwert?' + q, G: 'gruen?' + q };
     for (const [x, u] of Object.entries(T)) hol('api/v1/' + u).then((j) => { D[x] = j; D.offen--; D.warte.forEach((f) => f()); });
     DATEN.set(k, D);
   }
@@ -46,7 +46,7 @@ const laerm = (x, art) => { if (!x || x.fehler) return nicht; if (art === 'stras
   if (!an) return { t: art === 'strasse' && !x.nur_kartiertes_netz ? 'unter 55 dB(A)' : 'kein kartierter Lärm', s: 'Karten beginnen bei 55 dB(A)' };
   const [gd, gn] = WHO[art], ue = (ld && ld.von_db >= gd) || (ln && ln.von_db >= gn);
   return { t: ld ? ld.text + ' über 24 Std.' : ln.text + ' nachts', s: (ld && ln ? 'nachts ' + ln.text + '. ' : '') + 'WHO: unter ' + gd + ' dB, nachts unter ' + gn + ' dB' + (ue ? '; liegt darüber' : ''), w: ue }; };
-export const QUELLE = {"Straßenlärm": "Lärmkartierung der Länder", "Schienenlärm": "Eisenbahn-Bundesamt", "Hochwassergefahrenfläche": "Hochwassergefahrenkarten der Länder", "Festgesetztes Überschwemmungsgebiet": "Wasserbehörden der Länder", "Starkregen (100 mm in einer Stunde)": "BKG, Starkregenhinweiskarte", "Radon-Vorsorgegebiet": "Länder, Radonvorsorgegebiete", "Bodenrichtwert": "Gutachterausschüsse", "Unfälle mit Verletzten, 300 m, 3 Jahre": "Unfallatlas", "Nettokaltmiete (Zensus 2022)": "Zensus 2022", "Leerstand (Zensus 2022)": "Zensus 2022", "Gigabit im Festnetz": "Breitbandatlas", "5G im Freien": "Mobilfunk-Monitoring BNetzA", "Nächste Haltestelle": "DELFI-Fahrplan, gtfs.de", "Abfahrten am Werktag, 1 km": "DELFI-Fahrplan, gtfs.de", "Gemeinde": "Statistische Ämter", "Grundsteuer B, Hebesatz": "Statistische Ämter"};
+export const QUELLE = {"Straßenlärm": "Lärmkartierung der Länder", "Schienenlärm": "Eisenbahn-Bundesamt", "Hochwassergefahrenfläche": "Hochwassergefahrenkarten der Länder", "Festgesetztes Überschwemmungsgebiet": "Wasserbehörden der Länder", "Starkregen (100 mm in einer Stunde)": "BKG, Starkregenhinweiskarte", "Radon-Vorsorgegebiet": "Länder, Radonvorsorgegebiete", "Bodenrichtwert": "Gutachterausschüsse", "Unfälle mit Verletzten, 300 m, 3 Jahre": "Unfallatlas", "Nettokaltmiete (Zensus 2022)": "Zensus 2022", "Leerstand (Zensus 2022)": "Zensus 2022", "Gigabit im Festnetz": "Breitbandatlas", "5G im Freien": "Mobilfunk-Monitoring BNetzA", "Nächste Haltestelle": "DELFI-Fahrplan, gtfs.de", "Abfahrten am Werktag, 1 km": "DELFI-Fahrplan, gtfs.de", "Gemeinde": "Statistische Ämter", "Grundsteuer B, Hebesatz": "Statistische Ämter", "Heiße Tage im Jahr (1991–2020)": "DWD", "Park oder Grünfläche ab 1 ha": "OpenStreetMap, 100-m-Raster", "Wald ab 1 ha": "OpenStreetMap, 100-m-Raster"};
 export const OSM = 'OpenStreetMap';
 export const ZEILEN = [
   ['Zu dieser Adresse, aus amtlichen Daten'],
@@ -63,7 +63,12 @@ export const ZEILEN = [
   ['Leerstand (Zensus 2022)', (D) => { const g = D.O.nachbarschaft_1km, b = g && g.werte && g.werte.leerstand && g.werte.leerstand.wert; return b != null ? { t: zahl(b) + ' %', s: '1-km-Zelle' } : { t: '–' }; }],
   ['Gigabit im Festnetz', (D) => { const b = D.O.breitband; if (!b || b.fehler) return nicht; if (!b.in_den_daten) return { t: '–', s: 'Zelle nicht in den Daten' }; const w = b.werte || {}; const g = w.hh_1000 && w.hh_1000.wert; return { t: g == null ? 'keine Angabe für die Zelle' : zahl(g, 0) + ' % der Haushalte', s: w.hh_glasfaser_1000 ? 'Glasfaser bis ins Haus: ' + zahl(w.hh_glasfaser_1000.wert, 0) + ' %' : '' }; }],
   ['5G im Freien', (D) => { const m = D.O.mobilfunk; if (!m || m.fehler) return nicht; if (!m.in_den_daten) return { t: '–' }; return { t: (m.netze && m.netze['5g'] ? m.netze['5g'].anzahl : 0) + ' von ' + m.netzbetreiber_gesamt + ' Netzen' }; }],
+  ['Heiße Tage im Jahr (1991–2020)', (D) => { const h = D.G && D.G.hitze; if (!h || h.fehler || h.heisse_tage == null) return D.G ? nicht : { t: '…' }; const de = D.G.deutschland;
+    return { t: zahl(h.heisse_tage) + ' Tage ab 30 °C', s: zahl(h.sommertage) + ' Sommertage ab 25 °C' + (de ? '; Deutschland ' + zahl(de.heisse_tage) + ' und ' + zahl(de.sommertage) : '') }; }],
   ['Unterwegs und in der Nähe'],
+  ['Park oder Grünfläche ab 1 ha', (D) => { const g = D.G && D.G.gruen; if (!g || g.fehler) return D.G ? nicht : { t: '…' }; const m = g.gruenflaeche_m;
+    return { t: m == null ? 'keine im Umkreis von 1 km' : m === 0 ? 'am Punkt' : 'etwa ' + zahl(m, 0) + ' m', s: (g.anteil_gruen_prozent != null ? (g.anteil_gruen_prozent + g.anteil_wald_prozent) + ' % Grün und Wald im Umkreis von 500 m; ' : '') + 'WHO-Empfehlung (300 m) ' + (g.who_empfehlung_erfuellt ? 'erfüllt' : 'nicht erfüllt'), w: !g.who_empfehlung_erfuellt }; }],
+  ['Wald ab 1 ha', (D) => { const g = D.G && D.G.gruen; if (!g || g.fehler) return D.G ? nicht : { t: '…' }; const m = g.wald_m; return { t: m == null ? 'keiner im Umkreis von 1 km' : m === 0 ? 'am Punkt' : 'etwa ' + zahl(m, 0) + ' m' }; }],
   ['Nächste Haltestelle', (D) => { const h = D.O.haltestellen; if (!h || h.fehler) return nicht; const n = h.haltestellen && h.haltestellen[0]; return n ? { t: zahl(n.entfernung_m, 0) + ' m', s: n.name + (n.verkehrsmittel ? ' · ' + n.verkehrsmittel.join(', ') : '') } : { t: 'keine im Umkreis von 1 km' }; }],
   ['Abfahrten am Werktag, 1 km', (D) => { const h = D.O.haltestellen; if (!h || h.fehler) return nicht; return { t: zahl(h.abfahrten && h.abfahrten.werktag, 0), s: (h.verkehrsmittel || []).join(', ') }; }],
   ['Supermarkt', (D) => um(D, 'supermarkt')],

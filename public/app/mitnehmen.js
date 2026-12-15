@@ -21,6 +21,9 @@ export const FRAGEN = [
     return g != null && g < 50 && ['Welcher Internetanschluss liegt im Haus tatsächlich an (Glasfaser, Kabel, DSL), und mit welcher Geschwindigkeit?', 'Nur ' + zahl(g, 0) + ' % der Haushalte in der 100-m-Zelle können laut Breitbandatlas 1.000 Mbit/s buchen']; }],
   ['takt', (D) => { const h = D.O && D.O.haltestellen; if (!h || h.fehler) return null; const n = h.abfahrten && h.abfahrten.werktag;
     return n != null && n < 150 && ['Fährt die nächste Linie zu den Zeiten, die du brauchst, auch abends und am Wochenende?', (n ? zahl(n, 0) + ' Abfahrten' : 'Keine Abfahrt') + ' am Werktag an allen Haltestellen im Umkreis von 1 km (Soll-Fahrplan)']; }],
+  ['hitze', (D) => { const h = D.G && D.G.hitze, de = D.G && D.G.deutschland;
+    return h && !h.fehler && de && h.heisse_tage != null && h.heisse_tage >= de.heisse_tage * 1.25 && ['Wie warm wird die Wohnung im Sommer: Lage unter dem Dach, Fenster nach Süden oder Westen, Verschattung, Lüften in der Nacht?', 'Im Mittel 1991–2020 ' + zahl(h.heisse_tage) + ' heiße Tage im Jahr, in Deutschland ' + zahl(de.heisse_tage) + ' (DWD)']; }],
+  ['gruen', (D) => { const g = D.G && D.G.gruen; return g && !g.fehler && !g.who_empfehlung_erfuellt && ['Wo ist die nächste Grünfläche zum Spazierengehen oder Spielen, und ist sie zu Fuß gut erreichbar?', 'Keine Grünfläche und kein Wald ab 1 ha in 300 m (Empfehlung der WHO), laut OpenStreetMap']; }],
   ['unfaelle', (D) => { const v = D.O && D.O.vergleich && D.O.vergleich.themen && D.O.vergleich.themen.unfaelle, z = v && v[0];
     return z && z.hier && z.kreis && z.hier.wert != null && z.kreis.wert != null && z.hier.wert > z.kreis.wert && ['Wie sicher sind die Wege zu Fuß und mit dem Rad, etwa zur Schule oder zur Haltestelle?', 'Im Umkreis von 300 m ' + zahl(z.hier.wert) + ' Unfälle mit Verletzten je km² und Jahr, im Kreis ' + zahl(z.kreis.wert) + ' (Unfallatlas)']; }],
 ];
@@ -69,7 +72,7 @@ function start() {
     const F = FRAGEN.map(([id, f]) => { let r = null; try { r = f(H); } catch (e) { r = null; } return r ? [id, ...r] : null; }).filter(Boolean);
     $('#fragen').innerHTML = (F.length ? '<ul class="fr">' + F.map(([id, fr, gr]) => '<li><input type="checkbox" id="f-' + id + '" data-f="' + id + '"' + (notiz.h.includes(id) ? ' checked' : '') + '><label for="f-' + id + '">' + esc(fr) + '<small>Weil: ' + esc(gr) + '.</small></label></li>').join('') + '</ul>'
       : '<p>' + (H.offen ? 'Wird aus den Daten zusammengestellt …' : 'Aus den abgefragten Daten ergibt sich hier keine besondere Frage. Das heißt nicht, dass es keine gibt.') + '</p>')
-      + '<p class="klein">Die Fragen folgen nur aus den Daten oben: Lärm über der Empfehlung der WHO, Hochwasser, Starkregen, Radon, wenig Gigabit, wenige Abfahrten, mehr Unfälle als im Kreis.</p>';
+      + '<p class="klein">Die Fragen folgen nur aus den Daten oben: Lärm über der Empfehlung der WHO, Hochwasser, Starkregen, Radon, wenig Gigabit, wenige Abfahrten, mindestens ein Viertel mehr heiße Tage als im Mittel Deutschlands, keine Grünfläche in 300 m, mehr Unfälle als im Kreis.</p>';
     // Vergleich mit gemerkten Adressen
     if (andere.length) {
       let v = '<p class="leg">' + alle.map((a, i) => '<span><b>' + BU[i] + '</b> ' + esc(i ? a.label : 'diese Adresse') + '</span>').join('') + '</p>', g2 = '';

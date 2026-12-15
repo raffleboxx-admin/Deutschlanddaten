@@ -119,6 +119,15 @@ Die Kurzliste ordnet ihre Zahlen ein, ohne eine Note zu vergeben.
 - Ohne Note und ohne Hervorhebung des Besten; markiert (`warn`) sind nur Lage in Gefahrenflächen, Radon, Starkregen ab 30 cm und Lärm über der WHO-Empfehlung.
 - `v1/standort`: Jeder Block wartet höchstens 15 Sekunden (`versuch`, `BFG_FRIST`). Die Dienste der BfG und das DGM200 des BKG hingen am 15. Dezember 2026 eine Minute und antworteten dann mit 502; vorher dauerte die ganze Antwort deshalb über 60 Sekunden.
 
+## Hitze und Stadtgrün (1.159.0, 15. Dezember 2026)
+
+Wunsch des Nutzers. Schnittstelle `v1/gruen` (`lib/gruen.js`, `lib/stadtklima.js`), Zeilen `#rgr` („Grün: …“) und `#rhz` („Heiße Tage: …“, nicht „Hitze“, sonst greift `SUMJETZT`) und Abschnitt `#grf` in `app.js` (`gruenZeilen`, `skKurz`, `skHtml`); Zeilen im Vergleich und in „Zum Mitnehmen“ (`zeilen.js`, Fragen `hitze` und `gruen` in `mitnehmen.js`).
+
+- Grün: `python3 tools/gruen/build.py <deutschland.osm.pbf>` (rund 8 Minuten; zieht erst eine Vorfilter-Datei `gruen-vorfilter.osm.pbf` neben der Eingabe, weil der Ortsindex für ganz Deutschland mehr als 15 GB bräuchte). Parks, Allmenden, Erholungs- und Dorfwiesen, benannte Gärten (ohne `access=private/no`) und Wald ab 1 ha, 100-m-Raster wie Zensus-Gitter, zwei Bitebenen je Block, gebündelt (`/data/gruen/b/`). Stand 9.12.2026: 17.660 Grünflächen, 309.232 Waldflächen, 3.888 Blöcke.
+- Deutschlandwerte: `python3 tools/gruen/vergleich.py` (nach Einwohnern gewichtet): 52,2 % der Einwohner mit Grün oder Wald ab 1 ha in 300 m, 10,3 heiße Tage, 43,9 Sommertage.
+- Hitze: DWD-Klimaraster aus `lib/klima.js`.
+- Stadtklima am Punkt: NRW (WMS LANUK, PET 14 Uhr und Lufttemperatur 4 Uhr am extremen Sommertag, Handlungspriorität; Einstufung PET nach VDI 3787 Blatt 2 selbst gerechnet), Berlin (WFS Umweltatlas 2022, Siedlungs- und sonst Verkehrsflächen) und Hamburg (WFS Stadtklimaanalyse 2023). Werte zwischen den Ländern nicht vergleichbar. Gefunden, aber nicht angebunden: Baden-Württemberg (Planungshinweiskarte, nur Kategorie; Nummern in WMS und REST umgekehrt), Köln, Münster, Regionalverband Ruhr (CC BY-NC). Betroffenheitsanalyse NRW bewusst weggelassen (Angaben über Bewohner).
+
 ## Wegezeiten (1.158.0, 15. Dezember 2026)
 
 Wunsch des Nutzers („Wegezeiten bauen“, Bürgersicht G: „Wie lange brauche ich zur Arbeit?“).

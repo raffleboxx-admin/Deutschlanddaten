@@ -1,0 +1,10 @@
+{
+ "deutschland": {
+  "einwohner_mit_gruen_300m_prozent": 52.2,
+  "heisse_tage": 10.3,
+  "sommertage": 43.9
+ },
+ "hinweis": "Nach Einwohnern gewichtet (Zensus 2022): Anteil der Einwohner im 100-m-Gitter mit Grünfläche oder Wald ab 1 ha in 300 m (OpenStreetMap); heiße Tage und Sommertage 1991–2020 (DWD) als Mittel über die Einwohner der 1-km-Zellen.",
+ "erzeugt": "2026-12-15",
+ "einwohner_100m": 82570995
+}
