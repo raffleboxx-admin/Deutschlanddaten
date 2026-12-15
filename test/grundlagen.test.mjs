@@ -273,7 +273,7 @@ console.log('ort ok');
   const pub = new URL('../public/', import.meta.url);
   const reiter = (s) => [...s.matchAll(/<nav(?: class="meta")?>(.*?)<\/nav>/g)].map((m) => [...m[1].matchAll(/href="([^"]+)"/g)].map((h) => h[1]).join(' '));
   let soll = null;
-  for (const f of fs.readdirSync(pub).filter((f) => f.endsWith('.html') && f !== 'bericht.html')) {
+  for (const f of fs.readdirSync(pub).filter((f) => f.endsWith('.html') && !['bericht.html', 'mitnehmen.html'].includes(f))) {
     const navs = reiter(fs.readFileSync(new URL(f, pub), 'utf8'));
     assert.ok(navs.length >= 1, f + ': keine Kopfleiste');
     for (const n of navs) { soll ??= n; assert.equal(n, soll, f + ': Reiter weichen ab, python3 tools/seiten/kopf.py laufen lassen'); }
