@@ -77,11 +77,14 @@ Bewertungen in diesem Text sind Einschätzungen [E]. Gemessenes ist mit [M] mark
   - Die Kreis-Legende verschwindet, sobald eine Adresse offen ist.
   - Die Kreisreiter erscheinen erst wieder mit „← Deutschland“.
 
+**Umgesetzt in 1.156.0:** An einer Adresse ohne Themen-Fokus sind Unfälle, Energieanlagen, Pegel, Züge und geplante Strecken aus (`RUHIG_AUS` in `app.js`, wirkt über `aus(id)`; Haltestellen, Einrichtungen und Gebäude bleiben). Ein Hinweis im Menü ☰ (`#ebruhig`) sagt das; wer eine dieser Ebenen dort einschaltet, behält sie (`RUHIG_FREI`). Kreislegende, Kreisreiter und Kennzahlwahl verschwinden, solange eine Adresse offen ist (Klasse `.app.adr`), und kommen mit „← Deutschland“ zurück.
+
 ### E. Kleine Fehler, die Vertrauen kosten
 
 - **[M] Eingaben gingen verloren:** Wer tippte, bevor das Skript geladen war, oder Enter drückte, während die Suche noch lief, bekam keinen Treffer. Behoben in diesem Schritt (1.150.1): Enter wartet auf die laufende Suche, und schon getippter Text wird gesucht.
 - **[M] Wartezeit:** `v1/ort` brauchte 1 bis 3,5 Sekunden, kalt einmal 6,6 Sekunden. Die Seite zeigt so lange nur „…“.
 - **[E] Vorschlag:** Die Kurzliste zeilenweise füllen, sobald Teile da sind, oder einen sichtbaren Ladezustand mit Text anzeigen.
+- **Umgesetzt in 1.156.0:** Die Einzelabfragen der Kurzliste (Bodenrichtwert, Lärm, Breitband, Wohnlage, Wohnungsmarkt usw.) starten zusammen mit `v1/ort` statt danach (`vorab()` und `holJ()` in `hilfen.js`, Ablage fünf Minuten, jede Adresse wird je Schnittstelle nur einmal gefragt). Bis zur Antwort steht ein Ladebalken mit Text („Die Angaben zu diesem Ort werden zusammengestellt …“). Gemessen am Alexanderplatz: Kurzliste nach rund 2 Sekunden, die Zusatzzeilen kurz danach.
 - **[E] Betreiber:** Impressum und Datenschutz sagen „Angaben folgen“. Für einen Bürger ist eine Seite ohne erkennbaren Betreiber schwer einzuschätzen. Das ist die Entscheidung des Nutzers und gehört nicht zu den Aufgaben der Sitzung.
 
 ### F. Was als Funktion fehlt (ohne neue Daten)
@@ -122,8 +125,8 @@ Häufige Bürgerfragen, die die Seite heute nicht beantwortet:
 | 2 | Einordnung neben Lärm, Unfällen und Takt (B, erledigt bis 1.155.0), Fachwörter erklären (C, teilweise) | klein bis mittel | Zahlen werden verständlich |
 | 3 | Adressen vergleichen (F1), erledigt in 1.151.0 (`vergleich.html`) | mittel | Kernbedarf beim Umzug |
 | 4 | Lebenslagen als Einstieg (F2), erledigt in 1.155.0 | klein | Weniger Suchen, mehr Antworten |
-| 5 | Ruhigere Stadtkarte ohne Fokus, Kreislegende weg (D) | klein | Karte zeigt das Wichtige |
-| 6 | Zeilenweise Antwort statt Warten (E) | mittel | Gefühlt schneller |
+| 5 | Ruhigere Stadtkarte ohne Fokus, Kreislegende weg (D), erledigt in 1.156.0 | klein | Karte zeigt das Wichtige |
+| 6 | Schnellere Antwort und Ladezustand statt Warten (E), erledigt in 1.156.0 | mittel | Gefühlt schneller |
 | 7 | Wegezeiten mit Fahrplan und Fußweg (G) | groß | Häufigste offene Frage |
 | 8 | Hitze und Stadtgrün (G) | mittel, je Stadt | Wachsende Sorge, Daten nur je Stadt |
 

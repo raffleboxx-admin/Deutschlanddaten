@@ -1,5 +1,5 @@
 // Karte und Ortsauskunft: das Skript der Startseite (index.html). Aufbau und Register (LIVE, SCH) siehe CLAUDE.md.
-import { $, nf, f1, fmt, esc, SEQ, DIV, AQ } from './hilfen.js';
+import { $, nf, f1, fmt, esc, SEQ, DIV, AQ, vorab, holJ } from './hilfen.js';
 import { ortAbschnitte } from './ort.js';
 import { dachEbene } from './dach.js';
 import { bahnEbene } from './bahn.js';
@@ -38,7 +38,13 @@ const SCH=[['unf','Unfälle','▲',['unf','unfr']],['hs','Haltestellen','Ⓗ',['
 let FOKUS=null;
 const FK={miete:{an:[],z:12.8,grid:'miete',zelle:1},internet:{an:[],z:15.6,zelle:1},unfaelle:{an:['unf'],z:16.4},nahverkehr:{an:['hs'],z:15.8},schulen:{an:['sch'],z:15.4},baustellen:{an:[],z:14.8,bau:1},laerm:{an:['llae'],z:16.2},planung:{an:['lbpl','ldk'],z:16.4},bodenrichtwert:{an:['lbrw'],z:15.8},hochwasser:{an:['lhw','pegel'],z:14.6},baugrund:{an:['lgeo'],z:15.6},nahversorgung:{an:['kh','poi'],z:16.4}};
 const FK_STOER=()=>['en','pegel','baum','zug','bahn','plan','unf','hs','sch','poi',...KE.map(k=>k[0]),...LT.map(k=>k[0])];
-function aus(id){const f=FOKUS&&FK[FOKUS.id];if(f){if(f.an.includes(id))return false;if(FK_STOER().includes(id))return true}return AUSG.has(id)}
+// Ruhige Stadtansicht (Bürgersicht D): Ist eine Adresse offen und kein Thema im Fokus, bleiben Punkte aus, die mit der Adresse wenig zu tun haben.
+// Im Menü einzeln wieder einschaltbar (RUHIG_FREI, nur bis zum Neuladen); ein Thema im Fokus zeigt seine Ebenen ohnehin.
+const RUHIG_AUS=['unf','en','pegel','zug','plan'],RUHIG_FREI=new Set();
+const ruhigAus=id=>!!(S.pt&&RUHIG_AUS.includes(id)&&!RUHIG_FREI.has(id)&&!AUSG.has(id));
+function aus(id){const f=FOKUS&&FK[FOKUS.id];if(f){if(f.an.includes(id))return false;if(FK_STOER().includes(id))return true}if(ruhigAus(id))return true;return AUSG.has(id)}
+function ruhigNeu(){const app=document.querySelector('.app');if(app)app.classList.toggle('adr',!!S.pt);ausNeu();if(typeof sichtNeu==='function')sichtNeu();
+  document.querySelectorAll('#ebm [data-sch]').forEach(b=>b.setAttribute('aria-pressed',!aus(b.dataset.sch)));const n=document.getElementById('ebruhig');if(n)n.hidden=!S.pt||RUHIG_AUS.every(id=>!ruhigAus(id))}
 ausNeu();
 // Flächen und Punkte aus v1/karte (lib/karte.js), anfangs aus. Je Eintrag: Kennung im Menü, Name, Zeichen, Ebene der Schnittstelle, ab Zoom, größte Seite in Grad, f (Fläche) oder p (Punkt), Farbe, Text im Fenster, Quelle
 const ja=v=>v!=null&&v!=='',dz=t=>t?String(t).slice(0,10).split('-').reverse().join('.'):'';
@@ -532,7 +538,7 @@ async function adresseHol(pt){const h=async(l,r)=>{try{const x=await ortsuche('h
   return null}
 function ortPanel(){const k=K[S.sel];
   file.innerHTML='<button class="back" id="back">← Deutschland</button><p class="eyebrow">Ortsauskunft · '+esc(k.name)+' · '+esc(k.land)+'</p><h2 id="ortname">'+esc(S.pin&&S.pin.label?S.pin.label:'Ort in '+k.name)+'</h2><p class="src" id="ortadr" hidden></p>'+
-    '<div id="ortb"><p class="plain" style="margin-top:16px">Die Angaben zu diesem Ort werden geladen.</p></div><div id="live"></div>'+
+    '<div id="ortb"><div class="ladez" role="status"><p class="plain">Die Angaben zu diesem Ort werden zusammengestellt. Das dauert meist wenige Sekunden.</p><div class="ladeb"><i></i></div><p class="src">Gefragt werden gerade viele amtliche Quellen: Wetter und Warnungen, Lärm, Hochwasser am Grundstück, Miete, Haltestellen, Internet, Unfälle, Bodenrichtwert und mehr.</p></div></div><div id="live"></div>'+
     '<button class="share" id="share">Link zu diesem Ort kopieren</button><button class="share" id="merk">Zum Vergleich merken</button><p class="src" id="merkl" hidden></p><details class="fold"><summary>Werte für den ganzen Kreis '+esc(k.name)+'</summary>'+rowsHtml(k,false)+'</details><details class="fold"><summary>So liest man diese Seite</summary>'+READ+'</details>';
   if((!(S.pin&&S.pin.label)||S.pin.label==='Mein Standort')&&S.pt){const pt=S.pt;adresseZu(pt).then(a=>{if(!a||S.pt!==pt||!$('#ortname'))return;$('#ortname').textContent=a.name;const z=$('#ortadr');z.textContent=(a.ort?a.ort+' · ':'')+a.art+' zum Punkt laut OpenStreetMap';z.hidden=false;const l=$('#berl');if(l&&!/[?&]ort=/.test(l.href))l.href+='&ort='+encodeURIComponent(a.name)})}
   loadOrt();loadLive();loadStrom()}
@@ -619,7 +625,7 @@ async function loadHH(my,pt){if(pt.lon<8.4||pt.lon>10.35||pt.lat<53.38||pt.lat>5
   if(w.length)o.push(R('#5b668c','Öffentliches WC mit Trinkbrunnen: '+esc(w[0].standort)+' ('+fmt(w[0].entfernung_m)+' m'+(w[0].behindertengerecht?', barrierefrei':'')+')','Hamburg'));
   el.outerHTML=o.join('')}
 const {loadBau,loadLB,loadUnf,loadKz,loadGb,loadSch,loadWahl,loadKh,loadWm,setzeOrt}=ortAbschnitte({drawUnf,drawSch,seq:()=>oseq});
-async function loadOrt(){const my=++oseq,pt=S.pt;let o=null;try{const r=await fetch('api/v1/ort?lat='+pt.lat.toFixed(4)+'&lon='+pt.lon.toFixed(4));if(r.ok)o=await r.json()}catch(e){}
+async function loadOrt(){const my=++oseq,pt=S.pt,ou='api/v1/ort?lat='+pt.lat.toFixed(4)+'&lon='+pt.lon.toFixed(4);{const k5='?lat='+pt.lat.toFixed(5)+'&lon='+pt.lon.toFixed(5);vorab([ou,...['bodenrichtwert','laerm','breitband','immobilienrichtwert','wohnlage','zwangsversteigerung','gebaeude','krankenhaus','wahl','wohnungsmarkt'].map(n=>'api/v1/'+n+k5)])}const o=await holJ(ou);
   if(my!==oseq||!$('#ortb'))return;drawUnf(null);drawSch(null);drawHs(o&&o.haltestellen&&!o.haltestellen.fehler?o.haltestellen.haltestellen:null);if(o&&o.unfaelle&&!o.unfaelle.fehler&&o.unfaelle.anzahl)loadUnf(my,pt);if(!o){$('#ortb').innerHTML='<p class="note">Die Ortsauskunft ist gerade nicht erreichbar. Die Werte für den Kreis stehen unten.</p>';drawCell(null);return}
   const J=o.jetzt,src=b=>'<p class="src" style="margin-top:6px">'+esc(b.gilt_fuer?'Gilt für: '+b.gilt_fuer+'. ':'')+'Quelle: '+esc(b.quelle||'')+(b.lizenz?', '+esc(b.lizenz):'')+'.</p>',aus=(t,b)=>'<h3>'+t+'</h3><p class="src">'+esc(b.fehler)+'</p>',sec=(t,b,html)=>b.fehler?aus(t,b):'<h3>'+t+'</h3>'+html+src(b);
   const wa=J.warnungen,ni=J.niederschlag,lu=J.luft,hw=J.hochwasser,G=o.nachbarschaft_1km,G1=o.nachbarschaft_100m;
@@ -793,7 +799,7 @@ function select(i,pin,fly){
   if(fly||pin)stopOrbit();
   draw3d(); if(f&&fly)flyTo(f,pin); else if(!f)go(flat?{...HOME,pitch:0,bearing:0}:HOME,1400);
   try{history.replaceState(null,'',i==null?location.pathname+location.search:S.pt?ortHash():'#k-'+K[i].ags)}catch(e){}
-  render(); if(i!=null&&matchMedia('(max-width:900px)').matches&&fly)file.scrollIntoView({behavior:'smooth',block:'start'});
+  render(); ruhigNeu(); if(i!=null&&matchMedia('(max-width:900px)').matches&&fly)file.scrollIntoView({behavior:'smooth',block:'start'});
 }
 // Suche: versteht Thema und Ort („Schulen in Leipzig“), Orte über Photon; Vorschläge beim Tippen, Beispiele im leeren Feld
 const q=$('#q'),hits=$('#hits'); let res=[],act=0,seq=0,tmr=null,fail=false;
@@ -847,7 +853,7 @@ function zielOeffnen(){const t=FOKUS;if(!t)return;ortTab(t.ziel[0]);const el=doc
   if(fokRoll){fokRoll=false;if(!matchMedia('(max-width:900px)').matches)setTimeout(()=>box.scrollIntoView({behavior:'smooth',block:'start'}),150)}}
 // Weitere Zeilen der Kurzliste aus Bereichen, die sonst nur aufgeklappt zu sehen sind (Wunsch des Nutzers, 15. Dezember 2026):
 // Gebäude und Heizung, Notaufnahme, Gemeinde, Wahlbeteiligung. Ein Klick öffnet den Abschnitt (data-auf).
-async function sumMehr(my,pt,o){const hol=async u=>{try{const r=await fetch(u);return r.ok?await r.json():null}catch(e){return null}},k='lat='+pt.lat.toFixed(5)+'&lon='+pt.lon.toFixed(5),
+async function sumMehr(my,pt,o){const hol=holJ,k='lat='+pt.lat.toFixed(5)+'&lon='+pt.lon.toFixed(5),
     zl=(id,f,html,q)=>{const el=$('#'+id);if(!el)return;el.hidden=false;el.innerHTML='<i style="background:'+f+'"></i><span>'+html+' <span class="auf">›</span></span><small>'+q+'</small>';if(el.dataset.auf){el.classList.add('fkz');el.setAttribute('role','button');el.tabIndex=0}},
     pz=v=>(+v).toLocaleString('de-DE',{maximumFractionDigits:0})+' %';
   const g=o&&o.gemeinde,W=g&&g.gefunden&&g.werte||{};
@@ -1019,8 +1025,9 @@ hero.onclick=e=>{const b=e.target.closest('[data-ex]');if(b){const a=b.dataset.e
     navigator.geolocation.getCurrentPosition(p=>zumOrt(p.coords.longitude,p.coords.latitude,'Mein Standort'),()=>{$('#hmsg').textContent='Der Standort wurde nicht freigegeben. Bitte eine Adresse eingeben.'},{timeout:10000,maximumAge:60000})}};
 // Einzeln schaltbare Punkte und Ebenen: Kennung, Beschriftung, Zeichen, Kartenebenen. Die Wahl bleibt im Browser gespeichert (ebAus).
 function ebSchalter(){const m=$('#ebm'),vor=$('#infleg');SCH.forEach(([id,name,z])=>{if(id===KE[0][0]||id===LT[0][0]){const t=document.createElement('b');t.className='ebg';t.textContent=id===LT[0][0]?'Karten der Länder (Bilder ihrer Kartendienste, ab näherer Ansicht)':'Flächen und Einrichtungen (ab näherer Ansicht)';m.insertBefore(t,vor)}const b=document.createElement('button');b.dataset.l=name;b.dataset.sch=id;b.textContent=z;b.title=name+' ein- oder ausblenden';b.setAttribute('aria-label',name+' zeigen');b.setAttribute('aria-pressed',!AUSG.has(id));m.insertBefore(b,vor)});
+  {const r=document.createElement('p');r.id='ebruhig';r.hidden=true;r.className='ebruhig';r.textContent='Ruhige Ansicht an der Adresse: Unfälle, Energieanlagen, Pegel, Züge und geplante Bahnstrecken sind ausgeblendet. Antippen schaltet sie wieder ein; ein Thema in der Kurzliste zeigt seine Punkte von selbst.';m.insertBefore(r,m.querySelector('[data-sch]'))}
   {const d=document.createElement('details');d.id='wlg';d.innerHTML='<summary>Legende der Länderkarten</summary><div id="wlgi">…</div>';d.addEventListener('toggle',()=>{if(d.open)wmsLegende()});m.insertBefore(d,vor)}
-  m.addEventListener('click',e=>{const b=e.target.closest('[data-sch]');if(!b)return;const id=b.dataset.sch,an=AUSG.has(id);an?AUSG.delete(id):AUSG.add(id);b.setAttribute('aria-pressed',an);try{localStorage.setItem('ebAus',JSON.stringify([...AUSG]))}catch(e){}ausNeu();
+  m.addEventListener('click',e=>{const b=e.target.closest('[data-sch]');if(!b)return;if(ruhigAus(b.dataset.sch)){RUHIG_FREI.add(b.dataset.sch);ruhigNeu();return}const id=b.dataset.sch,an=AUSG.has(id);an?AUSG.delete(id):AUSG.add(id);b.setAttribute('aria-pressed',an);try{localStorage.setItem('ebAus',JSON.stringify([...AUSG]))}catch(e){}ausNeu();
     if(ready&&_sp)SCH.find(x=>x[0]===id)[3].forEach(l=>{if(map.getLayer(l))_sp(l,'visibility',an?(WUNSCH[l]||'visible'):'none')});if(an&&LT.some(t=>t[0]===id)){wmsAn(id).then(()=>{const v=WV;if(!v)return;const t=LT.find(x=>x[0]===id),mz=Math.min(...v.dienste.filter(d=>d.thema===t[3]).map(d=>d.minzoom));if(map.getZoom()<mz)zeigeHinweis(t[1]+': ab näherer Ansicht sichtbar, bitte hineinzoomen. Antippen der Karte zeigt die Angaben am Punkt.');if($('#wlg').open)wmsLegende()})}if(!an&&$('#wlg')&&$('#wlg').open)wmsLegende();if(an&&KE.some(k=>k[0]===id)){drawKE();const k=KE.find(k=>k[0]===id);if(ready&&map.getZoom()<k[4])zeigeHinweis(k[1]+': ab näherer Ansicht sichtbar, bitte hineinzoomen.')}});
   m.addEventListener('click',()=>setTimeout(poiLegende,50));
   $('#ebzu').onclick=()=>{m.hidden=true;$('#zeb').setAttribute('aria-expanded',false)}}
