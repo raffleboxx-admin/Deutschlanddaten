@@ -1,6 +1,7 @@
 // Adressen vergleichen (vergleich.html): bis zu drei Adressen nebeneinander, ohne Note und ohne Rangfolge.
 // Liste im lokalen Speicher (vgListe) oder im Link (#a=lat,lon,Name;…); auf dem Server wird nichts gespeichert.
-import { esc, zahl, daten, ZEILEN, QUELLE, OSM } from './zeilen.js';
+import { esc, zahl, daten, zeilen, QUELLE, OSM } from './zeilen.js';
+import { zielFormular } from './ziele.js';
 const $ = (s) => document.querySelector(s);
 const MAX = 3;
 let liste = [];
@@ -21,8 +22,8 @@ async function zeichnen() {
   let D = [], plan = 0;
   const mal = () => {
     const kopf = '<thead><tr><th></th>' + liste.map((a) => '<th><a href="./#o-' + a.lat.toFixed(4) + ',' + a.lon.toFixed(4) + '">' + esc(a.label) + '</a><small><a href="mitnehmen.html?lat=' + a.lat.toFixed(5) + '&lon=' + a.lon.toFixed(5) + '&ort=' + encodeURIComponent(a.label) + '">Zum Mitnehmen</a></small></th>').join('') + '</tr></thead>';
-    const rumpf = ZEILEN.map(([n, f]) => !f ? '<tr class="g"><th colspan="' + (liste.length + 1) + '">' + esc(n) + '</th></tr>'
-      : '<tr><th scope="row">' + esc(n) + '<small>' + esc(QUELLE[n] || OSM) + '</small></th>' + D.map((d) => { let z; try { z = f(d); } catch (e) { z = { t: d.offen ? '…' : '–' }; } return '<td' + (z.w ? ' class="warn"' : '') + '>' + esc(z.t) + (z.s ? '<small>' + esc(z.s) + '</small>' : '') + '</td>'; }).join('') + '</tr>').join('');
+    const rumpf = zeilen().map(([n, f, qu]) => !f ? '<tr class="g"><th colspan="' + (liste.length + 1) + '">' + esc(n) + '</th></tr>'
+      : '<tr><th scope="row">' + esc(n) + '<small>' + esc(qu || QUELLE[n] || OSM) + '</small></th>' + D.map((d) => { let z; try { z = f(d); } catch (e) { z = { t: d.offen ? '…' : '–' }; } return '<td' + (z.w ? ' class="warn"' : '') + '>' + esc(z.t) + (z.s ? '<small>' + esc(z.s) + '</small>' : '') + '</td>'; }).join('') + '</tr>').join('');
     $('#vtab').innerHTML = '<div class="wrap"><table class="v">' + kopf + '<tbody>' + rumpf + '</tbody></table></div>';
   };
   const neu = () => { if (!plan) plan = requestAnimationFrame(() => { plan = 0; mal(); }); };
@@ -58,3 +59,4 @@ document.addEventListener('click', (e) => {
 });
 addEventListener('hashchange', () => { laden(); zeichnen(); });
 laden(); if (liste.length) speichern(); zeichnen();
+if ($('#vziele')) zielFormular($('#vziele'), () => zeichnen());

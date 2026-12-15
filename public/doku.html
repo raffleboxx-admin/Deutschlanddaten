@@ -52,6 +52,9 @@ for a in v["ausschreibungen"]["liste"]:
         width="100%" height="560" style="border:0" loading="lazy"
         title="Ortsauskunft Deutschland Digital Twin"&gt;&lt;/iframe&gt;</pre>
 
+<h2 id="wege">Wegezeiten</h2>
+<p>Die Wegezeiten mit Bus und Bahn rechnet die Seite im Browser, weil die Functions im kostenlosen Tarif nur 10 ms Rechenzeit je Anfrage haben. Die aufbereiteten Fahrplandaten liegen offen unter <code>/data/wege/meta.json</code> und <code>/data/wege/t/&lt;x&gt;_&lt;y&gt;.json</code> (Kacheln von 0,2 Grad, Aufbau in <code>meta.json</code>; DELFI über gtfs.de, CC BY 4.0). Das Rechenmodul ist <code>/app/wege.js</code> (Funktion <code>rechne(a, b)</code>).</p>
+
 <h2 id="status">Stand der Daten</h2>
 <p>Wann jede Datei zuletzt erneuert wurde, maschinenlesbar unter <a href="api/status">/api/status</a>.</p>
 <div style="overflow-x:auto"><table id="stt" class="st"></table></div>

@@ -106,7 +106,7 @@ Häufige Bürgerfragen, die die Seite heute nicht beantwortet:
 
 | Frage | Lage der offenen Daten [E, vor Einbau prüfen] |
 |---|---|
-| Wie lange brauche ich zur Arbeit, zum Bahnhof, zum Arzt (Minuten statt Luftlinie)? | Fahrplan (DELFI) und OSM liegen vor; es fehlt eine Routenberechnung. Größter Nutzen für Umziehende, laut `bedarf.md` 63 % wollen höchstens 30 Minuten Arbeitsweg. |
+| Wie lange brauche ich zur Arbeit, zum Bahnhof, zum Arzt (Minuten statt Luftlinie)? | **Umgesetzt in 1.158.0** für Bus und Bahn am Werktagmorgen (eigene Rechnung im Browser aus dem DELFI-Fahrplan, bis zu drei Ziele, auch im Vergleich); Fuß und Rad nur aus der Luftlinie geschätzt, eine Routenberechnung über Straßen fehlt noch. |
 | Wann kommt der Bus jetzt (Echtzeit)? | Bundesweit nicht offen; hvv bewusst nicht gezeigt. |
 | Welche Apotheke hat heute Notdienst? | Daten der Apothekerkammern, nicht offen lizenziert. |
 | Wann wird der Müll abgeholt? | Je Kommune, teils als offene Kalender (z. B. einzelne Städte), keine einheitliche Quelle. |
@@ -128,7 +128,7 @@ Häufige Bürgerfragen, die die Seite heute nicht beantwortet:
 | 4 | Lebenslagen als Einstieg (F2), erledigt in 1.155.0 | klein | Weniger Suchen, mehr Antworten |
 | 5 | Ruhigere Stadtkarte ohne Fokus, Kreislegende weg (D), erledigt in 1.156.0 | klein | Karte zeigt das Wichtige |
 | 6 | Schnellere Antwort und Ladezustand statt Warten (E), erledigt in 1.156.0 | mittel | Gefühlt schneller |
-| 7 | Wegezeiten mit Fahrplan und Fußweg (G) | groß | Häufigste offene Frage |
+| 7 | Wegezeiten mit Fahrplan und Fußweg (G), Bus und Bahn erledigt in 1.158.0 | groß | Häufigste offene Frage |
 | 8 | Hitze und Stadtgrün (G) | mittel, je Stadt | Wachsende Sorge, Daten nur je Stadt |
 
 Betreiberangaben im Impressum bleiben Sache des Nutzers.

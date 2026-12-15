@@ -5,6 +5,10 @@ export const zahl = (x, n = 1) => (x == null ? '–' : (+x).toLocaleString('de-D
 export const WHO = { strasse: [53, 45], schiene: [54, 44] };
 
 
+import { rechne } from './wege.js';
+import { zieleLesen } from './ziele.js';
+const zielKey = (z) => z.lat + ',' + z.lon;
+
 // Daten je Adresse, einmal geladen; jede Abfrage einzeln, damit ein langsamer Dienst die übrigen Zeilen nicht aufhält
 export const DATEN = new Map();
 export const hol = async (u) => { try { const r = await fetch(u, { signal: AbortSignal.timeout(45000) }); return r.ok ? await r.json() : { fehler: 'nicht abrufbar' }; } catch (e) { return { fehler: 'nicht abrufbar' }; } };
@@ -16,7 +20,21 @@ export function daten(a, neu) {
     for (const [x, u] of Object.entries(T)) hol('api/v1/' + u).then((j) => { D[x] = j; D.offen--; D.warte.forEach((f) => f()); });
     DATEN.set(k, D);
   }
-  const D = DATEN.get(k); D.warte.push(neu); return D;
+  const D = DATEN.get(k); D.warte.push(neu);
+  // Wegezeiten zu den Zielen aus ziele.js, im Browser gerechnet (wege.js); neue Ziele werden nachgerechnet
+  D.W = D.W || {};
+  for (const z of zieleLesen()) { const zk = zielKey(z); if (zk in D.W) continue; D.W[zk] = undefined; D.offen++;
+    rechne(a, z).catch(() => ({ fehler: 'nicht abrufbar' })).then((w) => { D.W[zk] = w; D.offen--; D.warte.forEach((f) => f()); }); }
+  return D;
+}
+
+// Alle Zeilen: feste Zeilen und je Ziel eine Zeile mit der Wegezeit; dritter Eintrag = Quelle, wenn nicht in QUELLE
+export function zeilen() {
+  const Z = zieleLesen(); if (!Z.length) return ZEILEN;
+  return [...ZEILEN, ['Wege mit Bus und Bahn, werktags 7–9 Uhr'], ...Z.map((z) => ['Nach ' + String(z.name).split(',')[0], (D) => { const w = D.W && D.W[zielKey(z)];
+    if (w === undefined) return { t: '…' }; if (!w || w.fehler) return nicht; const o = w.oepnv;
+    return o ? { t: 'typisch ' + o.typisch_min + ' Min.', s: 'schnellste ' + o.schnellste_min + ' Min., ' + (o.umstiege_schnellste ? o.umstiege_schnellste + (o.umstiege_schnellste === 1 ? ' Umstieg' : ' Umstiege') : 'ohne Umstieg') + '; Rad etwa ' + w.rad_min + ' Min.' }
+      : { t: 'keine Verbindung', s: (w.grund || '') + ' Rad etwa ' + w.rad_min + ' Min.' }; }, 'DELFI-Fahrplan, gtfs.de; Fuß und Rad geschätzt'])];
 }
 
 // Zeilen: Name, Gruppe, Funktion (Daten) -> { t: Text, s: Zusatz, w: Hinweis auf Gefahr oder Überschreitung }

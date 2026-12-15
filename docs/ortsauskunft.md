@@ -119,6 +119,17 @@ Die Kurzliste ordnet ihre Zahlen ein, ohne eine Note zu vergeben.
 - Ohne Note und ohne Hervorhebung des Besten; markiert (`warn`) sind nur Lage in Gefahrenflächen, Radon, Starkregen ab 30 cm und Lärm über der WHO-Empfehlung.
 - `v1/standort`: Jeder Block wartet höchstens 15 Sekunden (`versuch`, `BFG_FRIST`). Die Dienste der BfG und das DGM200 des BKG hingen am 15. Dezember 2026 eine Minute und antworteten dann mit 502; vorher dauerte die ganze Antwort deshalb über 60 Sekunden.
 
+## Wegezeiten (1.158.0, 15. Dezember 2026)
+
+Wunsch des Nutzers („Wegezeiten bauen“, Bürgersicht G: „Wie lange brauche ich zur Arbeit?“).
+
+- **Rechnung im Browser**, nicht in einer Function: Das Cloudflare-Konto hat keinen Workers-Bezahltarif (über die API geprüft am 15. Dezember 2026), Functions haben damit 10 ms Rechenzeit je Anfrage. Deshalb gibt es kein `v1/wege`; die Daten liegen offen unter `public/data/wege/` und sind in `doku.html#wege` beschrieben.
+- **Daten:** `python3 tools/wege/build.py [zip]` aus demselben DELFI-GTFS wie die Haltestellen (Stichtag Dienstag aus `stichtage()`): alle Verbindungen mit Abfahrt 6:50 bis 10:00 Uhr, Steige je Haltestelle zusammengefasst, Fußwege zum Umsteigen bis 400 m. 3,2 Millionen Verbindungen, 1.418 Kacheln von 0,2 Grad, 73 MB; die dichteste Kachel (Berlin) 1,5 MB, komprimiert rund 0,5 MB. Nicht gebündelt (der Browser lädt einzeln), in `_headers` einen Tag zwischengespeichert. Nicht im wöchentlichen Workflow; nach einem neuen Fahrplan von Hand laufen lassen. Der Abruf `latest.zip` vom 15. Dezember 2026 war mit 1,6 statt 2,8 GB `stop_times.txt` auffällig klein und wurde nicht verwendet.
+- **Rechnung:** `public/app/wege.js`, `rechne(a, b, laden)`: Connection Scan über die Kacheln im Rechteck um Start und Ziel (plus 0,1 Grad Breite, 0,15 Grad Länge), Abfahrt von der Haustür alle 10 Minuten von 7 bis 9 Uhr, Zugang zu Halten bis 1 km (Luftlinie mal 1,3, 4,5 km/h), Umsteigen am selben Halt 2 Minuten. „Typisch“ = Median der Reisezeiten ab Haustür, „schnellste“ = kürzeste Verbindung. Rad (15 km/h) und Fuß aus der Luftlinie geschätzt. Bis 60 km Luftlinie. In Node gemessen 2 bis 140 ms je Paar.
+- **Ziele:** `public/app/ziele.js`, höchstens drei, lokaler Speicher `wegeZiele`; Eingabe mit Photon, ersatzweise `v1/adresse`.
+- **Anzeige:** Kurzliste Zeile `#rwz` (ohne Ziel eine Einladung, eins festzulegen; in `SUMWEG` und den Lebenslagen Wohnung und ohne Auto), Abschnitt „Wegezeiten“ (`#wzf`, `wegeort.js`: Formular, je Ziel typisch, schnellste mit Abschnitten, Liste der Verbindungen). Im Adressvergleich und im Bogen „Zum Mitnehmen“ je Ziel eine Zeile (`zeilen()` in `zeilen.js`), auf der Seite Vergleichen ein eigenes Formular für die Ziele.
+- Quelle in `quellen.html#wege`.
+
 ## Zum Mitnehmen (1.157.0, 15. Dezember 2026)
 
 Wunsch des Nutzers („Bericht zum Mitnehmen“, Bürgersicht F3): ein Bogen für die Besichtigung, der auf dem Handy gut aussieht und den Vergleich enthält. `public/mitnehmen.html` mit `public/app/mitnehmen.js`, ohne Kopfleiste wie `bericht.html` (beide in `OHNE` in `tools/seiten/kopf.py` und im Test ausgenommen).
