@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle. Quellen mit nutzung \"nur nicht kommerziell\" dürfen nur nicht kommerziell genutzt werden (Bedingung in nutzungsbedingung); die Schnittstelle gibt sie nur mit nutzung=nichtkommerziell aus.",
- "anzahl": 109,
+ "anzahl": 110,
  "quellen": [
   {
    "id": "vergabe",
@@ -1183,6 +1183,18 @@
    "stand": "Jahr 2024, Berechnungsstand August 2025, erschienen im November 2026; erscheint jährlich",
    "verarbeitung": "Tabelle 2.4 unverändert übernommen: verfügbares Einkommen der privaten Haushalte je Einwohner.",
    "grenzen": "Ein Durchschnitt über alle Einwohner, kein Lohn und kein Haushaltseinkommen; wenige sehr hohe Einkommen heben den Wert eines Kreises deutlich. Die Werte des jüngsten Jahres sind vorläufig und werden bei Revisionen geändert. Nichts unterhalb des Kreises.",
+   "nutzung": "offen"
+  },
+  {
+   "id": "wohnungsmarkt",
+   "titel": "Wohnungsmarkt aktuell",
+   "gruppe": "Je Kreis",
+   "url": "https://ec.europa.eu/eurostat/data/database",
+   "herausgeber": "Eurostat mit Daten des Statistischen Bundesamts: Häuserpreisindex (Tabelle prc_hpi_q), Harmonisierter Verbraucherpreisindex nach ECOICOP 2 (prc_hicp_minr, tatsächlich gezahlte Wohnungsmieten und alle Waren und Dienstleistungen), Baugenehmigungen für Wohnungen in Wohngebäuden ohne Wohnheime (sts_cobp_m)",
+   "lizenz": "Eurostat: CC BY 4.0; Regionalstatistik: dl-de/by-2-0",
+   "stand": "Kaufpreise 2. Quartal 2026, Mieten und Verbraucherpreise Oktober 2026, Baugenehmigungen September 2026, Wohnungsbestand 31.12.2025; abgerufen am 15. Dezember 2026",
+   "verarbeitung": "Veränderung zum Vorjahr aus den Indexständen; bei den Baugenehmigungen die Summe der letzten zwölf Monate gegen die zwölf Monate davor, weil die Monatswerte stark schwanken. Im Kreis: Wohnungen je 1.000 Einwohner, Neubau aus der Reihe der Baugenehmigungen und Baulandpreise aus der Kaufwertestatistik (tools/wohnungsmarkt/build.py, vierteljährlich neu).",
+   "grenzen": "Die Preisreihen gelten nur für ganz Deutschland; regionale Indizes für Kreistypen veröffentlicht das Statistische Bundesamt nur in der Datenbank GENESIS, deren Gastzugang die Abfrage ablehnt. Der Mietindex misst alle laufenden Mietverträge, nicht die Angebotsmieten bei Neuvermietung, die Immobilienportale erheben und nicht offen bereitstellen.",
    "nutzung": "offen"
   },
   {

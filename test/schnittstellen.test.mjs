@@ -305,3 +305,21 @@ const ort = await import('../functions/api/v1/ort.js');
   assert.ok(!t.bodenrichtwert && !t.schulen, 'ohne INKAR keine Zeilen');
   for (const zs of Object.values(t)) for (const z of zs) assert.ok(z.quelle && z.lizenz, 'Quelle und Lizenz je Zeile: ' + z.name);
 }
+
+// Wohnungsmarkt: Deutschland-Reihen mit Vorjahresvergleich, Kreisblock aus Bestand, Neubau und Bauland
+{
+  const wm = await import('../functions/api/v1/wohnungsmarkt.js');
+  const r = { name: 'x', einheit: 'Index', zeit: ['2024-Q1', '2024-Q2', '2025-Q1', '2025-Q2'], werte: [100, 120, 110, 114.4] };
+  const l = wm.lage(r);
+  assert.equal(l.veraenderung_vorjahr_prozent, -4.7, 'Vorjahr: gleiches Quartal ein Jahr davor');
+  assert.equal(l.hoechststand.zeit, '2024-Q2'); assert.equal(l.zeit_text, '2. Quartal 2025');
+  const m = { zeit: Array.from({ length: 24 }, (_, i) => '20' + (24 + Math.floor(i / 12)) + '-' + String(i % 12 + 1).padStart(2, '0')), werte: [...Array(12).fill(100), ...Array(12).fill(110)] };
+  assert.deepEqual([wm.zwoelfMonate(m).veraenderung_prozent, wm.zwoelfMonate(m).gegenueber_2021_prozent], [10, 10]);
+  const res = await wm.onRequestGet(ctx('/api/v1/wohnungsmarkt?kreis=09162&reihen=nein')), j = await res.json();
+  assert.equal(res.status, 200);
+  for (const k of ['kaufpreise', 'mieten', 'baugenehmigungen']) assert.ok(j.deutschland[k].wert > 0 && j.deutschland[k].zeit && !j.deutschland[k].reihe, k);
+  assert.ok(j.kreis.bestand.wohnungen > 500000 && j.kreis.neubau.jahr && j.kreis.bauland.jahr && j.lizenz && j.quelle, 'Kreis München');
+  assert.equal((await wm.onRequestGet(ctx('/api/v1/wohnungsmarkt?kreis=1234'))).status, 400);
+  const de = await (await wm.onRequestGet(ctx('/api/v1/wohnungsmarkt'))).json();
+  assert.ok(de.kreis === null && de.deutschland.mieten.reihe.werte.length > 100, 'ohne Ort nur Deutschland, mit Reihen');
+}
