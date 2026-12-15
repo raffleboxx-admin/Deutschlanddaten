@@ -27,6 +27,13 @@ Bewertungen in diesem Text sind Einschätzungen [E]. Gemessenes ist mit [M] mark
 
 ### A. Die erste Antwort beantwortet nicht meine Frage
 
+**Umgesetzt in 1.150.2** (Wunsch des Nutzers: „Was ich nicht auf Google finde, ist wichtig“): `sumOrdnen()` in `app.js` ordnet die Kurzliste.
+- Ganz oben steht eine geltende Warnung.
+- Danach folgt „Zu dieser Adresse, aus amtlichen Daten“: Grundstück, Lärm, Bodenrichtwert, Unfälle, Miete, Internet, Mobilfunk, Baustellen.
+- Dann „Unterwegs und in der Nähe“.
+- Ruhige Momentwerte stehen in einer Zeile „Jetzt“, die sich aufklappen lässt.
+- Die Themenknöpfe der Startseite beginnen mit Lärm, Hochwasser, Bodenrichtwert und Bebauungsplan.
+
 - **[M] Was oben steht:** Auf dem Handy sieht man nach der Suche zuerst Karte und Straßennamen. Darunter folgen vier Zeilen, die fast immer „nichts“ sagen:
   - keine Wetterwarnung
   - trocken
