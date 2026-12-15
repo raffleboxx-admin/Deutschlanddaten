@@ -56,6 +56,8 @@ export const THEMEN = [
   // Umwelt und Lärm
   ['emissionen', 'Industriebetriebe mit Emissionen (PRTR)', 'Umwelt und Lärm', '/api/v1/emissionen', (j) => abg(j, j.anzahl > 0)],
   ['klima', 'Klima 1991–2020 und Bodenfrost', 'Umwelt und Lärm', '/api/v1/klima', (j) => (j.klima_1991_2020 && j.klima_1991_2020.werte && j.klima_1991_2020.werte.temperatur_jahr.wert != null ? ['ja', j.boden_aktuell && j.boden_aktuell.fehler ? 'Bodenwerte fehlen' : ''] : ['fehler', 'kein Klimawert'])],
+  ['gruen', 'Grünflächen und Wald in der Nähe', 'Umwelt und Lärm', '/api/v1/gruen', (j) => (j.gruen && j.gruen.fehler ? ['fehler', j.gruen.fehler] : ['ja', ''])],
+  ['gruen.stadtklima', 'Stadtklima (Wärmebelastung Tag und Nacht)', 'Umwelt und Lärm', '/api/v1/gruen', (j) => (!j.stadtklima ? ['fehler', ''] : j.stadtklima.fehler ? ['fehler', j.stadtklima.fehler] : j.stadtklima.fehlt ? ['fehlt', ''] : ['ja', ''])],
   ['laerm.schiene', 'Lärm Schiene', 'Umwelt und Lärm', '/api/v1/laerm', (j) => (j.schiene && j.schiene.fehler ? ['fehler', j.schiene.fehler] : ['ja', ''])],
   ['laerm.strasse', 'Lärm Straße', 'Umwelt und Lärm', '/api/v1/laerm', (j) => (!j.strasse ? ['fehler', ''] : j.strasse.fehler ? ['fehler', j.strasse.fehler] : abg(j.strasse))],
   ['baeume', 'Straßenbäume', 'Umwelt und Lärm', '/api/v1/baeume', (j) => abg(j, j.anzahl > 0)],

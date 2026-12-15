@@ -339,3 +339,25 @@ const ort = await import('../functions/api/v1/ort.js');
   assert.ok(d.stadt === 'Dortmund' && d.gefunden && d.art === 'mieten_stadtbezirk' && d.mieten.alle.median > 4 && d.mieten.alle.anzahl >= 100 && d.stadt_gesamt.alle.anzahl > 2000, 'Dortmund');
   console.log('wohnlage Dateien ok:', w.wohnlage, b.wohnlage, d.stadtbezirk);
 }
+// Grün und Hitze: Rechnung im 100-m-Raster mit künstlichen Blöcken, Einstufung der Stadtklima-Werte, v1/gruen mit echten Dateien
+{
+  const { gruenUm, hitzeUndGruen } = await import('../lib/gruen.js');
+  const sk = await import('../lib/stadtklima.js');
+  const R = { x0: 0, y0: 0, zelle_m: 100, block: 100 }, b = new Uint8Array(2500);
+  const setze = (e, cx, cy) => { const p = cy * 100 + cx; b[e * 1250 + (p >> 3)] |= 1 << (p & 7); };
+  setze(0, 53, 50); setze(1, 50, 60); // Grün 300 m östlich, Wald 1 km nördlich
+  const g = await gruenUm(R, 5050, 5050, async (bx, by) => (bx === 0 && by === 0 ? b : null));
+  assert.equal(g.gruenflaeche_m, 250); assert.equal(g.wald_m, 950); assert.ok(g.anteil_gruen_prozent > 0 && g.anteil_wald_prozent === 0, JSON.stringify(g));
+  const g2 = await gruenUm(R, 5350, 5050, async () => b); assert.equal(g2.gruenflaeche_m, 0, 'im Park');
+  assert.equal(sk.petStufe(45.6), 'extreme Wärmebelastung'); assert.equal(sk.petStufe(30), 'mäßige Wärmebelastung'); assert.equal(sk.petStufe(null), null);
+  assert.equal(sk.klartext('> 39 °C - <= 41 °C - starke Belastung'), 'starke Belastung');
+  assert.equal(await sk.stadtklimaAm(11.575, 48.137), null, 'München nicht angebunden');
+  const { existsSync } = await import('node:fs');
+  if (existsSync(new URL('../public/data/gruen/meta.json', import.meta.url))) {
+    const h = await hitzeUndGruen(ctx('/api/v1/gruen'), 13.3600, 52.5130); // Tiergarten
+    assert.equal(h.gruen.gruenflaeche_m, 0, 'Tiergarten ist Park'); assert.ok(h.gruen.who_empfehlung_erfuellt && h.gruen.lizenz === 'ODbL 1.0');
+    assert.ok(h.hitze.heisse_tage > 5 && h.hitze.sommertage > h.hitze.heisse_tage, 'Hitze');
+    assert.ok(h.deutschland && h.deutschland.einwohner_mit_gruen_300m_prozent > 30 && h.deutschland.einwohner_mit_gruen_300m_prozent < 100, 'Deutschland');
+    console.log('gruen ok:', JSON.stringify(h.gruen).slice(0, 120), h.hitze.heisse_tage, JSON.stringify(h.deutschland));
+  }
+}

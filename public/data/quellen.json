@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle. Quellen mit nutzung \"nur nicht kommerziell\" dürfen nur nicht kommerziell genutzt werden (Bedingung in nutzungsbedingung); die Schnittstelle gibt sie nur mit nutzung=nichtkommerziell aus.",
- "anzahl": 113,
+ "anzahl": 115,
  "quellen": [
   {
    "id": "vergabe",
@@ -540,6 +540,30 @@
    "stand": "Mittel über 1991–2020; Bodenwerte täglich, mit ein bis zwei Tagen Verzug",
    "verarbeitung": "Klima: Die Raster des DWD (Gauß-Krüger, 1 km) werden auf die Zellen des Zensus-Gitters übertragen; je Zelle gilt der Wert der DWD-Zelle, in der ihre Mitte liegt. Übernommen sind Lufttemperatur (Jahr, Januar, Juli), Niederschlag (Jahr, Sommer, Winter), Sonnenscheindauer, Globalstrahlung, Frost-, Eis-, Sommer- und heiße Tage sowie Tage mit Schneedecke. Boden: Der Server holt bei Abfrage die Tagesdatei der nächsten von rund 480 Stationen (derived_germany/soil) und nennt den jüngsten Tag: Frosteindringtiefe am Mittag, Auftauschicht, Bodentemperatur in 5, 10, 20, 50 und 100 cm Tiefe, Bodenfeuchte unter Gras für lehmigen Schluff und Sand.",
    "grenzen": "Die Klimawerte sind aus Messungen interpolierte Mittel über 30 Jahre und sagen nichts über ein einzelnes Jahr; in Tälern, an Hängen und in der Stadt kann es am Ort deutlich anders sein. Die Bodenwerte rechnet der DWD mit Modellen (AMBETI, AMBAV) für einen typischen unbewachsenen Boden am Ort der Station, nicht für das Grundstück; Schnee, Bewuchs, Bodenart und Versiegelung ändern Frost und Feuchte stark. Für Frostschutzschichten und Gründungstiefen gelten die Regelwerke und Frosteinwirkungszonen, nicht diese Werte.",
+   "nutzung": "offen"
+  },
+  {
+   "id": "gruen",
+   "titel": "Grünflächen und Wald in der Nähe",
+   "gruppe": "Für Bauunternehmen",
+   "url": "https://www.openstreetmap.org/copyright",
+   "herausgeber": "OpenStreetMap-Mitwirkende · openstreetmap.org/copyright; Maßstab: WHO Regional Office for Europe, Urban green spaces – a brief for action (2017)",
+   "lizenz": "ODbL 1.0; die aufbereiteten Raster unter /data/gruen/ ebenfalls unter ODbL",
+   "stand": "Auszug Deutschland vom Datum in /data/gruen/meta.json; von Hand erneuert mit python3 tools/gruen/build.py",
+   "verarbeitung": "Flächen ab 1 ha: als Grünfläche zählen Parks (leisure=park), Allmenden, Erholungs- und Dorfwiesen und benannte Gärten, ohne Flächen mit access=private oder no; als Wald landuse=forest und natural=wood. Sie werden auf das 100-m-Raster des Zensus-Gitters (EPSG:3035) übertragen; eine Zelle zählt, wenn ihre Mitte in der Fläche liegt. Am Punkt: Luftlinie zur nächsten Zelle mit Grün oder Wald bis 1 km, auf 50 m gerundet, und Anteil der Zellen mit Grün und Wald im Umkreis von 500 m. Die Empfehlung der WHO Europa (Grünfläche ab 1 ha in höchstens 300 m) gilt als erfüllt, wenn eine Grünfläche oder ein Wald in 300 m liegt. Der Anteil der Einwohner Deutschlands, für die das gilt, ist mit den Einwohnern des Zensus 2022 je 100-m-Zelle gerechnet (Zellmitte bis 350 m).",
+   "grenzen": "OpenStreetMap ist von Freiwilligen erfasst und nicht vollständig; ob eine Fläche frei zugänglich ist, ist nur so gut wie die Angabe dort. Friedhöfe, Kleingärten, Privatgärten, Straßengrün, Felder und Wasserflächen zählen nicht, Flächen unter 1 ha auch nicht. Luftlinie, kein Fußweg: Bahnlinien, Flüsse und Autobahnen ohne Querung verlängern den Weg. Das Raster macht kleine und schmale Flächen ungenau.",
+   "nutzung": "offen"
+  },
+  {
+   "id": "stadtklima",
+   "titel": "Wärme in der Stadt: Klimaanalysen",
+   "gruppe": "Für Bauunternehmen",
+   "url": "https://www.wms.nrw.de/umwelt/klimaanpassung_klimaanalyse?SERVICE=WMS&amp;REQUEST=GetCapabilities",
+   "herausgeber": "Nordrhein-Westfalen: Landesamt für Natur, Umwelt und Klima (LANUK), Klimaanalyse NRW",
+   "lizenz": "NRW und Berlin dl-de/zero-2-0; Hamburg dl-de/by-2-0, Quellenvermerk: Freie und Hansestadt Hamburg, Behörde für Umwelt, Klima, Energie und Agrarwirtschaft",
+   "stand": "NRW 2026, Berlin 2022, Hamburg 2023; abgefragt bei Bedarf, einen Tag zwischengespeichert",
+   "verarbeitung": "Der Server fragt am Punkt ab: in NRW das Raster der gefühlten Temperatur (PET) um 14 Uhr und der Lufttemperatur um 4 Uhr für einen extremen Sommertag sowie die Handlungspriorität der Planungshinweiskarte; in Berlin und Hamburg die Bewertung der Blöcke und Verkehrsflächen für Tag und Nacht mit PET um 14 Uhr und Lufttemperatur um 4 Uhr. Die Einstufung der PET in NRW ist nach VDI 3787 Blatt 2 gerechnet (über 23 °C schwache, über 29 °C mäßige, über 35 °C starke, über 41 °C extreme Wärmebelastung); in Berlin und Hamburg ist sie die des Herausgebers. Die Betroffenheitsanalyse NRW bleibt weg, weil sie auf Angaben über Bewohner beruht.",
+   "grenzen": "Modellrechnungen für einen heißen, windschwachen Sommertag, keine Messungen; jedes Land rechnet mit eigenem Modell und eigenen Annahmen, die Werte sind zwischen ihnen nicht vergleichbar. Sie gelten für Block, Fläche oder Rasterzelle, nicht für die Wohnung: Dachgeschoss, Lage der Fenster und Dämmung bestimmen die Hitze drinnen. Bisher nur NRW, Berlin und Hamburg; weitere Klimaanalysen (etwa Baden-Württemberg) sind gefunden, aber noch nicht angebunden.",
    "nutzung": "offen"
   },
   {

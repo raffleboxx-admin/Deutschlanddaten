@@ -1,0 +1,34 @@
+{
+ "quelle": "OpenStreetMap-Mitwirkende",
+ "quelle_url": "https://www.openstreetmap.org/copyright",
+ "lizenz": "ODbL 1.0",
+ "stand": "OpenStreetMap-Daten vom 2026-12-09",
+ "abruf": "2026-12-15",
+ "raster": {
+  "x0": 4031000,
+  "y0": 2689000,
+  "zelle_m": 100,
+  "block": 100,
+  "spalten": 6720,
+  "zeilen": 8640
+ },
+ "ebenen": [
+  {
+   "id": "gruen",
+   "name": "Park oder andere öffentliche Grünfläche ab 1 ha",
+   "flaechen": 17660,
+   "zellen": 90039,
+   "km2": 910
+  },
+  {
+   "id": "wald",
+   "name": "Wald ab 1 ha",
+   "flaechen": 309232,
+   "zellen": 11695072,
+   "km2": 117550
+  }
+ ],
+ "mindestflaeche_m2": 10000,
+ "bloecke": 3888,
+ "hinweis": "Flächen ab 1 ha aus OpenStreetMap, von Freiwilligen erfasst und nicht vollständig; Privatgärten, Friedhöfe, Kleingärten, Straßengrün und Felder zählen nicht. Raster 100 m: eine Zelle zählt, wenn ihre Mitte in der Fläche liegt. Ob eine Fläche frei zugänglich ist, ist nur so gut wie die Angabe in OpenStreetMap."
+}
