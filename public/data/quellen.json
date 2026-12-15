@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle. Quellen mit nutzung \"nur nicht kommerziell\" dürfen nur nicht kommerziell genutzt werden (Bedingung in nutzungsbedingung); die Schnittstelle gibt sie nur mit nutzung=nichtkommerziell aus.",
- "anzahl": 116,
+ "anzahl": 118,
  "quellen": [
   {
    "id": "vergabe",
@@ -168,6 +168,30 @@
    "stand": "laufend beim Dienst abgefragt (Tagescache)",
    "verarbeitung": "Am Punkt werden gelesen: spezifischer Nutzwärmebedarf der Wohngebäude im Gebäudecluster (kWh je m² Wohnfläche und Jahr) und Wärmedichte im Baublock (Bedarf aller Gebäude je m² Baublockfläche und Jahr), jeweils unsaniert und nach konventioneller Sanierung (EnEV 2014), sowie der Anteil der Gebäude der Gebietseinheit, die theoretisch mit einer Luft- oder Erdwärmepumpe beheizt werden könnten. Die Einheit der Wärmedichte ergibt sich aus Bedarf geteilt durch Blockfläche; den absoluten Bedarf gibt der Dienst in kWh je Jahr aus, obwohl die Beschreibung MWh nennt.",
    "grenzen": "Nur Hamburg. Rechenwerte für Gebäudegruppen, kein gemessener Verbrauch eines Hauses. Das Wärmepumpenpotenzial ist laut Stadt ein erster Anhaltspunkt und ersetzt keine Planung vor Ort.",
+   "nutzung": "offen"
+  },
+  {
+   "id": "angebote",
+   "titel": "Freie Gewerbeflächen und Leerstand (offene Börsen)",
+   "gruppe": "Für Bauunternehmen",
+   "url": "https://maps.gelsenkirchen.de/geoserver/infrastrukturdatenbank/ogc/features/v1/collections/gewerbe-leerstand/items?f=json",
+   "herausgeber": "Stadt Gelsenkirchen, Infrastrukturdatenbank: Gewerbe-Leerstand (OGC API Features); Rhein-Kreis Neuss: Gewerbeflächen (Open-Data-Portal, Gewerbeflächenportal des Kreises); gwSaar Gesellschaft für Wirtschaftsförderung Saar: Gewerbeflächen Saarland, verfügbare freie Flächen (WFS im Geoportal Saarland)",
+   "lizenz": "Gelsenkirchen und Rhein-Kreis Neuss: Datenlizenz Deutschland – Zero – 2.0 (dl-de/zero-2-0); Saarland: CC BY 4.0, Namensnennung „gwSaar, Geoportal Saarland“",
+   "stand": "Wöchentlich neu geladen (/data/angebote.json, Abrufdatum je Quelle in der Datei); Rhein-Kreis Neuss täglich aktualisiert, Gelsenkirchen laut Katalog zuletzt im Oktober 2026, Saarland im November 2026.",
+   "verarbeitung": "Aus Gelsenkirchen nur Adresse, Lage und Art der leeren Einheit; Telefonnummern, E-Mail-Adressen und Internetseiten früherer Nutzer werden nicht übernommen. Aus dem Rhein-Kreis Neuss nur Flächen mit Verfügbarkeit (sofort, bis 2 Jahre, 2–5 Jahre, Option), mit Exposé-Link, wenn vorhanden. Flächen werden auf ihren Mittelpunkt verkürzt.",
+   "grenzen": "Nur drei Gebiete veröffentlichen ihre Börsen als offene Daten; für alle anderen Orte bleibt der Abschnitt leer. Wohnungen und Häuser aus Portalen (ImmoScout24, Immowelt, Kleinanzeigen), Wohnungsunternehmen, Angebote des Bundes und der Länder, Zwangsversteigerungen und Insolvenzverkäufe sind nicht enthalten, weil deren Bedingungen die Übernahme nicht erlauben; für den Bund und die Zwangsversteigerungen gibt die Seite nur Verweise. Ob eine Fläche noch frei ist, weiß nur die anbietende Stelle.",
+   "nutzung": "offen"
+  },
+  {
+   "id": "mietenstufen",
+   "titel": "Wohngeld-Mietenstufen",
+   "gruppe": "Für Bauunternehmen",
+   "url": "https://www.gesetze-im-internet.de/wogv/anlage.html",
+   "herausgeber": "Bundesministerium für Wohnen, Stadtentwicklung und Bauwesen: Wohngeldverordnung, Anlage zu § 1 Abs. 3 (Mietenstufen ab 1. Januar 2023); Entwurf der neuen Anlage „ab dem 1. Januar 2027“ in Bundesrats-Drucksache 474/26",
+   "lizenz": "Amtliches Werk nach § 5 Abs. 1 UrhG, frei",
+   "stand": "Geltende Stufen: Wohngeldstatistik Ende 2019 und 2020, Gebietsstand 31. März 2021. Entwurf 2027: Wohngeldstatistik Ende 2023 und 2024, Gebietsstand 31. März 2025; noch nicht verkündet, kann sich ändern. Abruf 15. Dezember 2026.",
+   "verarbeitung": "Die Tabellen nennen Gemeinden ab 10.000 Einwohnern einzeln und alle übrigen über ihren Kreis, nur mit Namen. Zugeordnet über Land und Namen an die Gemeinden der Regionalstatistik (Gebietsstand 1. Januar 2026); abweichende Schreibweisen von Hand (/data/mietenstufen.json).",
+   "grenzen": "Die Stufe sagt, bis zu welcher Miete das Wohngeld rechnet, und spiegelt das Mietniveau der Wohngeldhaushalte; sie ist keine Miete für eine bestimmte Wohnung. Bei Gemeinden, die seit 2021 zusammengelegt wurden, kann die Zuordnung abweichen. Die Höchstbeträge je Stufe stehen in Anlage 1 zum Wohngeldgesetz und sind hier nicht übernommen.",
    "nutzung": "offen"
   },
   {

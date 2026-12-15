@@ -1,6 +1,7 @@
 // node test/schnittstellen.test.mjs  (npm test führt alle Dateien aus): Schnittstellenverzeichnis, Bündel, Bodenrichtwert, Lärm, Breitband, Mobilfunk, Gemeinden, Gebäude
 import assert from 'node:assert/strict';
 import { ctx } from './hilfe.mjs';
+import { readFileSync as lesen } from 'node:fs';
 const ort = await import('../functions/api/v1/ort.js');
 
 // Schnittstellenverzeichnis: jede Datei unter functions/api steht in lib/openapi.js und umgekehrt; die Beispiele antworten
@@ -25,7 +26,7 @@ const ort = await import('../functions/api/v1/ort.js');
   assert.equal(uebersicht('https://example.test').schnittstellen.length, ENDPUNKTE.length);
   // Felder aus dem Verzeichnis müssen in der Antwort vorkommen (nur Schnittstellen, die ohne fremde Dienste antworten)
   const hat = (obj, pfad) => { let c = [obj]; for (const t of pfad.split('.')) { const arr = t.endsWith('[]'), k = t.replace('[]', ''); c = c.flatMap((x) => { if (x == null || x === 'leer') return x === 'leer' ? ['leer'] : []; const v = x[k]; return v === undefined ? [] : arr ? (Array.isArray(v) ? (v.length ? [v[0]] : ['leer']) : []) : [v]; }); if (!c.length) return false; } return true; };
-  const lokal = ['/api/v1/kreise', '/api/v1/bauprojekte', '/api/status', '/api/v1/vergabe', '/api/v1/energie', '/api/v1/haltestellen', '/api/v1/unfaelle', '/api/v1/gitter', '/api/v1/punkt', '/api/v1/kreis/{ags}', '/api/v1/quellen', '/api/v1/baupreise', '/api', '/api/openapi.json', '/api/v1/feed/vergabe', '/api/v1/feed/fristen', '/api/v1/gemeinde', '/api/v1/gemeinden', '/api/v1/breitband', '/api/v1/wuensche'];
+  const lokal = ['/api/v1/kreise', '/api/v1/bauprojekte', '/api/status', '/api/v1/vergabe', '/api/v1/energie', '/api/v1/haltestellen', '/api/v1/unfaelle', '/api/v1/gitter', '/api/v1/punkt', '/api/v1/kreis/{ags}', '/api/v1/quellen', '/api/v1/baupreise', '/api', '/api/openapi.json', '/api/v1/feed/vergabe', '/api/v1/feed/fristen', '/api/v1/gemeinde', '/api/v1/gemeinden', '/api/v1/breitband', '/api/v1/wuensche', '/api/v1/angebote', '/api/v1/mietenstufe'];
   for (const p of lokal) { const e = ENDPUNKTE.find((x) => x.pfad === p), f = dateien.find((d) => pfadVon(d) === p), mod = await import('../functions/api/' + f);
     const res = await mod.onRequestGet(ctx(beispiel(e), p.includes('{ags}') ? { ags: '02000' } : {})); assert.equal(res.status, 200, p);
     assert.equal(res.headers.get('access-control-allow-origin'), '*', p + ' ohne CORS');
@@ -369,4 +370,31 @@ const ort = await import('../functions/api/v1/ort.js');
   assert.ok(A.schwimmbad.gesucht_bis_m === 30000 && A.schwimmbad.naechste.length && !A.schwimmbad.naechste.some((x) => /ha?mm?am|sauna/i.test(x.name || '')), 'Schwimmbäder ohne Saunen');
   assert.ok(A.supermarkt.naechste.length && A.kita.naechste.length, 'alte Arten unverändert');
   console.log('umfeld spielplatz/schwimmbad ok:', A.spielplatz.anzahl_im_umkreis, A.schwimmbad.naechste[0].name);
+}
+// Wohngeld-Mietenstufe: Gemeinde einzeln, Kreis als Rückfall, Entwurf 2027; vollständige Zuordnung
+{ const m = await import('../functions/api/v1/mietenstufe.js'), W = await import('../lib/wohngeld.js'), J = JSON.parse(lesen(new URL('../public/data/mietenstufen.json', import.meta.url), 'utf8'));
+  const st = async (la, lo) => (await m.onRequestGet(ctx(`/api/v1/mietenstufe?lat=${la}&lon=${lo}`))).json();
+  const hh = await st(53.553, 9.9925), mu = await st(48.137, 11.575), fa = await st(49.0, 12.6);
+  assert.ok(hh.gefunden && hh.mietenstufe.stufe === 'VI' && hh.mietenstufe_2027.stufe === 'V' && hh.mietenstufe_2027.aenderung === 'niedriger', 'Hamburg VI, Entwurf V');
+  assert.equal(mu.mietenstufe.stufe, 'VII', 'München VII');
+  assert.ok(fa.gefunden && /^Kreis/.test(fa.mietenstufe.gilt_fuer), 'kleine Gemeinde über den Kreis');
+  assert.equal(J.unklar.length, 0, 'alle Zeilen der Anlage zugeordnet');
+  assert.ok(Object.keys(J.stufen['2023'].gemeinden).length > 1550 && Object.keys(J.stufen['2027'].kreise).length > 270);
+  assert.equal(W.stufeFuer(J.stufen['2023'], '99999999'), null);
+  assert.equal((await m.onRequestGet(ctx('/api/v1/mietenstufe?lat=1&lon=1'))).status, 400);
+  console.log('mietenstufe ok:', hh.mietenstufe.stufe, mu.mietenstufe.stufe, fa.gemeinde, fa.mietenstufe.stufe);
+}
+// Freie Flächen und Leerstand: offene Börsen, Verweise; keine Kontaktdaten
+{ const a = await import('../functions/api/v1/angebote.js'), J = JSON.parse(lesen(new URL('../public/data/angebote.json', import.meta.url), 'utf8'));
+  const an = async (q) => { const r = await a.onRequestGet(ctx('/api/v1/angebote?' + q)); return [r.status, await r.json()]; };
+  const [, ge] = await an('lat=51.5095&lon=7.0957'), [, hh] = await an('lat=53.553&lon=9.9925'), [, sl] = await an('lat=49.34&lon=7.03&radius=10000');
+  assert.ok(ge.abgedeckt && ge.anzahl_leerstand > 50 && ge.eintraege[0].entfernung_m < 200 && /Gelsenkirchen/.test(ge.eintraege[0].ort) && ge.eintraege[0].lizenz, 'Gelsenkirchen');
+  assert.ok(!hh.abgedeckt && hh.anzahl === 0 && hh.grund && hh.verweise.some((v) => /zvg-portal/.test(v.url)), 'Hamburg ohne Börse, mit Verweisen');
+  assert.ok(sl.abgedeckt && sl.anzahl_gewerbeflaechen > 0 && sl.radius_m === 10000, 'Saarland');
+  assert.equal((await an('lat=51.5&lon=7.1&radius=99999'))[0], 400);
+  assert.ok(!JSON.stringify(J.eintraege).match(/\+49|@|Telefon/), 'keine Kontaktdaten');
+  assert.ok(Object.values(J.quellen).every((q) => q.lizenz && q.kreise.length), 'Quellen mit Lizenz und Gebiet');
+  const k = await import('../lib/karte.js'), f = await k.karte(ctx('/api/v1/karte'), 'angebote', [6.9, 51.45, 7.2, 51.6]);
+  assert.ok(f.features.length > 100 && f.lizenz, 'Kartenebene');
+  console.log('angebote ok:', ge.anzahl, ge.eintraege[0].ort, sl.eintraege[0].titel);
 }

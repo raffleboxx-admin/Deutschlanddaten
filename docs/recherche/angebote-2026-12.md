@@ -34,6 +34,10 @@ Ergebnis vorweg: Es gibt **keine offene, bundesweite Quelle für Inserate**. Por
 | Baulückenkataster (§ 200 Abs. 3 BauGB): Krefeld, Köln (Baupotenziale), Elmshorn | sofort bebaubare Flurstücke, keine Angebote, keine Eigentümer | dl-de/zero-2-0 bzw. CC BY 4.0 | WFS, nicht im Einzelnen abgerufen |
 | Krefeld: Wohnungsangebot (Wohnberechtigungsschein) | angebotene geförderte Wohnungen | dl-de/zero-2-0 laut GovData | Schnittstelle `krefeld.de/www/wohnraum.nsf/apijson.xsp/…` liefert eine Fehlerseite |
 
+## Eingebaut (1.162.0, 15. Dezember 2026)
+
+Auf Wunsch des Nutzers: `v1/angebote` mit Gelsenkirchen, Rhein-Kreis Neuss und Saarland, Kartenebene, Abschnitt in der Ortsauskunft, Verweise auf BImA und ZVG-Portal; Einzelheiten in `docs/ortsauskunft.md`. Ludwigslust-Parchim und Schwerin (WFS mit Datenbankfehler), Kreis Kleve (gesperrt), Wesel (404) und Kloster Lehnin (veraltet) bei Gelegenheit erneut prüfen.
+
 ## Folgerung
 
 - Inserate von Portalen, Wohnungsunternehmen und Landesbetrieben: nur als Verweis, nie als Daten. Eine Genehmigung müsste der Nutzer selbst einholen (BImA, Justiz für das ZVG-Portal, BIM, BLB NRW, Immobilien Freistaat Bayern).

@@ -28,7 +28,7 @@ Offen:
 
 Seit 13. Dezember 2026 läuft jede Quelle für sich (`continue-on-error`, im wöchentlichen Schritt je Skript): Fällt eine aus, bleibt ihre alte Datei, die übrigen werden geprüft und gespeichert, und der letzte Schritt „Ausfälle melden“ lässt den Lauf trotzdem rot werden. Anlass: Vom 10. bis 12. Dezember 2026 scheiterten fünf Läufe nacheinander an einer Zeitüberschreitung beim Bekanntmachungsservice, und jedes Mal ging auch das schon Erneuerte (Baustellen, Arbeitsstellen) verloren. Das Alter jeder Datei steht in `/api/status`.
 
-Montags prüft der Schritt „Abdeckung je Land prüfen“ (`node tools/pruefung/abdeckung.mjs`) die Produktion: 38 Themen an zwei Orten je Land, Ergebnis in `public/data/abdeckung.json` und `docs/analyse/abdeckung-tabelle.md` (Auswertung in `docs/analyse/abdeckung.md`). Der Schritt macht den Lauf nicht rot; ✗ in der Tabelle sind ausgefallene Dienste, „–“ benannte Lücken. Ein neues Thema am Punkt gehört in `THEMEN` im Skript, ein neuer Prüfort in `ORTE`.
+Montags prüft der Schritt „Abdeckung je Land prüfen“ (`node tools/pruefung/abdeckung.mjs`) die Produktion: alle Themen aus `THEMEN` (seit 1.162.0 55) an zwei Orten je Land, Ergebnis in `public/data/abdeckung.json` und `docs/analyse/abdeckung-tabelle.md` (Auswertung in `docs/analyse/abdeckung.md`). Der Schritt macht den Lauf nicht rot; ✗ in der Tabelle sind ausgefallene Dienste, „–“ benannte Lücken. Ein neues Thema am Punkt gehört in `THEMEN` im Skript, ein neuer Prüfort in `ORTE`.
 
 ## Vergabe in D1 einrichten (vorbereitet am 13. Dezember 2026)
 

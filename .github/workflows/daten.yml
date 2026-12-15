@@ -64,6 +64,7 @@ jobs:
           python3 tools/dwd/stationen.py || echo "DWD-Stationen: Abruf gescheitert, die alte Datei bleibt"
           python3 tools/wirtschaft/build.py || echo "Wirtschaft: Abruf gescheitert, die alte Datei bleibt"
           python3 tools/ladesaeulen/build.py || echo "Ladesäulen: Abruf gescheitert, die alten Dateien bleiben"
+          python3 tools/angebote/build.py || echo "Flächen- und Leerstandsbörsen: Abruf gescheitert, die alte Datei bleibt"
           if [ -n "$fehler" ]; then echo "Gescheitert:$fehler"; exit 1; fi
       - name: Abdeckung je Land prüfen (montags, gegen die Produktion)
         continue-on-error: true

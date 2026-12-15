@@ -35,6 +35,7 @@ export const THEMEN = [
   ['bodenrichtwert', 'Bodenrichtwert', 'Grundstück und Planung', '/api/v1/bodenrichtwert', (j) => abg(j, (j.werte || []).length > 0)],
   ['immobilienrichtwert', 'Immobilienrichtwert (Kaufpreis je m² Wohnfläche)', 'Grundstück und Planung', '/api/v1/immobilienrichtwert', (j) => abg(j, (j.werte || []).length > 0)],
   ['wohnlage', 'Wohnlage nach Mietspiegel', 'Grundstück und Planung', '/api/v1/wohnlage', (j) => abg(j, !!j.gefunden)],
+  ['mietenstufe', 'Wohngeld-Mietenstufe der Gemeinde', 'Grundstück und Planung', '/api/v1/mietenstufe', (j) => (j.gefunden ? ['ja', 'Stufe ' + j.mietenstufe.stufe] : ['fehlt', j.grund || ''])],
   ['bebauungsplan', 'Bebauungsplan', 'Grundstück und Planung', '/api/v1/bebauungsplan', (j) => abg(j, j.anzahl > 0)],
   ['flurstueck', 'Flurstück', 'Grundstück und Planung', '/api/v1/flurstueck', (j) => abg(j, !!j.flurstueck)],
   ['satzungen', 'Satzungen (Stellplatz, Baumschutz)', 'Grundstück und Planung', '/api/v1/satzungen', (j) => abg(j)],
@@ -66,6 +67,7 @@ export const THEMEN = [
   // Bau und Aufträge
   ['ort.baustellen', 'Baustellen des Landes', 'Bau und Aufträge', '/api/v1/ort', (j) => { const b = j.baustellen && j.baustellen.land; return !b ? ['fehler', ''] : b.fehler ? ['fehler', b.fehler] : b.abgedeckt === false ? ['fehlt', b.hinweis || ''] : ['ja', ''] }],
   ['zwangsversteigerung', 'Zwangsversteigerung (Verweis)', 'Bau und Aufträge', '/api/v1/zwangsversteigerung', (j) => abg(j, !!j.plz)],
+  ['angebote', 'Freie Gewerbeflächen und Leerstand (offene Börsen)', 'Bau und Aufträge', '/api/v1/angebote', (j) => abg(j, j.anzahl > 0)],
   ['vergabe', 'Ausschreibungen 50 km', 'Bau und Aufträge', '/api/v1/vergabe', (j) => zahl(j.ausschreibungen && j.ausschreibungen.anzahl, 'offen')],
   ['bauprojekte', 'Arbeitsstellen Autobahn', 'Bau und Aufträge', '/api/v1/bauprojekte', (j) => ['ja', '']],
   ['energie', 'Energieanlagen in Planung', 'Bau und Aufträge', '/api/v1/energie', (j) => ['ja', '']],
@@ -126,15 +128,15 @@ export const BLICKWINKEL = [
   ['kauf', 'Hauskäufer und Eigentümer', 'Was darf ich hier bauen, was ist der Boden wert, droht Wasser, wie werde ich heizen?',
     ['bodenrichtwert', 'immobilienrichtwert', 'bebauungsplan', 'flurstueck', 'denkmal', 'standort.hochwassergefahr', 'standort.starkregen', 'wasserrecht', 'altlasten', 'waerme', 'laerm.strasse', 'laerm.schiene', 'standort.radon', 'gebaeude']],
   ['miete', 'Mieter und Umziehende', 'Wie laut ist es, was gibt es in der Nähe, wie komme ich weg, wie schnell ist das Netz?',
-    ['laerm.strasse', 'laerm.schiene', 'umfeld', 'haltestellen', 'sharing', 'parken', 'breitband', 'unfaelle', 'gesundheit', 'waldbrand', 'baeume', 'gemeinde', 'schulen', 'wohnlage', 'emissionen', 'krankenhaus']],
+    ['laerm.strasse', 'laerm.schiene', 'umfeld', 'haltestellen', 'sharing', 'parken', 'breitband', 'unfaelle', 'gesundheit', 'waldbrand', 'baeume', 'gemeinde', 'schulen', 'wohnlage', 'mietenstufe', 'emissionen', 'krankenhaus']],
   ['bau', 'Bauunternehmen', 'Wo gibt es Aufträge, kann ich morgen arbeiten, was steckt im Boden, wie komme ich hin?',
-    ['vergabe', 'bauwetter', 'boden', 'grundwasser', 'bohrungen', 'altlasten', 'georisiko', 'anfahrt', 'ort.baustellen', 'zaehlstellen', 'verkehrsmeldungen', 'flurstueck', 'bebauungsplan', 'bauprojekte', 'klima']],
+    ['vergabe', 'bauwetter', 'boden', 'grundwasser', 'bohrungen', 'altlasten', 'georisiko', 'anfahrt', 'ort.baustellen', 'zaehlstellen', 'verkehrsmeldungen', 'flurstueck', 'bebauungsplan', 'bauprojekte', 'klima', 'angebote']],
   ['plan', 'Architekten und Planungsbüros', 'Was gilt planungsrechtlich, welche Satzungen, welcher Baugrund, welche Wassergefahr?',
     ['bebauungsplan', 'flurstueck', 'satzungen', 'regionalplan', 'denkmal', 'boden', 'grundwasser', 'georisiko', 'wasserrecht', 'waerme', 'standort.starkregen', 'bohrungen', 'standort.geologie']],
   ['energie', 'Energieberater und Installateure', 'Geht Erdwärme, gibt es ein Wärmenetz, wie alt und wie beheizt sind die Gebäude?',
     ['waerme', 'solar', 'regionalplan', 'gebaeude', 'energie', 'standort.geologie', 'grundwasser', 'wasserrecht', 'boden']],
   ['presse', 'Redaktionen und Kommunen', 'Wie steht die Gemeinde da, wo wird gebaut und vergeben, wo passieren Unfälle?',
-    ['gemeinde', 'kennzahlen', 'wirtschaft', 'unfaelle', 'gitter', 'gebaeude', 'vergabe', 'ort.baustellen', 'schulen', 'wahl', 'radzaehlung']],
+    ['gemeinde', 'kennzahlen', 'wirtschaft', 'unfaelle', 'gitter', 'gebaeude', 'vergabe', 'ort.baustellen', 'schulen', 'wahl', 'radzaehlung', 'angebote', 'mietenstufe']],
 ];
 const DA = new Set(['ja', 'leer']);
 // Einwohner je Land aus den Kreisdaten des Projekts (Summe der Kreise; Grundlage der Häufigkeitszahlen, Zensus 2022)
