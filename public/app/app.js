@@ -801,8 +801,10 @@ const photon=async(t)=>{const r=await ortsuche('https://photon.komoot.io/api/?q=
 const beispiele=n=>{const a=BEISPIELE.slice();for(let i=a.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[a[i],a[k]]=[a[k],a[i]]}return a.slice(0,n).map(x=>({a:x,b:'Beispielfrage',fill:x,bsp:true}))};
 async function search(){
   const raw=q.value.trim(); res=[];act=0;fail=false;
-  if(!raw){res=beispiele(5);draw();return}
-  const v=verstehen(raw),T=v.thema,ortq=T?v.ort:raw,tz=T?[]:themenZu(raw),themaVor=t=>({a:t.name+' …',b:'Thema: Ort dazuschreiben, z. B. „'+t.beispiel+'“',fill:t.name+' in ',thema:t});
+  const HV=HT&&!hero.hidden;if(!raw&&!HV){res=beispiele(5);draw();return}
+  let v=verstehen(raw);if(HV&&!v.thema)v={...v,thema:HT,ort:raw,zusammengesetzt:false}; // Thema aus den Knöpfen der Startseite
+  if(HV&&!raw){res=[{a:HT.name+' an meinem Standort',b:'Standort des Geräts verwenden, oder Ort und Adresse eintippen',geo:true,thema:HT}];draw();return}
+  const T=v.thema,ortq=T?v.ort:raw,tz=T?[]:themenZu(raw),themaVor=t=>({a:t.name+' …',b:'Thema: Ort dazuschreiben, z. B. „'+t.beispiel+'“',fill:t.name+' in ',thema:t});
   if(ortq.length<3){res=T?[{a:T.name+' an welchem Ort?',b:'Ort oder Adresse dazuschreiben, z. B. „'+T.beispiel+'“',fill:raw.replace(/\s*$/,' '),thema:T},{a:T.name+' an meinem Standort',b:'Standort des Geräts verwenden',geo:true,thema:T}]:tz.map(themaVor);draw();return}
   const my=++seq;if(tz.length){res=tz.map(themaVor);draw()}
   // Ganze Fragen ohne erkanntes Thema („wo kann mein kind lernen in kiel“) fragt die Seite gleich bei /api/v1/suche (Sprachmodell) an,
@@ -825,7 +827,7 @@ function pick(j){const r=res[j];if(!r)return;
   if(r.fill){q.value=r.fill;q.focus();search();return}
   fokusSetzen(r.thema&&r.thema.ziel&&r.thema.ziel[1]?r.thema:null);hits.innerHTML='';res=[];
   if(r.pin&&FOKUS&&FK[FOKUS.id]&&(r.pin.z||16)>=13)r.pin={...r.pin,z:Math.max(FK[FOKUS.id].z,r.pin.z||0)};
-  if(r.geo){q.blur();if(!navigator.geolocation)return;navigator.geolocation.getCurrentPosition(p=>{const i=kreisAt(p.coords.longitude,p.coords.latitude);if(i!=null)select(i,{lon:p.coords.longitude,lat:p.coords.latitude,label:'Mein Standort',z:15},true)},()=>{},{timeout:10000,maximumAge:60000});return}
+  if(r.geo){q.blur();if(!navigator.geolocation)return;navigator.geolocation.getCurrentPosition(p=>{const i=kreisAt(p.coords.longitude,p.coords.latitude);if(i!=null)select(i,{lon:p.coords.longitude,lat:p.coords.latitude,label:'Mein Standort',z:FOKUS&&FK[FOKUS.id]?Math.max(15,FK[FOKUS.id].z):15},true)},()=>{},{timeout:10000,maximumAge:60000});return}
   const i=kreisAt(r.pin.lon,r.pin.lat);q.value=r.a;q.blur();
   if(i==null){stopOrbit();S.pin=r.pin;draw3d();flyTo(null,r.pin);return}select(i,r.pin,true)}
 // Nach dem Laden der Ortsauskunft den Abschnitt zum gesuchten Thema öffnen und anfahren
@@ -902,12 +904,13 @@ document.addEventListener('click',e=>{if(e.target.closest('#fokzu,#fokchip')){fo
 q.oninput=()=>{clearTimeout(tmr);tmr=setTimeout(search,260)}; q.onfocus=()=>{search()};
 q.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();act=(act+(e.key==='ArrowDown'?1:-1)+res.length)%Math.max(1,res.length);draw()}else if(e.key==='Enter'){e.preventDefault();pick(act)}else if(e.key==='Escape'){hits.innerHTML='';res=[]}};
 hits.onmousedown=e=>{const li=e.target.closest('[data-j]');if(li){e.preventDefault();pick(+li.dataset.j)}};
-document.addEventListener('click',e=>{if(!e.target.closest('.search')){hits.innerHTML='';res=[]}});
+document.addEventListener('click',e=>{if(!e.target.closest('.search,.hth')){hits.innerHTML='';res=[]}});
 // Mögliche Suchen laufen durch: im leeren Suchfeld wie getippt, auf der Startseite als Leiste (bei reduzierter Bewegung ohne Animation)
+let HT=null;const phT_=()=>HT?'Ort oder Adresse für „'+HT.kurz+'“':PH;
 const PH=q.placeholder,RUHIG=matchMedia('(prefers-reduced-motion: reduce)').matches;let phI=Math.floor(Math.random()*BEISPIELE.length),phT=null;
-function phLauf(){clearTimeout(phT);if(document.activeElement===q||q.value){q.placeholder=PH;return}const t='z. B. '+BEISPIELE[phI++%BEISPIELE.length];
+function phLauf(){clearTimeout(phT);if(HT||document.activeElement===q||q.value){q.placeholder=phT_();return}const t='z. B. '+BEISPIELE[phI++%BEISPIELE.length];
   if(RUHIG){q.placeholder=t;phT=setTimeout(phLauf,4000);return}let k=5;const tipp=()=>{if(document.activeElement===q||q.value){q.placeholder=PH;return}q.placeholder=t.slice(0,++k);phT=setTimeout(k<t.length?tipp:phLauf,k<t.length?45:2600)};tipp()}
-q.addEventListener('focus',()=>{clearTimeout(phT);q.placeholder=PH});q.addEventListener('blur',()=>{clearTimeout(phT);phT=setTimeout(phLauf,1200)});phT=setTimeout(phLauf,1500);
+q.addEventListener('focus',()=>{clearTimeout(phT);q.placeholder=phT_()});q.addEventListener('blur',()=>{clearTimeout(phT);phT=setTimeout(phLauf,1200)});phT=setTimeout(phLauf,1500);
 (()=>{const l=$('#hlauf');if(!l)return;const b=BEISPIELE.map(x=>'<button class="chip" data-frage="'+esc(x)+'">'+esc(x)+'</button>').join('');l.innerHTML='<div class="spur">'+b+(RUHIG?'':b)+'</div>';
   l.onclick=e=>{const c=e.target.closest('[data-frage]');if(!c)return;q.value=c.dataset.frage;q.focus();search()}})();
 
@@ -916,9 +919,16 @@ function fromHash(){const o=/^#o-(-?\d+\.\d+),(-?\d+\.\d+)(?:&(.*))?$/.exec(loca
   const m=/^#k-(\d{5})$/.exec(location.hash);if(m&&byAgs[m[1]]!=null){select(byAgs[m[1]],null,true);return true}return false}
 const hero=$('#hero'),sbox=document.querySelector('.search'),shome=sbox.parentNode;
 const appEl=document.querySelector('.app'),groesse=()=>{try{if(map)map.resize()}catch(e){}};
-function heroZu(){if(hero.hidden)return;hero.hidden=true;appEl.classList.remove('start');shome.appendChild(sbox);groesse()}
+function heroZu(){if(hero.hidden)return;hero.hidden=true;HT=null;q.placeholder=PH;appEl.classList.remove('start');shome.appendChild(sbox);groesse()}
 function heroAuf(){hero.hidden=false;appEl.classList.add('start');$('#hsearch').appendChild(sbox);groesse()}
-function zumOrt(lon,lat,label){const i=kreisAt(lon,lat);if(i==null){$('#hmsg').textContent='Dieser Ort liegt außerhalb Deutschlands.';return}select(i,{lon:lon,lat:lat,label:label,z:15},true)}
+function zumOrt(lon,lat,label){const i=kreisAt(lon,lat);if(i==null){$('#hmsg').textContent='Dieser Ort liegt außerhalb Deutschlands.';return}const T=HT;fokusSetzen(T);select(i,{lon:lon,lat:lat,label:label,z:T&&FK[T.id]?Math.max(15,FK[T.id].z):15},true)}
+// Startseite: erst Thema, dann Ort. Das gewählte Thema gilt für Suche, Beispielorte und Standort und setzt den Fokus.
+const HTH=[['unfaelle','Unfälle','🚑'],['laerm','Lärm','🔊'],['schulen','Schulen','🏫'],['planung','Bebauungsplan, Denkmal','📐'],['bodenrichtwert','Bodenrichtwert','💶'],['nahverkehr','Haltestellen','🚏'],['baustellen','Baustellen','🚧'],['hochwasser','Hochwasser','🌊'],['internet','Internet','📶'],['nahversorgung','In der Nähe','🛒'],['miete','Miete','🏠'],['luft','Luft und Pollen','🌿']];
+(()=>{const h=$('#hthemen');if(!h)return;h.innerHTML=HTH.map(([id,n,z])=>'<button type="button" class="hth" data-ht="'+id+'" aria-pressed="false"><span aria-hidden="true">'+z+'</span>'+esc(n)+'</button>').join('');
+  h.onclick=e=>{const b=e.target.closest('[data-ht]');if(!b)return;const T=THEMEN.find(t=>t.id===b.dataset.ht),an=!(HT&&HT.id===T.id),n=HTH.find(x=>x[0]===T.id)[1];
+    HT=an?{...T,kurz:n}:null;h.querySelectorAll('[data-ht]').forEach(x=>x.setAttribute('aria-pressed',x===b&&an));
+    $('#hwahl').textContent=an?'Thema: '+n+'. Jetzt Ort oder Adresse eingeben, einen Beispielort antippen oder den Standort verwenden.':'';
+    clearTimeout(phT);q.placeholder=phT_();if(an){q.focus({preventScroll:true});if(SMALL)sbox.scrollIntoView({block:'center',behavior:'smooth'});search()}else{hits.innerHTML='';res=[]}}})();
 hero.onclick=e=>{const b=e.target.closest('[data-ex]');if(b){const a=b.dataset.ex.split(',');zumOrt(+a[0],+a[1],a[2]);return}
   if(e.target.id==='hgo'){heroZu();return}
   if(e.target.id==='hgeo'){if(!navigator.geolocation){$('#hmsg').textContent='Dieser Browser gibt keinen Standort heraus. Bitte eine Adresse eingeben.';return}$('#hmsg').textContent='Standort wird ermittelt …';
