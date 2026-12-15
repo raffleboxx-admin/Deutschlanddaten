@@ -47,6 +47,8 @@ Bewertungen in diesem Text sind Einschätzungen [E]. Gemessenes ist mit [M] mark
 
 ### B. Zahlen ohne Einordnung
 
+**Umgesetzt in 1.150.3:** Lärm steht neben den Empfehlungen der WHO, Miete, Unfälle und Internet neben Kreis und Deutschland. Noch offen: Abfahrten in einen Takt umrechnen.
+
 - **[M] Beispiele, mit denen ein Laie nichts anfangen kann:**
   - „Straßenlärm: 55 bis 59 dB(A) über 24 Stunden“: Ist das laut?
   - „47 Unfälle im Umkreis von 300 m“: Ist das viel?

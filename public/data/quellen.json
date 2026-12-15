@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle. Quellen mit nutzung \"nur nicht kommerziell\" dürfen nur nicht kommerziell genutzt werden (Bedingung in nutzungsbedingung); die Schnittstelle gibt sie nur mit nutzung=nichtkommerziell aus.",
- "anzahl": 107,
+ "anzahl": 108,
  "quellen": [
   {
    "id": "vergabe",
@@ -980,6 +980,18 @@
    "stand": "Lärmkartierung 2022 (vierte Runde der EU-Umgebungslärmrichtlinie); die Kartierung wird alle fünf Jahre erneuert",
    "verarbeitung": "Bei jeder Anfrage fragt der Server dieser Seite den Kartendienst des Landes am Punkt ab (Straßenverkehr über 24 Stunden und nachts); die Antwort wird einen Tag zwischengespeichert. Niedersachsen, Sachsen, Brandenburg, Thüringen und das Saarland nennen die Pegelklasse, sie wird übernommen (Saarland über den WFS, nur die Klasse ohne Fläche); treffen an einer Klassengrenze mehrere Flächen zu, gilt die höhere. Nordrhein-Westfalen liefert eine Kennzahl, deren erste beiden Ziffern die Untergrenze der Klasse sind; Werte unter den Klassen der Legende (55 dB(A) über 24 Stunden, 50 nachts) zeigt die Seite nicht. Hessen und Bayern liefern den berechneten Pegel selbst (Bayern aus zwei Diensten, Ballungsräume und Hauptverkehrsstraßen; der höhere Wert gilt); die Seite bildet daraus die übliche Klasse in 5-dB-Schritten und gibt den Pegel in der Schnittstelle zusätzlich als pegel_db aus.",
    "grenzen": "Berechnete Pegel, keine Messung am Haus. Saarland: nur Straßen, keine Schiene im Dienst; Antwortzeit drei bis fünf Sekunden. Kartiert sind in der Regel nur Hauptverkehrsstraßen mit mehr als drei Millionen Kraftfahrzeugen im Jahr und die Ballungsräume; nennt die Karte am Punkt keinen Pegel, kann dort trotzdem eine laute, nicht kartierte Straße liegen. In Niedersachsen fehlen die Ballungsräume Hannover, Hildesheim, Braunschweig, Osnabrück, Oldenburg und Göttingen, die selbst kartieren. Der niedersächsische Dienst braucht oft mehr als zehn Sekunden. Der bayerische Dienst antwortet am selben Punkt in etwa jeder vierten Abfrage ohne Wert, obwohl einer vorliegt (geprüft am 10. und 13. Dezember 2026); die Seite fragt deshalb jeden Dienst dreimal und nimmt den höchsten Pegel, in wenigen Prozent der Fälle fehlt die Angabe trotzdem. Nicht eingebunden: Baden-Württemberg (eigene Nutzungsvereinbarung statt offener Lizenz), Mecklenburg-Vorpommern (Straßenebenen nicht abfragbar), Bremen (Lizenzangabe ohne Version), Rheinland-Pfalz, Sachsen-Anhalt und Schleswig-Holstein (kein offener Dienst für 2022 gefunden). Antwortet ein Dienst nicht, bleibt die Angabe leer. Bremerhaven: Klassen in 5-dB-Schritten, das Jahr der Kartierung nennt der Dienst nicht; die Stadt Bremen veröffentlicht die Lärmkarte 2022 nur als Download, dort steht kein Wert.",
+   "nutzung": "offen"
+  },
+  {
+   "id": "who-laerm",
+   "titel": "Empfehlungen der WHO zu Umgebungslärm (Einordnung)",
+   "gruppe": "An der Adresse",
+   "url": "https://www.who.int/europe/publications/i/item/9789289053563",
+   "herausgeber": "Weltgesundheitsorganisation, Regionalbüro für Europa: Environmental Noise Guidelines for the European Region, Executive Summary (WHO/EURO:2018-3287-43046-60243), 2018",
+   "lizenz": "Keine Daten übernommen: Die Seite nennt nur die Leitwerte als Zahlen mit Quellenangabe (Zitat). Das Dokument selbst: © World Health Organization 2018, alle Rechte vorbehalten.",
+   "stand": "2018, geprüft am 15. Dezember 2026 an der Zusammenfassung",
+   "verarbeitung": "Neben dem berechneten Straßen- und Schienenlärm steht die starke Empfehlung der WHO: Straßenverkehr unter 53 dB Lden und unter 45 dB Lnight, Schienenverkehr unter 54 dB Lden und unter 44 dB Lnight (Fluglärm: 45 und 40 dB). Liegt die untere Grenze der kartierten Klasse auf oder über dem Leitwert, steht dabei „dieser Wert liegt darüber“.",
+   "grenzen": "Leitwerte für Gesundheitswirkungen, keine Grenzwerte nach deutschem Recht. Die Lärmkarten beginnen erst bei 55 dB(A) Lden und 45 dB(A) Lnight; darunter lässt sich nicht sagen, ob der Wert unter 53 dB liegt.",
    "nutzung": "offen"
   },
   {
