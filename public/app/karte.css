@@ -195,3 +195,10 @@ ul.gbl li small{margin-left:auto}
 .maplibregl-popup{z-index:8} /* Fenster über Legenden und Knöpfen der Karte */
 .sum>div.fkz{cursor:pointer;transition:border-color .15s}.sum>div.fkz:hover,.sum>div.fkz:focus-visible{border-color:var(--glow)}
 .sum>div.fkz>span::after{content:' ›';color:var(--dim)}
+#hero{overflow-y:auto;justify-content:safe center}
+#hero .hthemen{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;width:min(760px,100%)}
+#hero .hth{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:64px;padding:8px 6px;border:1px solid var(--line);border-radius:12px;background:#121a33;color:var(--ink);font:600 13px/1.2 var(--body);cursor:pointer;transition:background .15s,border-color .15s}
+#hero .hth span{font-size:20px}#hero .hth:hover{border-color:#3a4470;background:#1a2244}
+#hero .hth[aria-pressed=true]{border-color:var(--glow);background:#2a2210;box-shadow:0 0 0 1px var(--glow) inset}
+#hero #hwahl{color:var(--glow);font-size:13px;min-height:0}#hero #hwahl:empty{display:none}
+@media (max-width:700px){#hero .hthemen{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#hero .hth{min-height:56px;font-size:12px}#hero{justify-content:flex-start;padding-top:18px}}
