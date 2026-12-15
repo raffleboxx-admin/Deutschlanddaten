@@ -323,3 +323,19 @@ const ort = await import('../functions/api/v1/ort.js');
   const de = await (await wm.onRequestGet(ctx('/api/v1/wohnungsmarkt'))).json();
   assert.ok(de.kreis === null && de.deutschland.mieten.reihe.werte.length > 100, 'ohne Ort nur Deutschland, mit Reihen');
 }
+
+// Wohnlage aus Dateien: Wuppertal und Bielefeld (Flächen), Dortmund (Mieten je Stadtbezirk)
+{
+  const wl = await import('../lib/wohnlage.js');
+  const q = [[0, 0], [2, 0], [2, 2], [0, 2], [0, 0]];
+  assert.equal(wl.flaecheAm([{ b: [0, 0, 2, 2], p: [[q]], w: 'gut' }], 1, 1).w, 'gut');
+  assert.equal(wl.flaecheAm([{ b: [0, 0, 2, 2], p: [[q]], w: 'gut' }], 3, 1), null);
+  const w = await wl.wohnlageAm(ctx('/api/v1/wohnlage'), 7.1466, 51.2562);
+  assert.ok(w.abgedeckt && w.stadt === 'Wuppertal' && w.art === 'wohnlagenflaeche' && w.lizenz === 'dl-de/by-2-0', 'Wuppertal');
+  assert.ok(!w.gefunden || ['einfach', 'mittel', 'gut', 'exklusiv'].includes(w.wohnlage));
+  const b = await wl.wohnlageAm(ctx('/api/v1/wohnlage'), 8.5325, 52.0205);
+  assert.ok(b.stadt === 'Bielefeld' && b.lizenz === 'CC BY 4.0' && (!b.gefunden || b.stufen.includes(b.wohnlage)), 'Bielefeld');
+  const d = await wl.wohnlageAm(ctx('/api/v1/wohnlage'), 7.4653, 51.5136);
+  assert.ok(d.stadt === 'Dortmund' && d.gefunden && d.art === 'mieten_stadtbezirk' && d.mieten.alle.median > 4 && d.mieten.alle.anzahl >= 100 && d.stadt_gesamt.alle.anzahl > 2000, 'Dortmund');
+  console.log('wohnlage Dateien ok:', w.wohnlage, b.wohnlage, d.stadtbezirk);
+}

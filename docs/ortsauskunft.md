@@ -164,3 +164,13 @@ Wunsch des Nutzers: „auch die aktuelle Situation von den Wohnungen und den Mie
 - `sts_cobp_m`: genehmigte Wohnungen in Wohngebäuden ohne Wohnheime (`CPA_F41001_X_410014`; `CPA_F41001` ist für Deutschland leer), monatlich, 2021 = 100.
 
 Kreis: Wohnungsbestand am 31.12.2025 aus der Regionalstatistik (Tabelle 31231-02-01-4, Spalte 9 = Wohnungen insgesamt), Neubau aus `baugenehmigungen.json`, Bauland aus `baumarkt.json`. Neu bauen mit `python3 tools/wohnungsmarkt/build.py` (vierteljährlich). Schnittstelle `v1/wohnungsmarkt` (`?lat&lon`, `?kreis=`, `reihen=nein`). Auf der Seite: Zeile „Wohnungsmarkt Deutschland zum Vorjahr …“ in der Gruppe „Gemeinde und Kreis“ (Thema Miete) und der Abschnitt `#wmf` mit drei Verlaufskurven (`spark()` in `ort.js`). Regionale Preisindizes (Kreistypen) gibt es offen nur in GENESIS; Angebotsmieten fehlen, weil sie nicht offen sind.
+
+## Mietspiegel weiterer Städte (1.154.0, 15. Dezember 2026)
+
+Wunsch des Nutzers: „Mietspiegel einbauen“. `v1/wohnlage` liest für drei weitere Städte Dateien aus `public/data/wohnlagen/` (`tools/wohnlage/build.py`, jährlich):
+
+- Wuppertal (AGS 05124): Wohnlagenkarte des Gutachterausschusses, Flächen, Stufen einfach, mittel, gut, exklusiv, dl-de/by-2-0, Stichtag 1.1.2026.
+- Bielefeld (05711): Wohnlagenkarte 2025, Flächen, Stufen 1 bis 4 (einfach, normal, gut, sehr gut, laut Metadatenseite `bielefeld01.de/md/Daten/wohnlagenkarte_2025_pl?FORMAT=HTML_Daten`), CC BY 4.0. Die Karte 2026 ist nur als WMS ohne Sachdaten veröffentlicht (GetFeatureInfo liefert keine Attribute, der WFS 2026 lehnt ab); bei neuer Datei das Jahr im Skript anheben.
+- Dortmund (05913): Der offene Datensatz „Mietspiegel 2025–2026 – Fortschreibung“ enthält keine Tabelle, sondern die 2.443 erfassten Wohnungen der Befragung (Stichtag 1.5.2024) mit Stadtbezirk, Unterbezirk, Mietspiegelgebiet, Fläche, Baualter, Ausstattung und Nettokaltmiete. Das Skript fasst sie je Stadtbezirk zusammen (Median und Quartile, alle und Neuverträge); Stadtbezirke aus `fb62-stadtbezirke` (dl-de/zero-2-0). Antwort `art: 'mieten_stadtbezirk'`.
+
+Antwortfeld `art` unterscheidet `wohnlagenflaeche` und `mieten_stadtbezirk`; Berlin und Hamburg bleiben ohne `art`. Auf der Seite Zeile `#rwl` („Wohnlage nach …“ bzw. „Mieten im Stadtbezirk …“), Quellenkarten `wohnlagen-nrw` und `mietspiegel-do`.
