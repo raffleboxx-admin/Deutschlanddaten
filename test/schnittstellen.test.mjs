@@ -144,7 +144,14 @@ const ort = await import('../functions/api/v1/ort.js');
     let w = await wl.wohnlageAm(ctx('/api/v1/wohnlage'), 13.4205, 52.5385, async (u) => { rufe.push(u); return new Response(rufe.length === 1 ? 'Fehler unter Last' : JSON.stringify({ type: 'FeatureCollection', features: [adr(x + 30, y, '088', 'mittel'), adr(x + 5, y - 5, '090', 'gut'), adr(x + 60, y, '001', 'einfach')] })); });
     assert.ok(w.abgedeckt && w.gefunden && w.wohnlage === 'gut' && w.adresse === 'Kollwitzstraße 90' && w.entfernung_m === 7 && w.lizenz === 'dl-de/zero-2-0' && rufe.length === 2 && /_v=1$/.test(rufe[1]) && /EPSG::25833/.test(rufe[0]), 'Wohnlage Berlin, zweiter Versuch');
     w = await wl.wohnlageAm(ctx('/api/v1/wohnlage'), 13.4205, 52.5385, async () => new Response('{"type":"FeatureCollection","features":[]}')); assert.ok(w.abgedeckt && !w.gefunden && !('wohnlage' in w));
-    w = await wl.wohnlageAm(ctx('/api/v1/wohnlage'), 9.99, 53.55, async () => { throw new Error('kein Abruf'); }); assert.ok(w.abgedeckt === false, 'Hamburg: nicht abgedeckt'); }
+    w = await wl.wohnlageAm(ctx('/api/v1/wohnlage'), 6.96, 50.94, async () => { throw new Error('kein Abruf'); }); assert.ok(w.abgedeckt === false, 'Köln: nicht abgedeckt');
+    // Hamburg: Wohnlage aus dem Verzeichnis, Zeilen des Mietenspiegels nur für diese Wohnlage
+    const [hx, hy] = utm(9.958, 53.565, 9), hh = [];
+    w = await wl.wohnlageAm(ctx('/api/v1/wohnlage'), 9.958, 53.565, async (u) => { hh.push(u); return new Response(JSON.stringify(/Wohnlagen/.test(u)
+      ? { type: 'FeatureCollection', features: [{ type: 'Feature', geometry: { type: 'Point', coordinates: [hx + 4, hy + 3] }, properties: { strasse: 'Nagels Allee', hausnummer: 4, hausnummer_zusatz: 'a', plz: 22769, stadtteil: 'Eimsbüttel', bezeichnung: 'Normale Wohnlage' } }] }
+      : { type: 'FeatureCollection', features: [{ properties: { mittelwert: 13.77, spanne_min: 10.81, spanne_max: 17.17, merkmale: 'bis 31.12.1918|mit Bad und Sammelheizung|Normale Wohnlage|bis unter 41m²' } }, { properties: { mittelwert: 15, spanne_min: 12, spanne_max: 18, merkmale: 'bis 31.12.1918|mit Bad und Sammelheizung|Gute Wohnlage|bis unter 41m²' } }] })); });
+    assert.ok(w.abgedeckt && w.stadt === 'Hamburg' && w.wohnlage === 'normal' && w.adresse === 'Nagels Allee 4a' && w.entfernung_m === 5 && w.lizenz === 'dl-de/by-2-0' && /EPSG::25832/.test(hh[0]), 'Wohnlage Hamburg');
+    assert.ok(w.mietenspiegel_tabelle.zeilen.length === 1 && w.mietenspiegel_tabelle.zeilen[0].mittelwert_eur_je_m2 === 13.77 && w.mietenspiegel_tabelle.zeilen[0].wohnflaeche === 'bis unter 41m²', 'Mietenspiegel Hamburg: nur die eigene Wohnlage'); }
   assert.equal(Object.keys(BL).length + Object.keys(OHNE).length, 16, 'Bodenrichtwert: jedes Land ist entweder abgedeckt oder begründet nicht');
   await assert.rejects(bodenrichtwertAm(13.4, 52.5, '11000', antw('', false))); await assert.rejects(bodenrichtwertAm(13.4, 52.5, '12054', antw('<ServiceExceptionReport/>')));
   const band = (a, k) => `<app:Isophonenbaender_EK gml:id="x"><app:isophonenart_id>${a}</app:isophonenart_id><app:isophonenklasse_id>${k}</app:isophonenklasse_id></app:Isophonenbaender_EK>`;

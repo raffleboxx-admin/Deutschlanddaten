@@ -141,3 +141,16 @@ Wunsch des Nutzers: Bereiche, die nur aufgeklappt zu sehen waren, stehen jetzt a
 - **Zwangsversteigerungen:** Verweis auf das zuständige Amtsgericht, aus `loadLB()` in `ort.js`.
 
 Neue Gruppe „Gemeinde und Kreis“ (`SUMGEM`). Zeilen mit `data-auf` öffnen beim Antippen ihren Abschnitt, rollen hin und umranden ihn kurz (`aufZeile()`).
+
+## Mietdaten: Hamburg und Zensus je Gemeinde (1.152.0, 15. Dezember 2026)
+
+Grundlage: `docs/recherche/immobilien-2026-12.md`.
+
+- `v1/wohnlage` (`lib/wohnlage.js`) deckt jetzt auch Hamburg ab.
+  - Die Wohnlage (normal, gut) kommt aus dem WFS `HH_WFS_Wohnlagen` (nächste Adresse, höchstens 40 m).
+  - Dazu kommt der Block `mietenspiegel_tabelle` aus `HH_WFS_Mietenspiegel` (`mietenspiegelZeilen()`): je Baualter und Wohnfläche Mittelwert und Spanne. Lizenz dl-de/by-2-0, Quelle `quellen.html#mietenspiegel-hh`.
+  - Die Ortsauskunft zeigt die Tabelle im Abschnitt „Wohnlage nach Mietspiegel“. Die Kurzliste nennt die Spanne der Mittelwerte.
+- Gemeindedaten: `tools/gemeinden/zensus.py` ergänzt `miete_zensus` (QMMIETE) und `leerstand_zensus` (LEQ) aus der Regionaltabelle des Zensus.
+  - Abdeckung: 10.645 Gemeinden mit Miete, 8.918 mit Leerstand.
+  - Das Skript läuft am Ende von `tools/gemeinden/build.py` mit.
+  - Die Kurzliste zeigt den Wert in der Zeile „Gemeinde“.
