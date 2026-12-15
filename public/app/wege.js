@@ -2,9 +2,11 @@
 // zu Fuß und mit dem Rad geschätzt aus der Luftlinie. Daten aus tools/wege/build.py (public/data/wege/, Aufbau dort).
 // Die Rechnung läuft im Browser: der kostenlose Tarif der Functions erlaubt nur 10 ms Rechenzeit je Anfrage.
 // Verfahren: Connection Scan (Verbindungen nach Abfahrt sortiert, einmal durchlaufen) für Abfahrten von der Haustür
-// alle 10 Minuten zwischen 7 und 9 Uhr am Stichtag (ein Dienstag). Zu Fuß zur Haltestelle und von ihr weg: Luftlinie mal 1,3
-// bei 4,5 km/h, bis 1 km. Umsteigen am selben Halt mindestens 2 Minuten.
-// rechne(a, b, laden) mit a, b = { lat, lon }; laden(pfad) liefert das JSON einer Datei unter data/wege/ oder null.
+// alle 10 Minuten zwischen 7 und 9 Uhr am Stichtag (ein Dienstag). Zu Fuß zur Haltestelle und von ihr weg: seit 1.161.0 über
+// das Fußwegenetz (public/app/fuss.js), sonst Luftlinie mal 1,3; 4,5 km/h, Halte bis 1 km Luftlinie. Umsteigen am selben Halt mindestens 2 Minuten.
+// rechne(a, b, laden, fussLaden) mit a, b = { lat, lon }; laden(pfad) liefert das JSON einer Datei unter data/wege/ oder null;
+// fussLaden wie in fuss.js (für Tests).
+import { fussVon, MAX_FUSS_M } from './fuss.js';
 
 export const MAX_KM = 60;
 const ZUGANG_M = 1000, UMWEG = 1.3, GEHEN = 4.5 / 3.6, RAD = 15 / 3.6, UMSTIEG_S = 120;
@@ -13,7 +15,7 @@ const MITTEL = { 0: 'Straßenbahn', 1: 'U-Bahn', 2: 'Zug', 3: 'Bus', 4: 'Fähre'
 export const QUELLE = { quelle: 'DELFI e. V., Soll-Fahrplandaten Deutschland, als GTFS aufbereitet von gtfs.de', lizenz: 'CC BY 4.0', kurz: 'DELFI-Fahrplan, gtfs.de' };
 export const HINWEIS = 'Soll-Fahrplan eines Dienstags, keine Echtzeit: Verspätungen, Ausfälle und Baustellen nach dem Stand der Daten fehlen. '
   + 'Gerechnet wird mit Abfahrt von der Haustür alle 10 Minuten zwischen 7 und 9 Uhr; „typisch“ ist der Median dieser Abfahrten, also mit der Wartezeit, die entsteht, wenn man zu einer beliebigen Zeit losgeht. '
-  + 'Fußwege sind aus der Luftlinie geschätzt (mal 1,3, 4,5 km/h), ebenso das Rad (15 km/h); keine Routenberechnung über Straßen. Umsteigen am selben Halt mindestens 2 Minuten. Tarife und Barrierefreiheit sind nicht berücksichtigt.';
+  + 'Fußwege laufen über das Wegenetz aus OpenStreetMap (4,5 km/h; ohne Ampeln und Steigungen), wo es fehlt, Luftlinie mal 1,3; das Rad ist aus der Weglänge zu Fuß geschätzt (15 km/h), keine Radroute. Umsteigen am selben Halt mindestens 2 Minuten. Tarife und Barrierefreiheit sind nicht berücksichtigt.';
 
 export const meterZw = (la1, lo1, la2, lo2) => { const c = Math.cos(((la1 + la2) / 2) * Math.PI / 180); return Math.hypot((la2 - la1) * 111320, (lo2 - lo1) * 111320 * c); };
 const fussS = (m) => Math.round((m * UMWEG) / GEHEN);
@@ -55,9 +57,13 @@ async function netz(meta, a, b, laden) {
   return { halt, fuss, fahrten, von, nach, ab, an, fa, mk, ord, n, kacheln: teile.length };
 }
 
-function nahe(halt, p) {
+function nahe(halt, p, F) {
   const r = [];
-  for (const [id, h] of halt) { const m = meterZw(p.lat, p.lon, h.lat, h.lon); if (m <= ZUGANG_M) r.push([id, fussS(m)]); }
+  for (const [id, h] of halt) {
+    const m = meterZw(p.lat, p.lon, h.lat, h.lon); if (m > ZUGANG_M) continue;
+    const w = F ? F.zu(h) : null;
+    r.push([id, w != null ? Math.round(w / GEHEN) : fussS(m)]);
+  }
   return r;
 }
 
@@ -97,15 +103,21 @@ function lauf(N, zug, abg, t0, L) {
   return { los: erste.ab - vorher, an: best, teile };
 }
 
-export async function rechne(a, b, laden = browserLaden) {
+export async function rechne(a, b, laden = browserLaden, fussLaden) {
   if (!META) META = laden('meta.json');
   const meta = await META; if (!meta) { META = null; return { fehler: 'Die Fahrplandaten sind gerade nicht abrufbar.' }; }
   const luft = meterZw(a.lat, a.lon, b.lat, b.lon);
+  // Fußwege über das Wegenetz: bis 6 km Luftlinie der ganze Weg, sonst nur die Wege zu den Haltestellen
+  const fv = (p, m) => fussVon(p, m, ...(fussLaden ? [fussLaden] : [])).catch(() => null);
+  const ganz = luft <= MAX_FUSS_M / 1.4 ? await fv(a, Math.min(MAX_FUSS_M, luft * 1.8 + 300)) : null;
+  const [FA, FB] = await Promise.all([ganz || fv(a, ZUGANG_M * 1.6), fv(b, ZUGANG_M * 1.6)]);
+  const wegM = ganz ? ganz.zu(b) : null;
   const kopf = { ...QUELLE, stand: meta.stand, stichtag: meta.stichtag, hinweis: HINWEIS, luftlinie_m: Math.round(luft),
-    fuss_min: Math.round(fussS(luft) / 60), rad_min: Math.round((luft * UMWEG) / RAD / 60) };
+    fuss_min: Math.round((wegM != null ? wegM / GEHEN : fussS(luft)) / 60), rad_min: Math.round((wegM != null ? wegM : luft * UMWEG) / RAD / 60),
+    fussweg_m: wegM, fuss_ueber: wegM != null ? 'Wegenetz' : 'Luftlinie mal 1,3', fussnetz: FA || FB ? { quelle: (FA || FB).quelle, lizenz: (FA || FB).lizenz, stand: (FA || FB).stand } : null };
   if (luft > MAX_KM * 1000) return { ...kopf, oepnv: null, grund: 'Die Orte liegen mehr als ' + MAX_KM + ' km auseinander; so weit rechnet diese Seite nicht.' };
   const N = await netz(meta, a, b, laden);
-  const zug = nahe(N.halt, a), abg = nahe(N.halt, b);
+  const zug = nahe(N.halt, a, FA), abg = nahe(N.halt, b, FB);
   if (!zug.length || !abg.length) return { ...kopf, oepnv: null, grund: !zug.length ? 'Im Umkreis von 1 km um den Start hält zwischen 7 und 10 Uhr nichts.' : 'Im Umkreis von 1 km um das Ziel hält zwischen 7 und 10 Uhr nichts.' };
   const idx = new Map(), fidx = new Map();
   for (const id of N.halt.keys()) idx.set(id, idx.size);

@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle. Quellen mit nutzung \"nur nicht kommerziell\" dürfen nur nicht kommerziell genutzt werden (Bedingung in nutzungsbedingung); die Schnittstelle gibt sie nur mit nutzung=nichtkommerziell aus.",
- "anzahl": 115,
+ "anzahl": 116,
  "quellen": [
   {
    "id": "vergabe",
@@ -1136,6 +1136,18 @@
    "stand": "Wöchentlich; gezählt an einem Dienstag, Samstag und Sonntag",
    "verarbeitung": "Je Haltestelle zählen alle Steige und Richtungen zusammen; jede Abfahrt außer dem letzten Halt einer Fahrt.",
    "grenzen": "Soll-Fahrplan, keine Echtzeit. Entfernung in Luftlinie. S-Bahn, Regional- und Fernverkehr heißen in den Daten nur „Bahn“. Große Knoten bestehen aus mehreren getrennten Haltestellen.",
+   "nutzung": "offen"
+  },
+  {
+   "id": "fuss",
+   "titel": "Fußwege über Straßen und Wege",
+   "gruppe": "An der Adresse",
+   "url": "https://www.openstreetmap.org/copyright",
+   "herausgeber": "OpenStreetMap-Mitwirkende · openstreetmap.org/copyright; Auszug Deutschland von Geofabrik",
+   "lizenz": "ODbL 1.0; die aufbereiteten Kacheln unter /data/fuss/ ebenfalls unter ODbL",
+   "stand": "Auszug vom Datum in /data/fuss/meta.json; von Hand erneuert mit python3 tools/fuss/build.py",
+   "verarbeitung": "Alle Straßen und Wege, auf denen Gehen erlaubt ist, als Netz mit Knoten an Kreuzungen und Wegenden (Kanten höchstens 300 m), in Kacheln von 0,1 × 0,15 Grad. Ohne Autobahnen und Kraftfahrstraßen, Feld- und Reitwege, Grundstückszufahrten und Parkplatzgassen sowie Wege mit foot=no oder privatem Zugang. Eigens erfasste Gehwege und Überwege gehören dazu, Fahrbahnen mit dem Hinweis auf den Gehweg daneben ebenfalls; Sackgassen-Stummel unter 15 m fallen weg. Die Rechnung läuft im Browser: kürzester Weg (Dijkstra) ab der Adresse, Start und Ziel werden an die nächste Kante bis 400 m angebunden, die Luftlinie bis dorthin zählt mit. Gehgeschwindigkeit 4,5 km/h. Genutzt für die nächsten Einrichtungen, die nächste Haltestelle, die Wege zu den Haltestellen in den Wegezeiten und den ganzen Fußweg zu Zielen bis etwa 4 km Luftlinie; das Rad ist aus derselben Weglänge mit 15 km/h geschätzt.",
+   "grenzen": "Von Freiwilligen erfasst; fehlende oder falsch markierte Wege machen den Weg länger oder kürzer. Ampeln, Wartezeiten, Steigungen, Treppen, Barrieren, Öffnungszeiten von Parks und Bahnsteigen und die Sicherheit eines Weges sind nicht berücksichtigt. Feldwege fehlen bewusst, auf dem Land kann der Weg deshalb länger erscheinen. Keine Navigation.",
    "nutzung": "offen"
   },
   {
