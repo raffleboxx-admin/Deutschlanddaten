@@ -6,6 +6,7 @@ export const WHO = { strasse: [53, 45], schiene: [54, 44] };
 
 
 import { rechne } from './wege.js';
+import { fussVon, minuten } from './fuss.js';
 import { zieleLesen } from './ziele.js';
 const zielKey = (z) => z.lat + ',' + z.lon;
 
@@ -21,6 +22,8 @@ export function daten(a, neu) {
     DATEN.set(k, D);
   }
   const D = DATEN.get(k); D.warte.push(neu);
+  // Fußwege zu den nächsten Einrichtungen über das Wegenetz (fuss.js), einmal je Adresse
+  if (!('F' in D)) { D.F = undefined; D.offen++; fussVon(a, 2500).catch(() => null).then((F) => { D.F = F; D.offen--; D.warte.forEach((f) => f()); }); }
   // Wegezeiten zu den Zielen aus ziele.js, im Browser gerechnet (wege.js); neue Ziele werden nachgerechnet
   D.W = D.W || {};
   for (const z of zieleLesen()) { const zk = zielKey(z); if (zk in D.W) continue; D.W[zk] = undefined; D.offen++;
@@ -33,14 +36,17 @@ export function zeilen() {
   const Z = zieleLesen(); if (!Z.length) return ZEILEN;
   return [...ZEILEN, ['Wege mit Bus und Bahn, werktags 7–9 Uhr'], ...Z.map((z) => ['Nach ' + String(z.name).split(',')[0], (D) => { const w = D.W && D.W[zielKey(z)];
     if (w === undefined) return { t: '…' }; if (!w || w.fehler) return nicht; const o = w.oepnv;
-    return o ? { t: 'typisch ' + o.typisch_min + ' Min.', s: 'schnellste ' + o.schnellste_min + ' Min., ' + (o.umstiege_schnellste ? o.umstiege_schnellste + (o.umstiege_schnellste === 1 ? ' Umstieg' : ' Umstiege') : 'ohne Umstieg') + '; Rad etwa ' + w.rad_min + ' Min.' }
-      : { t: 'keine Verbindung', s: (w.grund || '') + ' Rad etwa ' + w.rad_min + ' Min.' }; }, 'DELFI-Fahrplan, gtfs.de; Fuß und Rad geschätzt'])];
+    return o ? { t: 'typisch ' + o.typisch_min + ' Min.', s: 'schnellste ' + o.schnellste_min + ' Min., ' + (o.umstiege_schnellste ? o.umstiege_schnellste + (o.umstiege_schnellste === 1 ? ' Umstieg' : ' Umstiege') : 'ohne Umstieg') + '; zu Fuß ' + w.fuss_min + ' Min., Rad etwa ' + w.rad_min + ' Min.' }
+      : { t: 'keine Verbindung', s: (w.grund || '') + ' Zu Fuß ' + w.fuss_min + ' Min., Rad etwa ' + w.rad_min + ' Min.' }; }, 'DELFI-Fahrplan, gtfs.de; Fußweg OSM, Rad geschätzt'])];
 }
 
 // Zeilen: Name, Gruppe, Funktion (Daten) -> { t: Text, s: Zusatz, w: Hinweis auf Gefahr oder Überschreitung }
 export const nicht = { t: 'gerade nicht abrufbar' };
 const um = (D, id) => { const U = D.O.umfeld; if (!U || U.fehler) return nicht; const a = (U.arten || []).find((x) => x.id === id), n = a && a.naechste && a.naechste[0];
-  return n && n.entfernung_m != null ? { t: zahl(n.entfernung_m, 0) + ' m', s: n.name || '' } : { t: 'keine im Umkreis von ' + zahl((a && a.gesucht_bis_m || U.radius_m) / 1000) + ' km' }; };
+  if (!n || n.entfernung_m == null) return { t: 'keine im Umkreis von ' + zahl((a && a.gesucht_bis_m || U.radius_m) / 1000) + ' km' };
+  // Fußweg über Straßen und Wege zur nächsten der drei nach Luftlinie nächsten, sonst Luftlinie
+  const f = D.F ? a.naechste.map((x) => [x, x.lat != null ? D.F.zu(x) : null]).filter((x) => x[1] != null).sort((p, q) => p[1] - q[1])[0] : null;
+  return f ? { t: minuten(f[1]) + ' Min. zu Fuß', s: (f[0].name ? f[0].name + ', ' : '') + zahl(f[1], 0) + ' m Weg, ' + zahl(f[0].entfernung_m, 0) + ' m Luftlinie' } : { t: zahl(n.entfernung_m, 0) + ' m Luftlinie', s: n.name || '' }; };
 const laerm = (x, art) => { if (!x || x.fehler) return nicht; if (art === 'strasse' && !x.abgedeckt) return { t: 'keine offene Lärmkarte des Landes' };
   const ld = x.lden, ln = x.lnight, an = art === 'strasse' ? x.ueber_kartierschwelle : x.im_laermband;
   if (!an) return { t: art === 'strasse' && !x.nur_kartiertes_netz ? 'unter 55 dB(A)' : 'kein kartierter Lärm', s: 'Karten beginnen bei 55 dB(A)' };

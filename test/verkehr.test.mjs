@@ -385,3 +385,23 @@ console.log('oevguete ok');
   assert.ok(/^typisch \d+ Min\./.test(kurz(w)));
   const weit = await rechne({ lat: 52.52, lon: 13.41 }, { lat: 48.14, lon: 11.58 }, laden); assert.equal(weit.oepnv, null); assert.ok(/60 km/.test(weit.grund));
   console.log('wege ok', kurz(w)); }
+
+// Fußwege über das Wegenetz (public/app/fuss.js): Alexanderplatz -> Hackescher Markt, Wege zu den Haltestellen in den Wegezeiten
+{ const fs = await import('node:fs'), zlib = await import('node:zlib'), F = await import('../public/app/fuss.js');
+  if (fs.existsSync(new URL('../public/data/fuss/meta.json', import.meta.url))) {
+    const fl = async (p) => { try { const b = fs.readFileSync(new URL('../public/data/fuss/' + p, import.meta.url)); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? zlib.gunzipSync(b) : b); } catch (e) { return null; } };
+    const t0 = Date.now(), N = await F.fussVon({ lat: 52.5219, lon: 13.4132 }, 2500, fl), ms = Date.now() - t0;
+    const hm = N.zu({ lat: 52.5226, lon: 13.4024 }); // Hackescher Markt, rund 740 m Luftlinie
+    assert.ok(hm > 740 && hm < 1300, 'Weg Alex -> Hackescher Markt: ' + hm);
+    assert.equal(N.zu({ lat: 52.5219, lon: 13.4132 }) < 60, true, 'Start = Ziel');
+    assert.equal(N.zu({ lat: 52.60, lon: 13.60 }), null, 'außerhalb der Reichweite');
+    assert.equal(F.minuten(750), 10);
+    // über die Spree: Museumsinsel -> Monbijoupark nur über Brücken, also deutlich länger als die Luftlinie
+    const S2 = await F.fussVon({ lat: 52.5210, lon: 13.3990 }, 2500, fl), sp = S2.zu({ lat: 52.5236, lon: 13.3985 });
+    assert.ok(sp > 290 * 1.2, 'Umweg über die Brücke: ' + sp);
+    const { rechne } = await import('../public/app/wege.js');
+    const laden = async (p) => { try { return JSON.parse(fs.readFileSync(new URL('../public/data/wege/' + p, import.meta.url), 'utf8')); } catch (e) { return null; } };
+    const w = await rechne({ lat: 52.5219, lon: 13.4132 }, { lat: 52.5251, lon: 13.3694 }, laden, fl);
+    assert.equal(w.fuss_ueber, 'Wegenetz'); assert.ok(w.fussweg_m > w.luftlinie_m && w.fussweg_m < w.luftlinie_m * 1.6, JSON.stringify([w.fussweg_m, w.luftlinie_m]));
+    assert.ok(w.oepnv && w.oepnv.schnellste_min <= 20 && w.fussnetz && w.fussnetz.lizenz === 'ODbL 1.0');
+    console.log('fuss ok:', hm, 'm,', sp, 'm, Hbf', w.fussweg_m, 'm,', ms, 'ms,', N.knoten, 'Knoten'); } }

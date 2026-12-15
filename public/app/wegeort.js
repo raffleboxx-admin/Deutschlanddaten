@@ -22,7 +22,8 @@ const abschnitt = (a) => a.art === 'zu Fuß' ? a.min + ' Min. zu Fuß' : esc((/^
 function karte(z, w) {
   let h = '<h3>Nach ' + esc(z.name) + '</h3>';
   if (!w || w.fehler) return h + '<p class="note">' + esc((w && w.fehler) || 'Gerade nicht abrufbar.') + '</p>';
-  const o = w.oepnv, rest = 'Rad etwa ' + w.rad_min + ' Min., zu Fuß etwa ' + w.fuss_min + ' Min. (' + (w.luftlinie_m / 1000).toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' km Luftlinie)';
+  const o = w.oepnv, km = (m) => (m / 1000).toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' km',
+    rest = 'Rad etwa ' + w.rad_min + ' Min., zu Fuß ' + (w.fussweg_m != null ? w.fuss_min + ' Min. (' + km(w.fussweg_m) + ' über Straßen und Wege)' : 'etwa ' + w.fuss_min + ' Min. (' + km(w.luftlinie_m) + ' Luftlinie, geschätzt)');
   if (!o) return h + '<p class="plain">' + esc(w.grund) + ' ' + rest + '.</p>';
   const s = o.verbindungen.find((v) => v.dauer_min === o.schnellste_min) || o.verbindungen[0];
   h += '<p class="plain">Bus und Bahn: <b>typisch ' + o.typisch_min + ' Min.</b>, schnellste ' + o.schnellste_min + ' Min. ' + (s.umstiege ? 'mit ' + s.umstiege + (s.umstiege === 1 ? ' Umstieg' : ' Umstiegen') : 'ohne Umstieg') + '. ' + rest + '.'

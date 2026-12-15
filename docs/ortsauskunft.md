@@ -119,6 +119,14 @@ Die Kurzliste ordnet ihre Zahlen ein, ohne eine Note zu vergeben.
 - Ohne Note und ohne Hervorhebung des Besten; markiert (`warn`) sind nur Lage in Gefahrenflächen, Radon, Starkregen ab 30 cm und Lärm über der WHO-Empfehlung.
 - `v1/standort`: Jeder Block wartet höchstens 15 Sekunden (`versuch`, `BFG_FRIST`). Die Dienste der BfG und das DGM200 des BKG hingen am 15. Dezember 2026 eine Minute und antworteten dann mit 502; vorher dauerte die ganze Antwort deshalb über 60 Sekunden.
 
+## Fußwege über Straßen (1.161.0, 15. Dezember 2026)
+
+Wunsch des Nutzers. Fußwegenetz aus OpenStreetMap, aufbereitet mit `python3 tools/fuss/build.py <deutschland.osm.pbf>` (Vorfilter `fuss-vorfilter.osm.pbf` neben der Eingabe, dann Netz mit Knoten an Kreuzungen und Wegenden, Kanten höchstens 300 m, Kacheln 0,1 × 0,15 Grad, selbst gzip-gepackt in `public/data/fuss/t/`, nicht gebündelt, weil der Browser sie lädt). Gerechnet wird im Browser in `public/app/fuss.js` (`fussVon(p, maxM)` → `zu(q)` Meter oder null; Dijkstra, Anbindung an die nächste Kante bis 400 m, 4,5 km/h). Genutzt in:
+- `wege.js`: Wege zu und von den Haltestellen über das Netz; ganzer Fußweg zum Ziel bis rund 4 km Luftlinie (`fussweg_m`, `fuss_ueber`), Rad aus derselben Weglänge (15 km/h).
+- `app.js` `fussNah()`: Zeilen „In der Nähe“, „Spielen und Baden“ und „Nächste Haltestelle“ zeigen Minuten zu Fuß statt Luftlinie; Liste „In der Nähe“ mit Fußweg je Art (nächste der drei nach Luftlinie).
+- `zeilen.js`: Einrichtungen im Adressvergleich und in „Zum Mitnehmen“ als Minuten zu Fuß.
+Weggelassen: Feldwege, Reitwege, Grundstückszufahrten, Parkplatzgassen. Gehwege (`footway=sidewalk`) und Überwege müssen drin bleiben: in Berlin und anderen Städten schließen Fußwege nur an sie an, und Fahrbahnen tragen `foot=use_sidepath`; ohne sie zerfiel das Netz im ersten Lauf in Tausende Teile. Keine Ampeln, Steigungen, Barrieren.
+
 ## Spielplätze und Schwimmbäder (1.160.0, 15. Dezember 2026)
 
 Wunsch des Nutzers. `tools/umfeld/build.py` kennt zwei neue Arten, hinten in `ARTEN` angefügt (die Nummer steht in den Dateien, deshalb nie umsortieren): `spielplatz` (`leisure=playground`) und `schwimmbad` (Sportanlage mit `sport=swimming`, `leisure=water_park`, `amenity=public_bath` ohne Dampfbäder und Saunen; einzelne Becken nicht; bis 30 km wie Krankenhäuser). Für beide fallen `access=private/no/customers/members` weg. Stand 9.12.2026: 121.018 Spielplätze, 4.957 Bäder. Zeile „Spielen und Baden“ in der Kurzliste (Lebenslage Kinder), beide im Abschnitt „In der Nähe“, im Vergleich und in „Zum Mitnehmen“; die Suche führt „Spielplatz“, „Freibad“, „Hallenbad“ zum Thema `nahversorgung`. Ob ein Bad Hallen- oder Freibad ist und wann es offen hat, steht nicht verlässlich in OpenStreetMap.
