@@ -1,0 +1,119 @@
+# Bürgersicht: Warum sollte ich das nutzen, und was fehlt mir?
+
+Stand 15. Dezember 2026, Version 1.150.0. Wunsch des Nutzers: die Seite aus dem Blickwinkel eines normalen Bürgers ansehen, ohne Fachwissen und ohne Bauabsicht.
+
+## Methode
+
+- **Rundgang:** Produktion, Rechner (1440 × 900) und iPhone 13.
+- **Beispieladresse:** „Fürther Straße 40 Nürnberg“, zusätzlich die Beispielorte der Startseite.
+- **Messungen:** Antwortzeiten von `v1/ort` an fünf Orten, Ladezeit der Startseite.
+- **Maßstab:** die Fragen von Wohnungssuchenden und Umziehenden aus `docs/recherche/bedarf.md` (1.1 und Rangliste 4.1). Dort steht auch: „Live-Werte sind hier Beiwerk“.
+
+Bewertungen in diesem Text sind Einschätzungen [E]. Gemessenes ist mit [M] markiert.
+
+## Warum ich das nutzen würde
+
+1. **Es beantwortet, was Google und die Immobilienportale nicht beantworten.**
+   - An einer Adresse stehen Straßenlärm in dB(A), Hochwasser- und Wasserschutzgebiete, Bodenrichtwert, Bebauungsplan, Denkmal, Gigabit je 100-m-Zelle, Unfälle der letzten drei Jahre im Umkreis, Abfahrten je Werktag und Zensus-Miete.
+   - Ein Angebot, das das zusammen zeigt, ist in `docs/recherche/vergleich.md` nicht gefunden worden.
+2. **Amtlich und nachprüfbar:** Jede Zahl hat Quelle, Stand und Lizenz.
+3. **Ohne Anmeldung, ohne Werbung, ohne Score über Menschen.**
+4. **Seit 1.149 und 1.150 gibt es Fokus und Vergleich.**
+   - „Unfälle an der Karl-Marx-Allee“ zeigt die Unfälle auf genau dieser Straße.
+   - Die Zahl steht neben Kreis und Deutschland.
+   - Das ist die Stelle, an der die Seite einer Suchmaschine voraus ist.
+
+## Was mir als Bürger fehlt oder im Weg steht
+
+### A. Die erste Antwort beantwortet nicht meine Frage
+
+- **[M] Was oben steht:** Auf dem Handy sieht man nach der Suche zuerst Karte und Straßennamen. Darunter folgen vier Zeilen, die fast immer „nichts“ sagen:
+  - keine Wetterwarnung
+  - trocken
+  - kein Hochwasser am Pegel
+  - kein Pollenflug
+- **[M] Was erst danach kommt:** Lärm, Miete, Haltestelle und Unfälle, also das, was über die Adresse entscheidet, folgen erst ab Zeile 8 bis 15 der Kurzliste mit 20 Zeilen.
+- **[E]** Wer eine Wohnung prüft, liest „Keine Wetterwarnung“ und hält die Seite für eine Wetter-App.
+- **[E] Vorschlag:**
+  - Die Kurzliste beginnt mit den dauerhaften Fakten zum Ort: Lärm, Miete, Nahverkehr, Hochwasser und Starkregen am Grundstück, Internet, Nahversorgung, Unfälle.
+  - Das Momentane wird zu einer Zeile zusammengefasst („Jetzt: keine Warnung, trocken, Luft gut“). Es rückt nur dann nach oben, wenn wirklich eine Warnung gilt.
+
+### B. Zahlen ohne Einordnung
+
+- **[M] Beispiele, mit denen ein Laie nichts anfangen kann:**
+  - „Straßenlärm: 55 bis 59 dB(A) über 24 Stunden“: Ist das laut?
+  - „47 Unfälle im Umkreis von 300 m“: Ist das viel?
+  - „498 Abfahrten am Werktag“: Ist das gut?
+- **Was es schon gibt:** Der Vergleich mit Kreis und Deutschland (1.150.0) hilft, aber nur im Fokus und nicht beim Lärm.
+- **[E] Vorschlag:** Neben die Zahl eine Einordnung mit amtlichen oder wissenschaftlichen Schwellen, jeweils mit Quelle:
+  - Lärm: Empfehlung der WHO von 2018 für Straßenverkehr und Auslösewerte der Lärmsanierung an Bundesstraßen. Beide vor dem Einbau im Wortlaut prüfen.
+  - Abfahrten: in „etwa alle N Minuten“ umrechnen.
+  - Keine Note: Die Schwelle steht als Fakt da, nicht als Urteil.
+
+### C. Fachwörter
+
+- **[M] Beispiele:** LDEN, „Radarzelle“, „Gitterzelle 100 m“, „ÖPNV-Güteklasse“, „Biowetter“, Kürzel wie LHP, BNetzA und DELFI.
+- **[E] Vorschlag:** Wo eine Zahl ein Fachwort braucht, steht beim ersten Auftreten ein Satz in Alltagssprache. Die Kürzel bleiben als Quellenverweis.
+
+### D. Die Karte überlädt
+
+- **[M] Was in der Stadtansicht gleichzeitig zu sehen ist:**
+  - Warndreiecke der Unfälle, Haltestellen, farbige Einrichtungspunkte, Bahnlinien
+  - zwei Legenden, die zusammen etwa ein Viertel der Karte verdecken („Punkte in der Stadt“ und „Amtliche Wetterwarnungen“)
+- **[M]** Oben stehen Reiter für Kreiskarten (Wetterwarnungen, Luftqualität, Regenradar), obwohl man gerade eine Adresse ansieht.
+- **[E] Vorschlag:**
+  - Ohne Fokus zeigt die Stadtansicht nur Grundkarte, Gebäude und den Punkt.
+  - Die Kreis-Legende verschwindet, sobald eine Adresse offen ist.
+  - Die Kreisreiter erscheinen erst wieder mit „← Deutschland“.
+
+### E. Kleine Fehler, die Vertrauen kosten
+
+- **[M] Eingaben gingen verloren:** Wer tippte, bevor das Skript geladen war, oder Enter drückte, während die Suche noch lief, bekam keinen Treffer. Behoben in diesem Schritt (1.150.1): Enter wartet auf die laufende Suche, und schon getippter Text wird gesucht.
+- **[M] Wartezeit:** `v1/ort` brauchte 1 bis 3,5 Sekunden, kalt einmal 6,6 Sekunden. Die Seite zeigt so lange nur „…“.
+- **[E] Vorschlag:** Die Kurzliste zeilenweise füllen, sobald Teile da sind, oder einen sichtbaren Ladezustand mit Text anzeigen.
+- **[E] Betreiber:** Impressum und Datenschutz sagen „Angaben folgen“. Für einen Bürger ist eine Seite ohne erkennbaren Betreiber schwer einzuschätzen. Das ist die Entscheidung des Nutzers und gehört nicht zu den Aufgaben der Sitzung.
+
+### F. Was als Funktion fehlt (ohne neue Daten)
+
+1. **Zwei oder drei Adressen nebeneinander:** Wer umzieht, vergleicht Wohnung A mit Wohnung B. Die Daten liegen vor. Fehlt nur eine Ansicht mit Spalten und das Merken im Browser; Adressen werden dabei nicht auf dem Server gespeichert.
+2. **Einstieg nach Lebenslage statt nach Datensatz:**
+   - „Ich suche eine Wohnung“: Lärm, Miete, Nahverkehr, Internet, Nahversorgung, Hochwasser
+   - „Ich kaufe ein Haus“: Bodenrichtwert, Bebauungsplan, Denkmal, Hochwasser, Starkregen, Baugrund, Radon, Wärmeplan
+   - „Wir haben Kinder“: Schulen, Kitas, Unfälle mit Fußgängern und Rad, Spielplätze aus OpenStreetMap
+   - „Ich bin älter oder ohne Auto“: Haltestellen und Takt, Arzt, Apotheke, Krankenhaus
+
+   Das wäre eine Erweiterung der Themenknöpfe auf der Startseite.
+3. **Bericht zum Mitnehmen:** Den Bericht zum Drucken gibt es. Er ist für die Besichtigung gedacht, sollte also auch auf dem Handy gut aussehen und den Vergleich enthalten.
+
+### G. Was als Daten fehlt (Alltag statt Entscheidung)
+
+Häufige Bürgerfragen, die die Seite heute nicht beantwortet:
+
+| Frage | Lage der offenen Daten [E, vor Einbau prüfen] |
+|---|---|
+| Wie lange brauche ich zur Arbeit, zum Bahnhof, zum Arzt (Minuten statt Luftlinie)? | Fahrplan (DELFI) und OSM liegen vor; es fehlt eine Routenberechnung. Größter Nutzen für Umziehende, laut `bedarf.md` 63 % wollen höchstens 30 Minuten Arbeitsweg. |
+| Wann kommt der Bus jetzt (Echtzeit)? | Bundesweit nicht offen; hvv bewusst nicht gezeigt. |
+| Welche Apotheke hat heute Notdienst? | Daten der Apothekerkammern, nicht offen lizenziert. |
+| Wann wird der Müll abgeholt? | Je Kommune, teils als offene Kalender (z. B. einzelne Städte), keine einheitliche Quelle. |
+| Wie heiß wird es hier im Sommer? | Stadtklimaanalysen einzelner Städte (Hitzekarten), DWD-Klimaraster; nicht angebunden. |
+| Wo ist der nächste Park, Spielplatz, das nächste Schwimmbad? | OSM, schon in den Kacheln; nicht als Antwort in der Kurzliste. |
+| Welche Grundschule ist zuständig (Schulbezirk)? | Einzelne Städte veröffentlichen Schulbezirke offen; nicht angebunden. |
+| Was wird nebenan gebaut? | Bebauungspläne in Aufstellung teils vorhanden; Bauanträge nicht offen. |
+| Wie hart ist das Trinkwasser? | Je Wasserversorger, uneinheitlich. |
+| Spritpreise, Strompreis, Grundversorger | Markttransparenzstelle nur über Anbieter mit Schlüssel; Grundversorger je Netzgebiet. |
+| Wahllokal, zuständiges Bürgeramt | Wahllokale nur vor Wahlen und je Gemeinde; Ämter teils über Behördenfinder. |
+
+## Rangfolge der Vorschläge [E]
+
+| Rang | Vorschlag | Aufwand | Wirkung für Bürger |
+|---|---|---|---|
+| 1 | Kurzliste neu ordnen: dauerhafte Fakten zuerst, „Jetzt“ in einer Zeile (A) | klein | Erste Antwort passt zur Frage |
+| 2 | Einordnung neben Lärm, Unfällen und Takt (B), Fachwörter erklären (C) | klein bis mittel | Zahlen werden verständlich |
+| 3 | Adressen vergleichen (F1) | mittel | Kernbedarf beim Umzug |
+| 4 | Lebenslagen als Einstieg (F2) | klein | Weniger Suchen, mehr Antworten |
+| 5 | Ruhigere Stadtkarte ohne Fokus, Kreislegende weg (D) | klein | Karte zeigt das Wichtige |
+| 6 | Zeilenweise Antwort statt Warten (E) | mittel | Gefühlt schneller |
+| 7 | Wegezeiten mit Fahrplan und Fußweg (G) | groß | Häufigste offene Frage |
+| 8 | Hitze und Stadtgrün (G) | mittel, je Stadt | Wachsende Sorge, Daten nur je Stadt |
+
+Betreiberangaben im Impressum bleiben Sache des Nutzers.

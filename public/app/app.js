@@ -909,8 +909,10 @@ function fokusSetzen(t){const alt=FOKUS&&FOKUS.id;FOKUS=t||null;fokRoll=!!t;hash
 function sichtNeu(){if(!ready||!_sp)return;const fk=!!(FOKUS&&FK[FOKUS.id]);if(map.getLayer('zelle'))map.setPaintProperty('zelle','line-opacity',fk?0:1);if(fk)$('#legend').classList.add('zu');SCH.forEach(x=>x[3].forEach(l=>{if(map.getLayer(l))_sp(l,'visibility',AUSL.has(l)?'none':(WUNSCH[l]||'visible'))}));
   LT.forEach(t=>{if(!aus(t[0]))wmsAn(t[0])});drawKE();const c=$('#fokchip');if(c){c.hidden=!FOKUS;if(FOKUS)c.querySelector('b').textContent=FOKUS.name}}
 document.addEventListener('click',e=>{if(e.target.closest('#fokzu,#fokchip')){fokusSetzen(null);fokusZurueck();strasseNeu()}});
-q.oninput=()=>{clearTimeout(tmr);tmr=setTimeout(search,260)}; q.onfocus=()=>{search()};
-q.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();act=(act+(e.key==='ArrowDown'?1:-1)+res.length)%Math.max(1,res.length);draw()}else if(e.key==='Enter'){e.preventDefault();pick(act)}else if(e.key==='Escape'){hits.innerHTML='';res=[]}};
+// Enter wartet auf die laufende Suche, statt einen veralteten Vorschlag zu nehmen; Text, der vor dem Laden des Skripts getippt wurde, wird gleich gesucht
+let alt=false,laeuft=null;const suche=()=>{alt=false;return laeuft=search()};
+q.oninput=()=>{alt=true;clearTimeout(tmr);tmr=setTimeout(suche,260)}; q.onfocus=()=>{suche()};if(q.value.trim())suche();
+q.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();act=(act+(e.key==='ArrowDown'?1:-1)+res.length)%Math.max(1,res.length);draw()}else if(e.key==='Enter'){e.preventDefault();clearTimeout(tmr);(alt?suche():laeuft||Promise.resolve()).then(()=>{if(!alt)pick(act)})}else if(e.key==='Escape'){hits.innerHTML='';res=[]}};
 hits.onmousedown=e=>{const li=e.target.closest('[data-j]');if(li){e.preventDefault();pick(+li.dataset.j)}};
 document.addEventListener('click',e=>{if(!e.target.closest('.search,.hth')){hits.innerHTML='';res=[]}});
 // Mögliche Suchen laufen durch: im leeren Suchfeld wie getippt, auf der Startseite als Leiste (bei reduzierter Bewegung ohne Animation)
