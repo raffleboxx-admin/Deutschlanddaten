@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Adressen vergleichen · Deutschland Digital Twin</title><meta name="description" content="Bis zu drei Adressen nebeneinander: Lärm, Hochwasser, Bodenrichtwert, Unfälle, Miete, Internet, Nahverkehr und Nahversorgung aus amtlichen und offenen Daten.">
+<link rel="stylesheet" href="seite.css">
+<style>
+main.breit{max-width:1180px}
+.such{position:relative;max-width:560px;margin:12px 0}
+.such input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px}
+.such ul{list-style:none;margin:4px 0 0;padding:0;position:absolute;left:0;right:0;z-index:5;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.such ul:empty{display:none}.such li{padding:10px 14px;min-height:44px;box-sizing:border-box;cursor:pointer;border-bottom:1px solid var(--line)}.such li:hover,.such li[aria-selected=true]{background:#1a2244}.such li i{display:block;color:var(--mute);font-style:normal;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chips span{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 14px;background:var(--panel)}
+.chips button{min-width:36px;min-height:36px;border:0;border-radius:50%;background:none;color:var(--mute);cursor:pointer;font-size:16px}.chips button:hover{color:var(--ink)}
+.knopf{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none;background:var(--panel);margin:6px 8px 0 0;cursor:pointer;font:inherit;font-size:14.5px}.knopf:hover{border-color:var(--glow)}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:14px 0}
+table.v{border-collapse:collapse;font-size:14px;min-width:100%}
+table.v th,table.v td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.v thead th{color:var(--ink);font-weight:600;position:sticky;top:0;background:var(--panel);min-width:170px}
+table.v tbody th{font-weight:500;color:var(--mute);position:sticky;left:0;background:var(--panel);min-width:150px;max-width:210px}
+table.v tr.g th{color:var(--glow);font-weight:600;padding-top:16px;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+table.v tbody th small{display:block;font-size:11.5px;font-weight:400;opacity:.75}
+table.v td small{display:block;color:var(--mute);font-size:12px}
+table.v td.warn{color:#ffb020}
+table.v thead th a{color:var(--ink)}
+</style></head><body>
+<header><a class="brand" href="./">Deutschland <span>Digital Twin</span></a><nav><a href="./">Karte</a><a href="vergleich.html" aria-current="page">Vergleichen</a><a href="bau.html">Für den Bau</a><a href="quellen.html">Quellen</a><a href="datenlage.html">Datenlage</a><a href="doku.html">API</a><a href="blog.html">Blog</a><a href="wuensche.html">Wünsche</a><a href="ueber.html">Über</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav></header>
+<main class="breit">
+<h1>Adressen vergleichen</h1>
+<p class="lead">Bis zu drei Adressen nebeneinander, zum Beispiel vor einem Umzug: Lärm, Hochwasser, Bodenrichtwert, Unfälle, Miete, Internet, Nahverkehr und was in der Nähe ist. Ohne Note und ohne Rangfolge, jede Zahl aus amtlichen oder offenen Daten.</p>
+<div class="such"><label for="vq" class="klein">Adresse hinzufügen</label><input id="vq" type="search" autocomplete="off" placeholder="Straße, Hausnummer, Ort" aria-controls="vhits" aria-autocomplete="list"><ul id="vhits" role="listbox"></ul></div>
+<div class="chips" id="vchips"></div>
+<p id="vhin" class="klein">Gemerkt wird nur in diesem Browser. Adressen aus der Ortsauskunft kommen über „Zum Vergleich merken“ hierher. Der Link zum Teilen enthält die Adressen; auf dem Server wird nichts gespeichert.</p>
+<div id="vknoepfe"></div>
+<div id="vtab"></div>
+<p class="klein">Quellen mit Stand, Lizenz und Grenzen stehen auf der Seite <a href="quellen.html">Quellen</a>. Dieselben Angaben je Adresse liefert die Schnittstelle (<a href="doku.html">API</a>): <code>/api/v1/ort</code>, <code>/api/v1/laerm</code>, <code>/api/v1/standort</code>, <code>/api/v1/wasserrecht</code>, <code>/api/v1/bodenrichtwert</code>.</p>
+</main>
+<script type="module" src="app/vergleich.js"></script>
+</body></html>

@@ -33,6 +33,8 @@ export function schutzgebieteAusGeojson(j) {
   const folge = Object.values(SCHUTZ); gebiete.sort((a, b) => folge.indexOf(a.art) - folge.indexOf(b.art));
   return { in_schutzgebiet: gebiete.length > 0, gebiete };
 }
+// Der Dienst der BfG hängt zeitweise eine Minute und antwortet dann mit 502 (15. Dezember 2026); der Rest der Antwort soll nicht warten
+const BFG_FRIST = 15000;
 const BFG_AM = 'https://geoportal.bafg.de/arcgis1/services/INSPIRE/AM/MapServer/WmsServer';
 // Ebenen des INSPIRE-Dienstes „Bewirtschaftungsgebiete“ der BfG (Daten der Länder aus dem Berichtsportal WasserBLIcK)
 export const WASSER = { 'AM.DrinkingWaterProtectionArea': 'Trinkwasserschutzgebiet', 'AM.MineralSpringProtectionArea': 'Heilquellenschutzgebiet', 'AM.Floodplain': 'Überschwemmungsgebiet' };
@@ -56,7 +58,8 @@ export function rasterwert(j, feld) { const f = ((j && j.features) || [])[0], v 
 export function starkregenAusText(s) { const o = {}; for (const m of String(s || '').matchAll(/FeatureType '[^']*:[a-z]{2}_(tiefe|geschw)_(agw|extrem)':\s*-+\s*\w+ = (-?[\d.]+)/g)) { const v = Number(m[3]); o[m[1] + '_' + m[2]] = Number.isFinite(v) && v > -9000 ? v : null; } return o; }
 export function radonAusGeojson(j) { const p = (((j && j.features) || [])[0] || {}).properties; return { in_vorsorgegebiet: !!p, gemeinde: p ? w(p.name_description) || w(p.NAME) : null }; }
 const holeJson = async (u) => { const r = await fetch(u, { cf: { cacheTtlByStatus: { '200-299': 86400, '300-599': 0 }, cacheEverything: true } }); if (!r.ok) throw new Error('HTTP ' + r.status); const j = await r.json(); if (!Array.isArray(j.features)) throw new Error('unerwartete Antwort'); return j; };
-const versuch = async (f, fehler) => { try { return await f(); } catch (e) { return { fehler }; } };
+// Jeder Block wartet höchstens BFG_FRIST: einzelne Dienste (BfG, BKG) hängen zeitweise eine Minute, der Rest der Antwort soll nicht warten
+const versuch = async (f, fehler) => { let t; try { return await Promise.race([f(), new Promise((_, nein) => { t = setTimeout(() => nein(new Error('Zeit')), BFG_FRIST); })]); } catch (e) { return { fehler }; } finally { clearTimeout(t); } };
 
 export function hochwasserAusXml(xml) {
   const flaechen = [...xml.matchAll(/<FIELDS\b[^>]*>/g)].map((m) => ({ w: (m[0].match(/LikelihoodOfOccurrence="([^"]*)"/) || [])[1], a: (m[0].match(/SpecificHazardType="([^"]*)"/) || [])[1] })).filter((x) => x.w);
@@ -78,14 +81,14 @@ export async function onRequestGet(ctx) {
         hinweis: 'Beschreibt den oberen Grundwasserleiter großräumig. Kein Grundwasserstand, kein Flurabstand.', quelle: 'HÜK250, © BGR und Staatliche Geologische Dienste', lizenz: nutz }; }, 'Der Dienst der BGR antwortet gerade nicht.'),
     versuch(async () => { const f = (await bgr('boden/buek200/', lon, lat, BUEK_LAYER))[0] || {};
       return { bodeneinheit: w(f.Legendentext), kartenblatt: w(f._layer), profil: w(f.Profile) && String(f.Profile).replace(/&amp;/g, '&'), massstab: '1:200.000', quelle: 'BÜK200, © BGR und Staatliche Geologische Dienste', lizenz: nutz }; }, 'Der Dienst der BGR antwortet gerade nicht.'),
-    versuch(async () => { const r = await fetch(gfi(BFG, lon, lat, 'NZ.HazardArea', 'text/xml'), { cf: { cacheTtlByStatus: { '200-299': 86400, '300-599': 0 }, cacheEverything: true } }); if (!r.ok) throw new Error('BfG ' + r.status);
+    versuch(async () => { const r = await fetch(gfi(BFG, lon, lat, 'NZ.HazardArea', 'text/xml'), { signal: AbortSignal.timeout(BFG_FRIST), cf: { cacheTtlByStatus: { '200-299': 86400, '300-599': 0 }, cacheEverything: true } }); if (!r.ok) throw new Error('BfG ' + r.status);
       return { ...hochwasserAusXml(await r.text()), hinweis: 'Gefahrenflächen nach der Hochwasserrisikomanagement-Richtlinie, von den Ländern gemeldet. Nicht überall flächendeckend; Wassertiefen stehen im Block ueberflutungstiefe. Liegt der Punkt in keiner Fläche, heißt das nicht, dass kein Risiko besteht.',
         quelle: 'WasserBLIcK/BfG; zuständige Behörden der Länder', lizenz: nutz }; }, 'Der Dienst der BfG antwortet gerade nicht.'),
     versuch(async () => { const r = await fetch(gfi(BFN, lon, lat, Object.keys(SCHUTZ).join(','), 'application/geo+json').replace('FEATURE_COUNT=10', 'FEATURE_COUNT=30'), { headers: { 'user-agent': 'opendata-client' }, cf: { cacheTtlByStatus: { '200-299': 86400, '300-599': 0 }, cacheEverything: true } }); if (!r.ok) throw new Error('BfN ' + r.status);
       const j = await r.json(); if (!Array.isArray(j.features)) throw new Error('unerwartete Antwort');
       return { ...schutzgebieteAusGeojson(j), geprueft: Object.values(SCHUTZ), hinweis: 'Bundesweite Zusammenstellung der von den Ländern gemeldeten Schutzgebiete; laut Dienst nicht für Planungszwecke geeignet. Maßgeblich sind Verordnung und Karte der zuständigen Naturschutzbehörde. Gesetzlich geschützte Biotope, Denkmal- und Bodenschutz sind nicht enthalten.',
         quelle: 'Bundesamt für Naturschutz (BfN), Schutzgebiete; Daten der Länder', lizenz: nutz }; }, 'Der Dienst des Bundesamts für Naturschutz antwortet gerade nicht.'),
-    versuch(async () => { const r = await fetch(gfi(BFG_AM, lon, lat, Object.keys(WASSER).join(','), 'application/geo+json'), { cf: { cacheTtlByStatus: { '200-299': 86400, '300-599': 0 }, cacheEverything: true } }); if (!r.ok) throw new Error('BfG ' + r.status);
+    versuch(async () => { const r = await fetch(gfi(BFG_AM, lon, lat, Object.keys(WASSER).join(','), 'application/geo+json'), { signal: AbortSignal.timeout(BFG_FRIST), cf: { cacheTtlByStatus: { '200-299': 86400, '300-599': 0 }, cacheEverything: true } }); if (!r.ok) throw new Error('BfG ' + r.status);
       const j = await r.json(); if (!Array.isArray(j.features)) throw new Error('unerwartete Antwort');
       return { ...wasserAusGeojson(j), geprueft: ['Trinkwasserschutzgebiet', 'Heilquellenschutzgebiet', 'Überschwemmungsgebiet'], hinweis: 'Von den Ländern gemeldete Gebiete; die bundesweite Flächendeckung ist laut Dienst nicht in jedem Fall gewährleistet, einzelne Länder geben ihre Daten nur eingeschränkt frei. Die Schutzzone (I bis III) nennt der Dienst nicht. Maßgeblich sind Verordnung und Karte der zuständigen Wasserbehörde.',
         quelle: 'WasserBLIcK/BfG & Zuständige Behörden der Länder, ' + new Date().toISOString().slice(0, 10), lizenz: nutz }; }, 'Der Dienst der Bundesanstalt für Gewässerkunde antwortet gerade nicht.'),

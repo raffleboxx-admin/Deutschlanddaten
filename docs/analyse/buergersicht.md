@@ -118,7 +118,7 @@ Häufige Bürgerfragen, die die Seite heute nicht beantwortet:
 |---|---|---|---|
 | 1 | Kurzliste neu ordnen: dauerhafte Fakten zuerst, „Jetzt“ in einer Zeile (A) | klein | Erste Antwort passt zur Frage |
 | 2 | Einordnung neben Lärm, Unfällen und Takt (B), Fachwörter erklären (C) | klein bis mittel | Zahlen werden verständlich |
-| 3 | Adressen vergleichen (F1) | mittel | Kernbedarf beim Umzug |
+| 3 | Adressen vergleichen (F1), erledigt in 1.151.0 (`vergleich.html`) | mittel | Kernbedarf beim Umzug |
 | 4 | Lebenslagen als Einstieg (F2) | klein | Weniger Suchen, mehr Antworten |
 | 5 | Ruhigere Stadtkarte ohne Fokus, Kreislegende weg (D) | klein | Karte zeigt das Wichtige |
 | 6 | Zeilenweise Antwort statt Warten (E) | mittel | Gefühlt schneller |
