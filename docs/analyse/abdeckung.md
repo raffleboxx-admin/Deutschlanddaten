@@ -177,6 +177,7 @@ Die Rangliste „Wert“ in der Tabelle misst den Bedarf: wie viele Blickwinkel 
 | Grundwasser in den meisten Ländern | kein Flurabstand oder nur mit Anmeldung |
 | Flurstück, Denkmal und Bodenrichtwert in Bayern | gebührenpflichtig, CC BY-ND bzw. nur privat |
 | Georisiken Hessen | nur private Nutzung |
+| Freie Flächen und Leerstand (`angebote`, seit 1.162.0) | Offene Börsen gibt es nur in Gelsenkirchen, im Rhein-Kreis Neuss und im Saarland (Prüfung 15. Dezember 2026: 1 von 32 Orten mit Treffern, 1 abgedeckt ohne Treffer). Die Portale der Länder, des Bundes und der Zwangsversteigerungen verbieten die Weiterverwendung; die Seite verweist dorthin (`docs/recherche/angebote-2026-12.md`). Die Wohngeld-Mietenstufe (`mietenstufe`) ist dagegen überall vorhanden. |
 | Starkregen Bayern und Baden-Württemberg | Die Hinweiskarte des BKG soll die Länder bis Ende 2027 enthalten; die Prüfung zeigt, wann sie dazukommen. |
 
 Hier bleibt die Seite ehrlich leer und nennt die Auskunftsstelle. So ist es heute schon umgesetzt.
