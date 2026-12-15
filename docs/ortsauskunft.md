@@ -89,3 +89,14 @@ Wunsch des Nutzers: Im Fokus steht über dem Abschnitt eine Tabelle „Hier | Kr
   - `schulen`: Grundschule bis 1 km aus INKAR, am Ort die nächste Schule jeder Art.
 - **Daten:** Die Kreis- und Bundeswerte stehen in `public/data/vergleich.json`, erzeugt mit `python3 tools/analyse/vergleich.py`. Das Skript neu laufen lassen nach `lebensqualitaet.py`, nach `tools/unfaelle/kreise.py` und nach dem INKAR-Neubau. Deutschland ist das nach Einwohnern gewichtete Mittel der Kreise.
 - **Neues Thema:** Zeile in `vergleichBauen()` ergänzen und die Quelle in `VGQ` in `app.js` eintragen.
+
+### Kurzliste nach Alleinstellung (1.150.2, 15. Dezember 2026)
+
+Wunsch des Nutzers: „Was ich nicht auf Google finde, ist wichtig.“ `sumOrdnen()` in `app.js` sortiert die Zeilen von `.sum[data-op=ort]` nach ihrem Text in diese Reihenfolge:
+
+1. Geltende Warnung.
+2. Zu dieser Adresse (`SUMADR`).
+3. Unterwegs und in der Nähe (`SUMWEG`).
+4. Jetzt.
+
+Ruhige Momentwerte (`SUMRUHE`) werden zu einer aufklappbaren Zeile `.jetztz` zusammengefasst. Ein `MutationObserver` ordnet neu, sobald Zeilen nachgeladen werden. Eine neue Zeile der Kurzliste bekommt einen Ausdruck in `SUMADR` oder `SUMWEG`, sonst steht sie am Ende der amtlichen Angaben.
