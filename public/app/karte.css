@@ -208,3 +208,4 @@ ul.gbl li small{margin-left:auto}
 .vgl .src{margin-top:6px}.vgl td{white-space:nowrap}
 .sum>p.sumh{margin:6px 0 -2px;font:600 11px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .sum:not(.jetztauf)>div.ruhig{display:none}.sum>div.jetztz{cursor:pointer;color:var(--mute)}.sum>div.jetztz:hover,.sum>div.jetztz:focus-visible{border-color:var(--glow)}
+.sum .eo{display:inline-block;margin-top:3px;color:var(--mute);font-size:12.5px;line-height:1.35}.sum .eo a{color:var(--glow)}

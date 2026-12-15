@@ -100,3 +100,10 @@ Wunsch des Nutzers: „Was ich nicht auf Google finde, ist wichtig.“ `sumOrdne
 4. Jetzt.
 
 Ruhige Momentwerte (`SUMRUHE`) werden zu einer aufklappbaren Zeile `.jetztz` zusammengefasst. Ein `MutationObserver` ordnet neu, sobald Zeilen nachgeladen werden. Eine neue Zeile der Kurzliste bekommt einen Ausdruck in `SUMADR` oder `SUMWEG`, sonst steht sie am Ende der amtlichen Angaben.
+
+### Zahlen eingeordnet (1.150.3, 15. Dezember 2026)
+
+Die Kurzliste ordnet ihre Zahlen ein, ohne eine Note zu vergeben.
+
+- **Lärm:** Neben Straßen- und Schienenlärm steht die Empfehlung der WHO von 2018 (`WHO` in `loadLB()`, `ort.js`). Die Werte sind an der Zusammenfassung geprüft: Straße 53/45 dB, Schiene 54/44 dB, Flug 45/40 dB (Lden/Lnight). Liegt die untere Klassengrenze auf oder über dem Leitwert, steht „dieser Wert liegt darüber“. Quelle in `quellen.html#who-laerm`.
+- **Miete, Unfälle, Internet:** `sumVergleich()` in `app.js` hängt die Werte für Kreis und Deutschland aus `vergleich` an. Die Zeilen sind in `SUMVG` eingetragen.

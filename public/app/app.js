@@ -909,8 +909,13 @@ const SUMRUHE=[[/^Keine Wetterwarnung/,'keine Wetterwarnung'],[/^Trocken/,'trock
   SUMJETZT=/Wetterwarnung|Warnung|^Es regnet|^Trocken|am nächsten Pegel|Pollen|UV-Index|Waldbrand|^Luft:|Gewitter|Sturm|Frost|Glätte|Hitze|Unwetter/,
   SUMADR=[/^Am Grundstück/,/Straßenlärm/,/Schienenlärm|Fluglärm/,/Bodenrichtwert/,/Unfälle/,/^Im Umfeld/,/^Internet/,/^Mobilfunk/,/^Baustellen|Sperrung|Verkehrsmeldung/],
   SUMWEG=[/Haltestelle/,/Leihrad|Sharing|Carsharing|E-Scooter/,/Park/,/Rad/,/Lade/,/^In der Nähe/];
+// Einordnung in der Kurzliste: Kreis und Deutschland aus v1/ort (Feld vergleich) an die Zeilen zu Miete, Unfällen und Internet
+const SUMVG=[[/^Im Umfeld/,'miete',0,'Miete'],[/Unfälle mit Verletzten/,'unfaelle',0,'Unfälle je km² und Jahr'],[/^Internet/,'internet',0,'Gigabit']];
+function sumVergleich(c){const T=ORT&&ORT.vergleich&&ORT.vergleich.themen;if(!T)return;c.querySelectorAll(':scope>div').forEach(d=>{const sp=d.querySelector('span');if(!sp||sp.querySelector('.eo'))return;const t=sp.textContent.trim(),m=SUMVG.find(([re])=>re.test(t));if(!m||!T[m[1]])return;const z=T[m[1]][m[2]];if(!z||!z.kreis)return;
+  const f=w=>w==null?'–':(+w).toLocaleString('de-DE',{maximumFractionDigits:1})+(/^%/.test(z.einheit)?' %':z.einheit==='€ je m²'?' €/m²':''),kn=ORT.kreis&&ORT.kreis.name||'Kreis';
+  sp.insertAdjacentHTML('beforeend','<br><span class="eo">'+esc(m[3])+(z.hier&&z.hier.wert!=null&&m[1]==='unfaelle'?': hier '+f(z.hier.wert)+',':':')+' '+esc(kn)+' '+f(z.kreis.wert)+', Deutschland '+f(z.bund&&z.bund.wert)+'</span>')})}
 let sumBeob=null;
-function sumOrdnen(){const c=document.querySelector('#ortb .sum[data-op="ort"]');if(!c)return;if(sumBeob)sumBeob.disconnect();sumFokus();
+function sumOrdnen(){const c=document.querySelector('#ortb .sum[data-op="ort"]');if(!c)return;if(sumBeob)sumBeob.disconnect();sumFokus();sumVergleich(c);
   const zs=[...c.children].filter(d=>d.tagName==='DIV'&&!d.classList.contains('jetztz')),tx=d=>((d.querySelector('span')||d).textContent||'').trim(),ruhe=[],rang=d=>{const t=tx(d);if(!t||d.hidden)return[9,0];
     const ru=SUMRUHE.find(([re])=>re.test(t));if(ru){ruhe.push(ru[1]);return[7,0]}if(SUMJETZT.test(t))return[!/nicht abrufbar/.test(t)&&/warnung|unwetter|hochwasser|meldestufe|waldbrandgefahr heute: (mittel|hoch|sehr hoch)/i.test(t)?0:6,0];
     let i=SUMADR.findIndex(re=>re.test(t));if(i>=0)return[2,i];i=SUMWEG.findIndex(re=>re.test(t));if(i>=0)return[5,i];return[3,0]};
