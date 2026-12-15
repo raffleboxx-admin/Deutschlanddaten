@@ -47,7 +47,7 @@ Bewertungen in diesem Text sind Einschätzungen [E]. Gemessenes ist mit [M] mark
 
 ### B. Zahlen ohne Einordnung
 
-**Umgesetzt in 1.150.3:** Lärm steht neben den Empfehlungen der WHO, Miete, Unfälle und Internet neben Kreis und Deutschland. Noch offen: Abfahrten in einen Takt umrechnen.
+**Umgesetzt in 1.150.3:** Lärm steht neben den Empfehlungen der WHO, Miete, Unfälle und Internet neben Kreis und Deutschland. **1.155.0:** Abfahrten am Werktag zusätzlich als „rechnerisch etwa alle N Minuten“ (`takt()` in `app.js`: 5 bis 24 Uhr, alle Linien und Richtungen zusammen; unter 20 Fahrten „nur wenige Fahrten am Tag“).
 
 - **[M] Beispiele, mit denen ein Laie nichts anfangen kann:**
   - „Straßenlärm: 55 bis 59 dB(A) über 24 Stunden“: Ist das laut?
@@ -60,6 +60,8 @@ Bewertungen in diesem Text sind Einschätzungen [E]. Gemessenes ist mit [M] mark
   - Keine Note: Die Schwelle steht als Fakt da, nicht als Urteil.
 
 ### C. Fachwörter
+
+**Teilweise umgesetzt in 1.155.0:** LDEN, Biowetter und ÖPNV-Güteklasse tragen beim Auftreten einen Satz in Alltagssprache; die Gitterzelle war schon erklärt.
 
 - **[M] Beispiele:** LDEN, „Radarzelle“, „Gitterzelle 100 m“, „ÖPNV-Güteklasse“, „Biowetter“, Kürzel wie LHP, BNetzA und DELFI.
 - **[E] Vorschlag:** Wo eine Zahl ein Fachwort braucht, steht beim ersten Auftreten ein Satz in Alltagssprache. Die Kürzel bleiben als Quellenverweis.
@@ -85,7 +87,7 @@ Bewertungen in diesem Text sind Einschätzungen [E]. Gemessenes ist mit [M] mark
 ### F. Was als Funktion fehlt (ohne neue Daten)
 
 1. **Zwei oder drei Adressen nebeneinander:** Wer umzieht, vergleicht Wohnung A mit Wohnung B. Die Daten liegen vor. Fehlt nur eine Ansicht mit Spalten und das Merken im Browser; Adressen werden dabei nicht auf dem Server gespeichert.
-2. **Einstieg nach Lebenslage statt nach Datensatz:**
+2. **Einstieg nach Lebenslage statt nach Datensatz** (umgesetzt in 1.155.0: Register `LAGEN` in `app.js`, Knöpfe unter der Suche; die gewählte Lage stellt ihre Zeilen in der Kurzliste als Gruppe „Wichtig, wenn …“ nach oben, „andere Reihenfolge“ hebt das auf; gespeichert nur im Sitzungsspeicher):
    - „Ich suche eine Wohnung“: Lärm, Miete, Nahverkehr, Internet, Nahversorgung, Hochwasser
    - „Ich kaufe ein Haus“: Bodenrichtwert, Bebauungsplan, Denkmal, Hochwasser, Starkregen, Baugrund, Radon, Wärmeplan
    - „Wir haben Kinder“: Schulen, Kitas, Unfälle mit Fußgängern und Rad, Spielplätze aus OpenStreetMap
@@ -117,9 +119,9 @@ Häufige Bürgerfragen, die die Seite heute nicht beantwortet:
 | Rang | Vorschlag | Aufwand | Wirkung für Bürger |
 |---|---|---|---|
 | 1 | Kurzliste neu ordnen: dauerhafte Fakten zuerst, „Jetzt“ in einer Zeile (A) | klein | Erste Antwort passt zur Frage |
-| 2 | Einordnung neben Lärm, Unfällen und Takt (B), Fachwörter erklären (C) | klein bis mittel | Zahlen werden verständlich |
+| 2 | Einordnung neben Lärm, Unfällen und Takt (B, erledigt bis 1.155.0), Fachwörter erklären (C, teilweise) | klein bis mittel | Zahlen werden verständlich |
 | 3 | Adressen vergleichen (F1), erledigt in 1.151.0 (`vergleich.html`) | mittel | Kernbedarf beim Umzug |
-| 4 | Lebenslagen als Einstieg (F2) | klein | Weniger Suchen, mehr Antworten |
+| 4 | Lebenslagen als Einstieg (F2), erledigt in 1.155.0 | klein | Weniger Suchen, mehr Antworten |
 | 5 | Ruhigere Stadtkarte ohne Fokus, Kreislegende weg (D) | klein | Karte zeigt das Wichtige |
 | 6 | Zeilenweise Antwort statt Warten (E) | mittel | Gefühlt schneller |
 | 7 | Wegezeiten mit Fahrplan und Fußweg (G) | groß | Häufigste offene Frage |
