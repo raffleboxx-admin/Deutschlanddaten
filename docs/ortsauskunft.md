@@ -154,3 +154,13 @@ Grundlage: `docs/recherche/immobilien-2026-12.md`.
   - Abdeckung: 10.645 Gemeinden mit Miete, 8.918 mit Leerstand.
   - Das Skript läuft am Ende von `tools/gemeinden/build.py` mit.
   - Die Kurzliste zeigt den Wert in der Zeile „Gemeinde“.
+
+## Wohnungsmarkt aktuell (1.153.0, 15. Dezember 2026)
+
+Wunsch des Nutzers: „auch die aktuelle Situation von den Wohnungen und den Mieten und Kaufpreisen“. Die Datenbank GENESIS des Statistischen Bundesamts lehnt den öffentlichen Gastzugang ab (`{"Code":15,"Content":"Sie sind nicht berechtigt …"}`, geprüft am 15. Dezember 2026, obwohl der Nutzer die Nutzung erlaubt hat). Dieselben amtlichen Reihen kommen deshalb von Eurostat (Dissemination-API, ohne Anmeldung, CC BY 4.0):
+
+- `prc_hpi_q`: Häuserpreisindex insgesamt, Neubau, Bestand, vierteljährlich, 2015 = 100.
+- `prc_hicp_minr` (ECOICOP 2): `CP041` tatsächlich gezahlte Wohnungsmieten und `TOTAL` alle Verbraucherpreise, monatlich. `CP00` gibt es dort nicht.
+- `sts_cobp_m`: genehmigte Wohnungen in Wohngebäuden ohne Wohnheime (`CPA_F41001_X_410014`; `CPA_F41001` ist für Deutschland leer), monatlich, 2021 = 100.
+
+Kreis: Wohnungsbestand am 31.12.2025 aus der Regionalstatistik (Tabelle 31231-02-01-4, Spalte 9 = Wohnungen insgesamt), Neubau aus `baugenehmigungen.json`, Bauland aus `baumarkt.json`. Neu bauen mit `python3 tools/wohnungsmarkt/build.py` (vierteljährlich). Schnittstelle `v1/wohnungsmarkt` (`?lat&lon`, `?kreis=`, `reihen=nein`). Auf der Seite: Zeile „Wohnungsmarkt Deutschland zum Vorjahr …“ in der Gruppe „Gemeinde und Kreis“ (Thema Miete) und der Abschnitt `#wmf` mit drei Verlaufskurven (`spark()` in `ort.js`). Regionale Preisindizes (Kreistypen) gibt es offen nur in GENESIS; Angebotsmieten fehlen, weil sie nicht offen sind.
