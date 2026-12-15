@@ -13,7 +13,7 @@ export const THEMEN = [
   { id: 'gemeinde', name: 'Gemeinde', worte: ['gemeinde', 'einwohnerzahl', 'grundsteuer', 'gewerbesteuer', 'hebesatz'], ziel: ['ort', 'lbb'], beispiel: 'Hebesatz Gewerbesteuer Köln' },
   { id: 'gebaeude', name: 'Gebäude und Heizung', worte: ['gebaeude', 'heiz', 'heizungsart', 'heizungen', 'baujahr', 'fernwaerme', 'gasheizung', 'oelheizung', 'waermepumpe', 'altbau'], ziel: ['ort', 'gbb'], beispiel: 'Wie heizen die Häuser in Freiburg?' },
   { id: 'kennzahlen', name: 'Zahlen zu Gemeinde und Kreis', worte: ['kennzahl', 'einkommen', 'arbeitslos', 'arbeitslosigkeit', 'arbeitslosenquote', 'bevoelkerung', 'kaufkraft', 'statistik', 'insolvenz', 'zuzug', 'wegzug'], ziel: ['ort', 'kzf'], beispiel: 'Arbeitslosigkeit in Gelsenkirchen' },
-  { id: 'miete', name: 'Miete und Leerstand', worte: ['miet', 'mietpreis', 'leerstand', 'wohnung', 'wohnen'], ziel: ['ort', 's-git'], beispiel: 'Miete in Hamburg-Altona' },
+  { id: 'miete', name: 'Miete und Leerstand', worte: ['miet', 'mietpreis', 'leerstand', 'wohnung', 'wohnen', 'wohngeld', 'mietenstufe'], ziel: ['ort', 's-git'], beispiel: 'Miete in Hamburg-Altona' },
   { id: 'wetter', name: 'Wetter, Warnungen, Regen', worte: ['wetter', 'warnung', 'unwetter', 'regen', 'gewitter', 'sturm', 'radar'], ziel: ['ort', 's-wet'], beispiel: 'Wetterwarnung Dresden' },
   { id: 'hochwasser', name: 'Hochwasser und Starkregen', worte: ['hochwasser', 'ueberschwemm', 'starkregen', 'pegel', 'ueberflut'], ziel: ['ort', 's-hw'], beispiel: 'Hochwasser Passau' },
   { id: 'luft', name: 'Luft, Pollen, UV', worte: ['luft', 'luftqualitaet', 'feinstaub', 'stickoxid', 'pollen', 'pollenflug', 'heuschnupfen', 'uv', 'uv-index', 'sonnenbrand'], ziel: ['ort', 's-luft'], beispiel: 'Pollenflug in Stuttgart' },
@@ -24,6 +24,7 @@ export const THEMEN = [
   { id: 'bauwetter', name: 'Bauwetter', worte: ['bauwetter', 'frost', 'betonier'], ziel: ['bau', 'baub'], beispiel: 'Bauwetter Rostock' },
   { id: 'baugrund', name: 'Baugrund, Grundwasser, Altlasten', worte: ['baugrund', 'boden', 'grundwasser', 'altlast', 'bohrung', 'geologie', 'erdwaerme', 'radon', 'erdfall', 'erdfaelle'], ziel: ['bau', 'baub'], beispiel: 'Grundwasser Hamburg-Wilhelmsburg' },
   { id: 'planung', name: 'Bebauungsplan, Flurstück, Denkmal', worte: ['bebauungsplan', 'bebauungsplaene', 'b-plan', 'bplan', 'flurstueck', 'denkmal', 'denkmaeler', 'denkmalschutz', 'bauen', 'baurecht', 'satzung'], ziel: ['bau', 'baub'], beispiel: 'Bebauungsplan Frankfurt Sachsenhausen' },
+  { id: 'angebote', name: 'Freie Flächen, Leerstand, Versteigerungen', worte: ['zwangsversteiger', 'versteigerung', 'gewerbeflaech', 'gewerbegrundstueck', 'ladenlokal', 'ladenflaech', 'gewerbeimmobil', 'insolvenzimmobil', 'immobilienangebot', 'bundesimmobil'], ziel: ['ort', 'angf'], beispiel: 'Gewerbeflächen in Grevenbroich' },
   { id: 'baustellen', name: 'Baustellen und Sperrungen', worte: ['baustelle', 'sperrung', 'umleitung', 'stau'], ziel: ['ort', 's-bst'], beispiel: 'Baustellen in München' },
 ];
 

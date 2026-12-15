@@ -17,7 +17,7 @@ export function daten(a, neu) {
   const k = a.lat.toFixed(5) + ',' + a.lon.toFixed(5);
   if (!DATEN.has(k)) {
     const q = 'lat=' + a.lat.toFixed(5) + '&lon=' + a.lon.toFixed(5), q4 = 'lat=' + a.lat.toFixed(4) + '&lon=' + a.lon.toFixed(4);
-    const D = { offen: 6, warte: [] }, T = { O: 'ort?' + q4, L: 'laerm?' + q, ST: 'standort?' + q4, WR: 'wasserrecht?' + q, B: 'bodenrichtwert?' + q, G: 'gruen?' + q };
+    const D = { offen: 7, warte: [] }, T = { O: 'ort?' + q4, L: 'laerm?' + q, ST: 'standort?' + q4, WR: 'wasserrecht?' + q, B: 'bodenrichtwert?' + q, G: 'gruen?' + q, MS: 'mietenstufe?' + q };
     for (const [x, u] of Object.entries(T)) hol('api/v1/' + u).then((j) => { D[x] = j; D.offen--; D.warte.forEach((f) => f()); });
     DATEN.set(k, D);
   }
@@ -52,7 +52,7 @@ const laerm = (x, art) => { if (!x || x.fehler) return nicht; if (art === 'stras
   if (!an) return { t: art === 'strasse' && !x.nur_kartiertes_netz ? 'unter 55 dB(A)' : 'kein kartierter Lärm', s: 'Karten beginnen bei 55 dB(A)' };
   const [gd, gn] = WHO[art], ue = (ld && ld.von_db >= gd) || (ln && ln.von_db >= gn);
   return { t: ld ? ld.text + ' über 24 Std.' : ln.text + ' nachts', s: (ld && ln ? 'nachts ' + ln.text + '. ' : '') + 'WHO: unter ' + gd + ' dB, nachts unter ' + gn + ' dB' + (ue ? '; liegt darüber' : ''), w: ue }; };
-export const QUELLE = {"Straßenlärm": "Lärmkartierung der Länder", "Schienenlärm": "Eisenbahn-Bundesamt", "Hochwassergefahrenfläche": "Hochwassergefahrenkarten der Länder", "Festgesetztes Überschwemmungsgebiet": "Wasserbehörden der Länder", "Starkregen (100 mm in einer Stunde)": "BKG, Starkregenhinweiskarte", "Radon-Vorsorgegebiet": "Länder, Radonvorsorgegebiete", "Bodenrichtwert": "Gutachterausschüsse", "Unfälle mit Verletzten, 300 m, 3 Jahre": "Unfallatlas", "Nettokaltmiete (Zensus 2022)": "Zensus 2022", "Leerstand (Zensus 2022)": "Zensus 2022", "Gigabit im Festnetz": "Breitbandatlas", "5G im Freien": "Mobilfunk-Monitoring BNetzA", "Nächste Haltestelle": "DELFI-Fahrplan, gtfs.de", "Abfahrten am Werktag, 1 km": "DELFI-Fahrplan, gtfs.de", "Gemeinde": "Statistische Ämter", "Grundsteuer B, Hebesatz": "Statistische Ämter", "Heiße Tage im Jahr (1991–2020)": "DWD", "Park oder Grünfläche ab 1 ha": "OpenStreetMap, 100-m-Raster", "Wald ab 1 ha": "OpenStreetMap, 100-m-Raster"};
+export const QUELLE = {"Straßenlärm": "Lärmkartierung der Länder", "Schienenlärm": "Eisenbahn-Bundesamt", "Hochwassergefahrenfläche": "Hochwassergefahrenkarten der Länder", "Festgesetztes Überschwemmungsgebiet": "Wasserbehörden der Länder", "Starkregen (100 mm in einer Stunde)": "BKG, Starkregenhinweiskarte", "Radon-Vorsorgegebiet": "Länder, Radonvorsorgegebiete", "Bodenrichtwert": "Gutachterausschüsse", "Unfälle mit Verletzten, 300 m, 3 Jahre": "Unfallatlas", "Nettokaltmiete (Zensus 2022)": "Zensus 2022", "Leerstand (Zensus 2022)": "Zensus 2022", "Gigabit im Festnetz": "Breitbandatlas", "5G im Freien": "Mobilfunk-Monitoring BNetzA", "Nächste Haltestelle": "DELFI-Fahrplan, gtfs.de", "Abfahrten am Werktag, 1 km": "DELFI-Fahrplan, gtfs.de", "Gemeinde": "Statistische Ämter", "Grundsteuer B, Hebesatz": "Statistische Ämter", "Wohngeld-Mietenstufe": "Wohngeldverordnung", "Heiße Tage im Jahr (1991–2020)": "DWD", "Park oder Grünfläche ab 1 ha": "OpenStreetMap, 100-m-Raster", "Wald ab 1 ha": "OpenStreetMap, 100-m-Raster"};
 export const OSM = 'OpenStreetMap';
 export const ZEILEN = [
   ['Zu dieser Adresse, aus amtlichen Daten'],
@@ -87,6 +87,8 @@ export const ZEILEN = [
   ['Schwimmbad', (D) => um(D, 'schwimmbad')],
   ['Gemeinde und Kreis'],
   ['Gemeinde', (D) => { const g = D.O.gemeinde; return g && g.gefunden ? { t: g.name, s: D.O.kreis && D.O.kreis.name !== g.name ? D.O.kreis.name : '' } : { t: D.O.kreis ? D.O.kreis.name : '–' }; }],
+  ['Wohngeld-Mietenstufe', (D) => { const m = D.MS; if (!m) return { t: '…' }; if (m.fehler || !m.gefunden || !m.mietenstufe) return m.fehler ? nicht : { t: '–' }; const n = m.mietenstufe_2027;
+    return { t: m.mietenstufe.stufe + ' von VII', s: (n ? 'ab 2027 laut Entwurf ' + n.stufe + '; ' : '') + (m.mietenstufe.gilt_fuer.startsWith('Kreis') ? 'Stufe des Kreises' : 'Gemeinde einzeln eingestuft') }; }],
   ['Grundsteuer B, Hebesatz', (D) => { const g = D.O.gemeinde, w = g && g.werte && g.werte.hebesatz_grundsteuer_b; return w ? { t: zahl(w.wert, 0) + ' %', s: String(w.zeit || '') } : { t: '–' }; }],
 ];
 

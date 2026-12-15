@@ -106,7 +106,7 @@ Häufige Bürgerfragen, die die Seite heute nicht beantwortet:
 
 | Frage | Lage der offenen Daten [E, vor Einbau prüfen] |
 |---|---|
-| Wie lange brauche ich zur Arbeit, zum Bahnhof, zum Arzt (Minuten statt Luftlinie)? | **Umgesetzt in 1.158.0** für Bus und Bahn am Werktagmorgen (eigene Rechnung im Browser aus dem DELFI-Fahrplan, bis zu drei Ziele, auch im Vergleich); Fuß und Rad nur aus der Luftlinie geschätzt, eine Routenberechnung über Straßen fehlt noch. |
+| Wie lange brauche ich zur Arbeit, zum Bahnhof, zum Arzt (Minuten statt Luftlinie)? | **Umgesetzt in 1.158.0** für Bus und Bahn am Werktagmorgen (eigene Rechnung im Browser aus dem DELFI-Fahrplan, bis zu drei Ziele, auch im Vergleich); Fußwege seit 1.161.0 über Straßen und Wege aus OpenStreetMap (auch für die nächsten Einrichtungen), Rad weiter aus der Fußweglänge geschätzt. |
 | Wann kommt der Bus jetzt (Echtzeit)? | Bundesweit nicht offen; hvv bewusst nicht gezeigt. |
 | Welche Apotheke hat heute Notdienst? | Daten der Apothekerkammern, nicht offen lizenziert. |
 | Wann wird der Müll abgeholt? | Je Kommune, teils als offene Kalender (z. B. einzelne Städte), keine einheitliche Quelle. |
@@ -117,6 +117,8 @@ Häufige Bürgerfragen, die die Seite heute nicht beantwortet:
 | Wie hart ist das Trinkwasser? | Je Wasserversorger, uneinheitlich. |
 | Spritpreise, Strompreis, Grundversorger | Markttransparenzstelle nur über Anbieter mit Schlüssel; Grundversorger je Netzgebiet. |
 | Wahllokal, zuständiges Bürgeramt | Wahllokale nur vor Wahlen und je Gemeinde; Ämter teils über Behördenfinder. |
+| Welche Wohnungen und Häuser werden hier gerade angeboten, auch aus Zwangsversteigerung oder Insolvenz? | Inserate der Portale, Wohnungsunternehmen und Länder sowie Zwangsversteigerungstermine dürfen nicht übernommen werden (Recherche `docs/recherche/angebote-2026-12.md`); seit 1.162.0 freie Gewerbeflächen und Leerstand aus den offenen Börsen von Gelsenkirchen, Rhein-Kreis Neuss und Saarland, für alle Orte Verweise auf Bund und ZVG-Portal. |
+| Wie hoch ist das Mietniveau hier im Vergleich (Wohngeld)? | Seit 1.162.0 Wohngeld-Mietenstufe je Gemeinde, geltend und laut Entwurf ab 2027. |
 
 ## Rangfolge der Vorschläge [E]
 
