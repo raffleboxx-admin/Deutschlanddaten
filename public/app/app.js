@@ -530,7 +530,7 @@ async function adresseHol(pt){const h=async(l,r)=>{try{const x=await ortsuche('h
 function ortPanel(){const k=K[S.sel];
   file.innerHTML='<button class="back" id="back">← Deutschland</button><p class="eyebrow">Ortsauskunft · '+esc(k.name)+' · '+esc(k.land)+'</p><h2 id="ortname">'+esc(S.pin&&S.pin.label?S.pin.label:'Ort in '+k.name)+'</h2><p class="src" id="ortadr" hidden></p>'+
     '<div id="ortb"><p class="plain" style="margin-top:16px">Die Angaben zu diesem Ort werden geladen.</p></div><div id="live"></div>'+
-    '<button class="share" id="share">Link zu diesem Ort kopieren</button><details class="fold"><summary>Werte für den ganzen Kreis '+esc(k.name)+'</summary>'+rowsHtml(k,false)+'</details><details class="fold"><summary>So liest man diese Seite</summary>'+READ+'</details>';
+    '<button class="share" id="share">Link zu diesem Ort kopieren</button><button class="share" id="merk">Zum Vergleich merken</button><p class="src" id="merkl" hidden></p><details class="fold"><summary>Werte für den ganzen Kreis '+esc(k.name)+'</summary>'+rowsHtml(k,false)+'</details><details class="fold"><summary>So liest man diese Seite</summary>'+READ+'</details>';
   if((!(S.pin&&S.pin.label)||S.pin.label==='Mein Standort')&&S.pt){const pt=S.pt;adresseZu(pt).then(a=>{if(!a||S.pt!==pt||!$('#ortname'))return;$('#ortname').textContent=a.name;const z=$('#ortadr');z.textContent=(a.ort?a.ort+' · ':'')+a.art+' zum Punkt laut OpenStreetMap';z.hidden=false;const l=$('#berl');if(l&&!/[?&]ort=/.test(l.href))l.href+='&ort='+encodeURIComponent(a.name)})}
   loadOrt();loadLive();loadStrom()}
 const UCOL={1:'#ff3b3b',2:'#ff9f1c',3:'#ffe066'};
@@ -780,6 +780,7 @@ file.onclick=e=>{
   if(e.target.id==='back')return select(null);
   if(e.target.id==='ortbau'){if(!bauOn)$('#zbau').click();if(matchMedia('(max-width:900px)').matches)$('#map').scrollIntoView({behavior:'smooth',block:'start'});return}
   if(e.target.id==='ortsr'){if(!srOn)$('#zsr').click();go({longitude:S.pt.lon,latitude:S.pt.lat,zoom:Math.max(map?map.getZoom():0,15.5),pitch:0},1200);if(matchMedia('(max-width:900px)').matches)$('#map').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(e.target.id==='merk'&&S.pt){let L=[];try{L=JSON.parse(localStorage.getItem('vgListe')||'[]')}catch(x){}const lab=($('#ortname')||{}).textContent||'Ort';if(!L.some(a=>Math.abs(a.lat-S.pt.lat)<1e-5&&Math.abs(a.lon-S.pt.lon)<1e-5)){L.push({lat:+S.pt.lat.toFixed(5),lon:+S.pt.lon.toFixed(5),label:lab});while(L.length>3)L.shift()}try{localStorage.setItem('vgListe',JSON.stringify(L))}catch(x){}e.target.textContent='Gemerkt';const m=$('#merkl');m.innerHTML='<a href="vergleich.html">Vergleich öffnen ('+L.length+(L.length<2?', eine zweite Adresse fehlt noch':'')+') →</a> · nur in diesem Browser gespeichert';m.hidden=false}
   if(e.target.id==='share'){const u=location.href.split('#')[0]+(S.pt?ortHash():'#k-'+K[S.sel].ags);(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>e.target.textContent='Link kopiert',()=>e.target.textContent=u)}
 };
 function select(i,pin,fly){

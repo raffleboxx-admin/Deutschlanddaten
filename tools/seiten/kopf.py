@@ -9,6 +9,7 @@ import pathlib, re
 
 REITER = [
     ('./', 'Karte'),
+    ('vergleich.html', 'Vergleichen'),
     ('bau.html', 'Für den Bau'),
     ('quellen.html', 'Quellen'),
     ('datenlage.html', 'Datenlage'),

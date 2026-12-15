@@ -107,3 +107,14 @@ Die Kurzliste ordnet ihre Zahlen ein, ohne eine Note zu vergeben.
 
 - **Lärm:** Neben Straßen- und Schienenlärm steht die Empfehlung der WHO von 2018 (`WHO` in `loadLB()`, `ort.js`). Die Werte sind an der Zusammenfassung geprüft: Straße 53/45 dB, Schiene 54/44 dB, Flug 45/40 dB (Lden/Lnight). Liegt die untere Klassengrenze auf oder über dem Leitwert, steht „dieser Wert liegt darüber“. Quelle in `quellen.html#who-laerm`.
 - **Miete, Unfälle, Internet:** `sumVergleich()` in `app.js` hängt die Werte für Kreis und Deutschland aus `vergleich` an. Die Zeilen sind in `SUMVG` eingetragen.
+
+## Adressen vergleichen (1.151.0, 15. Dezember 2026)
+
+`public/vergleich.html` mit `public/app/vergleich.js`, Reiter „Vergleichen“ in der Kopfleiste.
+
+- Bis zu drei Adressen in Spalten. Die Liste steht im lokalen Speicher `vgListe`; der Link `#a=lat,lon,Name;…` überschreibt sie und dient zum Teilen. Auf dem Server wird nichts gespeichert.
+- In der Ortsauskunft legt der Knopf „Zum Vergleich merken“ (`#merk`, `app.js`) die Adresse dazu.
+- Je Adresse fünf Abrufe, jeder einzeln: `v1/ort`, `v1/laerm`, `v1/standort`, `v1/wasserrecht`, `v1/bodenrichtwert`. Die Tabelle füllt sich, sobald ein Abruf da ist.
+- Zeilen stehen im Register `ZEILEN`, die Quelle je Zeile in `QUELLE`; eine neue Zeile ist ein Eintrag dort.
+- Ohne Note und ohne Hervorhebung des Besten; markiert (`warn`) sind nur Lage in Gefahrenflächen, Radon, Starkregen ab 30 cm und Lärm über der WHO-Empfehlung.
+- `v1/standort`: Jeder Block wartet höchstens 15 Sekunden (`versuch`, `BFG_FRIST`). Die Dienste der BfG und das DGM200 des BKG hingen am 15. Dezember 2026 eine Minute und antworteten dann mit 502; vorher dauerte die ganze Antwort deshalb über 60 Sekunden.
