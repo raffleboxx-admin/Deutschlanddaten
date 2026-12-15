@@ -1,9 +1,9 @@
 {
- "stand": "2026-12-14",
+ "stand": "2026-12-15",
  "hinweis": "Im Repo gemessen: die Schnittstelle eines Themas mit ihren Dateien in lib/ und die Skripte, die ihre Daten aufbereiten (tools/). Dienste = verschiedene fremde Rechner, die dieser Code anfragt. Änderungen = Commits an diesen Dateien seit Projektbeginn (8. Dezember 2026). Arbeitszeit ist nicht erfasst.",
  "gesamt": {
-  "themen": 54,
-  "fremde_rechner": 98,
+  "themen": 58,
+  "fremde_rechner": 100,
   "abfragearten": [
    "WMS",
    "WFS",
@@ -30,10 +30,10 @@
    "ODbL",
    "GeoNutzV"
   ],
-  "code_kb": 696,
-  "quellen": 107,
+  "code_kb": 760,
+  "quellen": 118,
   "bildebenen_dienste": 84,
-  "commits": 239
+  "commits": 270
  },
  "themen": [
   {
@@ -137,15 +137,22 @@
     "functions/api/v1/wohnlage.js",
     "lib/wohnlage.js"
    ],
-   "aufbereitung": [],
-   "code_kb": 3.6,
-   "aufbereitung_kb": 0,
-   "zeilen": 44,
-   "dienste": 1,
-   "dienste_live": 1,
-   "dienste_aufbereitung": 0,
+   "aufbereitung": [
+    "wohnlage"
+   ],
+   "code_kb": 10.1,
+   "aufbereitung_kb": 6.7,
+   "zeilen": 233,
+   "dienste": 6,
+   "dienste_live": 2,
+   "dienste_aufbereitung": 4,
    "rechner": [
-    "gdi.berlin.de"
+    "daten.wuppertal.de",
+    "gdi.berlin.de",
+    "geodienste.hamburg.de",
+    "open-data.bielefeld.de",
+    "open-data.dortmund.de",
+    "www.bielefeld01.de"
    ],
    "abfragearten": [
     "WFS",
@@ -154,11 +161,47 @@
    ],
    "koordinatensysteme": [
     "25832",
-    "25833"
+    "25833",
+    "4326"
    ],
    "lizenzen": [
-    "dl-de/zero-2-0"
+    "dl-de/by-2-0",
+    "dl-de/zero-2-0",
+    "CC BY 4.0"
    ],
+   "commits": 3
+  },
+  {
+   "id": "mietenstufe",
+   "ids": [
+    "mietenstufe"
+   ],
+   "name": "Wohngeld-Mietenstufe der Gemeinde",
+   "gruppe": "Grundstück und Planung",
+   "pfad": "/api/v1/mietenstufe",
+   "dateien": [
+    "functions/api/v1/mietenstufe.js",
+    "lib/wohngeld.js"
+   ],
+   "aufbereitung": [
+    "wohngeld"
+   ],
+   "code_kb": 2.9,
+   "aufbereitung_kb": 10.2,
+   "zeilen": 216,
+   "dienste": 2,
+   "dienste_live": 0,
+   "dienste_aufbereitung": 2,
+   "rechner": [
+    "dserver.bundestag.de",
+    "www.gesetze-im-internet.de"
+   ],
+   "abfragearten": [
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [],
+   "lizenzen": [],
    "commits": 1
   },
   {
@@ -174,14 +217,15 @@
     "lib/bebauungsplan.js"
    ],
    "aufbereitung": [],
-   "code_kb": 38.5,
+   "code_kb": 41.4,
    "aufbereitung_kb": 0,
-   "zeilen": 216,
-   "dienste": 16,
-   "dienste_live": 16,
+   "zeilen": 228,
+   "dienste": 17,
+   "dienste_live": 17,
    "dienste_aufbereitung": 0,
    "rechner": [
     "gdi.berlin.de",
+    "geodienste.bremen.de",
     "geodienste.hamburg.de",
     "geoportal.freiburg.de",
     "gis.amberg-sulzbach.de",
@@ -217,7 +261,7 @@
     "CC BY 4.0",
     "CC0"
    ],
-   "commits": 10
+   "commits": 11
   },
   {
    "id": "flurstueck",
@@ -493,13 +537,14 @@
    "aufbereitung": [
     "erdbeben"
    ],
-   "code_kb": 35.6,
+   "code_kb": 37.7,
    "aufbereitung_kb": 2.2,
-   "zeilen": 298,
-   "dienste": 12,
-   "dienste_live": 11,
+   "zeilen": 309,
+   "dienste": 13,
+   "dienste_live": 12,
    "dienste_aufbereitung": 1,
    "rechner": [
+    "geodienste.bremen.de",
     "geodienste.sachsen.de",
     "geofon.gfz.de",
     "geoportal.saarland.de",
@@ -530,7 +575,7 @@
     "dl-de/by-2-0",
     "CC BY 4.0"
    ],
-   "commits": 14
+   "commits": 15
   },
   {
    "id": "bohrungen",
@@ -632,17 +677,18 @@
     "lib/wasserrecht.js"
    ],
    "aufbereitung": [],
-   "code_kb": 28.1,
+   "code_kb": 29.9,
    "aufbereitung_kb": 0,
-   "zeilen": 160,
-   "dienste": 12,
-   "dienste_live": 12,
+   "zeilen": 166,
+   "dienste": 13,
+   "dienste_live": 13,
    "dienste_aufbereitung": 0,
    "rechner": [
     "api.hamburg.de",
     "gdi.berlin.de",
     "geodienste-umwelt.hessen.de",
     "geodienste-wasser.rlp-umwelt.de",
+    "geodienste.bremen.de",
     "geoportal.saarland.de",
     "luis.sachsen.de",
     "maps.brandenburg.de",
@@ -668,7 +714,7 @@
     "dl-de/zero-2-0",
     "CC BY 4.0"
    ],
-   "commits": 12
+   "commits": 13
   },
   {
    "id": "waerme",
@@ -687,16 +733,17 @@
     "waerme",
     "waermesh"
    ],
-   "code_kb": 50.5,
+   "code_kb": 54,
    "aufbereitung_kb": 6.5,
-   "zeilen": 508,
-   "dienste": 17,
-   "dienste_live": 15,
+   "zeilen": 529,
+   "dienste": 18,
+   "dienste_live": 16,
    "dienste_aufbereitung": 2,
    "rechner": [
     "api.hamburg.de",
     "daten.wuppertal.de",
     "gdi.berlin.de",
+    "geodienste.bremen.de",
     "geoportal.saarland.de",
     "geoportal.stadt-koeln.de",
     "geoportal.trier.de",
@@ -729,7 +776,7 @@
     "dl-de/zero-2-0",
     "CC BY 4.0"
    ],
-   "commits": 19
+   "commits": 21
   },
   {
    "id": "regionalplan",
@@ -839,9 +886,9 @@
     "kostra",
     "ueberflutung"
    ],
-   "code_kb": 23.1,
+   "code_kb": 23.6,
    "aufbereitung_kb": 19.5,
-   "zeilen": 510,
+   "zeilen": 513,
    "dienste": 6,
    "dienste_live": 5,
    "dienste_aufbereitung": 2,
@@ -869,7 +916,7 @@
     "CC BY 4.0",
     "GeoNutzV"
    ],
-   "commits": 13
+   "commits": 14
   },
   {
    "id": "emissionen",
@@ -941,6 +988,52 @@
    "commits": 1
   },
   {
+   "id": "gruen",
+   "ids": [
+    "gruen",
+    "gruen.stadtklima"
+   ],
+   "name": "Grünflächen und Wald in der Nähe, Stadtklima (Wärmebelastung Tag und Nacht)",
+   "gruppe": "Umwelt und Lärm",
+   "pfad": "/api/v1/gruen",
+   "dateien": [
+    "functions/api/v1/gruen.js",
+    "lib/gruen.js",
+    "lib/stadtklima.js"
+   ],
+   "aufbereitung": [
+    "gruen"
+   ],
+   "code_kb": 12.9,
+   "aufbereitung_kb": 10.3,
+   "zeilen": 364,
+   "dienste": 4,
+   "dienste_live": 3,
+   "dienste_aufbereitung": 1,
+   "rechner": [
+    "gdi.berlin.de",
+    "geodienste.hamburg.de",
+    "www.openstreetmap.org",
+    "www.wms.nrw.de"
+   ],
+   "abfragearten": [
+    "WMS",
+    "WFS",
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [
+    "3035",
+    "4326"
+   ],
+   "lizenzen": [
+    "dl-de/by-2-0",
+    "dl-de/zero-2-0",
+    "ODbL"
+   ],
+   "commits": 1
+  },
+  {
    "id": "laerm.schiene",
    "ids": [
     "laerm.schiene",
@@ -956,17 +1049,18 @@
    "aufbereitung": [
     "laerm_hh"
    ],
-   "code_kb": 26.2,
+   "code_kb": 27.9,
    "aufbereitung_kb": 8,
-   "zeilen": 375,
-   "dienste": 14,
-   "dienste_live": 12,
+   "zeilen": 386,
+   "dienste": 15,
+   "dienste_live": 13,
    "dienste_aufbereitung": 2,
    "rechner": [
     "api.hamburg.de",
     "archiv.transparenz.hamburg.de",
     "gdi.berlin.de",
     "geodienste-umwelt.hessen.de",
+    "geodienste.bremen.de",
     "geoinformation.eisenbahn-bundesamt.de",
     "geoportal.saarland.de",
     "inspire.brandenburg.de",
@@ -995,7 +1089,7 @@
     "dl-de/zero-2-0",
     "CC BY 4.0"
    ],
-   "commits": 12
+   "commits": 13
   },
   {
    "id": "baeume",
@@ -1184,6 +1278,49 @@
    "koordinatensysteme": [],
    "lizenzen": [
     "ODbL"
+   ],
+   "commits": 1
+  },
+  {
+   "id": "angebote",
+   "ids": [
+    "angebote"
+   ],
+   "name": "Freie Gewerbeflächen und Leerstand (offene Börsen)",
+   "gruppe": "Bau und Aufträge",
+   "pfad": "/api/v1/angebote",
+   "dateien": [
+    "functions/api/v1/angebote.js",
+    "lib/angebote.js"
+   ],
+   "aufbereitung": [
+    "angebote"
+   ],
+   "code_kb": 3.8,
+   "aufbereitung_kb": 7.5,
+   "zeilen": 182,
+   "dienste": 4,
+   "dienste_live": 1,
+   "dienste_aufbereitung": 3,
+   "rechner": [
+    "geoportal.saarland.de",
+    "immobilienportal.bundesimmobilien.de",
+    "maps.gelsenkirchen.de",
+    "opendata.rhein-kreis-neuss.de"
+   ],
+   "abfragearten": [
+    "WFS",
+    "ArcGIS-REST",
+    "OGC-API",
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [
+    "4326"
+   ],
+   "lizenzen": [
+    "dl-de/zero-2-0",
+    "CC BY 4.0"
    ],
    "commits": 1
   },
@@ -1518,8 +1655,8 @@
     "umfeld"
    ],
    "code_kb": 3.6,
-   "aufbereitung_kb": 6.5,
-   "zeilen": 163,
+   "aufbereitung_kb": 7.5,
+   "zeilen": 172,
    "dienste": 2,
    "dienste_live": 0,
    "dienste_aufbereitung": 2,
@@ -1535,7 +1672,7 @@
    "lizenzen": [
     "ODbL"
    ],
-   "commits": 3
+   "commits": 4
   },
   {
    "id": "verkehrsmeldungen",
@@ -1920,8 +2057,8 @@
     "gemeinden"
    ],
    "code_kb": 6.4,
-   "aufbereitung_kb": 8,
-   "zeilen": 247,
+   "aufbereitung_kb": 11.7,
+   "zeilen": 327,
    "dienste": 2,
    "dienste_live": 0,
    "dienste_aufbereitung": 2,
@@ -1939,7 +2076,7 @@
    "lizenzen": [
     "dl-de/by-2-0"
    ],
-   "commits": 5
+   "commits": 6
   },
   {
    "id": "krankenhaus",
