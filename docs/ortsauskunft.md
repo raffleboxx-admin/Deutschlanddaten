@@ -118,3 +118,14 @@ Die Kurzliste ordnet ihre Zahlen ein, ohne eine Note zu vergeben.
 - Zeilen stehen im Register `ZEILEN`, die Quelle je Zeile in `QUELLE`; eine neue Zeile ist ein Eintrag dort.
 - Ohne Note und ohne Hervorhebung des Besten; markiert (`warn`) sind nur Lage in Gefahrenflächen, Radon, Starkregen ab 30 cm und Lärm über der WHO-Empfehlung.
 - `v1/standort`: Jeder Block wartet höchstens 15 Sekunden (`versuch`, `BFG_FRIST`). Die Dienste der BfG und das DGM200 des BKG hingen am 15. Dezember 2026 eine Minute und antworteten dann mit 502; vorher dauerte die ganze Antwort deshalb über 60 Sekunden.
+
+## Kennzahl angeklickt: Karte und Text heben sie hervor (1.151.1, 15. Dezember 2026)
+
+Wunsch des Nutzers: was man anklickt, muss auf der Karte zu finden sein und sich abheben, rechts ebenfalls.
+
+- Jede Zeile der Kurzliste ist einem Thema zugeordnet (`SUMFK` in `app.js`), jetzt auch Lärm, Bodenrichtwert, Kaufpreise, Wohnlage, „Am Grundstück“ und Baugrund.
+- Register `FK`: `grid` zeigt im Fokus ein Zensus-Gitter (Miete), `zelle:1` lässt die umrandete Gitterzelle stehen (Miete, Internet). Punkte der Grundkarte (`poi`) gehören jetzt zu den Störern und verschwinden im Fokus samt Legende.
+- Unter dem Knopf „Fokus“ steht `#foklg` „Auf der Karte“: die eingeschalteten Ebenen aus `SCH`, die Farblegende des Gitters (`GLEG` aus `drawGrid()`) oder der Satz, dass es keine eigene Ebene gibt (`fokLegende()`).
+- Rechts sind die Zeilen des Themas gelb umrandet (`fokZeilen()`, Klasse `fkan`).
+- Neue Zeilen der Kurzliste: Kaufpreise (`#rkp`: Immobilienrichtwert der Zone oder Kaufpreise der Gemeinde, NRW) und Wohnlage nach Mietspiegel (`#rwl`, Berlin), beide aus `loadLB()` in `ort.js`.
+- Kasten „Woher die Zahlen kommen“ bei Miete und Bodenrichtwert (`HERKUNFT`, `HERFEHLT`): welche offenen Quellen gelten und dass Angebotsmieten und Angebotspreise von Portalen keine offenen Daten sind.

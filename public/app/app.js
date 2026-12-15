@@ -36,8 +36,8 @@ const SCH=[['unf','Unfälle','▲',['unf','unfr']],['hs','Haltestellen','Ⓗ',['
 // Themen-Fokus: Nach einer Suche mit Thema („Unfälle am Alexanderplatz“) zeigt die Karte die Ebenen des Themas und blendet andere Punkte aus,
 // ohne die gespeicherte Wahl im Menü (ebAus) zu ändern. Je Thema: Ebenen aus SCH, KE oder LT und die Zoomstufe für einen genauen Ort.
 let FOKUS=null;
-const FK={unfaelle:{an:['unf'],z:16.4},nahverkehr:{an:['hs'],z:15.8},schulen:{an:['sch'],z:15.4},baustellen:{an:[],z:14.8,bau:1},laerm:{an:['llae'],z:16.2},planung:{an:['lbpl','ldk'],z:16.4},bodenrichtwert:{an:['lbrw'],z:15.8},hochwasser:{an:['lhw','pegel'],z:14.6},baugrund:{an:['lgeo'],z:15.6},nahversorgung:{an:['kh','poi'],z:16.4}};
-const FK_STOER=()=>['en','pegel','baum','zug','bahn','plan','unf','hs','sch',...KE.map(k=>k[0]),...LT.map(k=>k[0])];
+const FK={miete:{an:[],z:12.8,grid:'miete',zelle:1},internet:{an:[],z:15.6,zelle:1},unfaelle:{an:['unf'],z:16.4},nahverkehr:{an:['hs'],z:15.8},schulen:{an:['sch'],z:15.4},baustellen:{an:[],z:14.8,bau:1},laerm:{an:['llae'],z:16.2},planung:{an:['lbpl','ldk'],z:16.4},bodenrichtwert:{an:['lbrw'],z:15.8},hochwasser:{an:['lhw','pegel'],z:14.6},baugrund:{an:['lgeo'],z:15.6},nahversorgung:{an:['kh','poi'],z:16.4}};
+const FK_STOER=()=>['en','pegel','baum','zug','bahn','plan','unf','hs','sch','poi',...KE.map(k=>k[0]),...LT.map(k=>k[0])];
 function aus(id){const f=FOKUS&&FK[FOKUS.id];if(f){if(f.an.includes(id))return false;if(FK_STOER().includes(id))return true}return AUSG.has(id)}
 ausNeu();
 // Flächen und Punkte aus v1/karte (lib/karte.js), anfangs aus. Je Eintrag: Kennung im Menü, Name, Zeichen, Ebene der Schnittstelle, ab Zoom, größte Seite in Grad, f (Fläche) oder p (Punkt), Farbe, Text im Fenster, Quelle
@@ -485,18 +485,21 @@ function gridImage(G){ // ein Bildpunkt je rund 250 m; Projektion auf einem grob
     const X=(mx[a]*(1-fx)+mx[a+1]*fx)*(1-fy)+(mx[b]*(1-fx)+mx[b+1]*fx)*fy,Y=(my[a]*(1-fx)+my[a+1]*fx)*(1-fy)+(my[b]*(1-fx)+my[b+1]*fx)*fy,cx=Math.floor((X-R.x0)/1000),cy=Math.floor((Y-R.y0)/1000);
     if(cx>=0&&cy>=0&&cx<R.spalten&&cy<R.zeilen){const code=G.g[cy*R.spalten+cx]&0x7fff;if(code)px[y*W+x]=lut[code]}}}
   ctx.putImageData(img,0,0);return c.toDataURL('image/png')}
-let gridShown=null;
-async function drawGrid(){if(!map||!ready)return;const id=!S.live&&GRID[S.layer]?S.layer:null;
+let gridShown=null,GLEG='';
+const fokGrid=()=>FOKUS&&FK[FOKUS.id]&&FK[FOKUS.id].grid||null;
+async function drawGrid(){if(!map||!ready)return;const id=fokGrid()||(!S.live&&GRID[S.layer]?S.layer:null);
   if(map.getLayer('kfill'))map.setPaintProperty('kfill','fill-opacity',id?.01:['interpolate',['linear'],['zoom'],9.2,.55,12,.22,15,.1]);
   if(map.getLayer('gitter'))map.setLayoutProperty('gitter','visibility',id?'visible':'none');
   const leg=$('#gleg');if(!id){gridShown=null;if(leg)leg.innerHTML='';return}
-  const G=await gload(id);if(S.layer!==id||S.live)return;
+  const G=await gload(id);if(id!==(fokGrid()||(!S.live&&GRID[S.layer]?S.layer:null)))return;
   if(!G){if(leg)leg.innerHTML='Das Zensus-Gitter ist gerade nicht erreichbar.';return}
   if(gridShown!==id){const url=gridImage(G),co=[[GB.w,GB.n],[GB.e,GB.n],[GB.e,GB.s],[GB.w,GB.s]],src=map.getSource('gitter');
     if(src)src.updateImage({url:url,coordinates:co});else{map.addSource('gitter',{type:'image',url:url,coordinates:co});const sym=map.getStyle().layers.find(l=>l.type==='symbol');
       try{map.addLayer({id:'gitter',type:'raster',source:'gitter',minzoom:9.2,paint:{'raster-resampling':'nearest','raster-opacity':['interpolate',['linear'],['zoom'],9.2,.8,13,.6,16,.4],'raster-fade-duration':0}},map.getLayer('kline')?'kline':sym&&sym.id);ueberHaus('gitter')}catch(e){}}
     gridShown=id}
-  const th=G.th,nf1=v=>f1.format(v);if($('#gleg'))$('#gleg').innerHTML='<strong>Ab der Stadtansicht: '+esc(G.f.name)+' im 1-km-Gitter, '+esc(G.f.einheit)+'</strong><div class="sw">'+SEQ.map((c,i)=>'<div><i style="background:'+c+'"></i><span>'+(i===0?'< '+nf1(th[0]):nf1(th[i-1]))+'</span></div>').join('')+'</div><div class="hint" style="margin-top:4px">Zensus 2022, Stichtag 15. Mai 2022, dl-de/by-2-0. In jeder Farbklasse lebt etwa ein Siebtel der Bevölkerung. Leere Zellen: kein Wert veröffentlicht. Zelle antippen für die Werte.</div>'}
+  const th=G.th,nf1=v=>f1.format(v);GLEG='<strong>Ab der Stadtansicht: '+esc(G.f.name)+' im 1-km-Gitter, '+esc(G.f.einheit)+'</strong><div class="sw">'+SEQ.map((c,i)=>'<div><i style="background:'+c+'"></i><span>'+(i===0?'< '+nf1(th[0]):nf1(th[i-1]))+'</span></div>').join('')+'</div><div class="hint" style="margin-top:4px">Zensus 2022, Stichtag 15. Mai 2022, dl-de/by-2-0. In jeder Farbklasse lebt etwa ein Siebtel der Bevölkerung. Leere Zellen: kein Wert veröffentlicht. Zelle antippen für die Werte.</div>';
+  if($('#gleg'))$('#gleg').innerHTML=GLEG;
+  if(fokGrid())fokLegende()}
 let ptNext=null,zseq=0;
 function drawCell(z){if(!map||!ready)return;let g={type:'FeatureCollection',features:[]};
   if(z&&S.pt){const m=z.zelle.mittelpunkt_epsg3035,h=z.zelle.seitenlaenge_m/2,r=[[-h,-h],[h,-h],[h,h],[-h,h],[-h,-h]].map(d=>unlaea(m[0]+d[0],m[1]+d[1],S.pt.lon,S.pt.lat));g.features.push({type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[r]}})}
@@ -550,7 +553,7 @@ function poiKlick(e){const da=['poi-c0','poi-c1','poi-c2','poi-c3','poi-bf'].fil
   if(infPop)infPop.remove();infPop=new maplibregl.Popup({maxWidth:'280px'}).setLngLat(e.lngLat).setHTML('<div style="font:12.5px/1.45 system-ui,sans-serif;color:#111;padding-right:8px"><strong>'+hEsc(p['name:de']||p.name)+'</strong><br>'+hEsc(art)+' · '+hEsc(g)+'<br><button id="poiort" style="margin:6px 0 4px;font:inherit;padding:4px 10px;min-height:32px;border-radius:6px;border:1px solid #889;background:#f3f4f8;cursor:pointer">Ortsauskunft hier</button><br><span style="color:#667">Aus OpenStreetMap (ODbL); Öffnungszeiten und Angebot stehen dort nicht verlässlich.</span></div>').addTo(map);
   const ll=e.lngLat;setTimeout(()=>{const b=document.getElementById('poiort');if(b)b.onclick=()=>{infPop.remove();const i=kreisAt(ll.lng,ll.lat);if(i!=null){ptNext={lon:ll.lng,lat:ll.lat};select(i,null,false)}}},0);return true}
 // Farbschlüssel der Einrichtungen, erscheint ab Zoom 15 über der Legende (antippen klappt ein)
-function poiLegende(){const el=$('#poileg');if(!el||!ready)return;const an=map.getZoom()>=14.5&&map.getLayer('poi-c0')&&map.getLayoutProperty('poi-c0','visibility')!=='none';el.hidden=!an;
+function poiLegende(){const el=$('#poileg');if(!el||!ready)return;const fo=FOKUS&&FK[FOKUS.id],an=map.getZoom()>=14.5&&map.getLayer('poi-c0')&&map.getLayoutProperty('poi-c0','visibility')!=='none'&&!(fo&&!fo.an.includes('poi'));el.hidden=!an;
   if(an&&!el.dataset.v){el.dataset.v=1;el.innerHTML='<strong>Punkte in der Stadt</strong>'+POI_ART.map(([n,c])=>'<span class="pl"><i style="background:'+c+'"></i>'+n+'</span>').join('')+'<span class="pl"><i style="background:#98a1bd"></i>Sonstiges</span><small>OpenStreetMap; antippen zeigt Name und Art</small>'}}
 function stadtDetails(q,add){const L=id=>map.getLayer(id),P=(id,k,v)=>{try{if(L(id))map.setPaintProperty(id,k,v)}catch(e){}},Y=(id,k,v)=>{try{if(L(id))map.setLayoutProperty(id,k,v)}catch(e){}};
   P('highway_minor','line-color','#262d48');P('highway_path','line-color','#3a4266');P('highway_major_inner','line-color','#323b61');P('highway_major_casing','line-color','rgba(110,122,170,.55)');P('water','fill-color','#0d2236');P('landuse_park','fill-color','#11241b');P('landcover_wood','fill-color','#10211a');
@@ -650,7 +653,7 @@ async function loadOrt(){const my=++oseq,pt=S.pt;let o=null;try{const r=await fe
     (()=>{const b=o.breitband,w=b&&!b.fehler&&b.in_den_daten?b.werte:null,x=w&&(w.hh_1000.wert!=null?['hh','der Haushalte']:w.gew_1000.wert!=null?['gew','der Gewerbestandorte']:null);if(!x)return'';const g=w[x[0]+'_1000'].wert,f=w[x[0]+'_glasfaser_1000'].wert;return row(NEU,'Internet: Gigabit für <b>'+g+' %</b> '+x[1]+(f!=null?', Glasfaser bis ins Haus für '+f+' %':'')+' (Zelle 100 m)','BNetzA')})()+
     (()=>{const m=o.mobilfunk;if(!m||m.fehler||!m.in_den_daten)return'';const n=m.netze,g=m.netzbetreiber_gesamt,a=n['4g'].anzahl,b=n['5g'].anzahl;return row(a?NEU:'#e6ff3d','Mobilfunk: '+(a?'4G in <b>'+a+' von '+g+'</b> Netzen':'<b>kein 4G</b>')+', '+(b?'5G in '+b:'kein 5G')+(a||b?'':'; 2G in '+n['2g'].anzahl)+' (im Freien, Zelle 100 m)','BNetzA')})()+
     (UM&&umK(['supermarkt','apotheke','kita','schule'])?row(NEU,'In der Nähe: '+umK(['supermarkt','apotheke','kita','schule']),'OSM'):'')+
-    '<div id="rbr" hidden></div><div id="rgs" hidden></div><div id="rsl" hidden></div><div id="rla" hidden></div>'+
+    '<div id="rbr" hidden></div><div id="rkp" hidden></div><div id="rwl" hidden></div><div id="rgs" hidden></div><div id="rsl" hidden></div><div id="rla" hidden></div>'+
     (!HS||HS.fehler?'':row(NEU,h0?'Nächste Haltestelle: <b>'+esc(h0.name)+'</b> ('+fmt(h0.entfernung_m)+' m) · '+esc(h0.verkehrsmittel.join(', '))+' · '+fmt(h0.abfahrten.werktag)+' Abfahrten am Werktag'+(hmehr.length?'; in 1 km auch '+esc(hmehr.join(', ')):''):'<b>Keine Haltestelle</b> mit Fahrplan im Umkreis von 1 km','DELFI'))+'<div id="rsh" hidden></div><div id="rpk" hidden></div><div id="rvm" hidden></div><div id="rrz" hidden></div><div id="rhh" hidden></div>'+
     (!o.baustellen?'':row(bn+an?'#e6ff3d':bl.abgedeckt&&!bl.fehler?OK:GR,(bl.fehler?'Baustellen des Landes gerade nicht abrufbar':bl.abgedeckt?(bn?'<b>'+bn+' Baustelle'+(bn>1?'n':'')+'</b> im Umkreis von 1 km'+(bm.length>bn?', '+(bm.length-bn)+' geplant':''):'<b>Keine gemeldete Baustelle</b> im Umkreis von 1 km'+(bm.length?' ('+bm.length+' geplant)':'')):'Baustellen: für '+esc(o.kreis.land)+' gibt es keine offenen Daten')+(an?'; <b>'+an+' Arbeitsstelle'+(an>1?'n':'')+' auf der Autobahn</b> in 3 km':''),bl.abgedeckt?'Land, BASt':'BASt'))+
     (!U||U.fehler?'':row(NEU,U.anzahl?'<b>'+fmt(U.anzahl)+' '+(U.anzahl===1?'Unfall':'Unfälle')+' mit Verletzten</b> im Umkreis von '+U.radius_m+' m ('+U.jahre[0]+' bis '+U.jahre[U.jahre.length-1]+')'+(us?', davon '+us+' mit Schwerverletzten oder Getöteten':'')+(U.beteiligung.Fahrrad||U.beteiligung['zu Fuß']?'; '+[U.beteiligung.Fahrrad?U.beteiligung.Fahrrad+' mit Fahrrad':'',U.beteiligung['zu Fuß']?U.beteiligung['zu Fuß']+' mit Fußgängern':''].filter(Boolean).join(', '):''):'<b>Kein Unfall mit Verletzten</b> im Umkreis von '+U.radius_m+' m erfasst ('+U.jahre[0]+' bis '+U.jahre[U.jahre.length-1]+')','Unfallatlas'))+
@@ -838,10 +841,15 @@ let fokRoll=false;
 function zielOeffnen(){const t=FOKUS;if(!t)return;ortTab(t.ziel[0]);const el=document.getElementById(t.ziel[1]),ob=$('#ortb');if(!el||!ob)return;
   const pd=el.parentNode,d=pd&&pd.tagName==='DETAILS'&&pd.children.length<=2?pd:null,stk=d||el;if(d)d.open=true;
   const box=document.createElement('section');box.className='fokus';box.id='fokb';box.dataset.op=t.ziel[0];
-  box.innerHTML='<div class="fkopf"><span>Gesucht: <b>'+esc(t.name)+'</b></span><button class="fkzu" id="fokzu">Fokus aufheben ✕</button></div><div id="fokstr" hidden></div>'+vglHtml(t.id);
+  box.innerHTML='<div class="fkopf"><span>Gesucht: <b>'+esc(t.name)+'</b></span><button class="fkzu" id="fokzu">Fokus aufheben ✕</button></div><div id="fokstr" hidden></div>'+vglHtml(t.id)+herkunftHtml(t.id);
   fokusZurueck();FOKHER={el:stk,par:stk.parentNode,next:stk.nextSibling};ob.prepend(box);box.appendChild(stk);strasseNeu();
   // Auf dem Handy steht die Karte oben und der Kasten direkt darunter: nicht wegrollen, damit die Karte im Blick bleibt
   if(fokRoll){fokRoll=false;if(!matchMedia('(max-width:900px)').matches)setTimeout(()=>box.scrollIntoView({behavior:'smooth',block:'start'}),150)}}
+// Woher die Zahlen zu Miete und Kauf kommen und was es offen nicht gibt (Frage des Nutzers, 15. Dezember 2026)
+const HERKUNFT={miete:[['Nettokaltmiete und Leerstand je Gitterzelle (100 m und 1 km): Zensus 2022, Bestandsmieten im Mai 2022, alle Länder','gitter'],['Wohnlage nach Mietspiegel an der Adresse: bisher nur Berlin','wohnlagen'],['Miete im Kreis und in Deutschland: Zensus 2022','wohnen']],
+  bodenrichtwert:[['Bodenrichtwert (Wert des Grundstücks je m², ohne Gebäude): Gutachterausschüsse, in den Ländern mit offenen Daten','bodenrichtwerte'],['Immobilienrichtwerte und Kaufpreise für Häuser und Wohnungen je m² Wohnfläche: bisher nur Nordrhein-Westfalen','immobilienrichtwerte'],['Kaufpreise je Gemeinde: Grundstücksmarktdaten Nordrhein-Westfalen','grundstuecksmarkt'],['Baulandpreise im Kreis und in Deutschland: BBSR, INKAR','inkar']]},
+  HERFEHLT={miete:'Nicht dabei: Angebotsmieten aus Inseraten. Sie stammen von Immobilienportalen und sind keine offenen Daten. Mietspiegel weiterer Städte sind hier noch nicht eingebunden.',bodenrichtwert:'Nicht dabei: Angebotspreise aus Inseraten. Sie stammen von Immobilienportalen und sind keine offenen Daten. Kaufpreise für Häuser und Wohnungen anderer Länder sind hier noch nicht eingebunden.'};
+const herkunftHtml=id=>HERKUNFT[id]?'<div class="herk"><p class="sumh">Woher die Zahlen kommen</p><ul class="read">'+HERKUNFT[id].map(([t,a])=>'<li>'+esc(t)+' · <a href="quellen.html#'+a+'">Quelle</a></li>').join('')+'</ul><p class="src">'+esc(HERFEHLT[id])+'</p></div>':'';
 // Vergleich je Thema aus v1/ort (Feld vergleich): Wert am Ort neben Kreis und Deutschland, gleicher Maßstab, Abweichungen als Hinweis
 const VGQ={miete:'wohnen',unfaelle:'unfaelle-kreis',internet:'breitband',nahverkehr:'haltestellen',nahversorgung:'umfeld',bodenrichtwert:'inkar',schulen:'inkar'};
 function vglHtml(id){const V=ORT&&ORT.vergleich&&ORT.vergleich.themen&&ORT.vergleich.themen[id];if(!V||!V.length)return'';
@@ -900,7 +908,7 @@ function hashNeu(){if(!S.pt)return;try{history.replaceState(null,'',ortHash())}c
 let FOKHER=null;
 function fokusZurueck(){const b=$('#fokb');if(FOKHER&&FOKHER.par&&FOKHER.par.isConnected){FOKHER.par.insertBefore(FOKHER.el,FOKHER.next&&FOKHER.next.parentNode===FOKHER.par?FOKHER.next:null)}FOKHER=null;if(b)b.remove()}
 // Jede Zeile der Kurzliste öffnet ihren Fokus (Zuordnung über den Text der Zeile)
-const SUMFK=[[/^Für die Baustelle/,'bauwetter'],[/Wetterwarnung|regnet|Trocken|Regen|Waldbrand/,'wetter'],[/Hochwasser/,'hochwasser'],[/Pollen|UV-Index|^Luft/,'luft'],[/Umfeld|Miete/,'miete'],[/Internet|Mobilfunk/,'internet'],[/^In der Nähe/,'nahversorgung'],[/Haltestelle/,'nahverkehr'],[/Baustelle|Arbeitsstelle/,'baustellen'],[/Unfall|Unfälle/,'unfaelle']];
+const SUMFK=[[/^Für die Baustelle/,'bauwetter'],[/Straßenlärm|Schienenlärm|Fluglärm/,'laerm'],[/^Bodenrichtwert|^Kaufpreis|^Immobilienrichtwert/,'bodenrichtwert'],[/^Wohnlage/,'miete'],[/^Am Grundstück/,'hochwasser'],[/Baugrund|Radon/,'baugrund'],[/Wetterwarnung|regnet|Trocken|Regen|Waldbrand/,'wetter'],[/Hochwasser/,'hochwasser'],[/Pollen|UV-Index|^Luft/,'luft'],[/Umfeld|Miete/,'miete'],[/Internet|Mobilfunk/,'internet'],[/^In der Nähe/,'nahversorgung'],[/Haltestelle/,'nahverkehr'],[/Baustelle|Arbeitsstelle/,'baustellen'],[/Unfall|Unfälle/,'unfaelle']];
 function sumFokus(){document.querySelectorAll('#ortb .sum>div').forEach(r=>{if(r.dataset.fk)return;const tx=(r.querySelector('span')||r).textContent.trim(),h=SUMFK.find(([re])=>re.test(tx));if(!h)return;const T=THEMEN.find(t=>t.id===h[1]);if(!T)return;
   r.dataset.fk=T.id;r.classList.add('fkz');r.setAttribute('role','button');r.tabIndex=0;r.title=T.name+': nur dieses Thema zeigen'})}
 // Kurzliste geordnet nach dem, was man sonst nicht an einer Stelle findet (Wunsch des Nutzers, 15. Dezember 2026):
@@ -908,7 +916,7 @@ function sumFokus(){document.querySelectorAll('#ortb .sum>div').forEach(r=>{if(r
 // Später gefüllte Zeilen (Lärm, Grundstück, Bodenrichtwert) ordnet ein Beobachter nach.
 const SUMRUHE=[[/^Keine Wetterwarnung/,'keine Wetterwarnung'],[/^Trocken/,'trocken'],[/^Kein Hochwasser am/,'kein Hochwasser am Pegel'],[/^Kein Pollenflug/,'kein Pollenflug'],[/^Waldbrandgefahr heute: (sehr gering|gering)/,'Waldbrandgefahr gering'],[/^Luft: (sehr gut|gut)/,'Luft gut']],
   SUMJETZT=/Wetterwarnung|Warnung|^Es regnet|^Trocken|am nächsten Pegel|Pollen|UV-Index|Waldbrand|^Luft:|Gewitter|Sturm|Frost|Glätte|Hitze|Unwetter/,
-  SUMADR=[/^Am Grundstück/,/Straßenlärm/,/Schienenlärm|Fluglärm/,/Bodenrichtwert/,/Unfälle/,/^Im Umfeld/,/^Internet/,/^Mobilfunk/,/^Baustellen|Sperrung|Verkehrsmeldung/],
+  SUMADR=[/^Am Grundstück/,/Straßenlärm/,/Schienenlärm|Fluglärm/,/Bodenrichtwert/,/^Kaufpreis|^Immobilienrichtwert/,/^Wohnlage/,/Unfälle/,/^Im Umfeld/,/^Internet/,/^Mobilfunk/,/^Baustellen|Sperrung|Verkehrsmeldung/],
   SUMWEG=[/Haltestelle/,/Leihrad|Sharing|Carsharing|E-Scooter/,/Park/,/Rad/,/Lade/,/^In der Nähe/];
 // Einordnung in der Kurzliste: Kreis und Deutschland aus v1/ort (Feld vergleich) an die Zeilen zu Miete, Unfällen und Internet
 const SUMVG=[[/^Im Umfeld/,'miete',0,'Miete'],[/Unfälle mit Verletzten/,'unfaelle',0,'Unfälle je km² und Jahr'],[/^Internet/,'internet',0,'Gigabit']];
@@ -916,7 +924,7 @@ function sumVergleich(c){const T=ORT&&ORT.vergleich&&ORT.vergleich.themen;if(!T)
   const f=w=>w==null?'–':(+w).toLocaleString('de-DE',{maximumFractionDigits:1})+(/^%/.test(z.einheit)?' %':z.einheit==='€ je m²'?' €/m²':''),kn=ORT.kreis&&ORT.kreis.name||'Kreis';
   sp.insertAdjacentHTML('beforeend','<br><span class="eo">'+esc(m[3])+(z.hier&&z.hier.wert!=null&&m[1]==='unfaelle'?': hier '+f(z.hier.wert)+',':':')+' '+esc(kn)+' '+f(z.kreis.wert)+', Deutschland '+f(z.bund&&z.bund.wert)+'</span>')})}
 let sumBeob=null;
-function sumOrdnen(){const c=document.querySelector('#ortb .sum[data-op="ort"]');if(!c)return;if(sumBeob)sumBeob.disconnect();sumFokus();sumVergleich(c);
+function sumOrdnen(){const c=document.querySelector('#ortb .sum[data-op="ort"]');if(!c)return;if(sumBeob)sumBeob.disconnect();sumFokus();sumVergleich(c);fokZeilen();
   const zs=[...c.children].filter(d=>d.tagName==='DIV'&&!d.classList.contains('jetztz')),tx=d=>((d.querySelector('span')||d).textContent||'').trim(),ruhe=[],rang=d=>{const t=tx(d);if(!t||d.hidden)return[9,0];
     const ru=SUMRUHE.find(([re])=>re.test(t));if(ru){ruhe.push(ru[1]);return[7,0]}if(SUMJETZT.test(t))return[!/nicht abrufbar/.test(t)&&/warnung|unwetter|hochwasser|meldestufe|waldbrandgefahr heute: (mittel|hoch|sehr hoch)/i.test(t)?0:6,0];
     let i=SUMADR.findIndex(re=>re.test(t));if(i>=0)return[2,i];i=SUMWEG.findIndex(re=>re.test(t));if(i>=0)return[5,i];return[3,0]};
@@ -928,12 +936,18 @@ function sumOrdnen(){const c=document.querySelector('#ortb .sum[data-op="ort"]')
   sumBeob=sumBeob||new MutationObserver(()=>{clearTimeout(sumBeob.t);sumBeob.t=setTimeout(sumOrdnen,120)});sumBeob.observe(c,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']})}
 document.addEventListener('click',e=>{const j=e.target.closest('#ortb .jetztz');if(!j)return;const c=j.parentNode;c.classList.toggle('jetztauf');sumOrdnen()});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('jetztz')){e.preventDefault();e.target.click()}});
-function fokusZeile(id){const T=THEMEN.find(t=>t.id===id);if(!T)return;fokusZurueck();fokusSetzen(T);fokRoll=true;zielOeffnen();const f=FK[T.id];if(f&&S.pt&&map&&map.getZoom()<f.z-.6)go({longitude:S.pt.lon,latitude:S.pt.lat,zoom:f.z},1100)}
+function fokusZeile(id){const T=THEMEN.find(t=>t.id===id);if(!T)return;fokusZurueck();fokusSetzen(T);fokRoll=true;zielOeffnen();const f=FK[T.id];if(f&&S.pt&&map&&(map.getZoom()<f.z-.6||f.grid&&map.getZoom()>f.z+.8))go({longitude:S.pt.lon,latitude:S.pt.lat,zoom:f.z},1100)}
 document.addEventListener('click',e=>{const r=e.target.closest('#ortb .sum>div[data-fk]');if(r&&!e.target.closest('a,button'))fokusZeile(r.dataset.fk)});
 document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const r=e.target.closest&&e.target.closest('#ortb .sum>div[data-fk]');if(r){e.preventDefault();fokusZeile(r.dataset.fk)}});
 function fokusSetzen(t){const alt=FOKUS&&FOKUS.id;FOKUS=t||null;fokRoll=!!t;hashNeu();if((FOKUS&&FOKUS.id)===alt)return;ausNeu();sichtNeu();if(FOKUS&&FK[FOKUS.id]&&FK[FOKUS.id].bau&&!bauOn)$('#zbau').click()}
-function sichtNeu(){if(!ready||!_sp)return;const fk=!!(FOKUS&&FK[FOKUS.id]);if(map.getLayer('zelle'))map.setPaintProperty('zelle','line-opacity',fk?0:1);if(fk)$('#legend').classList.add('zu');SCH.forEach(x=>x[3].forEach(l=>{if(map.getLayer(l))_sp(l,'visibility',AUSL.has(l)?'none':(WUNSCH[l]||'visible'))}));
-  LT.forEach(t=>{if(!aus(t[0]))wmsAn(t[0])});drawKE();const c=$('#fokchip');if(c){c.hidden=!FOKUS;if(FOKUS)c.querySelector('b').textContent=FOKUS.name}}
+function sichtNeu(){if(!ready||!_sp)return;const fk=!!(FOKUS&&FK[FOKUS.id]);if(map.getLayer('zelle'))map.setPaintProperty('zelle','line-opacity',fk&&!FK[FOKUS.id].zelle?0:1);if(fk)$('#legend').classList.add('zu');SCH.forEach(x=>x[3].forEach(l=>{if(map.getLayer(l))_sp(l,'visibility',AUSL.has(l)?'none':(WUNSCH[l]||'visible'))}));
+  LT.forEach(t=>{if(!aus(t[0]))wmsAn(t[0])});drawKE();const c=$('#fokchip');if(c){c.hidden=!FOKUS;if(FOKUS)c.querySelector('b').textContent=FOKUS.name};fokLegende();drawGrid();fokZeilen();poiLegende()}
+// Im Fokus: unter dem Knopf „Fokus“ steht, was die Karte jetzt zeigt; die passende Zeile der Kurzliste ist rechts markiert
+function fokLegende(){const el=$('#foklg');if(!el)return;const f=FOKUS&&FK[FOKUS.id];if(!f){el.hidden=true;el.innerHTML='';return}
+  const n=f.an.map(id=>{const e=SCH.find(x=>x[0]===id);return e?e[2]+' '+e[1]:null}).filter(Boolean),g=f.grid&&gridShown===f.grid&&GLEG;
+  el.innerHTML='<strong>Auf der Karte</strong>'+(n.length?'<p>'+n.map(esc).join('<br>')+'</p>':'')+(g?'<div class="fgr">'+g+'</div>':f.grid?'<p>Gitter wird geladen …</p>':'')+(f.zelle?'<p>Weiß umrandet: die Gitterzelle, für die die Werte rechts gelten.</p>':'')+(!n.length&&!f.grid&&!f.zelle?'<p>Für dieses Thema gibt es keine eigene Kartenebene; die übrigen Punkte sind ausgeblendet.</p>':'');el.hidden=false}
+function fokZeilen(){const id=FOKUS&&FOKUS.id;document.querySelectorAll('#ortb .sum>div[data-fk]').forEach(r=>r.classList.toggle('fkan',!!id&&r.dataset.fk===id))}
+
 document.addEventListener('click',e=>{if(e.target.closest('#fokzu,#fokchip')){fokusSetzen(null);fokusZurueck();strasseNeu()}});
 // Enter wartet auf die laufende Suche, statt einen veralteten Vorschlag zu nehmen; Text, der vor dem Laden des Skripts getippt wurde, wird gleich gesucht
 let alt=false,laeuft=null;const suche=()=>{alt=false;return laeuft=search()};
