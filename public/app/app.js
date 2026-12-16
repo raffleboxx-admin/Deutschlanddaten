@@ -5,7 +5,7 @@ import { fussVon, minuten } from './fuss.js';
 import { dachEbene } from './dach.js';
 import { bahnEbene } from './bahn.js';
 import { wegeZeile, wegeFold } from './wegeort.js';
-import { verstehen, themenZu, BEISPIELE, THEMEN } from './suche.js';
+import { verstehen, themenZu, BEISPIELE, THEMEN, klein } from './suche.js';
 (async function(){
 const NODATA='#7d828f', MIN=20;
 const file=$('#file');
@@ -806,14 +806,20 @@ function select(i,pin,fly){
 }
 // Suche: versteht Thema und Ort („Schulen in Leipzig“), Orte über Photon; Vorschläge beim Tippen, Beispiele im leeren Feld
 const q=$('#q'),hits=$('#hits'); let res=[],act=0,seq=0,tmr=null,fail=false;
+let letzteFrage='';
+// Stichwort der Frage im Wortlaut der Eingabe, auf den Wortstamm des Themas gekürzt („Arbeitslosigkeit“ → „arbeitslos“), für das Suchfeld der Kennzahlen
+function fokStamm(text,worte){for(const w of String(text||'').split(/[^\p{L}\p{N}-]+/u)){const k=klein(w),st=worte.filter(x=>k.startsWith(x)).sort((a,b)=>a.length-b.length)[0];if(!st)continue;let n=0,i=0;while(i<w.length&&n<st.length){n+=klein(w[i]).length;i++}return w.slice(0,i).toLowerCase()}return null}
+function kzVorbelegen(t){const w=fokStamm(letzteFrage,t.worte);if(!w)return;let n=0;const f=()=>{const i=$('#kzq');if(i){if(!i.value){i.value=w;i.dispatchEvent(new Event('input'))}return}if(++n<40)setTimeout(f,250)};f()}
+const kn=x=>klein(x).replace(/[^a-z0-9]/g,''),strGefragt=(t,str)=>{const w=kn(String(str).replace(/(stra(ß|ss)e|str\.?)$/i,''));return w.length>=3&&kn(t).includes(w.slice(0,8))};
 const photon=async(t)=>{const r=await ortsuche('https://photon.komoot.io/api/?q='+encodeURIComponent(t)+'&lang=de&limit=8&bbox=5.8,47.2,15.1,55.1','api/v1/adresse?q='+encodeURIComponent(t));if(!r.ok)throw new Error(r.status);const j=await r.json();
   return j.features.filter(f=>f.properties.countrycode==='DE').map(f=>{const p=f.properties,[lon,lat]=f.geometry.coordinates,str=p.street?p.street+(p.housenumber?' '+p.housenumber:''):'';
     const fine=!!(p.housenumber||p.street||['house','street'].includes(p.type)), a=[p.name,str].filter(Boolean).join(', ')||p.city||p.county||t;
-    const strasse=p.street||(p.type==='street'||p.osm_key==='highway'?p.name:null)||null; // Plätze (place=square) haben keine Mittellinie: kein Straßenbezug
+    const str0=p.street||(p.type==='street'||p.osm_key==='highway'?p.name:null)||null; // Plätze (place=square) haben keine Mittellinie: kein Straßenbezug
+    const strasse=str0&&strGefragt(t,str0)?str0:null; // nur markieren, wenn die Straße in der Suche vorkommt (nicht bei „Miete in Hamburg-Altona“)
     return {a:a,b:[p.postcode,p.city&&p.city!==a?p.city:(p.county||''),p.state].filter(Boolean).join(' · '),pin:{lon:lon,lat:lat,label:a,strasse:strasse,z:fine||strasse?16.2:(p.type==='city'||p.type==='county'?10.5:13)}}}).slice(0,7)};
 const beispiele=n=>{const a=BEISPIELE.slice();for(let i=a.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[a[i],a[k]]=[a[k],a[i]]}return a.slice(0,n).map(x=>({a:x,b:'Beispielfrage',fill:x,bsp:true}))};
 async function search(){
-  const raw=q.value.trim(); res=[];act=0;fail=false;
+  const raw=q.value.trim(); res=[];act=0;fail=false;letzteFrage=raw;
   const HV=HT&&!hero.hidden;if(!raw&&!HV){res=beispiele(5);draw();return}
   let v=verstehen(raw);if(HV&&!v.thema)v={...v,thema:HT,ort:raw,zusammengesetzt:false}; // Thema aus den Knöpfen der Startseite
   if(HV&&!raw){res=[{a:HT.name+' an meinem Standort',b:'Standort des Geräts verwenden, oder Ort und Adresse eintippen',geo:true,thema:HT}];draw();return}
@@ -848,9 +854,9 @@ function pick(j){const r=res[j];if(!r)return;
 // Der Fokus bleibt, bis jemand ohne Thema sucht oder ihn aufhebt; so zeigt auch ein weiterer Klick in der Karte zuerst dieses Thema.
 let fokRoll=false;
 function zielOeffnen(){const t=FOKUS;if(!t)return;ortTab(t.ziel[0]);const el=document.getElementById(t.ziel[1]),ob=$('#ortb');if(!el||!ob)return;
-  const pd=el.parentNode,d=pd&&pd.tagName==='DETAILS'&&pd.children.length<=2?pd:null,stk=d||el;if(d)d.open=true;
+  const pd=el.parentNode,d=pd&&pd.tagName==='DETAILS'&&pd.children.length<=2?pd:null,stk=d||el;if(d)d.open=true;if(el.tagName==='DETAILS'&&!el.open)el.open=true;if(t.id==='kennzahlen')kzVorbelegen(t); // Ziel ist selbst ein Abschnitt (z. B. „Mehr Zahlen“): aufgeklappt zeigen
   const box=document.createElement('section');box.className='fokus';box.id='fokb';box.dataset.op=t.ziel[0];
-  box.innerHTML='<div class="fkopf"><span>Gesucht: <b>'+esc(t.name)+'</b></span><button class="fkzu" id="fokzu">Fokus aufheben ✕</button></div><div id="fokstr" hidden></div>'+vglHtml(t.id)+herkunftHtml(t.id);
+  box.innerHTML='<div class="fkopf"><span>Gesucht: <b>'+esc(t.name)+'</b></span><button class="fkzu" id="fokzu">Fokus aufheben ✕</button></div><div id="fokstr" hidden></div>'+vglHtml(t.id);
   fokusZurueck();FOKHER={el:stk,par:stk.parentNode,next:stk.nextSibling};ob.prepend(box);box.appendChild(stk);strasseNeu();
   // Auf dem Handy steht die Karte oben und der Kasten direkt darunter: nicht wegrollen, damit die Karte im Blick bleibt
   if(fokRoll){fokRoll=false;if(!matchMedia('(max-width:900px)').matches)setTimeout(()=>box.scrollIntoView({behavior:'smooth',block:'start'}),150)}}
@@ -922,11 +928,6 @@ function angeboteZeilen(an,zl){const b=$('#angb');if(!an||an.error){if(b)b.inner
 function aufZeile(r){const d=document.getElementById(r.dataset.auf);if(!d)return;d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'});d.classList.add('aufan');setTimeout(()=>d.classList.remove('aufan'),2600)}
 document.addEventListener('click',e=>{const r=e.target.closest('#ortb .sum>div[data-auf]');if(r&&!e.target.closest('a,button'))aufZeile(r)});
 document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const r=e.target.closest&&e.target.closest('#ortb .sum>div[data-auf]');if(r){e.preventDefault();aufZeile(r)}});
-// Woher die Zahlen zu Miete und Kauf kommen und was es offen nicht gibt (Frage des Nutzers, 15. Dezember 2026)
-const HERKUNFT={miete:[['Nettokaltmiete und Leerstand je Gitterzelle (100 m und 1 km): Zensus 2022, Bestandsmieten im Mai 2022, alle Länder','gitter'],['Wohnlage nach Mietspiegel an der Adresse: Berlin','wohnlagen'],['Wohnlage und Tabelle des Mietenspiegels 2025: Hamburg','mietenspiegel-hh'],['Wohnlage nach den Wohnlagenkarten der Gutachterausschüsse: Wuppertal und Bielefeld','wohnlagen-nrw'],['Erhobene Mieten des Mietspiegels je Stadtbezirk: Dortmund','mietspiegel-do'],['Miete und Leerstand je Gemeinde: Zensus 2022','wohnen'],['Miete im Kreis und in Deutschland: Zensus 2022','wohnen'],['Entwicklung der Mieten, Kaufpreise und Baugenehmigungen in Deutschland, Wohnungsbestand im Kreis: Eurostat und Regionalstatistik','wohnungsmarkt']],
-  bodenrichtwert:[['Bodenrichtwert (Wert des Grundstücks je m², ohne Gebäude): Gutachterausschüsse, in den Ländern mit offenen Daten','bodenrichtwerte'],['Immobilienrichtwerte und Kaufpreise für Häuser und Wohnungen je m² Wohnfläche: bisher nur Nordrhein-Westfalen','immobilienrichtwerte'],['Kaufpreise je Gemeinde: Grundstücksmarktdaten Nordrhein-Westfalen','grundstuecksmarkt'],['Baulandpreise im Kreis und in Deutschland: BBSR, INKAR','inkar'],['Entwicklung der Kaufpreise für Wohnimmobilien in Deutschland (Häuserpreisindex): Eurostat','wohnungsmarkt']]},
-  HERFEHLT={miete:'Nicht dabei: Angebotsmieten aus Inseraten. Sie stammen von Immobilienportalen und sind keine offenen Daten. Mietspiegel weiterer Städte sind hier noch nicht eingebunden, weil die meisten Städte sie nur als PDF oder gar nicht offen veröffentlichen.',bodenrichtwert:'Nicht dabei: Angebotspreise aus Inseraten. Sie stammen von Immobilienportalen und sind keine offenen Daten. Kaufpreise für Häuser und Wohnungen anderer Länder sind hier noch nicht eingebunden.'};
-const herkunftHtml=id=>HERKUNFT[id]?'<div class="herk"><p class="sumh">Woher die Zahlen kommen</p><ul class="read">'+HERKUNFT[id].map(([t,a])=>'<li>'+esc(t)+' · <a href="quellen.html#'+a+'">Quelle</a></li>').join('')+'</ul><p class="src">'+esc(HERFEHLT[id])+'</p></div>':'';
 // Vergleich je Thema aus v1/ort (Feld vergleich): Wert am Ort neben Kreis und Deutschland, gleicher Maßstab, Abweichungen als Hinweis
 const VGQ={miete:'wohnen',unfaelle:'unfaelle-kreis',internet:'breitband',nahverkehr:'haltestellen',nahversorgung:'umfeld',bodenrichtwert:'inkar',schulen:'inkar'};
 function vglHtml(id){const V=ORT&&ORT.vergleich&&ORT.vergleich.themen&&ORT.vergleich.themen[id];if(!V||!V.length)return'';

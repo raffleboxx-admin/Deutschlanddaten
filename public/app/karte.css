@@ -230,3 +230,4 @@ details.fold.aufan{outline:2px solid var(--glow);outline-offset:2px;border-radiu
 .zf .zl{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px}.zf .zl li{display:inline-flex;align-items:center;gap:4px;border:1px solid #2a3352;border-radius:999px;padding:0 4px 0 12px}
 .zf .zl button{min-width:44px;min-height:44px;border:0;background:none;color:#98a1bd;cursor:pointer;font-size:15px}.zf .zl button:hover{color:#eef0f7}.zfh{font-size:12px;color:#98a1bd;margin:6px 0 0}
 .wzw{font-size:13.5px}.wzd summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:13.5px}
+@media (max-width:900px){.fkzu{min-height:44px}#ortb .chip,#baub .chip,.file .chip{min-height:44px}}

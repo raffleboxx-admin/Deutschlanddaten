@@ -66,3 +66,44 @@ Stand 14. Dezember 2026 (Wunsch des Nutzers: „überprüfe, ob alles auswählba
 - **Pollenflug und UV** (`live/gesundheit`) **und Waldbrandgefahr** (`live/waldbrand`): nur am Punkt, nicht als Ebene im Reiter „Jetzt“. Die Werte gelten je Wetterregion bzw. Station, nicht je Kreis.
 - **Bundestagswahl und Schulstatistik je Kreis:** nur am Punkt. Eine Kreiskarte der Wahl wäre möglich, sie zeigt aber Parteianteile und braucht eine sorgfältige Darstellung.
 - **Leihräder, Parkhäuser, Radzählstellen, Verkehrsstärken:** nur Listen am Punkt, auf einzelne Länder oder Städte beschränkt.
+
+## Prüfung nach vier Grundsätzen (16. Dezember 2026)
+
+Wunsch des Nutzers: „Die Sichtbarkeit kann so nicht bleiben“, geprüft werden soll nach den vier Kunstgriffen aus einem Beitrag über die Arbeit mit KI („Gleiches Cockpit, völlig anderes Rennen“). Umsetzung:
+
+1. **Verzehnfachung statt Kosmetik.** Gemessen werden Zeit bis zur Antwort, Scrollweg bis zur Antwort, Zahl der nicht erfüllten Prüfpunkte und Fragen ohne erkennbare Antwort. Das Ziel ist jeweils ein Zehntel, nicht ein paar Prozent; ein Ziel von einem Zehntel lässt sich nicht mit kleinen Korrekturen erreichen, sondern nur mit einem anderen Aufbau.
+2. **Feindseliger Richter.** Bildschirmfotos und Messwerte gehen an ein frisches Modell ohne Vorwissen, am besten anderer Herkunft, mit der Rolle eines strengen Richters (`tools/pruefung/richter.md`). Es lobt nicht und schlägt nichts vor, es sucht Brüche, unbelegte Aussagen und blinde Flecken. Ergebnis unverändert in `sichtbarkeit-richter.md`.
+3. **Eindeutige Prüfpunkte statt Stilwünsche.** Zehn Prüfpunkte P1 bis P10 mit festen Schwellen im Register `PRUEFPUNKTE` in `tools/pruefung/sichtbarkeit.mjs`, nur Ja oder Nein. Der Richter gibt zuerst in eigenen Worten das Ziel und seine drei Annahmen wieder, damit Missverständnisse vor der Prüfung auffallen.
+4. **Der Gabelstapler im Fitnessstudio.** Die KI misst, sammelt und prüft; die Schlussfolgerung schreibt der Nutzer. `sichtbarkeit-pruefung.md` endet deshalb mit einem leeren Abschnitt „Entscheidung“. Eindeutige Fehler (ein Prüfpunkt ist Nein, die Ursache ist klar) behebt die KI; Änderungen am Aufbau der Seite, die das Zehntel-Ziel verlangt, legt sie als Möglichkeiten vor.
+
+Ablauf:
+
+- `node tools/pruefung/sichtbarkeit.mjs [--url …] [--bilder <Ordner>] [--nur <Teil der Frage>]` prüft die 20 Beispielsuchen der Seite (`THEMEN` in `public/app/suche.js`) und zwei Adressen auf dem Rechner (1440 × 900) und dem iPhone 13 gegen die Produktion.
+- Die Prüfung schreibt `sichtbarkeit-pruefung.md` (erzeugt, mit Vergleich zum letzten Lauf) und `sichtbarkeit-pruefung.json`. Die Bildschirmfotos (nur erster Bildschirm) legt sie im Ordner `--bilder` ab, sie werden nicht eingecheckt.
+- Danach die Fotos mit `tools/pruefung/richter.md` einem frischen Modell geben.
+- Eine neue Beispielsuche in `THEMEN` wird automatisch mitgeprüft.
+- Nach Änderungen an der Oberfläche erneut laufen lassen. Ein Lauf dauert etwa zehn Minuten und braucht Playwright, deshalb läuft er nicht im Daten-Workflow.
+
+### Erster Lauf, 16. Dezember 2026
+
+- Messung (`sichtbarkeit-pruefung.md`): Antwort im Median nach 7,2 s (Ziel 0,7 s), 102 Prüfpunkte mit Nein, 6 von 44 Prüfungen ohne erkennbare Antwort. Alle 44 verfehlen 3 s. Auf dem Handy zeigt die Karte nach der Suche nur 7 bis 18 % des Bildschirms.
+- Zeit einer Suche bei warmem Zwischenspeicher („Glasfaser in Erfurt“): 0,4 s Photon (vom Browser aus blockiert), 0,35 s eigene Adresssuche, dann 1,25 s Warten auf `v1/ort`. Die gefragte Zahl (`v1/breitband`) wäre schon nach 0,4 s da. Kalt dauert dasselbe bis 7 s.
+- Richter (`sichtbarkeit-richter.md`): zehn Befunde. Die meisten haben dieselbe Ursache: Der Fokus schiebt einen ganzen Abschnitt nach oben, nicht die gefragte Zahl. So steht Bauwetter vor Grundwasser, Bebauungsplan und Tiefbau, Bodenrichtwert und Grundstücksmarkt vor dem Hebesatz, Supermarkt vor der Kita, „Luft“ statt Pollen und Gigabit statt Glasfaser.
+- Sofort behoben (1.164.0), weil Nein und Ursache eindeutig waren:
+  - Straße als „markiert“ gemeldet, obwohl nach keiner gefragt wurde (`strGefragt()` in `app.js`).
+  - Abschnitt „Mehr Zahlen“ blieb im Fokus zugeklappt; jetzt offen, das Suchfeld ist mit dem Wortstamm der Frage vorbelegt (`fokStamm()`, `kzVorbelegen()`).
+  - Knöpfe unter 44 px auf dem Handy.
+  - Bauwetter: Temperaturen gerundet, dadurch passte die Marke „unter 5 °C“ scheinbar nicht; jetzt eine Nachkommastelle.
+  - Kasten „Woher die Zahlen kommen“ auf Wunsch des Nutzers auf die Seite Datenlage verlegt.
+
+**Möglichkeiten für das Zehntel-Ziel** (Vorlage, entschieden wird im Abschnitt „Entscheidung“ von `sichtbarkeit-pruefung.md`):
+
+| | Möglichkeit | erwartete Wirkung | Aufwand |
+|---|---|---|---|
+| A | **Antwortzeile je Thema:** Jedes Suchthema bekommt eine eigene erste Zeile aus genau seiner Schnittstelle (Hebesatz, Grundwasserstand, Bebauungsplan, Kita, Pollen, Glasfaser, Tiefbau-Ausschreibungen), ausdrücklich „nicht vorhanden“, wenn es sie hier nicht gibt. Der Abschnitt folgt darunter. | trifft die Befunde 1 bis 7 des Richters, Antwort nach etwa 0,4 s statt nach `v1/ort` | mittel: ein Register je Thema (Schnittstelle, Feld, Satz) |
+| B | **Photon nicht zuerst fragen**, gleich die eigene Adresssuche | spart je Suche rund 0,4 s | klein |
+| C | **Handy: Karte und Antwort teilen den Bildschirm** (Karte fest oben 40 %, Antwort darunter, Titelzeile kleiner) | P6 von 22 Nein auf 0 | mittel |
+| D | **Häufige Fragen vorrechnen** (Gemeinde- und Kreiswerte als Datei, die der Browser sofort liest) | Antwort unter 0,3 s für Gemeindethemen | mittel bis groß |
+| E | Legende je Fokus auf dem Handy (was die Farben bedeuten) | Befund 9 | klein |
+
+Erst A, B und C zusammen kommen in die Nähe des Zehntels. Einzelne Korrekturen tun das nicht.
