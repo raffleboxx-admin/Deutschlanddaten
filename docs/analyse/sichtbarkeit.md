@@ -107,3 +107,15 @@ Ablauf:
 | E | Legende je Fokus auf dem Handy (was die Farben bedeuten) | Befund 9 | klein |
 
 Erst A, B und C zusammen kommen in die Nähe des Zehntels. Einzelne Korrekturen tun das nicht.
+
+### Umgesetzt: A, B und C (1.165.0, 16. Dezember 2026)
+
+Entscheidung des Nutzers: „Antwortzeilen, eigene Adresssuche und Handy-Aufteilung umsetzen“.
+
+- **A Antwortzeile je Thema:** `public/app/antwort.js`, Register `ANTWORT` mit einem Eintrag je Suchthema aus `THEMEN`. Jeder Eintrag nennt die Schnittstelle (je nach Wort der Frage eine andere, z. B. Grundwasser, Altlasten oder Boden; Gewerk bei Ausschreibungen; Kita, Apotheke oder Supermarkt) und baut einen Satz mit Kürzel und Verweis auf `quellen.html`. Gibt es den Wert hier nicht, steht das ausdrücklich da.
+  - Die Zeile steht in `#antw` über dem Fokuskasten. `antwortZeigen()` in `app.js` startet sie in `loadOrt()` gleich nach `vorab()`; sie wartet nicht auf `v1/ort`.
+  - Nur Hochwasser, Luft und Baustellen lesen aus dem Gesamtpaket (`ort: true`), weil deren Werte nur dort am Punkt zugeschnitten sind.
+  - Die Frage zählt nur, wenn ihr Thema zum Fokus passt. Bei einem Fokus über eine Zeile der Kurzliste gilt der Standard des Themas.
+- **B Eigene Adresssuche zuerst:** `ortsuche()` in `app.js` und `vergleich.js` fragt zuerst `api/v1/adresse`. Photon unmittelbar nur, wenn die eigene Suche ausfällt.
+- **C Handy:** Bei gewähltem Ort (`.app.adr`) bleibt die Karte oben stehen, mit 44 % der Höhe (`position: sticky`). Reiterleiste, Sonnenregler und Kennzahlknöpfe sind dann ausgeblendet, der Ortsname ist kleiner. Die Karte wird nach dem Wechsel neu vermessen (`map.resize()` in `ruhigNeu()`).
+- Lokal gemessen (Playwright, mit Umweg über die Produktion): Die Antwortzeile steht nach 0,8 bis 3 s, auch bevor die übrige Ortsauskunft geladen ist. Der neue Lauf der Prüfung gegen die Produktion steht in `sichtbarkeit-pruefung.md` (Spalte „letzter Lauf“).

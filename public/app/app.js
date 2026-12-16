@@ -6,6 +6,7 @@ import { dachEbene } from './dach.js';
 import { bahnEbene } from './bahn.js';
 import { wegeZeile, wegeFold } from './wegeort.js';
 import { verstehen, themenZu, BEISPIELE, THEMEN, klein } from './suche.js';
+import { antwortZeile } from './antwort.js';
 (async function(){
 const NODATA='#7d828f', MIN=20;
 const file=$('#file');
@@ -45,7 +46,7 @@ const FK_STOER=()=>['en','pegel','baum','zug','bahn','plan','unf','hs','sch','po
 const RUHIG_AUS=['unf','en','pegel','zug','plan'],RUHIG_FREI=new Set();
 const ruhigAus=id=>!!(S.pt&&RUHIG_AUS.includes(id)&&!RUHIG_FREI.has(id)&&!AUSG.has(id));
 function aus(id){const f=FOKUS&&FK[FOKUS.id];if(f){if(f.an.includes(id))return false;if(FK_STOER().includes(id))return true}if(ruhigAus(id))return true;return AUSG.has(id)}
-function ruhigNeu(){const app=document.querySelector('.app');if(app)app.classList.toggle('adr',!!S.pt);ausNeu();if(typeof sichtNeu==='function')sichtNeu();
+function ruhigNeu(){const app=document.querySelector('.app');if(app){const vor=app.classList.contains('adr');app.classList.toggle('adr',!!S.pt);if(vor!==!!S.pt&&map)setTimeout(()=>map.resize(),60)}ausNeu();if(typeof sichtNeu==='function')sichtNeu();
   document.querySelectorAll('#ebm [data-sch]').forEach(b=>b.setAttribute('aria-pressed',!aus(b.dataset.sch)));const n=document.getElementById('ebruhig');if(n)n.hidden=!S.pt||RUHIG_AUS.every(id=>!ruhigAus(id))}
 ausNeu();
 // Flächen und Punkte aus v1/karte (lib/karte.js), anfangs aus. Je Eintrag: Kennung im Menü, Name, Zeichen, Ebene der Schnittstelle, ab Zoom, größte Seite in Grad, f (Fläche) oder p (Punkt), Farbe, Text im Fenster, Quelle
@@ -531,7 +532,8 @@ const nochmal=async(u)=>{try{const r=await fetch(u);if(r.ok)return r}catch(e){}a
 // Antwortet Photon im Browser nicht (Ausfall, Sperre im Netz), fragt die eigene Schnittstelle v1/adresse: sie versucht Photon vom Server aus und weicht auf Nominatim aus.
 // Nach dem ersten Fehlschlag geht jede weitere Suche dieser Sitzung gleich dorthin.
 let PH_AUS=false;
-const ortsuche=async(direkt,ersatz)=>{if(!PH_AUS){try{const r=await fetch(direkt,{signal:AbortSignal.timeout(5000)});if(r.ok)return r}catch(e){}PH_AUS=true}return nochmal(ersatz)};
+// Zuerst die eigene Adresssuche (api/v1/adresse); Photon unmittelbar nur, wenn sie ausfällt. Vorher kostete der vom Browser blockierte Photon-Abruf je Suche Zeit (Prüfung der Sichtbarkeit, 16. Dezember 2026).
+const ortsuche=async(direkt,ersatz)=>{try{const r=await fetch(ersatz,{signal:AbortSignal.timeout(6000)});if(r.ok)return r}catch(e){}if(!PH_AUS){try{const r=await fetch(direkt,{signal:AbortSignal.timeout(5000)});if(r.ok)return r}catch(e){}PH_AUS=true}return nochmal(ersatz)};
 const ADR=new Map();
 function adresseZu(pt){const k=pt.lat.toFixed(5)+','+pt.lon.toFixed(5);if(!ADR.has(k))ADR.set(k,adresseHol(pt));return ADR.get(k)}
 async function adresseHol(pt){const h=async(l,r)=>{try{const x=await ortsuche('https://photon.komoot.io/reverse?lat='+pt.lat.toFixed(5)+'&lon='+pt.lon.toFixed(5)+'&lang=de&layer='+l+'&radius='+r+'&limit=1','api/v1/adresse?lat='+pt.lat.toFixed(5)+'&lon='+pt.lon.toFixed(5)+'&ebene='+l+'&radius='+r);if(!x.ok)return null;const j=await x.json();return (j.features||[])[0]||null}catch(e){return null}};
@@ -540,7 +542,7 @@ async function adresseHol(pt){const h=async(l,r)=>{try{const x=await ortsuche('h
   return null}
 function ortPanel(){const k=K[S.sel];
   file.innerHTML='<button class="back" id="back">← Deutschland</button><p class="eyebrow">Ortsauskunft · '+esc(k.name)+' · '+esc(k.land)+'</p><h2 id="ortname">'+esc(S.pin&&S.pin.label?S.pin.label:'Ort in '+k.name)+'</h2><p class="src" id="ortadr" hidden></p>'+
-    '<div id="ortb"><div class="ladez" role="status"><p class="plain">Die Angaben zu diesem Ort werden zusammengestellt. Das dauert meist wenige Sekunden.</p><div class="ladeb"><i></i></div><p class="src">Gefragt werden gerade viele amtliche Quellen: Wetter und Warnungen, Lärm, Hochwasser am Grundstück, Miete, Haltestellen, Internet, Unfälle, Bodenrichtwert und mehr.</p></div></div><div id="live"></div>'+
+    '<div id="antw" class="antw" hidden aria-live="polite"></div><div id="ortb"><div class="ladez" role="status"><p class="plain">Die Angaben zu diesem Ort werden zusammengestellt. Das dauert meist wenige Sekunden.</p><div class="ladeb"><i></i></div><p class="src">Gefragt werden gerade viele amtliche Quellen: Wetter und Warnungen, Lärm, Hochwasser am Grundstück, Miete, Haltestellen, Internet, Unfälle, Bodenrichtwert und mehr.</p></div></div><div id="live"></div>'+
     '<button class="share" id="share">Link zu diesem Ort kopieren</button><button class="share" id="merk">Zum Vergleich merken</button><p class="src" id="merkl" hidden></p><details class="fold"><summary>Werte für den ganzen Kreis '+esc(k.name)+'</summary>'+rowsHtml(k,false)+'</details><details class="fold"><summary>So liest man diese Seite</summary>'+READ+'</details>';
   if((!(S.pin&&S.pin.label)||S.pin.label==='Mein Standort')&&S.pt){const pt=S.pt;adresseZu(pt).then(a=>{if(!a||S.pt!==pt||!$('#ortname'))return;$('#ortname').textContent=a.name;const z=$('#ortadr');z.textContent=(a.ort?a.ort+' · ':'')+a.art+' zum Punkt laut OpenStreetMap';z.hidden=false;for(const l of [$('#berl'),$('#mitl')])if(l&&!/[?&]ort=/.test(l.href))l.href+='&ort='+encodeURIComponent(a.name)})}
   loadOrt();loadLive();loadStrom()}
@@ -627,7 +629,7 @@ async function loadHH(my,pt){if(pt.lon<8.4||pt.lon>10.35||pt.lat<53.38||pt.lat>5
   if(w.length)o.push(R('#5b668c','Öffentliches WC mit Trinkbrunnen: '+esc(w[0].standort)+' ('+fmt(w[0].entfernung_m)+' m'+(w[0].behindertengerecht?', barrierefrei':'')+')','Hamburg'));
   el.outerHTML=o.join('')}
 const {loadBau,loadLB,loadUnf,loadKz,loadGb,loadSch,loadWahl,loadKh,loadWm,setzeOrt}=ortAbschnitte({drawUnf,drawSch,seq:()=>oseq});
-async function loadOrt(){const my=++oseq,pt=S.pt,ou='api/v1/ort?lat='+pt.lat.toFixed(4)+'&lon='+pt.lon.toFixed(4);{const k5='?lat='+pt.lat.toFixed(5)+'&lon='+pt.lon.toFixed(5);vorab([ou,...['bodenrichtwert','laerm','breitband','immobilienrichtwert','wohnlage','zwangsversteigerung','gebaeude','krankenhaus','wahl','wohnungsmarkt','gruen','mietenstufe','angebote'].map(n=>'api/v1/'+n+k5)])}const o=await holJ(ou);
+async function loadOrt(){const my=++oseq,pt=S.pt,ou='api/v1/ort?lat='+pt.lat.toFixed(4)+'&lon='+pt.lon.toFixed(4);{const k5='?lat='+pt.lat.toFixed(5)+'&lon='+pt.lon.toFixed(5);vorab([ou,...['bodenrichtwert','laerm','breitband','immobilienrichtwert','wohnlage','zwangsversteigerung','gebaeude','krankenhaus','wahl','wohnungsmarkt','gruen','mietenstufe','angebote'].map(n=>'api/v1/'+n+k5)])}antwortZeigen();const o=await holJ(ou);
   if(my!==oseq||!$('#ortb'))return;drawUnf(null);drawSch(null);drawHs(o&&o.haltestellen&&!o.haltestellen.fehler?o.haltestellen.haltestellen:null);if(o&&o.unfaelle&&!o.unfaelle.fehler&&o.unfaelle.anzahl)loadUnf(my,pt);if(!o){$('#ortb').innerHTML='<p class="note">Die Ortsauskunft ist gerade nicht erreichbar. Die Werte für den Kreis stehen unten.</p>';drawCell(null);return}
   const J=o.jetzt,src=b=>'<p class="src" style="margin-top:6px">'+esc(b.gilt_fuer?'Gilt für: '+b.gilt_fuer+'. ':'')+'Quelle: '+esc(b.quelle||'')+(b.lizenz?', '+esc(b.lizenz):'')+'.</p>',aus=(t,b)=>'<h3>'+t+'</h3><p class="src">'+esc(b.fehler)+'</p>',sec=(t,b,html)=>b.fehler?aus(t,b):'<h3>'+t+'</h3>'+html+src(b);
   const wa=J.warnungen,ni=J.niederschlag,lu=J.luft,hw=J.hochwasser,G=o.nachbarschaft_1km,G1=o.nachbarschaft_100m;
@@ -853,13 +855,19 @@ function pick(j){const r=res[j];if(!r)return;
 // Nach dem Laden der Ortsauskunft: der Abschnitt zum gesuchten Thema steht oben in einem eigenen Kasten, aufgeklappt.
 // Der Fokus bleibt, bis jemand ohne Thema sucht oder ihn aufhebt; so zeigt auch ein weiterer Klick in der Karte zuerst dieses Thema.
 let fokRoll=false;
+// Antwortzeile zum Suchthema über dem Fokuskasten (public/app/antwort.js); die Frage zählt nur, wenn sie zum Thema passt
+let antV=0;
+function antwortZeigen(){const el=$('#antw'),t=FOKUS;if(!el)return;const v=++antV;if(!t||!S.pt){el.hidden=true;el.innerHTML='';return}
+  const pt=S.pt,vf=verstehen(letzteFrage||''),fr=vf.thema&&vf.thema.id===t.id?letzteFrage:'';
+  el.hidden=false;el.innerHTML='<span class="antk">'+esc(t.name)+'</span><p class="src">Wird geholt …</p>';
+  antwortZeile(t.id,fr,pt,'api/v1/ort?lat='+pt.lat.toFixed(4)+'&lon='+pt.lon.toFixed(4)).then(h=>{if(v!==antV||!$('#antw'))return;if(!h){el.hidden=true;el.innerHTML='';return}el.innerHTML='<span class="antk">'+esc(t.name)+'</span>'+h}).catch(()=>{if(v===antV){el.hidden=true}})}
 function zielOeffnen(){const t=FOKUS;if(!t)return;ortTab(t.ziel[0]);const el=document.getElementById(t.ziel[1]),ob=$('#ortb');if(!el||!ob)return;
   const pd=el.parentNode,d=pd&&pd.tagName==='DETAILS'&&pd.children.length<=2?pd:null,stk=d||el;if(d)d.open=true;if(el.tagName==='DETAILS'&&!el.open)el.open=true;if(t.id==='kennzahlen')kzVorbelegen(t); // Ziel ist selbst ein Abschnitt (z. B. „Mehr Zahlen“): aufgeklappt zeigen
   const box=document.createElement('section');box.className='fokus';box.id='fokb';box.dataset.op=t.ziel[0];
   box.innerHTML='<div class="fkopf"><span>Gesucht: <b>'+esc(t.name)+'</b></span><button class="fkzu" id="fokzu">Fokus aufheben ✕</button></div><div id="fokstr" hidden></div>'+vglHtml(t.id);
   fokusZurueck();FOKHER={el:stk,par:stk.parentNode,next:stk.nextSibling};ob.prepend(box);box.appendChild(stk);strasseNeu();
   // Auf dem Handy steht die Karte oben und der Kasten direkt darunter: nicht wegrollen, damit die Karte im Blick bleibt
-  if(fokRoll){fokRoll=false;if(!matchMedia('(max-width:900px)').matches)setTimeout(()=>box.scrollIntoView({behavior:'smooth',block:'start'}),150)}}
+  if(fokRoll){fokRoll=false;if(!matchMedia('(max-width:900px)').matches)setTimeout(()=>{const aw=$('#antw');(aw&&!aw.hidden?aw:box).scrollIntoView({behavior:'smooth',block:'start'})},150)}}
 // Weitere Zeilen der Kurzliste aus Bereichen, die sonst nur aufgeklappt zu sehen sind (Wunsch des Nutzers, 15. Dezember 2026):
 // Gebäude und Heizung, Notaufnahme, Gemeinde, Wahlbeteiligung. Ein Klick öffnet den Abschnitt (data-auf).
 // Wegezeiten (wegeort.js): Zeile in der Kurzliste; ohne festgelegtes Ziel eine Einladung, eins festzulegen
@@ -1015,10 +1023,10 @@ function sumOrdnen(){const c=document.querySelector('#ortb .sum[data-op="ort"]')
   sumBeob=sumBeob||new MutationObserver(()=>{clearTimeout(sumBeob.t);sumBeob.t=setTimeout(sumOrdnen,120)});sumBeob.observe(c,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']})}
 document.addEventListener('click',e=>{const j=e.target.closest('#ortb .jetztz');if(!j)return;const c=j.parentNode;c.classList.toggle('jetztauf');sumOrdnen()});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('jetztz')){e.preventDefault();e.target.click()}});
-function fokusZeile(id){const T=THEMEN.find(t=>t.id===id);if(!T)return;fokusZurueck();fokusSetzen(T);fokRoll=true;zielOeffnen();const f=FK[T.id];if(f&&S.pt&&map&&(map.getZoom()<f.z-.6||f.grid&&map.getZoom()>f.z+.8))go({longitude:S.pt.lon,latitude:S.pt.lat,zoom:f.z},1100)}
+function fokusZeile(id){const T=THEMEN.find(t=>t.id===id);if(!T)return;fokusZurueck();fokusSetzen(T);fokRoll=true;zielOeffnen();antwortZeigen();const f=FK[T.id];if(f&&S.pt&&map&&(map.getZoom()<f.z-.6||f.grid&&map.getZoom()>f.z+.8))go({longitude:S.pt.lon,latitude:S.pt.lat,zoom:f.z},1100)}
 document.addEventListener('click',e=>{const r=e.target.closest('#ortb .sum>div[data-fk]');if(r&&!e.target.closest('a,button'))fokusZeile(r.dataset.fk)});
 document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const r=e.target.closest&&e.target.closest('#ortb .sum>div[data-fk]');if(r){e.preventDefault();fokusZeile(r.dataset.fk)}});
-function fokusSetzen(t){const alt=FOKUS&&FOKUS.id;FOKUS=t||null;fokRoll=!!t;hashNeu();if((FOKUS&&FOKUS.id)===alt)return;ausNeu();sichtNeu();if(FOKUS&&FK[FOKUS.id]&&FK[FOKUS.id].bau&&!bauOn)$('#zbau').click()}
+function fokusSetzen(t){const alt=FOKUS&&FOKUS.id;FOKUS=t||null;if(!t){const a=$('#antw');if(a){a.hidden=true;a.innerHTML=''}}fokRoll=!!t;hashNeu();if((FOKUS&&FOKUS.id)===alt)return;ausNeu();sichtNeu();if(FOKUS&&FK[FOKUS.id]&&FK[FOKUS.id].bau&&!bauOn)$('#zbau').click()}
 function sichtNeu(){if(!ready||!_sp)return;const fk=!!(FOKUS&&FK[FOKUS.id]);if(map.getLayer('zelle'))map.setPaintProperty('zelle','line-opacity',fk&&!FK[FOKUS.id].zelle?0:1);if(fk)$('#legend').classList.add('zu');SCH.forEach(x=>x[3].forEach(l=>{if(map.getLayer(l))_sp(l,'visibility',AUSL.has(l)?'none':(WUNSCH[l]||'visible'))}));
   LT.forEach(t=>{if(!aus(t[0]))wmsAn(t[0])});drawKE();const c=$('#fokchip');if(c){c.hidden=!FOKUS;if(FOKUS)c.querySelector('b').textContent=FOKUS.name};fokLegende();drawGrid();fokZeilen();poiLegende()}
 // Im Fokus: unter dem Knopf „Fokus“ steht, was die Karte jetzt zeigt; die passende Zeile der Kurzliste ist rechts markiert

@@ -33,7 +33,8 @@ async function zeichnen() {
 
 // Suche: Photon, ersatzweise die eigene Schnittstelle /api/v1/adresse
 let phAus = false, res = [], act = 0, tmr = null, sseq = 0;
-const ortsuche = async (q) => { if (!phAus) { try { const r = await fetch('https://photon.komoot.io/api/?q=' + encodeURIComponent(q) + '&lang=de&limit=6&bbox=5.8,47.2,15.1,55.1', { signal: AbortSignal.timeout(5000) }); if (r.ok) return r; } catch (e) { /* weiter */ } phAus = true; } return fetch('api/v1/adresse?q=' + encodeURIComponent(q)); };
+// Zuerst die eigene Adresssuche, Photon unmittelbar nur, wenn sie ausfällt (wie in app.js)
+const ortsuche = async (q) => { try { const r = await fetch('api/v1/adresse?q=' + encodeURIComponent(q), { signal: AbortSignal.timeout(6000) }); if (r.ok) return r; } catch (e) { /* weiter */ } if (!phAus) { try { const r = await fetch('https://photon.komoot.io/api/?q=' + encodeURIComponent(q) + '&lang=de&limit=6&bbox=5.8,47.2,15.1,55.1', { signal: AbortSignal.timeout(5000) }); if (r.ok) return r; } catch (e) { /* weiter */ } phAus = true; } return fetch('api/v1/adresse?q=' + encodeURIComponent(q)); };
 async function suchen() {
   const q = $('#vq').value.trim(), my = ++sseq; if (q.length < 3) { res = []; malHits(); return; }
   try { const r = await ortsuche(q); const j = await r.json(); if (my !== sseq) return;

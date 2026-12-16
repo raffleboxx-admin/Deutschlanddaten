@@ -225,3 +225,11 @@ Wunsch des Nutzers: „Mietspiegel einbauen“. `v1/wohnlage` liest für drei we
 - Dortmund (05913): Der offene Datensatz „Mietspiegel 2025–2026 – Fortschreibung“ enthält keine Tabelle, sondern die 2.443 erfassten Wohnungen der Befragung (Stichtag 1.5.2024) mit Stadtbezirk, Unterbezirk, Mietspiegelgebiet, Fläche, Baualter, Ausstattung und Nettokaltmiete. Das Skript fasst sie je Stadtbezirk zusammen (Median und Quartile, alle und Neuverträge); Stadtbezirke aus `fb62-stadtbezirke` (dl-de/zero-2-0). Antwort `art: 'mieten_stadtbezirk'`.
 
 Antwortfeld `art` unterscheidet `wohnlagenflaeche` und `mieten_stadtbezirk`; Berlin und Hamburg bleiben ohne `art`. Auf der Seite Zeile `#rwl` („Wohnlage nach …“ bzw. „Mieten im Stadtbezirk …“), Quellenkarten `wohnlagen-nrw` und `mietspiegel-do`.
+
+## Antwortzeile je Suchthema, Adresssuche, Handy (1.165.0, 16. Dezember 2026)
+
+Wunsch des Nutzers nach der Prüfung der Sichtbarkeit (`docs/analyse/sichtbarkeit.md`, Möglichkeiten A, B, C).
+
+- **Antwortzeile:** Register `ANTWORT` in `public/app/antwort.js`, je Thema `url(pt, frage)` und `lies(daten, frage)` → `{ t, q, a, leer }`. Ausgabe in `#antw` über dem Fokuskasten, gestartet von `antwortZeigen()` in `loadOrt()`. Abrufe über `holJ()`, damit vorab gestartete Abrufe derselben Adresse wiederverwendet werden. Test in `test/grundlagen.test.mjs`: Jedes Thema aus `THEMEN` hat einen Eintrag.
+- **Adresssuche:** zuerst `api/v1/adresse`, Photon unmittelbar nur als Rückfall (`ortsuche()` in `app.js`, gleich in `vergleich.js`).
+- **Handy:** Bei gewähltem Ort (`.app.adr`) bleibt die Karte oben (sticky, 44 % der Höhe), Antwort und Auskunft laufen darunter. Stile am Ende von `public/app/karte.css`.

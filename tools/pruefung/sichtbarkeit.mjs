@@ -24,7 +24,7 @@ mkdirSync(BILDER, { recursive: true });
 // Grundsatz 3: jede Prüfung mit fester Schwelle, Antwort nur Ja oder Nein. Grundsatz 1: Ziel ist ein Zehntel des Ausgangswerts.
 export const SCHWELLE = { antwort_ms: 3000, karte_anteil: 0.25, tippziel_px: 44 };
 export const PRUEFPUNKTE = [
-  ['P1', 'Die Antwort (erste Zahl oder ausdrückliche Fehlanzeige) steht ohne Scrollen auf dem ersten Bildschirm.'],
+  ['P1', 'Die Antwort (Antwortzeile zum Thema, sonst erste Zahl oder ausdrückliche Fehlanzeige) steht ohne Scrollen auf dem ersten Bildschirm.'],
   ['P2', `Die Antwort steht spätestens ${SCHWELLE.antwort_ms / 1000} s nach dem Absenden da.`],
   ['P3', 'Der gefundene Ort passt zur Frage (jedes Ortswort der Frage steht im Suchfeld oder in der Überschrift).'],
   ['P4', 'An der Antwort steht eine Quelle (Verweis „Quelle“ oder Kürzel).'],
@@ -43,8 +43,9 @@ const GERAETE = [['Rechner', { viewport: { width: 1440, height: 900 } }], ['iPho
 
 // Läuft in der Seite: misst Antwort, Lage, Karte, Tippziele; gibt nur Zahlen und kurze Texte zurück
 function messen({ schwelle, ortsworte, strasseGefragt }) {
-  const H = innerHeight, W = innerWidth, fok = document.getElementById('fokb');
-  const box = fok && !fok.hidden && fok.getBoundingClientRect().height > 0 ? fok : document.getElementById('ortb');
+  const H = innerHeight, W = innerWidth, fok = document.getElementById('fokb'), aw = document.getElementById('antw');
+  // Antwort: zuerst die Antwortzeile zum Thema (#antw, seit 1.165.0), sonst der Fokuskasten, sonst die Ortsauskunft
+  const box = aw && !aw.hidden && aw.querySelector('p:not(.src)') ? aw : fok && !fok.hidden && fok.getBoundingClientRect().height > 0 ? fok : document.getElementById('ortb');
   let antwort = null;
   if (box) {
     const w = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
@@ -69,7 +70,7 @@ function messen({ schwelle, ortsworte, strasseGefragt }) {
     karte_anteil: karte / 200, ueberbreite: document.documentElement.scrollWidth - W,
     rohwerte: (text.match(/\b(undefined|NaN|null)\b|\[object/g) || []).slice(0, 3),
     kleinster_knopf: kn.length ? Math.min(...kn) : null,
-    strasse_gemeldet: /ist in der Karte hell markiert/.test(box ? box.textContent : '') && !strasseGefragt,
+    strasse_gemeldet: /ist in der Karte hell markiert/.test((fok ? fok.textContent : '') + (box ? box.textContent : '')) && !strasseGefragt,
   };
 }
 
@@ -82,7 +83,7 @@ async function fall(b, f, [gname, gopt]) {
     let ms = null;
     for (let i = 0; i < 200 && ms === null; i++) {
       await p.waitForTimeout(100);
-      if (await p.evaluate(() => { const b = document.getElementById('fokb'), o = document.getElementById('ortb'); const x = b && !b.hidden && b.getBoundingClientRect().height > 0 ? b : o; return !!x && x.getBoundingClientRect().height > 0 && /\d|keine|nicht verfügbar/i.test(x.innerText.replace(/^.*?Fokus aufheben/s, '')); })) ms = Date.now() - t0;
+      if (await p.evaluate(() => { const aw = document.getElementById('antw'); if (aw && !aw.hidden && aw.querySelector('p:not(.src)')) return true; const b = document.getElementById('fokb'), o = document.getElementById('ortb'); const x = b && !b.hidden && b.getBoundingClientRect().height > 0 ? b : o; return !!x && x.getBoundingClientRect().height > 0 && /\d|keine|nicht verfügbar/i.test(x.innerText.replace(/^.*?Fokus aufheben/s, '')); })) ms = Date.now() - t0;
     }
     await p.waitForTimeout(4000); // nachladende Abschnitte, Karte
     const v = verstehen(f.frage), ortsworte = (v.ort || f.frage).toLowerCase().split(/[\s,-]+/).filter((w) => w.length > 3 && !/^\d+$/.test(w));

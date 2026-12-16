@@ -280,3 +280,22 @@ console.log('ort ok');
   }
   console.log('Kopfleiste einheitlich ok:', soll.split(' ').length, 'Reiter');
 }
+// Antwortzeile je Suchthema (public/app/antwort.js): jedes Thema der Suche hat eine, und sie beantwortet die gefragte Größe
+{ const { ANTWORT } = await import('../public/app/antwort.js'), { THEMEN } = await import('../public/app/suche.js');
+  for (const t of THEMEN) assert.ok(ANTWORT[t.id] && (ANTWORT[t.id].url || ANTWORT[t.id].ort), 'Antwortzeile fehlt für ' + t.id);
+  const pt = { lat: 50.9375, lon: 6.9603 };
+  assert.ok(ANTWORT.gemeinde.url(pt, 'Hebesatz Gewerbesteuer Köln').includes('v1/gemeinde'));
+  const g = ANTWORT.gemeinde.lies({ gefunden: true, name: 'Köln', werte: { hebesatz_gewerbesteuer: { name: 'Hebesatz Gewerbesteuer', wert: 475, zeit: '2023' }, einwohner: { name: 'Einwohner', wert: 1, zeit: 'x' } } }, 'Hebesatz Gewerbesteuer Köln');
+  assert.ok(/475 %/.test(g.t) && !/Einwohner/.test(g.t), 'nur der gefragte Hebesatz');
+  const i = ANTWORT.internet.lies({ in_den_daten: true, werte: { hh_1000: { wert: 100 }, hh_glasfaser_1000: { wert: 0 } } }, 'Glasfaser in Erfurt');
+  assert.ok(/^Glasfaser bis ins Haus: <b>0 %/.test(i.t), 'Glasfaser, nicht Gigabit');
+  assert.ok(ANTWORT.auftraege.url(pt, 'Ausschreibungen Tiefbau Hannover').includes('gewerk=tiefbau'));
+  assert.ok(ANTWORT.nahversorgung.lies({ arten: [{ id: 'kita', name: 'Kita', gesucht_bis_m: 2000, anzahl_im_umkreis: 3, naechste: [{ name: 'Kita Sonne', entfernung_m: 432 }] }] }, 'Kita in der Nähe Potsdam').t.startsWith('Nächste Kita: <b>Kita Sonne</b>, 430 m'));
+  assert.ok(ANTWORT.baugrund.url(pt, 'Grundwasser Hamburg').includes('v1/grundwasser') && ANTWORT.baugrund.url(pt, 'Altlasten Hannover').includes('v1/altlasten'));
+  assert.ok(ANTWORT.planung.lies({ abgedeckt: false }, 'Bebauungsplan X').leer, 'Fehlanzeige statt Lücke');
+  console.log('antwortzeilen ok:', THEMEN.length);
+}
+{ const { ANTWORT } = await import('../public/app/antwort.js');
+  const m = ANTWORT.miete.lies({ werte: { miete: { wert: 10.45 } }, zelle_100m: { in_den_daten: false, werte: {} } }, 'Miete in Hamburg-Altona');
+  assert.ok(/10,5 € je m²<\/b> in der 1-km-Zelle/.test(m.t) && !/0,0/.test(m.t), 'leere 100-m-Zelle ergibt keine 0,0 €');
+}
