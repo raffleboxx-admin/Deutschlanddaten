@@ -812,13 +812,13 @@ let letzteFrage='';
 // Stichwort der Frage im Wortlaut der Eingabe, auf den Wortstamm des Themas gekürzt („Arbeitslosigkeit“ → „arbeitslos“), für das Suchfeld der Kennzahlen
 function fokStamm(text,worte){for(const w of String(text||'').split(/[^\p{L}\p{N}-]+/u)){const k=klein(w),st=worte.filter(x=>k.startsWith(x)).sort((a,b)=>a.length-b.length)[0];if(!st)continue;let n=0,i=0;while(i<w.length&&n<st.length){n+=klein(w[i]).length;i++}return w.slice(0,i).toLowerCase()}return null}
 function kzVorbelegen(t){const w=fokStamm(letzteFrage,t.worte);if(!w)return;let n=0;const f=()=>{const i=$('#kzq');if(i){if(!i.value){i.value=w;i.dispatchEvent(new Event('input'))}return}if(++n<40)setTimeout(f,250)};f()}
-const kn=x=>klein(x).replace(/[^a-z0-9]/g,''),strGefragt=(t,str)=>{const w=kn(String(str).replace(/(stra(ß|ss)e|str\.?)$/i,''));return w.length>=3&&kn(t).includes(w.slice(0,8))};
+const kn=x=>klein(x).replace(/[^a-z0-9]/g,''),strGefragt=(t,str)=>{const w=kn(String(str).replace(/^(am|an der|an den|auf der|auf dem|im|in der|zum|zur)\s+/i,'').replace(/(stra(ß|ss)e|str\.?)$/i,''));return w.length>=3&&kn(t).includes(w)};
 const photon=async(t)=>{const r=await ortsuche('https://photon.komoot.io/api/?q='+encodeURIComponent(t)+'&lang=de&limit=8&bbox=5.8,47.2,15.1,55.1','api/v1/adresse?q='+encodeURIComponent(t));if(!r.ok)throw new Error(r.status);const j=await r.json();
   return j.features.filter(f=>f.properties.countrycode==='DE').map(f=>{const p=f.properties,[lon,lat]=f.geometry.coordinates,str=p.street?p.street+(p.housenumber?' '+p.housenumber:''):'';
     const fine=!!(p.housenumber||p.street||['house','street'].includes(p.type)), a=[p.name,str].filter(Boolean).join(', ')||p.city||p.county||t;
     const str0=p.street||(p.type==='street'||p.osm_key==='highway'?p.name:null)||null; // Plätze (place=square) haben keine Mittellinie: kein Straßenbezug
     const strasse=str0&&strGefragt(t,str0)?str0:null; // nur markieren, wenn die Straße in der Suche vorkommt (nicht bei „Miete in Hamburg-Altona“)
-    return {a:a,b:[p.postcode,p.city&&p.city!==a?p.city:(p.county||''),p.state].filter(Boolean).join(' · '),pin:{lon:lon,lat:lat,label:a,strasse:strasse,z:fine||strasse?16.2:(p.type==='city'||p.type==='county'?10.5:13)}}}).slice(0,7)};
+    return {a:a,b:[p.postcode,p.city&&p.city!==a?p.city:(p.county||''),p.state].filter(Boolean).join(' · '),pin:{lon:lon,lat:lat,label:a+(p.city&&!a.includes(p.city)&&a!==p.city?', '+p.city:''),strasse:strasse,z:fine||strasse?16.2:(p.type==='city'||p.type==='county'?10.5:13)}}}).slice(0,7)};
 const beispiele=n=>{const a=BEISPIELE.slice();for(let i=a.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[a[i],a[k]]=[a[k],a[i]]}return a.slice(0,n).map(x=>({a:x,b:'Beispielfrage',fill:x,bsp:true}))};
 async function search(){
   const raw=q.value.trim(); res=[];act=0;fail=false;letzteFrage=raw;
@@ -849,7 +849,7 @@ function pick(j){const r=res[j];if(!r)return;
   fokusSetzen(r.thema&&r.thema.ziel&&r.thema.ziel[1]?r.thema:null);hits.innerHTML='';res=[];
   if(r.pin&&FOKUS&&FK[FOKUS.id]&&(r.pin.z||16)>=13)r.pin={...r.pin,z:Math.max(FK[FOKUS.id].z,r.pin.z||0)};
   if(r.geo){q.blur();if(!navigator.geolocation)return;navigator.geolocation.getCurrentPosition(p=>{const i=kreisAt(p.coords.longitude,p.coords.latitude);if(i!=null)select(i,{lon:p.coords.longitude,lat:p.coords.latitude,label:'Mein Standort',z:FOKUS&&FK[FOKUS.id]?Math.max(15,FK[FOKUS.id].z):15},true)},()=>{},{timeout:10000,maximumAge:60000});return}
-  const i=kreisAt(r.pin.lon,r.pin.lat);q.value=r.a;q.blur();
+  const i=kreisAt(r.pin.lon,r.pin.lat);q.value=r.pin.label||r.a;q.blur();
   if(i==null){stopOrbit();S.pin=r.pin;draw3d();flyTo(null,r.pin);return}select(i,r.pin,true)}
 // Nach dem Laden der Ortsauskunft den Abschnitt zum gesuchten Thema öffnen und anfahren
 // Nach dem Laden der Ortsauskunft: der Abschnitt zum gesuchten Thema steht oben in einem eigenen Kasten, aufgeklappt.

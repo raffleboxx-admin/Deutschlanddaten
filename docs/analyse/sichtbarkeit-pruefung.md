@@ -1,103 +1,103 @@
 # Prüfung der Sichtbarkeit (erzeugt)
 
-Erzeugt mit `node tools/pruefung/sichtbarkeit.mjs` am 2026-12-16 gegen https://lagebild-dah.pages.dev; 44 Prüfungen (22 Fragen × Rechner und iPhone 13) in 268 s. Methode und Grundsätze: `docs/analyse/sichtbarkeit.md`. Nicht von Hand ändern.
+Erzeugt mit `node tools/pruefung/sichtbarkeit.mjs` am 2026-12-16 gegen https://lagebild-dah.pages.dev; 44 Prüfungen (22 Fragen × Rechner und iPhone 13) in 183 s. Methode und Grundsätze: `docs/analyse/sichtbarkeit.md`. Nicht von Hand ändern.
 
 ## Verzehnfachung: Ausgangswert und Ziel
 
-| Kennzahl | jetzt | Ziel (ein Zehntel) |
-|---|---|---|
-| Zeit bis zur Antwort, Median | 7,2 s | 0,7 s |
-| Scrollweg bis zur Antwort, Median | 0 px | 0 px |
-| Nicht erfüllte Prüfpunkte | 102 | 10 |
-| Fragen ohne erkennbare Antwort | 6 | 0 |
+| Kennzahl | jetzt | Ziel (ein Zehntel) | letzter Lauf |
+|---|---|---|---|
+| Zeit bis zur Antwort, Median | 4,9 s | 0,5 s | 7,2 s |
+| Scrollweg bis zur Antwort, Median | 0 px | 0 px | 0 px |
+| Nicht erfüllte Prüfpunkte | 58 | 5 | 102 |
+| Fragen ohne erkennbare Antwort | 0 | 0 | 6 |
 
 ## Prüfpunkte (nur Ja oder Nein)
 
 | Punkt | Frage | Nein | geprüft |
 |---|---|---|---|
-| P1 | Die Antwort (erste Zahl oder ausdrückliche Fehlanzeige) steht ohne Scrollen auf dem ersten Bildschirm. | 4 | 44 |
-| P2 | Die Antwort steht spätestens 3 s nach dem Absenden da. | 44 | 44 |
+| P1 | Die Antwort (Antwortzeile zum Thema, sonst erste Zahl oder ausdrückliche Fehlanzeige) steht ohne Scrollen auf dem ersten Bildschirm. | 0 | 44 |
+| P2 | Die Antwort steht spätestens 3 s nach dem Absenden da. | 41 | 44 |
 | P3 | Der gefundene Ort passt zur Frage (jedes Ortswort der Frage steht im Suchfeld oder in der Überschrift). | 8 | 44 |
 | P4 | An der Antwort steht eine Quelle (Verweis „Quelle“ oder Kürzel). | 0 | 44 |
-| P5 | Auf der Karte steht sichtbar, welches Thema gezeigt wird (Fokus-Hinweis im Bild). | 0 | 40 |
-| P6 | Mindestens 25 % des Bildschirms zeigen Karte. | 22 | 44 |
+| P5 | Auf der Karte steht sichtbar, welches Thema gezeigt wird (Fokus-Hinweis im Bild). | 3 | 40 |
+| P6 | Mindestens 25 % des Bildschirms zeigen Karte. | 2 | 44 |
 | P7 | Keine Überbreite (nichts ragt seitlich aus dem Bildschirm). | 0 | 44 |
 | P8 | Keine Skriptfehler und keine Rohwerte (undefined, NaN, null, [object) im Text. | 0 | 44 |
-| P9 | Knöpfe im Antwortbereich sind mindestens 44 px hoch (nur Handy). | 20 | 22 |
-| P10 | Keine Straße als „markiert“ gemeldet, wenn nach keiner Straße gefragt wurde. | 4 | 44 |
+| P9 | Knöpfe im Antwortbereich sind mindestens 44 px hoch (nur Handy). | 2 | 22 |
+| P10 | Keine Straße als „markiert“ gemeldet, wenn nach keiner Straße gefragt wurde. | 2 | 44 |
 
 ## Ergebnis je Frage und Gerät
 
 | Frage | Gerät | Antwort nach | Scrollweg | Karte | P1 | P2 | P3 | P4 | P5 | P6 | P7 | P8 | P9 | P10 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Schulen in Leipzig | Rechner | 6 s | 0 px | 57 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
-| Schulen in Leipzig | iPhone 13 | 6,1 s | 0 px | 18 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✗ | ✓ |
-| Bodenrichtwert Mainz | Rechner | 7,7 s | 0 px | 57 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
-| Bodenrichtwert Mainz | iPhone 13 | 4,9 s | 0 px | 18 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✗ | ✓ |
-| Wie laut ist es in der Kastanienallee Berlin? | Rechner | 8,4 s | 0 px | 57 % | ✓ | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
-| Wie laut ist es in der Kastanienallee Berlin? | iPhone 13 | 5,6 s | 0 px | 14 % | ✓ | ✗ | ✗ | ✓ | ✓ | ✗ | ✓ | ✓ | ✗ | ✓ |
-| Glasfaser in Erfurt | Rechner | 6,9 s | 0 px | 56 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
-| Glasfaser in Erfurt | iPhone 13 | 5,8 s | 0 px | 17 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✗ | ✓ |
-| Hebesatz Gewerbesteuer Köln | Rechner | 5,6 s | 0 px | 59 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
-| Hebesatz Gewerbesteuer Köln | iPhone 13 | 6,4 s | 0 px | 18 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✗ | ✓ |
-| Wie heizen die Häuser in Freiburg? | Rechner | 7,3 s | 0 px | 59 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
-| Wie heizen die Häuser in Freiburg? | iPhone 13 | 7,1 s | 0 px | 17 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✗ | ✓ |
-| Arbeitslosigkeit in Gelsenkirchen | Rechner | keine | – px | 59 % | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
-| Arbeitslosigkeit in Gelsenkirchen | iPhone 13 | keine | – px | 17 % | ✗ | ✗ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✗ | ✓ |
-| Miete in Hamburg-Altona | Rechner | 7,4 s | 0 px | 53 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✗ |
-| Miete in Hamburg-Altona | iPhone 13 | 6,3 s | 0 px | 7 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✗ | ✗ |
-| Wetterwarnung Dresden | Rechner | 7,1 s | 0 px | 59 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
-| Wetterwarnung Dresden | iPhone 13 | 8,9 s | 0 px | 17 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✗ | ✓ |
-| Hochwasser Passau | Rechner | 7 s | 0 px | 56 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
-| Hochwasser Passau | iPhone 13 | 5,6 s | 0 px | 17 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✗ | ✓ |
-| Pollenflug in Stuttgart | Rechner | 7,3 s | 0 px | 59 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
-| Pollenflug in Stuttgart | iPhone 13 | 7,2 s | 0 px | 18 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✗ | ✓ |
-| Unfälle am Alexanderplatz | Rechner | 5,3 s | 0 px | 57 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
-| Unfälle am Alexanderplatz | iPhone 13 | 6,9 s | 0 px | 13 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✗ | ✓ |
-| Wie gut ist Bergedorf angebunden? | Rechner | 7,8 s | 0 px | 57 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
-| Wie gut ist Bergedorf angebunden? | iPhone 13 | 5,3 s | 0 px | 17 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✗ | ✓ |
-| Kita in der Nähe Potsdam | Rechner | 5,5 s | 0 px | 56 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
-| Kita in der Nähe Potsdam | iPhone 13 | 5,8 s | 0 px | 18 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✗ | ✓ |
-| Ausschreibungen Tiefbau Hannover | Rechner | 7,4 s | 0 px | 59 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
-| Ausschreibungen Tiefbau Hannover | iPhone 13 | 9 s | 0 px | 17 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✗ | ✓ |
-| Bauwetter Rostock | Rechner | 13,4 s | 0 px | 59 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
-| Bauwetter Rostock | iPhone 13 | 14,1 s | 0 px | 18 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✗ | ✓ |
-| Grundwasser Hamburg-Wilhelmsburg | Rechner | 12,2 s | 0 px | 56 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✗ |
-| Grundwasser Hamburg-Wilhelmsburg | iPhone 13 | 8,2 s | 0 px | 8 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✗ | ✗ |
-| Bebauungsplan Frankfurt Sachsenhausen | Rechner | 11,1 s | 0 px | 55 % | ✓ | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
-| Bebauungsplan Frankfurt Sachsenhausen | iPhone 13 | 7,7 s | 0 px | 11 % | ✓ | ✗ | ✗ | ✓ | ✓ | ✗ | ✓ | ✓ | ✗ | ✓ |
-| Gewerbeflächen in Grevenbroich | Rechner | keine | 0 px | 56 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
-| Gewerbeflächen in Grevenbroich | iPhone 13 | keine | 0 px | 16 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ |
-| Baustellen in München | Rechner | 7,2 s | 0 px | 40 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
-| Baustellen in München | iPhone 13 | 8,9 s | 0 px | 17 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✗ | ✓ |
-| Marienplatz 1, München | Rechner | keine | – px | 53 % | ✗ | ✗ | ✗ | ✓ | – | ✓ | ✓ | ✓ | – | ✓ |
-| Marienplatz 1, München | iPhone 13 | keine | – px | 14 % | ✗ | ✗ | ✗ | ✓ | – | ✗ | ✓ | ✓ | ✓ | ✓ |
-| Bahnhofstraße 10, Kleve | Rechner | 7,6 s | 0 px | 53 % | ✓ | ✗ | ✗ | ✓ | – | ✓ | ✓ | ✓ | – | ✓ |
-| Bahnhofstraße 10, Kleve | iPhone 13 | 6 s | 0 px | 14 % | ✓ | ✗ | ✗ | ✓ | – | ✗ | ✓ | ✓ | ✗ | ✓ |
+| Schulen in Leipzig | Rechner | 6,4 s | 0 px | 57 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
+| Schulen in Leipzig | iPhone 13 | 3,1 s | 0 px | 36 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Bodenrichtwert Mainz | Rechner | 4,7 s | 0 px | 57 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
+| Bodenrichtwert Mainz | iPhone 13 | 4,2 s | 0 px | 34 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Wie laut ist es in der Kastanienallee Berlin? | Rechner | 3 s | 0 px | 59 % | ✓ | ✓ | ✗ | ✓ | ✗ | ✓ | ✓ | ✓ | – | ✓ |
+| Wie laut ist es in der Kastanienallee Berlin? | iPhone 13 | 2,3 s | 0 px | 34 % | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Glasfaser in Erfurt | Rechner | 7,2 s | 0 px | 56 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
+| Glasfaser in Erfurt | iPhone 13 | 5,1 s | 0 px | 32 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Hebesatz Gewerbesteuer Köln | Rechner | 9,7 s | 0 px | 59 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
+| Hebesatz Gewerbesteuer Köln | iPhone 13 | 5,9 s | 0 px | 40 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Wie heizen die Häuser in Freiburg? | Rechner | 4,3 s | 0 px | 59 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
+| Wie heizen die Häuser in Freiburg? | iPhone 13 | 4 s | 0 px | 39 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Arbeitslosigkeit in Gelsenkirchen | Rechner | 3,9 s | 0 px | 59 % | ✓ | ✗ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | – | ✓ |
+| Arbeitslosigkeit in Gelsenkirchen | iPhone 13 | 2,4 s | 0 px | 39 % | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Miete in Hamburg-Altona | Rechner | 4,1 s | 0 px | 53 % | ✓ | ✗ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | – | ✓ |
+| Miete in Hamburg-Altona | iPhone 13 | 4,3 s | 0 px | 25 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ |
+| Wetterwarnung Dresden | Rechner | 6,5 s | 0 px | 59 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
+| Wetterwarnung Dresden | iPhone 13 | 6,4 s | 0 px | 39 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Hochwasser Passau | Rechner | 6,3 s | 0 px | 56 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
+| Hochwasser Passau | iPhone 13 | 6,4 s | 0 px | 28 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Pollenflug in Stuttgart | Rechner | 6,1 s | 0 px | 59 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
+| Pollenflug in Stuttgart | iPhone 13 | 4,2 s | 0 px | 40 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Unfälle am Alexanderplatz | Rechner | 5,1 s | 0 px | 57 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
+| Unfälle am Alexanderplatz | iPhone 13 | 4,2 s | 0 px | 37 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Wie gut ist Bergedorf angebunden? | Rechner | 7,1 s | 0 px | 57 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
+| Wie gut ist Bergedorf angebunden? | iPhone 13 | 3,3 s | 0 px | 36 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Kita in der Nähe Potsdam | Rechner | 4,2 s | 0 px | 56 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
+| Kita in der Nähe Potsdam | iPhone 13 | 3,3 s | 0 px | 30 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Ausschreibungen Tiefbau Hannover | Rechner | 5 s | 0 px | 59 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
+| Ausschreibungen Tiefbau Hannover | iPhone 13 | 3,5 s | 0 px | 39 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Bauwetter Rostock | Rechner | 3,9 s | 0 px | 59 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
+| Bauwetter Rostock | iPhone 13 | 3,8 s | 0 px | 40 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Grundwasser Hamburg-Wilhelmsburg | Rechner | 4 s | 0 px | 56 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✗ |
+| Grundwasser Hamburg-Wilhelmsburg | iPhone 13 | 4,9 s | 0 px | 31 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ |
+| Bebauungsplan Frankfurt Sachsenhausen | Rechner | 6,4 s | 0 px | 55 % | ✓ | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
+| Bebauungsplan Frankfurt Sachsenhausen | iPhone 13 | 5,4 s | 0 px | 28 % | ✓ | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Gewerbeflächen in Grevenbroich | Rechner | 3,2 s | 0 px | 56 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
+| Gewerbeflächen in Grevenbroich | iPhone 13 | 3,7 s | 0 px | 33 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Baustellen in München | Rechner | 8,2 s | 0 px | 40 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
+| Baustellen in München | iPhone 13 | 5,9 s | 0 px | 12 % | ✓ | ✗ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ |
+| Marienplatz 1, München | Rechner | 4,9 s | 0 px | 53 % | ✓ | ✗ | ✗ | ✓ | – | ✓ | ✓ | ✓ | – | ✓ |
+| Marienplatz 1, München | iPhone 13 | 5,3 s | 0 px | 40 % | ✓ | ✗ | ✗ | ✓ | – | ✓ | ✓ | ✓ | ✗ | ✓ |
+| Bahnhofstraße 10, Kleve | Rechner | 7,7 s | 0 px | 53 % | ✓ | ✗ | ✗ | ✓ | – | ✓ | ✓ | ✓ | – | ✓ |
+| Bahnhofstraße 10, Kleve | iPhone 13 | 6 s | 0 px | 40 % | ✓ | ✗ | ✗ | ✓ | – | ✓ | ✓ | ✓ | ✗ | ✓ |
 
 ## Erste Antwort, wie die Prüfung sie gefunden hat
 
-- Schulen in Leipzig: „Grundschule bis 1 kmHier: jede Schulart (OpenStreetMap)nächste Schule 648 m92,6 %73,8 %“ (Ort: Leipzig)
-- Bodenrichtwert Mainz: „Durchschnittlicher Kaufwert für Baulandunten1.329 €/m²225 €/m²“ (Ort: Mainz)
-- Wie laut ist es in der Kastanienallee Berlin?: „Straßenlärm auf Kastanienallee, an 5 Stellen der Fahrbahn im Abstand von rund 80 m: über 24 Stunden (LDEN: Abend und Nacht zählen stärker) 64 bis 69 dB(A), nach“ (Ort: Kastanienallee)
-- Glasfaser in Erfurt: „Haushalte mit mindestens 1.000 Mbit/sHier: 100-m-Zelle100 %74,3 %78,3 %“ (Ort: Erfurt)
-- Hebesatz Gewerbesteuer Köln: „3.550 € je m² · MI, Der Bodenrichtwert bezieht sich auf eine Bebauung mit ausgebautem Dachgeschoss. · baureifes Land · GFZ 3,3“ (Ort: Köln)
-- Wie heizen die Häuser in Freiburg?: „Im Umkreis von rund 150 m stehen laut Zensus 2022 keine Gebäude mit Wohnraum, oder die Zahlen sind geheim gehalten.“ (Ort: Freiburg)
-- Arbeitslosigkeit in Gelsenkirchen: keine (Ort: Gelsenkirchen)
-- Miete in Hamburg-Altona: „NettokaltmieteHier: 1-km-Zelle10,5 €/m²9,2 €/m²7,3 €/m²“ (Ort: Hamburg-Altona, Paul-Nevermann-Platz)
-- Wetterwarnung Dresden: „heute vormittags: keine Gefährdung“ (Ort: Dresden)
-- Hochwasser Passau: „Kein Hochwasser am Pegel Passau (Donau), 0,2 km entfernt. Der nächste Pegel muss nicht an dem Gewässer liegen, das diesen Ort betrifft.“ (Ort: Passau)
-- Pollenflug in Stuttgart: „mäßig an der Station Stuttgart Hohenheimer Straße, 1,1 km entfernt.“ (Ort: Stuttgart)
-- Unfälle am Alexanderplatz: „Unfälle mit Personenschaden je km² und JahrHier: Umkreis 300 m, 2023 bis 202520315,90,8“ (Ort: Alexanderplatz)
-- Wie gut ist Bergedorf angebunden?: „Mindestens 100 Abfahrten am WerktagHier: Umkreis 1000 mja, 4.011 Abfahrten96,2 %66,4 %“ (Ort: Bergedorf)
-- Kita in der Nähe Potsdam: „SupermarktHier: im eigenen oder angrenzenden km²ja, 44 m96,2 %83,9 %“ (Ort: Potsdam)
-- Ausschreibungen Tiefbau Hannover: „Mi 16.12.9 bis 11 °C0,0 mm37 km/hDo 17.12.5 bis 8 °C0,0 mm22 km/hFr 18.12.5 bis 8 °C0,0 mm13 km/hunter 5 °CSa 19.12.5 bis 8 °C0,0 mm17 km/hunter 5 °CSo 20.12.5 “ (Ort: Hannover)
-- Bauwetter Rostock: „Mi 16.12.9 bis 10 °C0,0 mm38 km/hDo 17.12.5 bis 7 °C0,2 mm30 km/hFr 18.12.6 bis 7 °C0,0 mm30 km/hSa 19.12.4 bis 6 °C0,0 mm26 km/hunter 5 °CSo 20.12.5 bis 6 °C0,“ (Ort: Rostock)
-- Grundwasser Hamburg-Wilhelmsburg: „Mi 16.12.10 bis 11 °C0,0 mm36 km/hDo 17.12.7 bis 8 °C0,9 mm24 km/hFr 18.12.6 bis 8 °C0,0 mm24 km/hSa 19.12.6 bis 8 °C0,0 mm24 km/hSo 20.12.6 bis 7 °C0,0 mm17 km“ (Ort: Hamburg-Wilhelmsburg)
-- Bebauungsplan Frankfurt Sachsenhausen: „Mi 16.12.9 bis 10 °C0,0 mm25 km/hDo 17.12.5 bis 8 °C0,0 mm26 km/hunter 5 °CFr 18.12.6 bis 9 °C0,0 mm17 km/hSa 19.12.5 bis 8 °C0,5 mm24 km/hSo 20.12.6 bis 8 °C2,“ (Ort: Sachsenhausen)
-- Gewerbeflächen in Grevenbroich: „Gewerbefläche im Gewerbegebiet Industriepark Elsbachtal, Grevenbroich · 3 km · 83.000 m² · Mittelfristig verfügbare Fläche (2-5 Jahre) · Exposé“ (Ort: Grevenbroich)
-- Baustellen in München: „Weinstr. 4 · 0,1 km · 02.09.2026 bis 31.03.2027“ (Ort: München)
-- Marienplatz 1, München: keine (Ort: Thomass-Eck, Marienplatz 1)
+- Schulen in Leipzig: „Nächste Schule: Anna-Magdalena-Bach-Schule, 650 m Luftlinie · 39 Schulen im Umkreis von 2 km“ (Ort: Leipzig)
+- Bodenrichtwert Mainz: „Bodenrichtwert: 6.535 € je m² Grundstück, ohne Gebäude · Zone 1017, Kerngebiet (MK) · Stichtag 01.01.2026“ (Ort: Mainz)
+- Wie laut ist es in der Kastanienallee Berlin?: „Straßenlärm: 69 bis 74 dB(A) über 24 Stunden, nachts 60 bis 64 dB(A). Die WHO empfiehlt für Straßenverkehr unter 53 dB(A), nachts unter 45 dB(A).“ (Ort: Kastanienallee)
+- Glasfaser in Erfurt: „Glasfaser bis ins Haus: 0 % der Haushalte in der 100-m-Zelle · mindestens 1.000 Mbit/s über irgendeine Technik: 100 %“ (Ort: Erfurt)
+- Hebesatz Gewerbesteuer Köln: „Köln: Hebesatz Gewerbesteuer: 475 % (2023)“ (Ort: Köln)
+- Wie heizen die Häuser in Freiburg?: „Im Umkreis von rund 150 m führt der Zensus 2022 keine Gebäude mit Wohnraum, oder die Zahlen sind geheim gehalten.“ (Ort: Freiburg)
+- Arbeitslosigkeit in Gelsenkirchen: „Arbeitslosenquote im Kreis 2025: 15,2 % (Deutschland 6,3 %) · 20.770 Arbeitslose, davon 9.089 langzeitarbeitslos“ (Ort: Gelsenkirchen)
+- Miete in Hamburg-Altona: „Nettokaltmiete laut Zensus 2022: 10,5 € je m² in der 1-km-Zelle · Bestandsmieten im Mai 2022, keine Angebotsmieten“ (Ort: Hamburg-Altona, Paul-Nevermann-Platz)
+- Wetterwarnung Dresden: „Keine Wetterwarnung des Deutschen Wetterdienstes für diese Gemeinde.“ (Ort: Dresden)
+- Hochwasser Passau: „Pegel Passau (Donau), 0,2 km: kein Hochwasser. Der nächste Pegel muss nicht an dem Gewässer liegen, das diesen Ort betrifft; ob das Grundstück in einer Hochwass“ (Ort: Passau)
+- Pollenflug in Stuttgart: „Pollenflug heute: keine Belastung bei allen acht Pollenarten · Gebiet Hohenlohe/mittlerer Neckar/Oberschwaben“ (Ort: Stuttgart)
+- Unfälle am Alexanderplatz: „175 Unfälle mit Verletzten im Umkreis von 300 m, 2023 bis 2025, davon 16 mit Getöteten oder Schwerverletzten“ (Ort: Alexanderplatz)
+- Wie gut ist Bergedorf angebunden?: „1.886 Abfahrten am Werktag an 11 Haltestellen im Umkreis von 500 m · nächste: Spieringstraße, 110 m (Bus 332)“ (Ort: Bergedorf)
+- Kita in der Nähe Potsdam: „Nächste Kita: Kindertagesstätte am Holländischen Viertel "Clara Zetkin", 430 m Luftlinie · 32 im Umkreis von 2 km“ (Ort: Potsdam)
+- Ausschreibungen Tiefbau Hannover: „11 offene Ausschreibungen für Tiefbau, Straße, Kanal im Umkreis von 50 km · nächste Frist 17.12.2026: Oberflächenbehandlung und Markierungsarbeiten auf Kreisstr“ (Ort: Hannover)
+- Bauwetter Rostock: „Bauwetter, 7 Tage in der Arbeitszeit: 4 unter 5 °C“ (Ort: Rostock)
+- Grundwasser Hamburg-Wilhelmsburg: „Grundwasser: Kleinster Flurabstand (hoher Grundwasserstand) 2,0 - 3,0 m unter Gelände (Übersichtskarte aus Messstellen)“ (Ort: Hamburg-Wilhelmsburg)
+- Bebauungsplan Frankfurt Sachsenhausen: „Kein Bebauungsplan in Kraft laut Dienst. Ohne Plan richtet sich das Bauen nach § 34 BauGB (bebauter Ortsteil) oder § 35 BauGB (Außenbereich); verbindlich ist da“ (Ort: Sachsenhausen)
+- Gewerbeflächen in Grevenbroich: „16 freie Gewerbeflächen im Umkreis von 5 km · nächste: Gewerbefläche im Gewerbegebiet Industriepark Elsbachtal, Grevenbroich, 3 km, 83.000 m²“ (Ort: Grevenbroich)
+- Baustellen in München: „12 laufende Baustellen und Sperrungen in der Nähe · nächste: Weinstr. 4, 0,1 km, bis 31.03.2027“ (Ort: München)
+- Marienplatz 1, München: „Grün: Park ab 1 ha etwa 500 m, Wald etwa 800 m · 0 % Grün in 500 m · WHO-Empfehlung nicht erfüllt (Deutschland: für 52,2 % erfüllt) ›OSM“ (Ort: Thomass-Eck, Marienplatz 1)
 - Bahnhofstraße 10, Kleve: „Grün: Park ab 1 ha etwa 300 m, Wald etwa 400 m · 4 % Grün in 500 m · WHO-Empfehlung erfüllt (Deutschland: für 52,2 % erfüllt) ›OSM“ (Ort: Bahnhofstraße 10)
 
 ## Befund des feindseligen Richters
