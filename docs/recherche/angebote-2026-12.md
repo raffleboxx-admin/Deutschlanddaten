@@ -27,16 +27,16 @@ Ergebnis vorweg: Es gibt **keine offene, bundesweite Quelle für Inserate**. Por
 | Rhein-Kreis Neuss: Gewerbeflächen | 5.377 Flächen, davon 32 verfügbar oder Option (sofort, bis 2 Jahre, 2–5 Jahre), Größe, Gewerbegebiet, 29 mit Exposé-Link | dl-de/zero-2-0 | `opendata.rhein-kreis-neuss.de/api/v2/catalog/datasets/rhein-kreis-neuss-gewerbeflachen/exports/json` (geladen, täglich aktualisiert) |
 | Dormagen: freie Gewerbeflächen | Beschreibungstexte | dl-de/zero-2-0 | Export wie oben, Stand 2023 |
 | Saarland (gwSaar): verfügbare freie Gewerbeflächen | Fläche, Gewerbegebiet, Gemeinde, Größe | CC BY 4.0 | WFS im Geoportal Saarland, Capabilities am 15.12.2026 ohne Antwort |
-| Ludwigslust-Parchim und Schwerin: angebotene Gewerbeflächen | Umrisse, Name, Größe | dl-de/by-2-0 | WFS `geoportal.kreis-lup.de/ows/gdimrh/gewerbeflaechen-lup` und `…-sn`: Abfrage mit Katalogadresse ergab Fehlermeldung, Typname prüfen |
-| Kreis Kleve (Kleve, Kevelaer, Straelen, Uedem): kommunale Verkaufsgrundstücke | Baugrundstücke mit Vermarktungsstand | dl-de/zero-2-0 | WFS über `geoservices.krzn.de/security-proxy`: „Fehlende Berechtigung“; trotz offener Lizenz derzeit nicht abrufbar |
-| Wesel: städtische Baugrundstücke | zum Verkauf stehende Grundstücke | dl-de/zero-2-0 | Datei unter `geoportal.wesel.de/opendata/Baugrundstuecke/` ergab 404 |
+| Ludwigslust-Parchim und Schwerin: angebotene Gewerbeflächen | Umrisse, Name, Größe | dl-de/by-2-0 | WFS `geoportal.kreis-lup.de/ows/gdimrh/gewerbeflaechen-lup` und `…-sn`: Abfrage mit Katalogadresse ergab Fehlermeldung. Am 16.12.2026 erneut geprüft: Typname `ms:Gewerbeflaechen` stimmt, GetFeature in WFS 1.0, 1.1 und 2.0 meldet „msPostGISLayerGetItems(): Query error“, auch die Karte (WMS) ist leer, ebenso `gewerbegebiete-sn`. Der Fehler liegt beim Dienst; der Bauer prüft wieder |
+| Kreis Kleve (Kleve, Kevelaer, Straelen, Uedem): kommunale Verkaufsgrundstücke | Baugrundstücke mit Vermarktungsstand | dl-de/zero-2-0 | WFS über `geoservices.krzn.de/security-proxy`: am 15.12.2026 „Fehlende Berechtigung“, am 16.12.2026 frei abrufbar; sechs Gemeinden (auch Bedburg-Hau, Wachtendonk, beide leer); GeoJSON scheitert bei Kleve und Uedem an Bögen, GML geht. **Eingebaut 1.163.0** |
+| Wesel: städtische Baugrundstücke | zum Verkauf stehende Grundstücke | dl-de/zero-2-0 | Datei unter `geoportal.wesel.de/opendata/Baugrundstuecke/` ergab 404, am 16.12.2026 erneut 404 (auch `.kml`, `.geojson`; Ordner gesperrt); der Katalog verweist weiter auf die alte Datei |
 | Kloster Lehnin: Immobilienangebote | 6 Objekte mit Preis, Größe, Planungsrecht | dl-de/by-2-0 | WFS `geoportal-klosterlehnin.de/isk/lehn_immobilien`, Einträge von 2014 und 2016: veraltet |
 | Baulückenkataster (§ 200 Abs. 3 BauGB): Krefeld, Köln (Baupotenziale), Elmshorn | sofort bebaubare Flurstücke, keine Angebote, keine Eigentümer | dl-de/zero-2-0 bzw. CC BY 4.0 | WFS, nicht im Einzelnen abgerufen |
 | Krefeld: Wohnungsangebot (Wohnberechtigungsschein) | angebotene geförderte Wohnungen | dl-de/zero-2-0 laut GovData | Schnittstelle `krefeld.de/www/wohnraum.nsf/apijson.xsp/…` liefert eine Fehlerseite |
 
 ## Eingebaut (1.162.0, 15. Dezember 2026)
 
-Auf Wunsch des Nutzers: `v1/angebote` mit Gelsenkirchen, Rhein-Kreis Neuss und Saarland, Kartenebene, Abschnitt in der Ortsauskunft, Verweise auf BImA und ZVG-Portal; Einzelheiten in `docs/ortsauskunft.md`. Ludwigslust-Parchim und Schwerin (WFS mit Datenbankfehler), Kreis Kleve (gesperrt), Wesel (404) und Kloster Lehnin (veraltet) bei Gelegenheit erneut prüfen.
+Auf Wunsch des Nutzers: `v1/angebote` mit Gelsenkirchen, Rhein-Kreis Neuss und Saarland, Kartenebene, Abschnitt in der Ortsauskunft, Verweise auf BImA und ZVG-Portal; Einzelheiten in `docs/ortsauskunft.md`. Kreis Kleve seit 1.163.0 (16. Dezember 2026) eingebaut. Ludwigslust-Parchim und Schwerin (Datenbankfehler des Dienstes, am 16. Dezember 2026 unverändert), Wesel (404, unverändert) und Kloster Lehnin (veraltet) bleiben offen; sie stehen in `docs/entdeckung/bauer.md` zur Nachprüfung.
 
 ## Folgerung
 

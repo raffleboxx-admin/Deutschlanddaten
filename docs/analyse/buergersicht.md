@@ -117,7 +117,7 @@ Häufige Bürgerfragen, die die Seite heute nicht beantwortet:
 | Wie hart ist das Trinkwasser? | Je Wasserversorger, uneinheitlich. |
 | Spritpreise, Strompreis, Grundversorger | Markttransparenzstelle nur über Anbieter mit Schlüssel; Grundversorger je Netzgebiet. |
 | Wahllokal, zuständiges Bürgeramt | Wahllokale nur vor Wahlen und je Gemeinde; Ämter teils über Behördenfinder. |
-| Welche Wohnungen und Häuser werden hier gerade angeboten, auch aus Zwangsversteigerung oder Insolvenz? | Inserate der Portale, Wohnungsunternehmen und Länder sowie Zwangsversteigerungstermine dürfen nicht übernommen werden (Recherche `docs/recherche/angebote-2026-12.md`); seit 1.162.0 freie Gewerbeflächen und Leerstand aus den offenen Börsen von Gelsenkirchen, Rhein-Kreis Neuss und Saarland, für alle Orte Verweise auf Bund und ZVG-Portal. |
+| Welche Wohnungen und Häuser werden hier gerade angeboten, auch aus Zwangsversteigerung oder Insolvenz? | Inserate der Portale, Wohnungsunternehmen und Länder sowie Zwangsversteigerungstermine dürfen nicht übernommen werden (Recherche `docs/recherche/angebote-2026-12.md`); seit 1.162.0 freie Gewerbeflächen und Leerstand aus den offenen Börsen von Gelsenkirchen, Rhein-Kreis Neuss und Saarland, seit 1.163.0 Baugrundstücke der Gemeinden im Kreis Kleve mit Kaufpreis, für alle Orte Verweise auf Bund und ZVG-Portal. |
 | Wie hoch ist das Mietniveau hier im Vergleich (Wohngeld)? | Seit 1.162.0 Wohngeld-Mietenstufe je Gemeinde, geltend und laut Entwurf ab 2027. |
 
 ## Rangfolge der Vorschläge [E]
