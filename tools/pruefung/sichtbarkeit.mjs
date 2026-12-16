@@ -5,7 +5,7 @@
 // 4. Das Urteil schreibt der Mensch: Die Datei endet mit einem leeren Abschnitt „Entscheidung“.
 //
 // Fälle sind die Beispielsuchen der Seite (THEMEN in public/app/suche.js), dazu zwei reine Adressen; je Fall Rechner und iPhone 13.
-// Aufruf: node tools/pruefung/sichtbarkeit.mjs [--url https://lagebild-dah.pages.dev] [--bilder <Ordner>] [--nur <Teil der Frage>]
+// Aufruf: node tools/pruefung/sichtbarkeit.mjs [--url https://lagebild-dah.pages.dev] [--bilder <Ordner>] [--nur <Teil der Frage>] [--parallel 2]
 // Schreibt docs/analyse/sichtbarkeit-pruefung.md (erzeugt) und docs/analyse/sichtbarkeit-pruefung.json (für den Vergleich mit dem letzten Lauf).
 import { createRequire } from 'node:module';
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
@@ -17,7 +17,7 @@ const require = createRequire(import.meta.url);
 const { chromium, devices } = require('playwright');
 const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : d; };
 const URL_ = arg('url', 'https://lagebild-dah.pages.dev').replace(/\/$/, '');
-const BILDER = arg('bilder', join(tmpdir(), 'sichtbarkeit')), NUR = arg('nur', '');
+const BILDER = arg('bilder', join(tmpdir(), 'sichtbarkeit')), NUR = arg('nur', ''), PARALLEL = Math.max(1, +arg('parallel', 2));
 const WURZEL = new URL('../../', import.meta.url).pathname;
 mkdirSync(BILDER, { recursive: true });
 
@@ -105,7 +105,8 @@ const median = (a) => { const s = a.filter((x) => x !== null && x !== undefined)
 async function main() {
   const b = await chromium.launch(), aufgaben = FAELLE.flatMap((f) => GERAETE.map((g) => [f, g])), erg = [];
   const t = Date.now();
-  for (let i = 0; i < aufgaben.length; i += 4) erg.push(...await Promise.all(aufgaben.slice(i, i + 4).map(([f, g]) => fall(b, f, g))));
+  // Höchstens PARALLEL Seiten gleichzeitig: Mehr Seiten teilen sich die Rechenzeit der 3D-Karte (ohne Grafikkarte) und verfälschen die Zeit bis zur Antwort
+  for (let i = 0; i < aufgaben.length; i += PARALLEL) erg.push(...await Promise.all(aufgaben.slice(i, i + PARALLEL).map(([f, g]) => fall(b, f, g))));
   await b.close();
   const pfad = join(WURZEL, 'docs/analyse/sichtbarkeit-pruefung.json'), vorher = existsSync(pfad) && !NUR ? JSON.parse(readFileSync(pfad, 'utf8')) : null;
   const zahl = (id) => erg.filter((e) => e.ja[id] === false).length, gezaehlt = (id) => erg.filter((e) => e.ja[id] !== null && e.ja[id] !== undefined).length;
@@ -115,7 +116,7 @@ async function main() {
   const z = (v) => v === null || v === undefined ? '–' : v ? '✓' : '✗', s = (ms) => ms === null || ms === undefined ? 'keine' : (ms / 1000).toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' s';
   const L = [
     '# Prüfung der Sichtbarkeit (erzeugt)', '',
-    `Erzeugt mit \`node tools/pruefung/sichtbarkeit.mjs\` am ${stand} gegen ${URL_}; ${erg.length} Prüfungen (${FAELLE.length} Fragen × Rechner und iPhone 13) in ${Math.round((Date.now() - t) / 1000)} s. Methode und Grundsätze: \`docs/analyse/sichtbarkeit.md\`. Nicht von Hand ändern.`, '',
+    `Erzeugt mit \`node tools/pruefung/sichtbarkeit.mjs\` am ${stand} gegen ${URL_}; ${erg.length} Prüfungen (${FAELLE.length} Fragen × Rechner und iPhone 13) in ${Math.round((Date.now() - t) / 1000)} s, höchstens ${PARALLEL} Seiten gleichzeitig. Methode und Grundsätze: \`docs/analyse/sichtbarkeit.md\`. Nicht von Hand ändern.`, '',
     '## Verzehnfachung: Ausgangswert und Ziel', '',
     '| Kennzahl | jetzt | Ziel (ein Zehntel) |' + (vorher ? ' letzter Lauf |' : ''), '|---|---|---|' + (vorher ? '---|' : ''),
     `| Zeit bis zur Antwort, Median | ${s(kenn.antwort_ms_median)} | ${s(kenn.antwort_ms_median && kenn.antwort_ms_median / 10)} |` + (vorher ? ` ${s(vorher.kennzahlen.antwort_ms_median)} |` : ''),
