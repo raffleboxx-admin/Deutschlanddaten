@@ -179,7 +179,7 @@ Wunsch des Nutzers: was man anklickt, muss auf der Karte zu finden sein und sich
 - Unter dem Knopf „Fokus“ steht `#foklg` „Auf der Karte“: die eingeschalteten Ebenen aus `SCH`, die Farblegende des Gitters (`GLEG` aus `drawGrid()`) oder der Satz, dass es keine eigene Ebene gibt (`fokLegende()`).
 - Rechts sind die Zeilen des Themas gelb umrandet (`fokZeilen()`, Klasse `fkan`).
 - Neue Zeilen der Kurzliste: Kaufpreise (`#rkp`: Immobilienrichtwert der Zone oder Kaufpreise der Gemeinde, NRW) und Wohnlage nach Mietspiegel (`#rwl`, Berlin), beide aus `loadLB()` in `ort.js`.
-- Kasten „Woher die Zahlen kommen“ bei Miete und Bodenrichtwert (`HERKUNFT`, `HERFEHLT`): welche offenen Quellen gelten und dass Angebotsmieten und Angebotspreise von Portalen keine offenen Daten sind.
+- Kasten „Woher die Zahlen kommen“ bei Miete und Bodenrichtwert: seit 16. Dezember 2026 (Wunsch des Nutzers) nicht mehr in der Ortsauskunft, sondern gesammelt auf `datenlage.html#herkunft` (welche offenen Quellen gelten, dass Angebotsmieten und Angebotspreise von Portalen keine offenen Daten sind).
 
 ## Fehlende Bereiche in der Kurzliste (1.151.2, 15. Dezember 2026)
 
