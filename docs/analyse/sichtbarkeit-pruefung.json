@@ -7,18 +7,18 @@
   "tippziel_px": 44
  },
  "kennzahlen": {
-  "antwort_ms_median": 4887,
+  "antwort_ms_median": 2452,
   "scroll_px_median": 0,
-  "nein": 58,
+  "nein": 15,
   "ohne_antwort": 0
  },
  "vorher": {
   "stand": "2026-12-16",
   "kennzahlen": {
-   "antwort_ms_median": 7177,
+   "antwort_ms_median": 4887,
    "scroll_px_median": 0,
-   "nein": 102,
-   "ohne_antwort": 6
+   "nein": 58,
+   "ohne_antwort": 0
   }
  },
  "faelle": [
@@ -26,7 +26,7 @@
    "frage": "Schulen in Leipzig",
    "thema": "schulen",
    "geraet": "Rechner",
-   "antwort_ms": 6447,
+   "antwort_ms": 3891,
    "antwort": {
     "text": "Nächste Schule: Anna-Magdalena-Bach-Schule, 650 m Luftlinie · 39 Schulen im Umkreis von 2 km",
     "oben": 160,
@@ -60,7 +60,7 @@
    "frage": "Schulen in Leipzig",
    "thema": "schulen",
    "geraet": "iPhone 13",
-   "antwort_ms": 3117,
+   "antwort_ms": 1849,
    "antwort": {
     "text": "Nächste Schule: Anna-Magdalena-Bach-Schule, 650 m Luftlinie · 39 Schulen im Umkreis von 2 km",
     "oben": 403,
@@ -79,7 +79,7 @@
    "fehler": [],
    "ja": {
     "P1": true,
-    "P2": false,
+    "P2": true,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -94,7 +94,7 @@
    "frage": "Bodenrichtwert Mainz",
    "thema": "bodenrichtwert",
    "geraet": "Rechner",
-   "antwort_ms": 4711,
+   "antwort_ms": 2142,
    "antwort": {
     "text": "Bodenrichtwert: 6.535 € je m² Grundstück, ohne Gebäude · Zone 1017, Kerngebiet (MK) · Stichtag 01.01.2026",
     "oben": 162,
@@ -113,7 +113,7 @@
    "fehler": [],
    "ja": {
     "P1": true,
-    "P2": false,
+    "P2": true,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -128,7 +128,7 @@
    "frage": "Bodenrichtwert Mainz",
    "thema": "bodenrichtwert",
    "geraet": "iPhone 13",
-   "antwort_ms": 4207,
+   "antwort_ms": 1548,
    "antwort": {
     "text": "Bodenrichtwert: 6.535 € je m² Grundstück, ohne Gebäude · Zone 1017, Kerngebiet (MK) · Stichtag 01.01.2026",
     "oben": 405,
@@ -147,7 +147,7 @@
    "fehler": [],
    "ja": {
     "P1": true,
-    "P2": false,
+    "P2": true,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -162,18 +162,18 @@
    "frage": "Wie laut ist es in der Kastanienallee Berlin?",
    "thema": "laerm",
    "geraet": "Rechner",
-   "antwort_ms": 2999,
+   "antwort_ms": 2908,
    "antwort": {
     "text": "Straßenlärm: 69 bis 74 dB(A) über 24 Stunden, nachts 60 bis 64 dB(A). Die WHO empfiehlt für Straßenverkehr unter 53 dB(A), nachts unter 45 dB(A).",
-    "oben": 253,
-    "unten": 272
+    "oben": 161,
+    "unten": 180
    },
    "scroll_px": 0,
-   "ort": "Kastanienallee",
-   "ortOk": false,
+   "ort": "Kastanienallee, Berlin",
+   "ortOk": true,
    "quelle": true,
-   "fokus_sichtbar": false,
-   "karte_anteil": 0.59,
+   "fokus_sichtbar": true,
+   "karte_anteil": 0.575,
    "ueberbreite": 0,
    "rohwerte": [],
    "kleinster_knopf": null,
@@ -182,9 +182,9 @@
    "ja": {
     "P1": true,
     "P2": true,
-    "P3": false,
+    "P3": true,
     "P4": true,
-    "P5": false,
+    "P5": true,
     "P6": true,
     "P7": true,
     "P8": true,
@@ -196,15 +196,15 @@
    "frage": "Wie laut ist es in der Kastanienallee Berlin?",
    "thema": "laerm",
    "geraet": "iPhone 13",
-   "antwort_ms": 2298,
+   "antwort_ms": 2211,
    "antwort": {
     "text": "Straßenlärm: 69 bis 74 dB(A) über 24 Stunden, nachts 60 bis 64 dB(A). Die WHO empfiehlt für Straßenverkehr unter 53 dB(A), nachts unter 45 dB(A).",
-    "oben": 405,
-    "unten": 424
+    "oben": 434,
+    "unten": 453
    },
    "scroll_px": 0,
-   "ort": "Kastanienallee",
-   "ortOk": false,
+   "ort": "Kastanienallee, Berlin",
+   "ortOk": true,
    "quelle": true,
    "fokus_sichtbar": true,
    "karte_anteil": 0.335,
@@ -216,7 +216,7 @@
    "ja": {
     "P1": true,
     "P2": true,
-    "P3": false,
+    "P3": true,
     "P4": true,
     "P5": true,
     "P6": true,
@@ -230,7 +230,7 @@
    "frage": "Glasfaser in Erfurt",
    "thema": "internet",
    "geraet": "Rechner",
-   "antwort_ms": 7194,
+   "antwort_ms": 1719,
    "antwort": {
     "text": "Glasfaser bis ins Haus: 0 % der Haushalte in der 100-m-Zelle · mindestens 1.000 Mbit/s über irgendeine Technik: 100 %",
     "oben": 162,
@@ -249,7 +249,7 @@
    "fehler": [],
    "ja": {
     "P1": true,
-    "P2": false,
+    "P2": true,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -264,7 +264,7 @@
    "frage": "Glasfaser in Erfurt",
    "thema": "internet",
    "geraet": "iPhone 13",
-   "antwort_ms": 5109,
+   "antwort_ms": 2452,
    "antwort": {
     "text": "Glasfaser bis ins Haus: 0 % der Haushalte in der 100-m-Zelle · mindestens 1.000 Mbit/s über irgendeine Technik: 100 %",
     "oben": 405,
@@ -283,7 +283,7 @@
    "fehler": [],
    "ja": {
     "P1": true,
-    "P2": false,
+    "P2": true,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -298,7 +298,7 @@
    "frage": "Hebesatz Gewerbesteuer Köln",
    "thema": "gemeinde",
    "geraet": "Rechner",
-   "antwort_ms": 9725,
+   "antwort_ms": 2229,
    "antwort": {
     "text": "Köln: Hebesatz Gewerbesteuer: 475 % (2023)",
     "oben": 162,
@@ -317,7 +317,7 @@
    "fehler": [],
    "ja": {
     "P1": true,
-    "P2": false,
+    "P2": true,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -332,7 +332,7 @@
    "frage": "Hebesatz Gewerbesteuer Köln",
    "thema": "gemeinde",
    "geraet": "iPhone 13",
-   "antwort_ms": 5872,
+   "antwort_ms": 2623,
    "antwort": {
     "text": "Köln: Hebesatz Gewerbesteuer: 475 % (2023)",
     "oben": 425,
@@ -351,7 +351,7 @@
    "fehler": [],
    "ja": {
     "P1": true,
-    "P2": false,
+    "P2": true,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -366,7 +366,7 @@
    "frage": "Wie heizen die Häuser in Freiburg?",
    "thema": "gebaeude",
    "geraet": "Rechner",
-   "antwort_ms": 4301,
+   "antwort_ms": 2121,
    "antwort": {
     "text": "Im Umkreis von rund 150 m führt der Zensus 2022 keine Gebäude mit Wohnraum, oder die Zahlen sind geheim gehalten.",
     "oben": 159,
@@ -385,7 +385,7 @@
    "fehler": [],
    "ja": {
     "P1": true,
-    "P2": false,
+    "P2": true,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -400,7 +400,7 @@
    "frage": "Wie heizen die Häuser in Freiburg?",
    "thema": "gebaeude",
    "geraet": "iPhone 13",
-   "antwort_ms": 3987,
+   "antwort_ms": 1721,
    "antwort": {
     "text": "Im Umkreis von rund 150 m führt der Zensus 2022 keine Gebäude mit Wohnraum, oder die Zahlen sind geheim gehalten.",
     "oben": 423,
@@ -419,7 +419,7 @@
    "fehler": [],
    "ja": {
     "P1": true,
-    "P2": false,
+    "P2": true,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -434,7 +434,7 @@
    "frage": "Arbeitslosigkeit in Gelsenkirchen",
    "thema": "kennzahlen",
    "geraet": "Rechner",
-   "antwort_ms": 3900,
+   "antwort_ms": 1930,
    "antwort": {
     "text": "Arbeitslosenquote im Kreis 2025: 15,2 % (Deutschland 6,3 %) · 20.770 Arbeitslose, davon 9.089 langzeitarbeitslos",
     "oben": 159,
@@ -444,8 +444,8 @@
    "ort": "Gelsenkirchen",
    "ortOk": true,
    "quelle": true,
-   "fokus_sichtbar": false,
-   "karte_anteil": 0.59,
+   "fokus_sichtbar": true,
+   "karte_anteil": 0.585,
    "ueberbreite": 0,
    "rohwerte": [],
    "kleinster_knopf": null,
@@ -453,10 +453,10 @@
    "fehler": [],
    "ja": {
     "P1": true,
-    "P2": false,
+    "P2": true,
     "P3": true,
     "P4": true,
-    "P5": false,
+    "P5": true,
     "P6": true,
     "P7": true,
     "P8": true,
@@ -468,7 +468,7 @@
    "frage": "Arbeitslosigkeit in Gelsenkirchen",
    "thema": "kennzahlen",
    "geraet": "iPhone 13",
-   "antwort_ms": 2360,
+   "antwort_ms": 1324,
    "antwort": {
     "text": "Arbeitslosenquote im Kreis 2025: 15,2 % (Deutschland 6,3 %) · 20.770 Arbeitslose, davon 9.089 langzeitarbeitslos",
     "oben": 423,
@@ -502,7 +502,7 @@
    "frage": "Miete in Hamburg-Altona",
    "thema": "miete",
    "geraet": "Rechner",
-   "antwort_ms": 4060,
+   "antwort_ms": 2315,
    "antwort": {
     "text": "Nettokaltmiete laut Zensus 2022: 10,5 € je m² in der 1-km-Zelle · Bestandsmieten im Mai 2022, keine Angebotsmieten",
     "oben": 159,
@@ -512,8 +512,8 @@
    "ort": "Hamburg-Altona, Paul-Nevermann-Platz",
    "ortOk": true,
    "quelle": true,
-   "fokus_sichtbar": false,
-   "karte_anteil": 0.53,
+   "fokus_sichtbar": true,
+   "karte_anteil": 0.525,
    "ueberbreite": 0,
    "rohwerte": [],
    "kleinster_knopf": null,
@@ -521,10 +521,10 @@
    "fehler": [],
    "ja": {
     "P1": true,
-    "P2": false,
+    "P2": true,
     "P3": true,
     "P4": true,
-    "P5": false,
+    "P5": true,
     "P6": true,
     "P7": true,
     "P8": true,
@@ -536,7 +536,7 @@
    "frage": "Miete in Hamburg-Altona",
    "thema": "miete",
    "geraet": "iPhone 13",
-   "antwort_ms": 4331,
+   "antwort_ms": 2277,
    "antwort": {
     "text": "Nettokaltmiete laut Zensus 2022: 10,5 € je m² in der 1-km-Zelle · Bestandsmieten im Mai 2022, keine Angebotsmieten",
     "oben": 460,
@@ -555,7 +555,7 @@
    "fehler": [],
    "ja": {
     "P1": true,
-    "P2": false,
+    "P2": true,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -570,7 +570,7 @@
    "frage": "Wetterwarnung Dresden",
    "thema": "wetter",
    "geraet": "Rechner",
-   "antwort_ms": 6473,
+   "antwort_ms": 2655,
    "antwort": {
     "text": "Keine Wetterwarnung des Deutschen Wetterdienstes für diese Gemeinde.",
     "oben": 162,
@@ -589,7 +589,7 @@
    "fehler": [],
    "ja": {
     "P1": true,
-    "P2": false,
+    "P2": true,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -604,7 +604,7 @@
    "frage": "Wetterwarnung Dresden",
    "thema": "wetter",
    "geraet": "iPhone 13",
-   "antwort_ms": 6415,
+   "antwort_ms": 2406,
    "antwort": {
     "text": "Keine Wetterwarnung des Deutschen Wetterdienstes für diese Gemeinde.",
     "oben": 405,
@@ -623,7 +623,7 @@
    "fehler": [],
    "ja": {
     "P1": true,
-    "P2": false,
+    "P2": true,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -638,7 +638,7 @@
    "frage": "Hochwasser Passau",
    "thema": "hochwasser",
    "geraet": "Rechner",
-   "antwort_ms": 6252,
+   "antwort_ms": 3269,
    "antwort": {
     "text": "Pegel Passau (Donau), 0,2 km: kein Hochwasser. Der nächste Pegel muss nicht an dem Gewässer liegen, das diesen Ort betrifft; ob das Grundstück in einer Hochwass",
     "oben": 160,
@@ -672,7 +672,7 @@
    "frage": "Hochwasser Passau",
    "thema": "hochwasser",
    "geraet": "iPhone 13",
-   "antwort_ms": 6358,
+   "antwort_ms": 2619,
    "antwort": {
     "text": "Pegel Passau (Donau), 0,2 km: kein Hochwasser. Der nächste Pegel muss nicht an dem Gewässer liegen, das diesen Ort betrifft; ob das Grundstück in einer Hochwass",
     "oben": 403,
@@ -691,7 +691,7 @@
    "fehler": [],
    "ja": {
     "P1": true,
-    "P2": false,
+    "P2": true,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -706,7 +706,7 @@
    "frage": "Pollenflug in Stuttgart",
    "thema": "luft",
    "geraet": "Rechner",
-   "antwort_ms": 6075,
+   "antwort_ms": 2061,
    "antwort": {
     "text": "Pollenflug heute: keine Belastung bei allen acht Pollenarten · Gebiet Hohenlohe/mittlerer Neckar/Oberschwaben",
     "oben": 161,
@@ -725,7 +725,7 @@
    "fehler": [],
    "ja": {
     "P1": true,
-    "P2": false,
+    "P2": true,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -740,7 +740,7 @@
    "frage": "Pollenflug in Stuttgart",
    "thema": "luft",
    "geraet": "iPhone 13",
-   "antwort_ms": 4155,
+   "antwort_ms": 1583,
    "antwort": {
     "text": "Pollenflug heute: keine Belastung bei allen acht Pollenarten · Gebiet Hohenlohe/mittlerer Neckar/Oberschwaben",
     "oben": 425,
@@ -759,7 +759,7 @@
    "fehler": [],
    "ja": {
     "P1": true,
-    "P2": false,
+    "P2": true,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -774,14 +774,14 @@
    "frage": "Unfälle am Alexanderplatz",
    "thema": "unfaelle",
    "geraet": "Rechner",
-   "antwort_ms": 5108,
+   "antwort_ms": 2942,
    "antwort": {
     "text": "175 Unfälle mit Verletzten im Umkreis von 300 m, 2023 bis 2025, davon 16 mit Getöteten oder Schwerverletzten",
-    "oben": 162,
-    "unten": 181
+    "oben": 161,
+    "unten": 180
    },
    "scroll_px": 0,
-   "ort": "Alexanderplatz",
+   "ort": "Alexanderplatz, Berlin",
    "ortOk": true,
    "quelle": true,
    "fokus_sichtbar": true,
@@ -793,7 +793,7 @@
    "fehler": [],
    "ja": {
     "P1": true,
-    "P2": false,
+    "P2": true,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -808,14 +808,14 @@
    "frage": "Unfälle am Alexanderplatz",
    "thema": "unfaelle",
    "geraet": "iPhone 13",
-   "antwort_ms": 4163,
+   "antwort_ms": 2547,
    "antwort": {
     "text": "175 Unfälle mit Verletzten im Umkreis von 300 m, 2023 bis 2025, davon 16 mit Getöteten oder Schwerverletzten",
-    "oben": 405,
-    "unten": 424
+    "oben": 434,
+    "unten": 453
    },
    "scroll_px": 0,
-   "ort": "Alexanderplatz",
+   "ort": "Alexanderplatz, Berlin",
    "ortOk": true,
    "quelle": true,
    "fokus_sichtbar": true,
@@ -827,7 +827,7 @@
    "fehler": [],
    "ja": {
     "P1": true,
-    "P2": false,
+    "P2": true,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -842,14 +842,14 @@
    "frage": "Wie gut ist Bergedorf angebunden?",
    "thema": "nahverkehr",
    "geraet": "Rechner",
-   "antwort_ms": 7064,
+   "antwort_ms": 2247,
    "antwort": {
     "text": "1.886 Abfahrten am Werktag an 11 Haltestellen im Umkreis von 500 m · nächste: Spieringstraße, 110 m (Bus 332)",
-    "oben": 162,
-    "unten": 181
+    "oben": 161,
+    "unten": 180
    },
    "scroll_px": 0,
-   "ort": "Bergedorf",
+   "ort": "Bergedorf, Hamburg",
    "ortOk": true,
    "quelle": true,
    "fokus_sichtbar": true,
@@ -861,7 +861,7 @@
    "fehler": [],
    "ja": {
     "P1": true,
-    "P2": false,
+    "P2": true,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -876,14 +876,14 @@
    "frage": "Wie gut ist Bergedorf angebunden?",
    "thema": "nahverkehr",
    "geraet": "iPhone 13",
-   "antwort_ms": 3335,
+   "antwort_ms": 2679,
    "antwort": {
     "text": "1.886 Abfahrten am Werktag an 11 Haltestellen im Umkreis von 500 m · nächste: Spieringstraße, 110 m (Bus 332)",
     "oben": 405,
     "unten": 424
    },
    "scroll_px": 0,
-   "ort": "Bergedorf",
+   "ort": "Bergedorf, Hamburg",
    "ortOk": true,
    "quelle": true,
    "fokus_sichtbar": true,
@@ -895,7 +895,7 @@
    "fehler": [],
    "ja": {
     "P1": true,
-    "P2": false,
+    "P2": true,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -910,11 +910,11 @@
    "frage": "Kita in der Nähe Potsdam",
    "thema": "nahversorgung",
    "geraet": "Rechner",
-   "antwort_ms": 4217,
+   "antwort_ms": 3160,
    "antwort": {
     "text": "Nächste Kita: Kindertagesstätte am Holländischen Viertel \"Clara Zetkin\", 430 m Luftlinie · 32 im Umkreis von 2 km",
-    "oben": 160,
-    "unten": 229
+    "oben": 251,
+    "unten": 320
    },
    "scroll_px": 0,
    "ort": "Potsdam",
@@ -944,7 +944,7 @@
    "frage": "Kita in der Nähe Potsdam",
    "thema": "nahversorgung",
    "geraet": "iPhone 13",
-   "antwort_ms": 3292,
+   "antwort_ms": 1885,
    "antwort": {
     "text": "Nächste Kita: Kindertagesstätte am Holländischen Viertel \"Clara Zetkin\", 430 m Luftlinie · 32 im Umkreis von 2 km",
     "oben": 423,
@@ -963,7 +963,7 @@
    "fehler": [],
    "ja": {
     "P1": true,
-    "P2": false,
+    "P2": true,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -978,11 +978,11 @@
    "frage": "Ausschreibungen Tiefbau Hannover",
    "thema": "auftraege",
    "geraet": "Rechner",
-   "antwort_ms": 5032,
+   "antwort_ms": 2822,
    "antwort": {
     "text": "11 offene Ausschreibungen für Tiefbau, Straße, Kanal im Umkreis von 50 km · nächste Frist 17.12.2026: Oberflächenbehandlung und Markierungsarbeiten auf Kreisstr",
-    "oben": 161,
-    "unten": 180
+    "oben": 272,
+    "unten": 291
    },
    "scroll_px": 0,
    "ort": "Hannover",
@@ -997,7 +997,7 @@
    "fehler": [],
    "ja": {
     "P1": true,
-    "P2": false,
+    "P2": true,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -1012,7 +1012,7 @@
    "frage": "Ausschreibungen Tiefbau Hannover",
    "thema": "auftraege",
    "geraet": "iPhone 13",
-   "antwort_ms": 3498,
+   "antwort_ms": 2371,
    "antwort": {
     "text": "11 offene Ausschreibungen für Tiefbau, Straße, Kanal im Umkreis von 50 km · nächste Frist 17.12.2026: Oberflächenbehandlung und Markierungsarbeiten auf Kreisstr",
     "oben": 425,
@@ -1031,7 +1031,7 @@
    "fehler": [],
    "ja": {
     "P1": true,
-    "P2": false,
+    "P2": true,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -1046,11 +1046,11 @@
    "frage": "Bauwetter Rostock",
    "thema": "bauwetter",
    "geraet": "Rechner",
-   "antwort_ms": 3944,
+   "antwort_ms": 2487,
    "antwort": {
     "text": "Bauwetter, 7 Tage in der Arbeitszeit: 4 unter 5 °C",
-    "oben": 270,
-    "unten": 316
+    "oben": 159,
+    "unten": 205
    },
    "scroll_px": 0,
    "ort": "Rostock",
@@ -1065,7 +1065,7 @@
    "fehler": [],
    "ja": {
     "P1": true,
-    "P2": false,
+    "P2": true,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -1080,7 +1080,7 @@
    "frage": "Bauwetter Rostock",
    "thema": "bauwetter",
    "geraet": "iPhone 13",
-   "antwort_ms": 3795,
+   "antwort_ms": 1705,
    "antwort": {
     "text": "Bauwetter, 7 Tage in der Arbeitszeit: 4 unter 5 °C",
     "oben": 423,
@@ -1099,7 +1099,7 @@
    "fehler": [],
    "ja": {
     "P1": true,
-    "P2": false,
+    "P2": true,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -1114,7 +1114,7 @@
    "frage": "Grundwasser Hamburg-Wilhelmsburg",
    "thema": "baugrund",
    "geraet": "Rechner",
-   "antwort_ms": 4037,
+   "antwort_ms": 1951,
    "antwort": {
     "text": "Grundwasser: Kleinster Flurabstand (hoher Grundwasserstand) 2,0 - 3,0 m unter Gelände (Übersichtskarte aus Messstellen)",
     "oben": 185,
@@ -1133,7 +1133,7 @@
    "fehler": [],
    "ja": {
     "P1": true,
-    "P2": false,
+    "P2": true,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -1148,7 +1148,7 @@
    "frage": "Grundwasser Hamburg-Wilhelmsburg",
    "thema": "baugrund",
    "geraet": "iPhone 13",
-   "antwort_ms": 4922,
+   "antwort_ms": 2042,
    "antwort": {
     "text": "Grundwasser: Kleinster Flurabstand (hoher Grundwasserstand) 2,0 - 3,0 m unter Gelände (Übersichtskarte aus Messstellen)",
     "oben": 457,
@@ -1167,7 +1167,7 @@
    "fehler": [],
    "ja": {
     "P1": true,
-    "P2": false,
+    "P2": true,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -1182,86 +1182,18 @@
    "frage": "Bebauungsplan Frankfurt Sachsenhausen",
    "thema": "planung",
    "geraet": "Rechner",
-   "antwort_ms": 6398,
+   "antwort_ms": 3971,
    "antwort": {
     "text": "Kein Bebauungsplan in Kraft laut Dienst. Ohne Plan richtet sich das Bauen nach § 34 BauGB (bebauter Ortsteil) oder § 35 BauGB (Außenbereich); verbindlich ist da",
-    "oben": 251,
-    "unten": 343
+    "oben": 159,
+    "unten": 252
    },
    "scroll_px": 0,
-   "ort": "Sachsenhausen",
-   "ortOk": false,
-   "quelle": true,
-   "fokus_sichtbar": true,
-   "karte_anteil": 0.545,
-   "ueberbreite": 0,
-   "rohwerte": [],
-   "kleinster_knopf": null,
-   "strasse_gemeldet": false,
-   "fehler": [],
-   "ja": {
-    "P1": true,
-    "P2": false,
-    "P3": false,
-    "P4": true,
-    "P5": true,
-    "P6": true,
-    "P7": true,
-    "P8": true,
-    "P9": null,
-    "P10": true
-   }
-  },
-  {
-   "frage": "Bebauungsplan Frankfurt Sachsenhausen",
-   "thema": "planung",
-   "geraet": "iPhone 13",
-   "antwort_ms": 5394,
-   "antwort": {
-    "text": "Kein Bebauungsplan in Kraft laut Dienst. Ohne Plan richtet sich das Bauen nach § 34 BauGB (bebauter Ortsteil) oder § 35 BauGB (Außenbereich); verbindlich ist da",
-    "oben": 423,
-    "unten": 516
-   },
-   "scroll_px": 0,
-   "ort": "Sachsenhausen",
-   "ortOk": false,
-   "quelle": true,
-   "fokus_sichtbar": true,
-   "karte_anteil": 0.275,
-   "ueberbreite": 0,
-   "rohwerte": [],
-   "kleinster_knopf": null,
-   "strasse_gemeldet": false,
-   "fehler": [],
-   "ja": {
-    "P1": true,
-    "P2": false,
-    "P3": false,
-    "P4": true,
-    "P5": true,
-    "P6": true,
-    "P7": true,
-    "P8": true,
-    "P9": true,
-    "P10": true
-   }
-  },
-  {
-   "frage": "Gewerbeflächen in Grevenbroich",
-   "thema": "angebote",
-   "geraet": "Rechner",
-   "antwort_ms": 3189,
-   "antwort": {
-    "text": "16 freie Gewerbeflächen im Umkreis von 5 km · nächste: Gewerbefläche im Gewerbegebiet Industriepark Elsbachtal, Grevenbroich, 3 km, 83.000 m²",
-    "oben": 272,
-    "unten": 291
-   },
-   "scroll_px": 0,
-   "ort": "Grevenbroich",
+   "ort": "Sachsenhausen, Frankfurt am Main",
    "ortOk": true,
    "quelle": true,
    "fokus_sichtbar": true,
-   "karte_anteil": 0.565,
+   "karte_anteil": 0.545,
    "ueberbreite": 0,
    "rohwerte": [],
    "kleinster_knopf": null,
@@ -1281,10 +1213,78 @@
    }
   },
   {
+   "frage": "Bebauungsplan Frankfurt Sachsenhausen",
+   "thema": "planung",
+   "geraet": "iPhone 13",
+   "antwort_ms": 3079,
+   "antwort": {
+    "text": "Kein Bebauungsplan in Kraft laut Dienst. Ohne Plan richtet sich das Bauen nach § 34 BauGB (bebauter Ortsteil) oder § 35 BauGB (Außenbereich); verbindlich ist da",
+    "oben": 451,
+    "unten": 544
+   },
+   "scroll_px": 0,
+   "ort": "Sachsenhausen, Frankfurt am Main",
+   "ortOk": true,
+   "quelle": true,
+   "fokus_sichtbar": true,
+   "karte_anteil": 0.275,
+   "ueberbreite": 0,
+   "rohwerte": [],
+   "kleinster_knopf": null,
+   "strasse_gemeldet": false,
+   "fehler": [],
+   "ja": {
+    "P1": true,
+    "P2": false,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true,
+    "P8": true,
+    "P9": true,
+    "P10": true
+   }
+  },
+  {
+   "frage": "Gewerbeflächen in Grevenbroich",
+   "thema": "angebote",
+   "geraet": "Rechner",
+   "antwort_ms": 2935,
+   "antwort": {
+    "text": "16 freie Gewerbeflächen im Umkreis von 5 km · nächste: Gewerbefläche im Gewerbegebiet Industriepark Elsbachtal, Grevenbroich, 3 km, 83.000 m²",
+    "oben": 161,
+    "unten": 180
+   },
+   "scroll_px": 0,
+   "ort": "Grevenbroich",
+   "ortOk": true,
+   "quelle": true,
+   "fokus_sichtbar": true,
+   "karte_anteil": 0.565,
+   "ueberbreite": 0,
+   "rohwerte": [],
+   "kleinster_knopf": null,
+   "strasse_gemeldet": false,
+   "fehler": [],
+   "ja": {
+    "P1": true,
+    "P2": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true,
+    "P8": true,
+    "P9": null,
+    "P10": true
+   }
+  },
+  {
    "frage": "Gewerbeflächen in Grevenbroich",
    "thema": "angebote",
    "geraet": "iPhone 13",
-   "antwort_ms": 3713,
+   "antwort_ms": 2165,
    "antwort": {
     "text": "16 freie Gewerbeflächen im Umkreis von 5 km · nächste: Gewerbefläche im Gewerbegebiet Industriepark Elsbachtal, Grevenbroich, 3 km, 83.000 m²",
     "oben": 425,
@@ -1303,7 +1303,7 @@
    "fehler": [],
    "ja": {
     "P1": true,
-    "P2": false,
+    "P2": true,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -1318,7 +1318,7 @@
    "frage": "Baustellen in München",
    "thema": "baustellen",
    "geraet": "Rechner",
-   "antwort_ms": 8243,
+   "antwort_ms": 3983,
    "antwort": {
     "text": "12 laufende Baustellen und Sperrungen in der Nähe · nächste: Weinstr. 4, 0,1 km, bis 31.03.2027",
     "oben": 162,
@@ -1352,7 +1352,7 @@
    "frage": "Baustellen in München",
    "thema": "baustellen",
    "geraet": "iPhone 13",
-   "antwort_ms": 5916,
+   "antwort_ms": 3818,
    "antwort": {
     "text": "12 laufende Baustellen und Sperrungen in der Nähe · nächste: Weinstr. 4, 0,1 km, bis 31.03.2027",
     "oben": 405,
@@ -1386,15 +1386,15 @@
    "frage": "Marienplatz 1, München",
    "thema": null,
    "geraet": "Rechner",
-   "antwort_ms": 4887,
+   "antwort_ms": 4286,
    "antwort": {
-    "text": "Grün: Park ab 1 ha etwa 500 m, Wald etwa 800 m · 0 % Grün in 500 m · WHO-Empfehlung nicht erfüllt (Deutschland: für 52,2 % erfüllt) ›OSM",
+    "text": "Am Grundstück: keine Hochwassergefahrenfläche · kein Überschwemmungs- oder Wasserschutzgebiet · EinzelheitenLänder, BfG",
     "oben": 349,
     "unten": 430
    },
    "scroll_px": 0,
-   "ort": "Thomass-Eck, Marienplatz 1",
-   "ortOk": false,
+   "ort": "Thomass-Eck, Marienplatz 1, München",
+   "ortOk": true,
    "quelle": true,
    "fokus_sichtbar": false,
    "karte_anteil": 0.53,
@@ -1406,7 +1406,7 @@
    "ja": {
     "P1": true,
     "P2": false,
-    "P3": false,
+    "P3": true,
     "P4": true,
     "P5": null,
     "P6": true,
@@ -1420,33 +1420,33 @@
    "frage": "Marienplatz 1, München",
    "thema": null,
    "geraet": "iPhone 13",
-   "antwort_ms": 5348,
+   "antwort_ms": 3136,
    "antwort": {
-    "text": "Grün: Park ab 1 ha etwa 500 m, Wald etwa 800 m · 0 % Grün in 500 m · WHO-Empfehlung nicht erfüllt (Deutschland: für 52,2 % erfüllt) ›OSM",
-    "oben": 498,
-    "unten": 579
+    "text": "Am Grundstück: keine Hochwassergefahrenfläche · kein Überschwemmungs- oder Wasserschutzgebiet · EinzelheitenLänder, BfG",
+    "oben": 526,
+    "unten": 628
    },
    "scroll_px": 0,
-   "ort": "Thomass-Eck, Marienplatz 1",
-   "ortOk": false,
+   "ort": "Thomass-Eck, Marienplatz 1, München",
+   "ortOk": true,
    "quelle": true,
    "fokus_sichtbar": false,
    "karte_anteil": 0.4,
    "ueberbreite": 0,
    "rohwerte": [],
-   "kleinster_knopf": 38,
+   "kleinster_knopf": 44,
    "strasse_gemeldet": false,
    "fehler": [],
    "ja": {
     "P1": true,
     "P2": false,
-    "P3": false,
+    "P3": true,
     "P4": true,
     "P5": null,
     "P6": true,
     "P7": true,
     "P8": true,
-    "P9": false,
+    "P9": true,
     "P10": true
    }
   },
@@ -1454,15 +1454,15 @@
    "frage": "Bahnhofstraße 10, Kleve",
    "thema": null,
    "geraet": "Rechner",
-   "antwort_ms": 7658,
+   "antwort_ms": 3821,
    "antwort": {
     "text": "Grün: Park ab 1 ha etwa 300 m, Wald etwa 400 m · 4 % Grün in 500 m · WHO-Empfehlung erfüllt (Deutschland: für 52,2 % erfüllt) ›OSM",
     "oben": 349,
     "unten": 430
    },
    "scroll_px": 0,
-   "ort": "Bahnhofstraße 10",
-   "ortOk": false,
+   "ort": "Bahnhofstraße 10, Kleve",
+   "ortOk": true,
    "quelle": true,
    "fokus_sichtbar": false,
    "karte_anteil": 0.53,
@@ -1474,7 +1474,7 @@
    "ja": {
     "P1": true,
     "P2": false,
-    "P3": false,
+    "P3": true,
     "P4": true,
     "P5": null,
     "P6": true,
@@ -1488,33 +1488,33 @@
    "frage": "Bahnhofstraße 10, Kleve",
    "thema": null,
    "geraet": "iPhone 13",
-   "antwort_ms": 5988,
+   "antwort_ms": 4123,
    "antwort": {
     "text": "Grün: Park ab 1 ha etwa 300 m, Wald etwa 400 m · 4 % Grün in 500 m · WHO-Empfehlung erfüllt (Deutschland: für 52,2 % erfüllt) ›OSM",
-    "oben": 489,
-    "unten": 570
+    "oben": 517,
+    "unten": 598
    },
    "scroll_px": 0,
-   "ort": "Bahnhofstraße 10",
-   "ortOk": false,
+   "ort": "Bahnhofstraße 10, Kleve",
+   "ortOk": true,
    "quelle": true,
    "fokus_sichtbar": false,
    "karte_anteil": 0.4,
    "ueberbreite": 0,
    "rohwerte": [],
-   "kleinster_knopf": 38,
+   "kleinster_knopf": 44,
    "strasse_gemeldet": false,
    "fehler": [],
    "ja": {
     "P1": true,
     "P2": false,
-    "P3": false,
+    "P3": true,
     "P4": true,
     "P5": null,
     "P6": true,
     "P7": true,
     "P8": true,
-    "P9": false,
+    "P9": true,
     "P10": true
    }
   }

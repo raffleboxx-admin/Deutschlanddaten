@@ -813,10 +813,14 @@ let letzteFrage='';
 function fokStamm(text,worte){for(const w of String(text||'').split(/[^\p{L}\p{N}-]+/u)){const k=klein(w),st=worte.filter(x=>k.startsWith(x)).sort((a,b)=>a.length-b.length)[0];if(!st)continue;let n=0,i=0;while(i<w.length&&n<st.length){n+=klein(w[i]).length;i++}return w.slice(0,i).toLowerCase()}return null}
 function kzVorbelegen(t){const w=fokStamm(letzteFrage,t.worte);if(!w)return;let n=0;const f=()=>{const i=$('#kzq');if(i){if(!i.value){i.value=w;i.dispatchEvent(new Event('input'))}return}if(++n<40)setTimeout(f,250)};f()}
 const kn=x=>klein(x).replace(/[^a-z0-9]/g,''),strGefragt=(t,str)=>{const w=kn(String(str).replace(/^(am|an der|an den|auf der|auf dem|im|in der|zum|zur)\s+/i,'').replace(/(stra(ß|ss)e|str\.?)$/i,''));return w.length>=3&&kn(t).includes(w)};
+// Straßenarten in OpenStreetMap; andere Treffer mit osm_key highway (Anschlussstelle, Haltestelle, Ampel) sind keine Straße
+// und rücken hinter Orte: „Hamburg-Wilhelmsburg“ fand sonst zuerst die Autobahn-Anschlussstelle (Prüfung der Sichtbarkeit, 16. Dezember 2026)
+const STRASSENART=/^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|pedestrian|service|road|footway|path|cycleway|track|steps)(_link)?$/,
+  verkehrspunkt=p=>p.osm_key==='highway'&&!STRASSENART.test(p.osm_value||'')||p.osm_key==='railway'&&/halt|platform|stop/.test(p.osm_value||'')||p.osm_key==='public_transport'&&/stop_position|platform/.test(p.osm_value||'')?1:0;
 const photon=async(t)=>{const r=await ortsuche('https://photon.komoot.io/api/?q='+encodeURIComponent(t)+'&lang=de&limit=8&bbox=5.8,47.2,15.1,55.1','api/v1/adresse?q='+encodeURIComponent(t));if(!r.ok)throw new Error(r.status);const j=await r.json();
-  return j.features.filter(f=>f.properties.countrycode==='DE').map(f=>{const p=f.properties,[lon,lat]=f.geometry.coordinates,str=p.street?p.street+(p.housenumber?' '+p.housenumber:''):'';
+  return j.features.filter(f=>f.properties.countrycode==='DE').map((f,i)=>[f,i]).sort((x,y)=>(verkehrspunkt(x[0].properties)-verkehrspunkt(y[0].properties))||x[1]-y[1]).map(x=>x[0]).map(f=>{const p=f.properties,[lon,lat]=f.geometry.coordinates,str=p.street?p.street+(p.housenumber?' '+p.housenumber:''):'';
     const fine=!!(p.housenumber||p.street||['house','street'].includes(p.type)), a=[p.name,str].filter(Boolean).join(', ')||p.city||p.county||t;
-    const str0=p.street||(p.type==='street'||p.osm_key==='highway'?p.name:null)||null; // Plätze (place=square) haben keine Mittellinie: kein Straßenbezug
+    const str0=p.street||(p.type==='street'||p.osm_key==='highway'&&STRASSENART.test(p.osm_value||'')?p.name:null)||null; // Plätze (place=square) haben keine Mittellinie: kein Straßenbezug
     const strasse=str0&&strGefragt(t,str0)?str0:null; // nur markieren, wenn die Straße in der Suche vorkommt (nicht bei „Miete in Hamburg-Altona“)
     return {a:a,b:[p.postcode,p.city&&p.city!==a?p.city:(p.county||''),p.state].filter(Boolean).join(' · '),pin:{lon:lon,lat:lat,label:a+(p.city&&!a.includes(p.city)&&a!==p.city?', '+p.city:''),strasse:strasse,z:fine||strasse?16.2:(p.type==='city'||p.type==='county'?10.5:13)}}}).slice(0,7)};
 const beispiele=n=>{const a=BEISPIELE.slice();for(let i=a.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[a[i],a[k]]=[a[k],a[i]]}return a.slice(0,n).map(x=>({a:x,b:'Beispielfrage',fill:x,bsp:true}))};

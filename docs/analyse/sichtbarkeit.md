@@ -119,3 +119,17 @@ Entscheidung des Nutzers: „Antwortzeilen, eigene Adresssuche und Handy-Aufteil
 - **B Eigene Adresssuche zuerst:** `ortsuche()` in `app.js` und `vergleich.js` fragt zuerst `api/v1/adresse`. Photon unmittelbar nur, wenn die eigene Suche ausfällt.
 - **C Handy:** Bei gewähltem Ort (`.app.adr`) bleibt die Karte oben stehen, mit 44 % der Höhe (`position: sticky`). Reiterleiste, Sonnenregler und Kennzahlknöpfe sind dann ausgeblendet, der Ortsname ist kleiner. Die Karte wird nach dem Wechsel neu vermessen (`map.resize()` in `ruhigNeu()`).
 - Lokal gemessen (Playwright, mit Umweg über die Produktion): Die Antwortzeile steht nach 0,8 bis 3 s, auch bevor die übrige Ortsauskunft geladen ist. Der neue Lauf der Prüfung gegen die Produktion steht in `sichtbarkeit-pruefung.md` (Spalte „letzter Lauf“).
+
+### Dritter Lauf nach A, B, C (1.165.1, 16. Dezember 2026)
+
+| Kennzahl | erster Lauf (1.163.0) | nach A, B, C (1.165.1) | Ziel (ein Zehntel des ersten Laufs) |
+|---|---|---|---|
+| Zeit bis zur Antwort, Median | 7,2 s | 2,5 s | 0,7 s |
+| Nicht erfüllte Prüfpunkte | 102 | 15 | 10 |
+| Fragen ohne erkennbare Antwort | 6 | 0 | 0 |
+| Antwort nicht auf dem ersten Bildschirm (P1) | 4 | 0 | 0 |
+| Karte auf dem Handy unter 25 % (P6) | 22 | 2 | 0 |
+
+- Der erste Lauf maß mit vier Seiten gleichzeitig, der dritte mit zwei. Vier Seiten teilen sich die Rechenzeit der 3D-Karte und machen die Zeiten länger; einzeln gemessen stand „Glasfaser in Erfurt“ nach 1,7 s (Rechner) und 2,1 s (iPhone). Der Vergleich der Zeiten ist deshalb nur ungefähr. Die Prüfpunkte hängen davon kaum ab.
+- Rest: 11 Prüfungen über 3 s (vor allem Adressen ohne Thema, Bebauungsplan, Baustellen), 2 mit zu wenig Karte auf dem Handy (Hinweiskästen verdecken sie), 2 mit gemeldeter Straße in Wilhelmsburg. Ursache dort: Die Adresssuche fand zuerst die Autobahn-Anschlussstelle „Hamburg-Wilhelmsburg“. Behoben in 1.165.2: Verkehrspunkte (Anschlussstellen, Haltestellen) rücken hinter Orte und gelten nicht als Straße (`STRASSENART`, `verkehrspunkt()` in `app.js`).
+- Das Zehntel bei der Zeit (0,7 s) erreicht die Seite so nicht: Allein die Adresssuche dauert rund 0,35 s, die schnellsten Schnittstellen 0,1 bis 0,4 s. Möglichkeit D (Gemeindewerte vorrechnen) und ein Vorabruf beim Tippen wären die nächsten Schritte; entschieden ist das nicht.
