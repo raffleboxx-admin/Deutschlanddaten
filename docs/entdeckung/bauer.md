@@ -20,6 +20,14 @@ Eingerichtet am 14. Dezember 2026 auf Wunsch des Nutzers: Ein Sucher findet offe
 5. `npm test` muss grün sein. Version in `lib/openapi.js` anheben (`VERSION` und ein Eintrag in `AENDERUNGEN`), committen, pushen und mit `bash tools/betrieb/zusammenfuehren.sh "Titel" text.txt <Version>` zusammenführen. Danach den neuen Punkt auf der Produktion abfragen.
 6. Auch wenn nichts eingebaut wurde: die geänderte `warteschlange.json` (Status, Notizen) zusammenführen, damit der nächste Lauf nicht dieselben Einträge prüft.
 
+## Bekannte Quellen zur Nachprüfung
+
+Vor der Warteschlange kurz prüfen (ein Abruf je Dienst); antwortet einer richtig, ihn wie einen Eintrag der Warteschlange einbauen und hier streichen:
+
+- Gewerbeflächen Ludwigslust-Parchim und Schwerin (dl-de/by-2-0): `https://geoportal.kreis-lup.de/ows/gdimrh/gewerbeflaechen-lup` und `…-sn`, `REQUEST=GetFeature&TYPENAMES=ms:Gewerbeflaechen`; bis 16. Dezember 2026 Datenbankfehler. Einbau als Quelle in `tools/angebote/build.py` (Art `gewerbeflaeche`, Kreise 13076 und 13004).
+- Baugrundstücke Wesel (dl-de/zero-2-0): `https://geoportal.wesel.de/opendata/Baugrundstuecke/Baugrundstuecke.kmz`; bis 16. Dezember 2026 404. Einbau in `tools/angebote/build.py` (Art `baugrundstueck`, Kreis 05170).
+- Badegewässer der EEA: siehe `docs/recherche/luecken-2026-12.md`.
+
 ## Grenzen
 
 - Nichts bei Cloudflare anlegen, keine Geheimnisse, keine Workflows starten.

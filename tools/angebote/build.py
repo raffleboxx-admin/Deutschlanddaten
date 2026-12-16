@@ -46,6 +46,9 @@ QUELLEN = {
     'saar': {'name': 'gwSaar Gesellschaft für Wirtschaftsförderung Saar: Gewerbeflächen Saarland, verfügbare freie Flächen', 'gebiet': 'Saarland', 'kreise': ['10041', '10042', '10043', '10044', '10045', '10046'],
              'url': 'https://geoportal.saarland.de/arcgis/services/Internet/Gewerbe/MapServer/WFSServer?REQUEST=GetCapabilities&SERVICE=WFS',
              'lizenz': 'CC BY 4.0', 'inhalt': 'verfügbare freie Flächen in Gewerbegebieten'},
+    'kle': {'name': 'Kreis Kleve, Städte und Gemeinden: kommunale Verkaufsgrundstücke (KRZN)', 'gebiet': 'Kreis Kleve (Kleve, Kevelaer, Straelen, Uedem, Bedburg-Hau, Wachtendonk)', 'kreise': ['05154'],
+            'url': 'https://geoservices.krzn.de/security-proxy/services/wfs_kkle_verkaufsgrund?Service=WFS&Version=2.0.0&Request=GetCapabilities',
+            'lizenz': 'dl-de/zero-2-0', 'inhalt': 'Baugrundstücke der Gemeinden in der Vermarktung oder reserviert, mit Kaufpreis; verkaufte Grundstücke sind weggelassen'},
 }
 
 
@@ -104,9 +107,43 @@ def saarland():
     return aus
 
 
+# Kennung im Dienst des Kommunalen Rechenzentrums Niederrhein -> Gemeinde
+KLEVE = {'skle': 'Kleve', 'keve': 'Kevelaer', 'stra': 'Straelen', 'uede': 'Uedem', 'bedh': 'Bedburg-Hau', 'wach': 'Wachtendonk'}
+
+
+def zahl_m2(t):
+    m = re.match(r'^\s*([\d.]+)(?:,\d+)?\s*(?:m²|m2|qm)?\s*$', t or '')
+    return int(m.group(1).replace('.', '')) if m else None
+
+
+def kleve():
+    """Kommunale Verkaufsgrundstücke im Kreis Kleve. GeoJSON scheitert an Bögen in den Umrissen, deshalb GML; Mitte aus allen Eckpunkten."""
+    aus = []
+    for k, gemeinde in KLEVE.items():
+        s = holen('https://geoservices.krzn.de/security-proxy/services/wfs_kkle_verkaufsgrund?REQUEST=GetFeature&SERVICE=WFS&VERSION=1.1.0'
+                  f'&srsName=urn:ogc:def:crs:EPSG::4326&TYPENAME=gis:{k}_verkaufsgrundstuecke').decode('utf-8')
+        if 'ExceptionReport' in s[:400]: raise RuntimeError(gemeinde + ': ' + re.sub(r'<[^>]+>', ' ', s)[:120])
+        for m in re.findall(r'<gml:featureMember>(.*?)</gml:featureMember>', s, re.S):
+            a = {x: y.strip() for x, y in re.findall(r'<gis:([A-Z_]+)>([^<]*)</gis:\1>', m)}
+            status = a.get('STATUS') or ''
+            if status.startswith('vermarktet') or 'verkauft' in status: continue
+            z = [float(v) for t in re.findall(r'<gml:pos(?:List)?[^>]*>([^<]+)</gml:pos(?:List)?>', m) for v in t.split()]
+            if len(z) < 2: continue
+            lat, lon = sum(z[0::2]) / (len(z) // 2), sum(z[1::2]) / (len(z) // 2)  # Achsenfolge Breite, Länge
+            preis = a.get('KAUFPREIS') or ''
+            if re.match(r'^[\d.,]+$', preis): preis += ' €/m²'
+            zusatz = ' · '.join(filter(None, [status.replace('/ ', '/').replace(' /', '/').replace('/', ' / ') if status else None,
+                                              ('Kaufpreis ' + preis) if preis else None, a.get('GRUNDSTUECKSART'), a.get('BEMERKUNG')]))
+            link = a.get('WEBSITE') or None
+            if link and not link.startswith('http'): link = 'https://' + link
+            aus.append(['kle', 'baugrundstueck', 'Baugrundstück' + (' ' + a['BEZEICHNUNG'] if a.get('BEZEICHNUNG') else ''), gemeinde,
+                        r5(lon), r5(lat), zahl_m2(a.get('GRUNDSTUECKSGROESSE')), zusatz or None, link])
+    return aus
+
+
 def main():
     eintraege, stand = [], {}
-    for k, f in (('ge', gelsenkirchen), ('rkn', rhein_kreis_neuss), ('saar', saarland)):
+    for k, f in (('ge', gelsenkirchen), ('rkn', rhein_kreis_neuss), ('saar', saarland), ('kle', kleve)):
         try:
             e = f(); eintraege += e; stand[k] = {'abruf': HEUTE, 'anzahl': len(e)}; print(k, len(e))
         except Exception as ex:  # noqa: BLE001
@@ -115,7 +152,7 @@ def main():
     if alt.exists():  # fehlt eine Quelle beim Abruf, bleiben ihre bisherigen Einträge stehen
         vorher = json.loads(alt.read_text())
         for k, s in stand.items():
-            if s['abruf'] is None:
+            if s['abruf'] is None and k in vorher['quellen']:
                 e = [x for x in vorher['eintraege'] if x[0] == k]; eintraege += e; stand[k] = {**vorher['quellen'][k], 'anzahl': len(e), 'hinweis': 'beim letzten Abruf nicht erreichbar, Stand davor'}
     q = {k: {**v, **stand[k]} for k, v in QUELLEN.items()}
     alt.write_text(json.dumps({

@@ -24,7 +24,7 @@ export const THEMEN = [
   { id: 'bauwetter', name: 'Bauwetter', worte: ['bauwetter', 'frost', 'betonier'], ziel: ['bau', 'baub'], beispiel: 'Bauwetter Rostock' },
   { id: 'baugrund', name: 'Baugrund, Grundwasser, Altlasten', worte: ['baugrund', 'boden', 'grundwasser', 'altlast', 'bohrung', 'geologie', 'erdwaerme', 'radon', 'erdfall', 'erdfaelle'], ziel: ['bau', 'baub'], beispiel: 'Grundwasser Hamburg-Wilhelmsburg' },
   { id: 'planung', name: 'Bebauungsplan, Flurstück, Denkmal', worte: ['bebauungsplan', 'bebauungsplaene', 'b-plan', 'bplan', 'flurstueck', 'denkmal', 'denkmaeler', 'denkmalschutz', 'bauen', 'baurecht', 'satzung'], ziel: ['bau', 'baub'], beispiel: 'Bebauungsplan Frankfurt Sachsenhausen' },
-  { id: 'angebote', name: 'Freie Flächen, Leerstand, Versteigerungen', worte: ['zwangsversteiger', 'versteigerung', 'gewerbeflaech', 'gewerbegrundstueck', 'ladenlokal', 'ladenflaech', 'gewerbeimmobil', 'insolvenzimmobil', 'immobilienangebot', 'bundesimmobil'], ziel: ['ort', 'angf'], beispiel: 'Gewerbeflächen in Grevenbroich' },
+  { id: 'angebote', name: 'Freie Flächen, Leerstand, Versteigerungen', worte: ['zwangsversteiger', 'versteigerung', 'gewerbeflaech', 'gewerbegrundstueck', 'ladenlokal', 'ladenflaech', 'gewerbeimmobil', 'insolvenzimmobil', 'immobilienangebot', 'bundesimmobil', 'baugrundstueck', 'bauplatz', 'bauplaetze', 'grundstueck kaufen'], ziel: ['ort', 'angf'], beispiel: 'Gewerbeflächen in Grevenbroich' },
   { id: 'baustellen', name: 'Baustellen und Sperrungen', worte: ['baustelle', 'sperrung', 'umleitung', 'stau'], ziel: ['ort', 's-bst'], beispiel: 'Baustellen in München' },
 ];
 

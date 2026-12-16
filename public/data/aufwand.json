@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-15",
+ "stand": "2026-12-16",
  "hinweis": "Im Repo gemessen: die Schnittstelle eines Themas mit ihren Dateien in lib/ und die Skripte, die ihre Daten aufbereiten (tools/). Dienste = verschiedene fremde Rechner, die dieser Code anfragt. Änderungen = Commits an diesen Dateien seit Projektbeginn (8. Dezember 2026). Arbeitszeit ist nicht erfasst.",
  "gesamt": {
   "themen": 58,
@@ -30,10 +30,10 @@
    "ODbL",
    "GeoNutzV"
   ],
-  "code_kb": 760,
+  "code_kb": 761,
   "quellen": 118,
   "bildebenen_dienste": 84,
-  "commits": 270
+  "commits": 273
  },
  "themen": [
   {
@@ -1296,14 +1296,15 @@
    "aufbereitung": [
     "angebote"
    ],
-   "code_kb": 3.8,
-   "aufbereitung_kb": 7.5,
-   "zeilen": 182,
-   "dienste": 4,
+   "code_kb": 3.9,
+   "aufbereitung_kb": 10.3,
+   "zeilen": 219,
+   "dienste": 5,
    "dienste_live": 1,
-   "dienste_aufbereitung": 3,
+   "dienste_aufbereitung": 4,
    "rechner": [
     "geoportal.saarland.de",
+    "geoservices.krzn.de",
     "immobilienportal.bundesimmobilien.de",
     "maps.gelsenkirchen.de",
     "opendata.rhein-kreis-neuss.de"
@@ -1322,7 +1323,7 @@
     "dl-de/zero-2-0",
     "CC BY 4.0"
    ],
-   "commits": 1
+   "commits": 2
   },
   {
    "id": "vergabe",
