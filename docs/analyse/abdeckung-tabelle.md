@@ -1,4 +1,4 @@
-<!-- erzeugt von tools/pruefung/abdeckung.mjs am 2026-12-15; nicht von Hand ändern -->
+<!-- erzeugt von tools/pruefung/abdeckung.mjs am 2026-12-17; nicht von Hand ändern -->
 ## Land und Thema
 
 | Thema | SH | HH | NI | HB | NW | HE | RP | BW | BY | SL | BE | BB | MV | SN | ST | TH | Länder mit Daten |
@@ -7,6 +7,9 @@
 | Bodenrichtwert | – | ✓ | ✓ | – | ✓ | ✓ | ○/✓ | – | – | – | ✓ | ✓ | ✓/○ | ✓ | ✓ | ✓ | 11 |
 | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | – | – | – | ✓/○ | – | – | – | – | – | – | – | – | – | – | – | 1 |
 | Wohnlage nach Mietspiegel | – | ✓ | – | – | – | – | – | – | – | – | ○/✓ | – | – | – | – | – | 2 |
+| **Wohnen und Umfeld** | | | | | | | | | | | | | | | | | |
+| Pkw-Fahrzeit zu Hausarzt und Notaufnahme (Gemeinde) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 16 |
+| **Grundstück und Planung** | | | | | | | | | | | | | | | | | |
 | Wohngeld-Mietenstufe der Gemeinde | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 16 |
 | Bebauungsplan | ○ | ✓ | – | ○/✓ | ✓ | – | ○ | –/○ | – | – | ✓ | ✓/○ | ○ | ○/– | – | ✓/○ | 10 |
 | Flurstück | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 15 |
@@ -73,11 +76,11 @@
 | Blickwinkel | Kernfrage | SH | HH | NI | HB | NW | HE | RP | BW | BY | SL | BE | BB | MV | SN | ST | TH | gesamt, nach Einwohnern |
 |---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
 | Hauskäufer und Eigentümer | Was darf ich hier bauen, was ist der Boden wert, droht Wasser, wie werde ich heizen? | 71 % | 86 % | 86 % | 75 % | 93 % | 71 % | 71 % | 54 % | 50 % | 71 % | 86 % | 86 % | 64 % | 68 % | 64 % | 71 % | **73 %** |
-| Mieter und Umziehende | Wie laut ist es, was gibt es in der Nähe, wie komme ich weg, wie schnell ist das Netz? | 71 % | 91 % | 82 % | 79 % | 85 % | 79 % | 74 % | 79 % | 82 % | 79 % | 97 % | 82 % | 74 % | 82 % | 74 % | 79 % | **82 %** |
+| Mieter und Umziehende | Wie laut ist es, was gibt es in der Nähe, wie komme ich weg, wie schnell ist das Netz? | 72 % | 92 % | 83 % | 81 % | 86 % | 81 % | 75 % | 81 % | 83 % | 81 % | 97 % | 83 % | 75 % | 83 % | 75 % | 81 % | **83 %** |
 | Bauunternehmen | Wo gibt es Aufträge, kann ich morgen arbeiten, was steckt im Boden, wie komme ich hin? | 75 % | 81 % | 78 % | 63 % | 69 % | 50 % | 75 % | 78 % | 59 % | 63 % | 75 % | 81 % | 59 % | 72 % | 66 % | 63 % | **69 %** |
 | Architekten und Planungsbüros | Was gilt planungsrechtlich, welche Satzungen, welcher Baugrund, welche Wassergefahr? | 77 % | 92 % | 85 % | 69 % | 85 % | 54 % | 85 % | 65 % | 54 % | 69 % | 92 % | 92 % | 54 % | 65 % | 69 % | 62 % | **73 %** |
 | Energieberater und Installateure | Geht Erdwärme, gibt es ein Wärmenetz, wie alt und wie beheizt sind die Gebäude? | 78 % | 100 % | 89 % | 67 % | 89 % | 67 % | 89 % | 67 % | 78 % | 78 % | 89 % | 89 % | 56 % | 67 % | 78 % | 67 % | **79 %** |
-| Redaktionen und Kommunen | Wie steht die Gemeinde da, wo wird gebaut und vergeben, wo passieren Unfälle? | 85 % | 85 % | 77 % | 77 % | 77 % | 77 % | 77 % | 92 % | 85 % | 85 % | 85 % | 85 % | 77 % | 85 % | 77 % | 77 % | **82 %** |
+| Redaktionen und Kommunen | Wie steht die Gemeinde da, wo wird gebaut und vergeben, wo passieren Unfälle? | 86 % | 86 % | 79 % | 79 % | 79 % | 79 % | 79 % | 93 % | 86 % | 86 % | 86 % | 86 % | 79 % | 86 % | 79 % | 79 % | **83 %** |
 
 Prozent = Anteil der Themen des Blickwinkels, zu denen an den zwei geprüften Orten des Landes Daten vorliegen (✓ oder ○); „gesamt“ gewichtet die Länder nach Einwohnern.
 
