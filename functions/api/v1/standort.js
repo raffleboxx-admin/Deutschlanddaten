@@ -9,7 +9,7 @@ const SZENARIO = { high: 'häufiges Hochwasser (hohe Wahrscheinlichkeit)', mediu
 const ART = { fluvial: 'Fluss', seaWater: 'Küste und Sturmflut' };
 const w = (v) => (v == null || v === 'Null' || v === '' || v === 'keine Angaben' ? null : String(v).replace(/\*/g, ''));
 
-function gfi(basis, lon, lat, layer, format) {
+export function gfi(basis, lon, lat, layer, format) {
   const d = 0.0005, bbox = [lon - d, lat - d, lon + d, lat + d].map((v) => v.toFixed(5)).join(',');
   return `${basis}${basis.includes('?') ? '&' : '?'}SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&SRS=EPSG:4326&BBOX=${bbox}&WIDTH=101&HEIGHT=101&X=50&Y=50&LAYERS=${layer}&QUERY_LAYERS=${layer}&STYLES=&FEATURE_COUNT=10&INFO_FORMAT=${encodeURIComponent(format)}`;
 }
@@ -18,7 +18,7 @@ async function bgr(pfad, lon, lat, layer) {
   if (!r.ok) throw new Error('BGR ' + r.status);
   return ((await r.json()).features || []).map((f) => ({ ...f.properties, _layer: f.layerName }));
 }
-const BFN = 'https://geodienste.bfn.de/ogc/wms/schutzgebiet';
+export const BFN = 'https://geodienste.bfn.de/ogc/wms/schutzgebiet';
 // Ebenen des Dienstes „Bundesamt für Naturschutz: Schutzgebiete“ und ihre Bezeichnung auf der Seite
 export const SCHUTZ = { Naturschutzgebiete: 'Naturschutzgebiet', Nationalparke: 'Nationalpark', Nationale_Naturmonumente: 'Nationales Naturmonument', Fauna_Flora_Habitat_Gebiete: 'FFH-Gebiet (Natura 2000)', Vogelschutzgebiete: 'Vogelschutzgebiet (Natura 2000)',
   Biosphaerenreservate: 'Biosphärenreservat', Landschaftsschutzgebiete: 'Landschaftsschutzgebiet', Naturparke: 'Naturpark' };
@@ -35,7 +35,7 @@ export function schutzgebieteAusGeojson(j) {
 }
 // Der Dienst der BfG hängt zeitweise eine Minute und antwortet dann mit 502 (15. Dezember 2026); der Rest der Antwort soll nicht warten
 const BFG_FRIST = 15000;
-const BFG_AM = 'https://geoportal.bafg.de/arcgis1/services/INSPIRE/AM/MapServer/WmsServer';
+export const BFG_AM = 'https://geoportal.bafg.de/arcgis1/services/INSPIRE/AM/MapServer/WmsServer';
 // Ebenen des INSPIRE-Dienstes „Bewirtschaftungsgebiete“ der BfG (Daten der Länder aus dem Berichtsportal WasserBLIcK)
 export const WASSER = { 'AM.DrinkingWaterProtectionArea': 'Trinkwasserschutzgebiet', 'AM.MineralSpringProtectionArea': 'Heilquellenschutzgebiet', 'AM.Floodplain': 'Überschwemmungsgebiet' };
 export function wasserAusGeojson(j) {
