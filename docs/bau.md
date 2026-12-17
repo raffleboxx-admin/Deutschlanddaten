@@ -39,3 +39,32 @@ Ausgelagert aus `CLAUDE.md` am 13. Dezember 2026, Text unverändert. Nach jeder 
 - Seit 14. Dezember 2026 (1.138.0): Thüringen aus dem Download `RP_TH_komplett.zip` des Geoportals Thüringen (27 MB, je Plan ein inneres ZIP mit Shapes in EPSG:25832; CC BY 4.0, „© GDI-Th“). `python3 -I tools/regionalplan_th/build.py <entpackter Ordner>` (ogr2ogr, shapely): nur Flächenebenen (Register `EBENEN`, Thema und Art aus dem Dateinamen; Dateinamen in CP437, in Ostthüringen mit `#Uxxxx`), Einträge mit Kategorie „nicht genehmigt“ weg, 8.183 Flächen in 957 Blöcken, 79 Pakete, 13 MB. Lib: `thueringen()`, `thImBlock()`; Pläne Mittelthüringen 2011, Nordthüringen 2012, Ostthüringen 2025, Südwestthüringen 2012, Teilplan Wind Ostthüringen 2020. Der WMS des Landes antwortet leer, die meisten Ebenen dort sind Rasterscans.
 - Zwangsversteigerungen seit 14. Dezember 2026 (1.131.0, Wunsch des Nutzers): `v1/zwangsversteigerung` (`lib/zwangsversteigerung.js`) liefert nur Verweise: Postleitzahl am Punkt über die Rückwärtssuche von Photon (ohne Treffer der Gemeindename), daraus `https://www.justizadressen.nrw.de/de/justiz/gericht?ang=zvg&plzort=<PLZ>` (Orts- und Gerichtsverzeichnis, nennt das für Zwangsversteigerungen zuständige Amtsgericht; geprüft Knüllwald → Fritzlar, Hamburg 20251 → Amtsgericht Hamburg) und die Terminsuche von zvg-portal.de (Suchformular nur per POST, deshalb ohne Vorauswahl; Feld `portal_auswahl.bundesland`). Termine und Objektdaten werden nicht übernommen: Die rechtlichen Hinweisen von justiz.de erlauben Vervielfältigung und Veröffentlichung nur nach vorheriger Genehmigung, die `robots.txt` sperrt die Terminseiten. Insolvenzbekanntmachungen sind nicht zur Weiterverwendung freigegeben; freihändige Verkäufe durch Insolvenzverwalter haben keine zentrale Quelle. Mit einer Genehmigung der Redaktion von justiz.de ließen sich Termine als Punkte mit Link zeigen. Anzeige im Abschnitt `#lbb` (`loadLB` in `ort.js`).
 - Freie Gewerbeflächen und Leerstand seit 15. Dezember 2026 (1.162.0, Wunsch des Nutzers): `v1/angebote` (`lib/angebote.js`, Daten `tools/angebote/build.py`, wöchentlich) aus den offenen Börsen von Gelsenkirchen, Rhein-Kreis Neuss und Saarland, seit 1.163.0 auch Baugrundstücke der Gemeinden im Kreis Kleve mit Kaufpreis, mit Exposé-Link, wenn vorhanden; Kartenebene `ab`; Verweise auf das Immobilienportal der BImA und das ZVG-Portal. Inserate von Portalen, Landesbetrieben und Insolvenzverwaltern sind nicht zulässig (`docs/recherche/angebote-2026-12.md`). Einzelheiten in `docs/ortsauskunft.md`.
+
+## Flächensuche Freiflächen-Solar (1.169.0, 17. Dezember 2026)
+
+Wunsch des Nutzers („Möglichkeiten und Plätze für Solarparks, Rechenzentren, Häuser“); zuerst Solarparks.
+
+- **Raster:** `python3 tools/solar/build.py <ordner>` lädt DLM250, VG250 (BKG), die benachteiligten Gebiete von Brandenburg, NRW und dem Saarland und die Umspannwerke aus OpenStreetMap (Overpass-Spiegel, ODbL). Es rastert auf das 100-m-Gitter in EPSG:3035 (Ursprung wie `data/klima`).
+  - Je Zelle zwei Byte: Merkmale und Abstand zum Verkehrsweg; Aufbau im Kopf des Skripts.
+  - Blöcke zu 100 × 100 Zellen gzip unter `data/solarflaeche/b/` (282 Pakete).
+  - Kacheln z5 bis z11 als PNG mit Farbtabelle unter `data/solarflaeche/k/` (109 Pakete; einzeln wären es 3.164 Dateien gewesen, `public/` hätte die Grenze von 20.000 Dateien gefährdet).
+  - Streifen über wiederholtes Ausdehnen der gerasterten Achsen (Achteck-Näherung); GDAL-Python fehlt hier, deshalb Rastern mit `gdal_rasterize` und Kacheln mit eigenem PNG-Schreiber.
+- **Stand 17.12.2026:**
+  - Deutschland 357.151 km².
+  - 500-m-Streifen ohne Ausschluss 30.805 km², 200-m-Streifen 15.920 km².
+  - Benachteiligte Gebiete (BB, NW, SL) ohne Ausschluss 17.040 km².
+  - 4.885 Umspannwerke ab 110 kV.
+- **Schnittstellen:**
+  - `v1/solarflaeche` (`lib/solarflaeche.js`): Zelle lesen; dazu am Punkt BfN-Schutzgebiete und BfG-Wasser (Abfragehelfer aus `functions/api/v1/standort.js`), Globalstrahlung aus `klimaAm()`, nächstes Umspannwerk. Ergebnis `in_kulisse`, `kulisse_mit_ausschluss` oder `ausserhalb_kulisse`, mit Text.
+  - `v1/solarkachel?z&x&y`: Kachel aus dem Paket; prüft die PNG-Signatur, sonst 204.
+- **Seite:**
+  - Kartenebene `lsol` (Menü ☰, anfangs aus) und Punkte `uw` (Register `KE`, `v1/karte` Ebene `umspannwerke`).
+  - Abschnitt `#solf`, erst beim Öffnen geladen.
+  - Suchthema `solarflaeche` mit Antwortzeile; Fokus zeigt Kulisse und Umspannwerke.
+- **Grenzen:**
+  - Übersichtsdaten 1:250.000.
+  - Streifen ab der Achse statt ab dem Fahrbahnrand; alle Eisenbahnstrecken statt nur übergeordnetes Netz (200 m).
+  - Natura 2000 und Landschaftsschutz nicht im Raster, nur am Punkt.
+  - Keine Biotope, keine Hangneigung.
+  - Benachteiligte Gebiete nur in drei Ländern offen.
+  - Netzkapazität nicht offen.

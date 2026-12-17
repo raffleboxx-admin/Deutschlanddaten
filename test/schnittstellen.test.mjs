@@ -26,7 +26,7 @@ const ort = await import('../functions/api/v1/ort.js');
   assert.equal(uebersicht('https://example.test').schnittstellen.length, ENDPUNKTE.length);
   // Felder aus dem Verzeichnis müssen in der Antwort vorkommen (nur Schnittstellen, die ohne fremde Dienste antworten)
   const hat = (obj, pfad) => { let c = [obj]; for (const t of pfad.split('.')) { const arr = t.endsWith('[]'), k = t.replace('[]', ''); c = c.flatMap((x) => { if (x == null || x === 'leer') return x === 'leer' ? ['leer'] : []; const v = x[k]; return v === undefined ? [] : arr ? (Array.isArray(v) ? (v.length ? [v[0]] : ['leer']) : []) : [v]; }); if (!c.length) return false; } return true; };
-  const lokal = ['/api/v1/kreise', '/api/v1/bauprojekte', '/api/status', '/api/v1/vergabe', '/api/v1/energie', '/api/v1/haltestellen', '/api/v1/unfaelle', '/api/v1/gitter', '/api/v1/punkt', '/api/v1/kreis/{ags}', '/api/v1/quellen', '/api/v1/baupreise', '/api', '/api/openapi.json', '/api/v1/feed/vergabe', '/api/v1/feed/fristen', '/api/v1/gemeinde', '/api/v1/gemeinden', '/api/v1/breitband', '/api/v1/wuensche', '/api/v1/angebote', '/api/v1/mietenstufe', '/api/v1/fahrzeiten', '/api/v1/abgeordnete'];
+  const lokal = ['/api/v1/kreise', '/api/v1/bauprojekte', '/api/status', '/api/v1/vergabe', '/api/v1/energie', '/api/v1/haltestellen', '/api/v1/unfaelle', '/api/v1/gitter', '/api/v1/punkt', '/api/v1/kreis/{ags}', '/api/v1/quellen', '/api/v1/baupreise', '/api', '/api/openapi.json', '/api/v1/feed/vergabe', '/api/v1/feed/fristen', '/api/v1/gemeinde', '/api/v1/gemeinden', '/api/v1/breitband', '/api/v1/wuensche', '/api/v1/angebote', '/api/v1/mietenstufe', '/api/v1/fahrzeiten', '/api/v1/abgeordnete', '/api/v1/solarflaeche', '/api/v1/solarkachel'];
   for (const p of lokal) { const e = ENDPUNKTE.find((x) => x.pfad === p), f = dateien.find((d) => pfadVon(d) === p), mod = await import('../functions/api/' + f);
     const res = await mod.onRequestGet(ctx(beispiel(e), p.includes('{ags}') ? { ags: '02000' } : {})); assert.equal(res.status, 200, p);
     assert.equal(res.headers.get('access-control-allow-origin'), '*', p + ' ohne CORS');
@@ -425,4 +425,18 @@ const ort = await import('../functions/api/v1/ort.js');
   assert.ok(M.abgeordnete.every((a) => Object.keys(a).every((k) => ['name', 'fraktion', 'wahlkreis', 'mandat', 'landesliste', 'link', 'stimmen'].includes(k))), 'nur Angaben zum Mandat');
   assert.ok(M.quellen.some((q) => q.lizenz === 'CC0 1.0') && M.quellen.some((q) => /Namensnennung/.test(q.lizenz)), 'Lizenzen');
   console.log('abgeordnete ok:', hh.wahlkreis.name, hh.direktmandat && hh.direktmandat.name, mu.wahlkreis.name);
+}
+// Flächensuche Freiflächen-Solar: Zelle im Streifen und im benachteiligten Gebiet, Kachel als PNG, Fehlanzeige außerhalb, ohne Live-Dienste
+{ const m = await import('../lib/solarflaeche.js'), k = await import('../functions/api/v1/solarkachel.js'), M = JSON.parse(lesen(new URL('../public/data/solarflaeche/meta.json', import.meta.url), 'utf8'));
+  const tot = async () => new Response('{}', { status: 503 });
+  const bb = await m.solarflaecheAm(ctx('/api/v1/solarflaeche'), 13.11, 52.013, tot);
+  assert.ok(bb.gefunden && bb.kulisse.streifen_500m && bb.kulisse.streifen_200m && bb.kulisse.benachteiligt === true && bb.ergebnis === 'in_kulisse', 'Brandenburg: Streifen und benachteiligtes Gebiet');
+  assert.ok(bb.schutzgebiete.fehler && bb.umspannwerk && bb.umspannwerk.entfernung_km < 50 && bb.umspannwerk.spannung_kv >= 110, 'Umspannwerk, Dienstausfall gemeldet');
+  const by = await m.solarflaecheAm(ctx('/api/v1/solarflaeche'), 11.70, 48.30, tot);
+  assert.ok(by.gefunden && by.kulisse.benachteiligt === null && /nicht als offene Daten/.test(by.kulisse.benachteiligt_hinweis), 'Bayern: benachteiligte Gebiete nicht offen');
+  const see = await m.solarflaecheAm(ctx('/api/v1/solarflaeche'), 7.0, 54.5, tot); assert.ok(!see.gefunden, 'Meer');
+  const kr = await k.onRequestGet(ctx('/api/v1/solarkachel?z=9&x=274&y=168')); assert.ok(kr.status === 200 && kr.headers.get('content-type') === 'image/png');
+  assert.equal((await k.onRequestGet(ctx('/api/v1/solarkachel?z=5&x=0&y=0'))).status, 204); assert.equal((await k.onRequestGet(ctx('/api/v1/solarkachel?z=12&x=1&y=1'))).status, 400);
+  assert.ok(M.flaeche_km2.deutschland > 350000 && M.flaeche_km2.deutschland < 362000 && M.flaeche_km2.streifen_500m_ohne_ausschluss > 10000, 'Flächen plausibel');
+  console.log('solarflaeche ok:', bb.ergebnis, bb.umspannwerk.entfernung_km, M.flaeche_km2);
 }

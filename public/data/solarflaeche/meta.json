@@ -1,0 +1,70 @@
+{
+ "raster": {
+  "crs": "EPSG:3035",
+  "x0": 4031000,
+  "y0": 2689000,
+  "zelle_m": 100,
+  "spalten": 6720,
+  "zeilen": 8640,
+  "block": 100
+ },
+ "bits": {
+  "streifen_500m": 1,
+  "streifen_200m": 2,
+  "benachteiligt": 4,
+  "schutzgebiet": 8,
+  "truppenuebungsplatz": 16,
+  "wald": 32,
+  "gewaesser": 64,
+  "siedlung": 128
+ },
+ "benachteiligt_laender": [
+  "Brandenburg",
+  "Nordrhein-Westfalen",
+  "Saarland"
+ ],
+ "flaeche_km2": {
+  "streifen_500m_ohne_ausschluss": 30805,
+  "streifen_200m_ohne_ausschluss": 15920,
+  "benachteiligt_ohne_ausschluss": 17040,
+  "deutschland": 357151
+ },
+ "bloecke": 3868,
+ "umspannwerke": 4885,
+ "quellen": [
+  {
+   "name": "BKG, Digitales Landschaftsmodell 1:250.000 (DLM250): Autobahnen, Bahnstrecken, Wald, Gewässer, Siedlung, Schutzgebiete",
+   "lizenz": "dl-de/by-2-0",
+   "vermerk": "© GeoBasis-DE / BKG (2025)",
+   "url": "https://daten.gdz.bkg.bund.de/produkte/dlm/dlm250/aktuell/dlm250.utm32s.shape.ebenen.zip"
+  },
+  {
+   "name": "BKG, Verwaltungsgebiete 1:250.000 (VG250): Staatsgebiet",
+   "lizenz": "dl-de/by-2-0",
+   "vermerk": "© GeoBasis-DE / BKG (2025)",
+   "url": "https://daten.gdz.bkg.bund.de/produkte/vg/vg250_ebenen_0101/aktuell/vg250_01-01.utm32s.gpkg.ebenen.zip"
+  },
+  {
+   "name": "Land Brandenburg: Benachteiligtes Gebiet",
+   "lizenz": "dl-de/by-2-0",
+   "url": "https://data.geobasis-bb.de/geofachdaten/Landwirtschaft/bengeb.zip"
+  },
+  {
+   "name": "Land Nordrhein-Westfalen: Landwirtschaftlich benachteiligte Gebiete",
+   "lizenz": "dl-de/by-2-0",
+   "url": "https://www.opengeodata.nrw.de/produkte/umwelt_klima/bodennutzung/landwirtschaft/BENA_EPSG25832_Shape.zip"
+  },
+  {
+   "name": "Saarland: benachteiligte Gebiete je Gemeinde (2023)",
+   "lizenz": "CC BY 4.0",
+   "url": "https://geoportal.saarland.de/arcgis/services/Internet/Landwirtschaft/MapServer/WFSServer?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=Landwirtschaft:ben_Gebiete_Gde_2023"
+  },
+  {
+   "name": "OpenStreetMap: Umspannwerke ab 110 kV",
+   "lizenz": "ODbL 1.0",
+   "vermerk": "© OpenStreetMap-Mitwirkende"
+  }
+ ],
+ "abruf": "2026-12-17",
+ "hinweis": "Vorprüfung auf einem 100-m-Raster aus Übersichtsdaten (1:250.000), keine Aussage über Genehmigung, Förderung, Zuschlag oder Netzanschluss. Streifen ab der Achse von Autobahnen und Bahnstrecken gemessen (das EEG misst ab dem äußeren Fahrbahnrand); als Schienenwege zählen alle Eisenbahnstrecken. Abgezogen sind Naturschutzgebiete, Nationalparke, Biosphärenreservate, Truppenübungsplätze, Wald, Gewässer und Siedlungsflächen. Nicht abgezogen: FFH- und Vogelschutzgebiete, Landschaftsschutzgebiete, gesetzlich geschützte Biotope, Überschwemmungsgebiete, Hangneigung; die Prüfung am Punkt nennt Schutzgebiete und Überschwemmungsgebiete. Benachteiligte Gebiete gibt es offen nur für Brandenburg, Nordrhein-Westfalen und das Saarland; ob ein Land Solarparks dort fördert, regelt seine Verordnung."
+}
