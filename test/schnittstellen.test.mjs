@@ -26,7 +26,7 @@ const ort = await import('../functions/api/v1/ort.js');
   assert.equal(uebersicht('https://example.test').schnittstellen.length, ENDPUNKTE.length);
   // Felder aus dem Verzeichnis müssen in der Antwort vorkommen (nur Schnittstellen, die ohne fremde Dienste antworten)
   const hat = (obj, pfad) => { let c = [obj]; for (const t of pfad.split('.')) { const arr = t.endsWith('[]'), k = t.replace('[]', ''); c = c.flatMap((x) => { if (x == null || x === 'leer') return x === 'leer' ? ['leer'] : []; const v = x[k]; return v === undefined ? [] : arr ? (Array.isArray(v) ? (v.length ? [v[0]] : ['leer']) : []) : [v]; }); if (!c.length) return false; } return true; };
-  const lokal = ['/api/v1/kreise', '/api/v1/bauprojekte', '/api/status', '/api/v1/vergabe', '/api/v1/energie', '/api/v1/haltestellen', '/api/v1/unfaelle', '/api/v1/gitter', '/api/v1/punkt', '/api/v1/kreis/{ags}', '/api/v1/quellen', '/api/v1/baupreise', '/api', '/api/openapi.json', '/api/v1/feed/vergabe', '/api/v1/feed/fristen', '/api/v1/gemeinde', '/api/v1/gemeinden', '/api/v1/breitband', '/api/v1/wuensche', '/api/v1/angebote', '/api/v1/mietenstufe', '/api/v1/fahrzeiten'];
+  const lokal = ['/api/v1/kreise', '/api/v1/bauprojekte', '/api/status', '/api/v1/vergabe', '/api/v1/energie', '/api/v1/haltestellen', '/api/v1/unfaelle', '/api/v1/gitter', '/api/v1/punkt', '/api/v1/kreis/{ags}', '/api/v1/quellen', '/api/v1/baupreise', '/api', '/api/openapi.json', '/api/v1/feed/vergabe', '/api/v1/feed/fristen', '/api/v1/gemeinde', '/api/v1/gemeinden', '/api/v1/breitband', '/api/v1/wuensche', '/api/v1/angebote', '/api/v1/mietenstufe', '/api/v1/fahrzeiten', '/api/v1/abgeordnete'];
   for (const p of lokal) { const e = ENDPUNKTE.find((x) => x.pfad === p), f = dateien.find((d) => pfadVon(d) === p), mod = await import('../functions/api/' + f);
     const res = await mod.onRequestGet(ctx(beispiel(e), p.includes('{ags}') ? { ags: '02000' } : {})); assert.equal(res.status, 200, p);
     assert.equal(res.headers.get('access-control-allow-origin'), '*', p + ' ohne CORS');
@@ -411,4 +411,18 @@ const ort = await import('../functions/api/v1/ort.js');
   assert.ok(/Quellenangabe gestattet/.test(M.lizenz) && M.werte.every((w) => w.jahr && w.beschreibung), 'Bedingung und Beschreibung je Kennzahl');
   assert.equal((await m.onRequestGet(ctx('/api/v1/fahrzeiten?lat=40&lon=10'))).status, 400);
   console.log('fahrzeiten ok:', gr.gemeinde, H(gr, 'hausarzt').minuten, ru.gemeinde, H(ru, 'notaufnahme').minuten);
+}
+// Abgeordnete: Wahlkreis am Punkt, Direktmandat oder ausdrücklicher Hinweis, Stimmen je Abstimmung, nur Angaben zum Mandat
+{ const m = await import('../functions/api/v1/abgeordnete.js'), M = JSON.parse(lesen(new URL('../public/data/abgeordnete/meta.json', import.meta.url), 'utf8'));
+  const ab = async (la, lo) => (await m.onRequestGet(ctx(`/api/v1/abgeordnete?lat=${la}&lon=${lo}`))).json();
+  const hh = await ab(53.5503, 9.9354), mu = await ab(48.1372, 11.5755), see = await ab(54.5, 7.0);
+  assert.ok(hh.gefunden && hh.wahlkreis.nummer === 19 && /Altona/.test(hh.wahlkreis.name), 'Hamburg-Altona');
+  assert.ok(mu.gefunden && mu.wahlkreis.land === 'Bayern' && (mu.direktmandat || mu.ohne_direktmandat), 'München: Direktmandat oder Hinweis');
+  const alle = [hh.direktmandat, ...hh.weitere_abgeordnete].filter(Boolean);
+  assert.ok(alle.length && alle.every((a) => a.stimmen.length === hh.abstimmungen.length && a.fraktion && /^https:\/\/www\.abgeordnetenwatch\.de\//.test(a.link)), 'Stimmen und Link je Abgeordnetem');
+  assert.ok(!see.gefunden && see.grund, 'Meer: kein Wahlkreis');
+  assert.equal(Object.keys(M.wahlkreise).length, 299); assert.ok(M.abgeordnete.length >= 600 && M.abgeordnete.length <= 640, 'Zahl der Abgeordneten');
+  assert.ok(M.abgeordnete.every((a) => Object.keys(a).every((k) => ['name', 'fraktion', 'wahlkreis', 'mandat', 'landesliste', 'link', 'stimmen'].includes(k))), 'nur Angaben zum Mandat');
+  assert.ok(M.quellen.some((q) => q.lizenz === 'CC0 1.0') && M.quellen.some((q) => /Namensnennung/.test(q.lizenz)), 'Lizenzen');
+  console.log('abgeordnete ok:', hh.wahlkreis.name, hh.direktmandat && hh.direktmandat.name, mu.wahlkreis.name);
 }
