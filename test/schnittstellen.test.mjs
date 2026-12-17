@@ -440,3 +440,8 @@ const ort = await import('../functions/api/v1/ort.js');
   assert.ok(M.flaeche_km2.deutschland > 350000 && M.flaeche_km2.deutschland < 362000 && M.flaeche_km2.streifen_500m_ohne_ausschluss > 10000, 'Flächen plausibel');
   console.log('solarflaeche ok:', bb.ergebnis, bb.umspannwerk.entfernung_km, M.flaeche_km2);
 }
+{ const m = await import('../lib/solarflaeche.js');
+  const ffh = async () => new Response(JSON.stringify({ features: [{ layerName: 'Fauna_Flora_Habitat_Gebiete', properties: { name: 'Testgebiet' } }] }), { status: 200 });
+  const s = await m.solarflaecheAm(ctx('/api/v1/solarflaeche'), 13.11, 52.013, ffh);
+  assert.ok(s.ergebnis === 'kulisse_mit_ausschluss' && s.ausschluesse_am_punkt.length && /FFH/.test(s.ergebnis_text), 'FFH-Gebiet am Punkt ist Ausschluss: ' + s.ergebnis_text);
+}
