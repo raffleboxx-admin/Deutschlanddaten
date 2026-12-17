@@ -1,8 +1,8 @@
 {
- "stand": "2026-12-16",
+ "stand": "2026-12-17",
  "hinweis": "Im Repo gemessen: die Schnittstelle eines Themas mit ihren Dateien in lib/ und die Skripte, die ihre Daten aufbereiten (tools/). Dienste = verschiedene fremde Rechner, die dieser Code anfragt. Änderungen = Commits an diesen Dateien seit Projektbeginn (8. Dezember 2026). Arbeitszeit ist nicht erfasst.",
  "gesamt": {
-  "themen": 58,
+  "themen": 59,
   "fremde_rechner": 100,
   "abfragearten": [
    "WMS",
@@ -30,10 +30,10 @@
    "ODbL",
    "GeoNutzV"
   ],
-  "code_kb": 761,
-  "quellen": 118,
+  "code_kb": 765,
+  "quellen": 119,
   "bildebenen_dienste": 84,
-  "commits": 273
+  "commits": 280
  },
  "themen": [
   {
@@ -170,6 +170,38 @@
     "CC BY 4.0"
    ],
    "commits": 3
+  },
+  {
+   "id": "fahrzeiten",
+   "ids": [
+    "fahrzeiten"
+   ],
+   "name": "Pkw-Fahrzeit zu Hausarzt und Notaufnahme (Gemeinde)",
+   "gruppe": "Wohnen und Umfeld",
+   "pfad": "/api/v1/fahrzeiten",
+   "dateien": [
+    "functions/api/v1/fahrzeiten.js",
+    "lib/fahrzeiten.js"
+   ],
+   "aufbereitung": [
+    "fahrzeiten"
+   ],
+   "code_kb": 2.7,
+   "aufbereitung_kb": 7.6,
+   "zeilen": 191,
+   "dienste": 1,
+   "dienste_live": 0,
+   "dienste_aufbereitung": 1,
+   "rechner": [
+    "deutschlandatlas.bund.de"
+   ],
+   "abfragearten": [
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [],
+   "lizenzen": [],
+   "commits": 1
   },
   {
    "id": "mietenstufe",
