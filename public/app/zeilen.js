@@ -17,7 +17,7 @@ export function daten(a, neu) {
   const k = a.lat.toFixed(5) + ',' + a.lon.toFixed(5);
   if (!DATEN.has(k)) {
     const q = 'lat=' + a.lat.toFixed(5) + '&lon=' + a.lon.toFixed(5), q4 = 'lat=' + a.lat.toFixed(4) + '&lon=' + a.lon.toFixed(4);
-    const D = { offen: 7, warte: [] }, T = { O: 'ort?' + q4, L: 'laerm?' + q, ST: 'standort?' + q4, WR: 'wasserrecht?' + q, B: 'bodenrichtwert?' + q, G: 'gruen?' + q, MS: 'mietenstufe?' + q, FZ: 'fahrzeiten?' + q };
+    const D = { offen: 7, warte: [] }, T = { O: 'ort?' + q4, L: 'laerm?' + q, ST: 'standort?' + q4, WR: 'wasserrecht?' + q, B: 'bodenrichtwert?' + q, G: 'gruen?' + q, MS: 'mietenstufe?' + q, FZ: 'fahrzeiten?' + q, AB: 'abgeordnete?' + q };
     for (const [x, u] of Object.entries(T)) hol('api/v1/' + u).then((j) => { D[x] = j; D.offen--; D.warte.forEach((f) => f()); });
     DATEN.set(k, D);
   }
@@ -55,7 +55,7 @@ const laerm = (x, art) => { if (!x || x.fehler) return nicht; if (art === 'stras
 // Pkw-Fahrzeit der Gemeinde aus v1/fahrzeiten (Deutschlandatlas), mit Deutschlandmittel
 const fz = (D, id) => { const f = D.FZ; if (!f) return { t: '…' }; if (f.fehler) return nicht; const w = f.gefunden && f.werte.find((x) => x.id === id);
   return w && w.minuten != null ? { t: zahl(w.minuten, 1) + ' Min.', s: 'Gemeindemittel; Deutschland ' + zahl(w.deutschland_minuten, 1) + ' Min.' } : { t: '–' }; };
-export const QUELLE = {"Straßenlärm": "Lärmkartierung der Länder", "Schienenlärm": "Eisenbahn-Bundesamt", "Hochwassergefahrenfläche": "Hochwassergefahrenkarten der Länder", "Festgesetztes Überschwemmungsgebiet": "Wasserbehörden der Länder", "Starkregen (100 mm in einer Stunde)": "BKG, Starkregenhinweiskarte", "Radon-Vorsorgegebiet": "Länder, Radonvorsorgegebiete", "Bodenrichtwert": "Gutachterausschüsse", "Unfälle mit Verletzten, 300 m, 3 Jahre": "Unfallatlas", "Nettokaltmiete (Zensus 2022)": "Zensus 2022", "Leerstand (Zensus 2022)": "Zensus 2022", "Gigabit im Festnetz": "Breitbandatlas", "5G im Freien": "Mobilfunk-Monitoring BNetzA", "Nächste Haltestelle": "DELFI-Fahrplan, gtfs.de", "Abfahrten am Werktag, 1 km": "DELFI-Fahrplan, gtfs.de", "Gemeinde": "Statistische Ämter", "Grundsteuer B, Hebesatz": "Statistische Ämter", "Wohngeld-Mietenstufe": "Wohngeldverordnung", "Mit dem Auto zum Hausarzt": "Deutschlandatlas", "Mit dem Auto zur Notaufnahme": "Deutschlandatlas", "Mit dem Auto zur Apotheke": "Deutschlandatlas", "Heiße Tage im Jahr (1991–2020)": "DWD", "Park oder Grünfläche ab 1 ha": "OpenStreetMap, 100-m-Raster", "Wald ab 1 ha": "OpenStreetMap, 100-m-Raster"};
+export const QUELLE = {"Straßenlärm": "Lärmkartierung der Länder", "Schienenlärm": "Eisenbahn-Bundesamt", "Hochwassergefahrenfläche": "Hochwassergefahrenkarten der Länder", "Festgesetztes Überschwemmungsgebiet": "Wasserbehörden der Länder", "Starkregen (100 mm in einer Stunde)": "BKG, Starkregenhinweiskarte", "Radon-Vorsorgegebiet": "Länder, Radonvorsorgegebiete", "Bodenrichtwert": "Gutachterausschüsse", "Unfälle mit Verletzten, 300 m, 3 Jahre": "Unfallatlas", "Nettokaltmiete (Zensus 2022)": "Zensus 2022", "Leerstand (Zensus 2022)": "Zensus 2022", "Gigabit im Festnetz": "Breitbandatlas", "5G im Freien": "Mobilfunk-Monitoring BNetzA", "Nächste Haltestelle": "DELFI-Fahrplan, gtfs.de", "Abfahrten am Werktag, 1 km": "DELFI-Fahrplan, gtfs.de", "Gemeinde": "Statistische Ämter", "Grundsteuer B, Hebesatz": "Statistische Ämter", "Wohngeld-Mietenstufe": "Wohngeldverordnung", "Bundestagswahlkreis": "Bundeswahlleiterin, abgeordnetenwatch.de", "Mit dem Auto zum Hausarzt": "Deutschlandatlas", "Mit dem Auto zur Notaufnahme": "Deutschlandatlas", "Mit dem Auto zur Apotheke": "Deutschlandatlas", "Heiße Tage im Jahr (1991–2020)": "DWD", "Park oder Grünfläche ab 1 ha": "OpenStreetMap, 100-m-Raster", "Wald ab 1 ha": "OpenStreetMap, 100-m-Raster"};
 export const OSM = 'OpenStreetMap';
 export const ZEILEN = [
   ['Zu dieser Adresse, aus amtlichen Daten'],
@@ -92,6 +92,8 @@ export const ZEILEN = [
   ['Gemeinde', (D) => { const g = D.O.gemeinde; return g && g.gefunden ? { t: g.name, s: D.O.kreis && D.O.kreis.name !== g.name ? D.O.kreis.name : '' } : { t: D.O.kreis ? D.O.kreis.name : '–' }; }],
   ['Wohngeld-Mietenstufe', (D) => { const m = D.MS; if (!m) return { t: '…' }; if (m.fehler || !m.gefunden || !m.mietenstufe) return m.fehler ? nicht : { t: '–' }; const n = m.mietenstufe_2027;
     return { t: m.mietenstufe.stufe + ' von VII', s: (n ? 'ab 2027 laut Entwurf ' + n.stufe + '; ' : '') + (m.mietenstufe.gilt_fuer.startsWith('Kreis') ? 'Stufe des Kreises' : 'Gemeinde einzeln eingestuft') }; }],
+  ['Bundestagswahlkreis', (D) => { const a = D.AB; if (!a) return { t: '…' }; if (a.fehler) return nicht; if (!a.gefunden) return { t: '–' };
+    return { t: a.wahlkreis.nummer + ' ' + a.wahlkreis.name, s: a.direktmandat ? a.direktmandat.name + ' (' + a.direktmandat.fraktion + ')' : 'kein Direktmandat' }; }],
   ['Mit dem Auto zum Hausarzt', (D) => fz(D, 'hausarzt')],
   ['Mit dem Auto zur Notaufnahme', (D) => fz(D, 'notaufnahme')],
   ['Mit dem Auto zur Apotheke', (D) => fz(D, 'apotheke')],

@@ -35,6 +35,7 @@ export const THEMEN = [
   ['bodenrichtwert', 'Bodenrichtwert', 'Grundstück und Planung', '/api/v1/bodenrichtwert', (j) => abg(j, (j.werte || []).length > 0)],
   ['immobilienrichtwert', 'Immobilienrichtwert (Kaufpreis je m² Wohnfläche)', 'Grundstück und Planung', '/api/v1/immobilienrichtwert', (j) => abg(j, (j.werte || []).length > 0)],
   ['wohnlage', 'Wohnlage nach Mietspiegel', 'Grundstück und Planung', '/api/v1/wohnlage', (j) => abg(j, !!j.gefunden)],
+  ['abgeordnete', 'Bundestagswahlkreis und Abgeordnete', 'Gemeinde und Kreis', '/api/v1/abgeordnete', (j) => (j.gefunden ? ['ja', 'WK ' + j.wahlkreis.nummer + (j.direktmandat ? '' : ', ohne Direktmandat')] : ['fehlt', j.grund || ''])],
   ['fahrzeiten', 'Pkw-Fahrzeit zu Hausarzt und Notaufnahme (Gemeinde)', 'Wohnen und Umfeld', '/api/v1/fahrzeiten', (j) => (j.gefunden ? ['ja', 'Hausarzt ' + ((j.werte.find((w) => w.id === 'hausarzt') || {}).minuten ?? '–') + ' Min.'] : ['fehlt', j.grund || ''])],
   ['mietenstufe', 'Wohngeld-Mietenstufe der Gemeinde', 'Grundstück und Planung', '/api/v1/mietenstufe', (j) => (j.gefunden ? ['ja', 'Stufe ' + j.mietenstufe.stufe] : ['fehlt', j.grund || ''])],
   ['bebauungsplan', 'Bebauungsplan', 'Grundstück und Planung', '/api/v1/bebauungsplan', (j) => abg(j, j.anzahl > 0)],
@@ -137,7 +138,7 @@ export const BLICKWINKEL = [
   ['energie', 'Energieberater und Installateure', 'Geht Erdwärme, gibt es ein Wärmenetz, wie alt und wie beheizt sind die Gebäude?',
     ['waerme', 'solar', 'regionalplan', 'gebaeude', 'energie', 'standort.geologie', 'grundwasser', 'wasserrecht', 'boden']],
   ['presse', 'Redaktionen und Kommunen', 'Wie steht die Gemeinde da, wo wird gebaut und vergeben, wo passieren Unfälle?',
-    ['gemeinde', 'kennzahlen', 'wirtschaft', 'unfaelle', 'gitter', 'gebaeude', 'vergabe', 'ort.baustellen', 'schulen', 'wahl', 'radzaehlung', 'angebote', 'mietenstufe', 'fahrzeiten']],
+    ['gemeinde', 'kennzahlen', 'wirtschaft', 'unfaelle', 'gitter', 'gebaeude', 'vergabe', 'ort.baustellen', 'schulen', 'wahl', 'radzaehlung', 'angebote', 'mietenstufe', 'fahrzeiten', 'abgeordnete']],
 ];
 const DA = new Set(['ja', 'leer']);
 // Einwohner je Land aus den Kreisdaten des Projekts (Summe der Kreise; Grundlage der Häufigkeitszahlen, Zensus 2022)

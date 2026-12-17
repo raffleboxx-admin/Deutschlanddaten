@@ -24,6 +24,7 @@ export const THEMEN = [
   { id: 'bauwetter', name: 'Bauwetter', worte: ['bauwetter', 'frost', 'betonier'], ziel: ['bau', 'baub'], beispiel: 'Bauwetter Rostock' },
   { id: 'baugrund', name: 'Baugrund, Grundwasser, Altlasten', worte: ['baugrund', 'boden', 'grundwasser', 'altlast', 'bohrung', 'geologie', 'erdwaerme', 'radon', 'erdfall', 'erdfaelle'], ziel: ['bau', 'baub'], beispiel: 'Grundwasser Hamburg-Wilhelmsburg' },
   { id: 'planung', name: 'Bebauungsplan, Flurstück, Denkmal', worte: ['bebauungsplan', 'bebauungsplaene', 'b-plan', 'bplan', 'flurstueck', 'denkmal', 'denkmaeler', 'denkmalschutz', 'bauen', 'baurecht', 'satzung'], ziel: ['bau', 'baub'], beispiel: 'Bebauungsplan Frankfurt Sachsenhausen' },
+  { id: 'abgeordnete', name: 'Wer vertritt mich im Bundestag', worte: ['abgeordnet', 'wahlkreis', 'bundestag', 'mdb', 'volksvertret', 'direktmandat', 'politiker'], ziel: ['ort', 'abgf'], beispiel: 'Abgeordnete Wahlkreis Leipzig' },
   { id: 'fahrzeiten', name: 'Fahrzeit zu Arzt, Notaufnahme, Schule', worte: ['fahrzeit', 'erreichbar', 'erreichbarkeit', 'notaufnahme', 'notfallambulanz', 'luftrettung', 'rettungshubschrauber'], ziel: ['ort', 'fzf'], beispiel: 'Fahrzeit zur Notaufnahme in Prenzlau' },
   { id: 'angebote', name: 'Freie Flächen, Leerstand, Versteigerungen', worte: ['zwangsversteiger', 'versteigerung', 'gewerbeflaech', 'gewerbegrundstueck', 'ladenlokal', 'ladenflaech', 'gewerbeimmobil', 'insolvenzimmobil', 'immobilienangebot', 'bundesimmobil', 'baugrundstueck', 'bauplatz', 'bauplaetze', 'grundstueck kaufen'], ziel: ['ort', 'angf'], beispiel: 'Gewerbeflächen in Grevenbroich' },
   { id: 'baustellen', name: 'Baustellen und Sperrungen', worte: ['baustelle', 'sperrung', 'umleitung', 'stau'], ziel: ['ort', 's-bst'], beispiel: 'Baustellen in München' },
@@ -37,7 +38,7 @@ const hinten = (k, s) => s.length >= 5 && [...Array(4).keys()].some((n) => { con
 const themaZu = (k) => { const t = THEMEN.find((x) => x.worte.some((s) => vorn(k, s))); if (t) return [t, false]; const h = THEMEN.find((x) => x.worte.some((s) => hinten(k, s))); return h ? [h, true] : [null, false]; };
 
 // Wörter, die in Fragen nur verbinden; sie gehören weder zum Thema noch zum Ort
-const FUELL = new Set(['in', 'im', 'am', 'an', 'auf', 'bei', 'beim', 'der', 'die', 'das', 'den', 'dem', 'des', 'wie', 'was', 'wo', 'welche', 'welcher', 'welches', 'gibt', 'es', 'ist', 'sind', 'hat', 'haben', 'viele', 'viel', 'gut', 'hoch', 'meiner', 'meinem', 'mein', 'meine', 'nähe', 'naehe', 'umgebung', 'für', 'fuer', 'von', 'zu', 'zum', 'zur', 'und', 'oder', 'mit', 'ein', 'eine', 'einer', 'kann', 'ich', 'man', 'wird', 'aktuell', 'jetzt', 'heute', 'hier', 'dort', 'gerade', 'haeuser', 'pro', 'je', 'durchschnittlich', 'wieviele', 'wieviel', 'gibts', 'sagt', 'zeige', 'zeig', 'mir', 'bitte', 'liegt', 'gilt', 'darf']);
+const FUELL = new Set(['wer', 'wen', 'vertritt', 'mich', 'uns', 'unser', 'unsere', 'in', 'im', 'am', 'an', 'auf', 'bei', 'beim', 'der', 'die', 'das', 'den', 'dem', 'des', 'wie', 'was', 'wo', 'welche', 'welcher', 'welches', 'gibt', 'es', 'ist', 'sind', 'hat', 'haben', 'viele', 'viel', 'gut', 'hoch', 'meiner', 'meinem', 'mein', 'meine', 'nähe', 'naehe', 'umgebung', 'für', 'fuer', 'von', 'zu', 'zum', 'zur', 'und', 'oder', 'mit', 'ein', 'eine', 'einer', 'kann', 'ich', 'man', 'wird', 'aktuell', 'jetzt', 'heute', 'hier', 'dort', 'gerade', 'haeuser', 'pro', 'je', 'durchschnittlich', 'wieviele', 'wieviel', 'gibts', 'sagt', 'zeige', 'zeig', 'mir', 'bitte', 'liegt', 'gilt', 'darf']);
 
 export const klein = (s) => String(s).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
 
@@ -48,6 +49,8 @@ export function verstehen(text) {
   // „Wie weit / wie lange … zum Hausarzt“: Frage nach der Fahrzeit, auch wenn danach ein Ziel wie Hausarzt oder Apotheke folgt
   const fz = /\bwie\s+(weit|lange)\b|\bfahrzeit/i.test(String(text || '')) ? THEMEN.find((t) => t.id === 'fahrzeiten') : null;
   if (fz) thema = fz;
+  // „Wer vertritt mich …“: Frage nach den Abgeordneten
+  if (!thema && /\bwer\s+vertritt\b/i.test(String(text || ''))) thema = THEMEN.find((t) => t.id === 'abgeordnete');
   for (const w of teile) {
     const k = klein(w).replace(/[,()]/g, '');
     if (fz && /^(weit|lange|dauert|brauche|braucht|fahre|faehrt|fahrt|auto|pkw|minuten)$/.test(k)) continue;

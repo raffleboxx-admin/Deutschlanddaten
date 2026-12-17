@@ -251,3 +251,22 @@ Wunsch des Nutzers, nach der Recherche `docs/recherche/neue-daten-2026-12.md`.
   - Antwortzeile in `antwort.js` (Kennzahl nach dem Wort der Frage, Register `FZWORT`).
   - Adressvergleich: Hausarzt, Notaufnahme und Apotheke.
 - **Stand am 17.12.2026:** 11.186 Gemeindeschlüssel mit Werten, 98 bis 99 % der heutigen Gemeinden je Kennzahl. Deutschlandmittel (einwohnergewichtet): Hausarzt 3,1 Min., Apotheke 4,0, Notaufnahme 11,1.
+
+## Wer vertritt mich im Bundestag (1.167.0, 17. Dezember 2026)
+
+Wunsch des Nutzers, nach der Recherche `docs/recherche/neue-daten-2026-12.md`.
+
+- **Daten:** `python3 tools/abgeordnete/build.py [ordner]` schreibt `public/data/abgeordnete/`.
+  - Grenzen: Wahlkreisgrenzen der Bundestagswahl 2025 (Bundeswahlleiterin, VG250-Grundlage, WGS84), mit `ogr2ogr -simplify 0.0001` auf rund 10 m vereinfacht, je Wahlkreis `wk/NNN.json` (Ringe als flache Listen), gebündelt (`BUENDEL`, Präfix 2, 30 Pakete).
+  - Abgeordnete und Abstimmungen: abgeordnetenwatch.de-API (Wahlperiode 161 = Bundestag 2025 bis 2029). Alle laufenden Mandate (630), Wahlkreis, in dem sie kandidiert haben (609), Art des Mandats (Direktmandat, Landesliste, nachgerückt), Fraktion, Profil-Link, Stimmen bei den letzten acht namentlichen Abstimmungen.
+  - Das Skript bricht ab, wenn die API eine andere Lizenz als CC0 1.0 meldet oder die Wahlkreisdatei keine Datenlizenz Deutschland nennt.
+  - `--nur-abgeordnete` übernimmt die Grenzen und erneuert nur Mandate und Abstimmungen (wöchentlich im Daten-Workflow, ohne GDAL).
+- **Schnittstelle:** `v1/abgeordnete` (`lib/abgeordnete.js`).
+  - Wahlkreis über die Rahmen in `meta.json`, dann Punkt in Fläche über die Grenzen der Kandidaten.
+  - Antwort: `direktmandat` oder `ohne_direktmandat` mit Erklärung (Wahlrecht 2023: Zweitstimmendeckung; Stand 17.12.2026: 272 von 299 Wahlkreisen mit Direktmandat), `weitere_abgeordnete`, `abstimmungen`.
+- **Seite:**
+  - Zeile `#rabg` „Bundestag, Wahlkreis …“ (Gruppe Gemeinde).
+  - Abschnitt `#abgf` mit Liste und Abstimmungstabelle (Spalte je Abgeordneter, Nachname).
+  - Suchthema `abgeordnete`; „Wer vertritt mich …“ erkennt `verstehen()` ausdrücklich.
+  - Antwortzeile in `antwort.js`, Zeile im Adressvergleich.
+- **Grenzen:** Nur Bundestag. Abgeordnete ohne Wahlkreiskandidatur (21) erscheinen an keinem Ort. Keine Fotos oder Lebensläufe, keine Bewertung.

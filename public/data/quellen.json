@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle. Quellen mit nutzung \"nur nicht kommerziell\" dürfen nur nicht kommerziell genutzt werden (Bedingung in nutzungsbedingung); die Schnittstelle gibt sie nur mit nutzung=nichtkommerziell aus.",
- "anzahl": 119,
+ "anzahl": 120,
  "quellen": [
   {
    "id": "vergabe",
@@ -848,6 +848,18 @@
    "stand": "31. Dezember 2025 (erschienen im Dezember 2026), jährlich",
    "verarbeitung": "Übernommen sind alle Krankenhausstandorte des Tabellenblatts KHV mit Anschrift, Träger, Art der Zulassung, Stufe der allgemeinen Notfallversorgung, speziellen Notfallmodulen, aufgestellten Betten und den Betten je Fachabteilung (die zwölf größten). Vorsorge- und Rehabilitationseinrichtungen bleiben weg. Das Verzeichnis nennt keine Koordinaten: Die Seite sucht deshalb nahe dem Mittelpunkt der Postleitzahl (Ausdehnung des Gebiets plus 2 km) ein Krankenhaus gleichen Namens in OpenStreetMap; das gelingt für knapp die Hälfte der Standorte. Für die übrigen gilt der Mittelpunkt der Postleitzahl, und die Schnittstelle sagt das im Feld lage.",
    "grenzen": "Entfernungen in Luftlinie; bei Lage nach Postleitzahl oft mehrere Kilometer ungenau. Ein Name kann in OpenStreetMap zu einem benachbarten Gebäude desselben Trägers gehören (zum Beispiel Tagesklinik und Hauptklinik). Die Notfallstufen geben den Stand der amtlichen Statistik wieder; ob eine Notaufnahme gerade geöffnet oder aufnahmebereit ist, sagen die Daten nicht. Im Notfall 112.",
+   "nutzung": "offen"
+  },
+  {
+   "id": "abgeordnete",
+   "titel": "Abgeordnete und Bundestagswahlkreise",
+   "gruppe": "An der Adresse",
+   "url": "https://www.bundeswahlleiterin.de/bundestagswahlen/2025/wahlkreiseinteilung/downloads.html",
+   "herausgeber": "Wahlkreise: Die Bundeswahlleiterin, Wahlkreiseinteilung für die Wahl zum 21. Deutschen Bundestag (Geometrie auf Grundlage VG250 © GeoBasis-DE / BKG, Wahlkreisnamen). Abgeordnete, Fraktionen und namentliche Abstimmungen: abgeordnetenwatch.de (Parlamentwatch e. V.)",
+   "lizenz": "Wahlkreise: Datenlizenz Deutschland – Namensnennung – Version 2.0 (Kopf der Datei der Wahlkreisnamen). abgeordnetenwatch.de: CC0 1.0 (Feld „licence“ jeder Antwort der Schnittstelle; die Seite „Werte und Haltung“ nennt ODbL, beides offen)",
+   "stand": "Wahlkreise Stand 2024 (Wahl 2025). Abgeordnete mit laufendem Mandat und die letzten acht namentlichen Abstimmungen zum Abrufdatum in /data/abgeordnete/meta.json.",
+   "verarbeitung": "Grenzen vereinfacht auf rund 10 m. Zum Wahlkreis gehören die Abgeordneten, die dort kandidiert haben: Direktmandat, über die Landesliste oder nachgerückt. Übernommen werden nur Name, Fraktion, Mandat, Landesliste, Link und Stimmen; keine Fotos oder Lebensläufe.",
+   "grenzen": "Nur Bundestag; Landtage und Europaparlament fehlen noch. An Wahlkreisgrenzen kann wegen der Vereinfachung der Nachbarwahlkreis gelten. Abgeordnete, die in keinem Wahlkreis kandidiert haben (21 von 630), erscheinen bei keinem Ort. „Nicht abgegeben“ heißt nur, dass keine Stimme verzeichnet ist, nicht warum.",
    "nutzung": "offen"
   },
   {

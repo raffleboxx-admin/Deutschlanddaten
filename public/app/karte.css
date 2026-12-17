@@ -236,3 +236,4 @@ details.fold.aufan{outline:2px solid var(--glow);outline-offset:2px;border-radiu
 /* Handy mit gewähltem Ort: Karte bleibt oben stehen (44 % der Höhe), Antwort und Auskunft laufen darunter */
 @media (max-width:900px){.app.adr .stage{position:sticky;top:0;z-index:30;min-height:0}.app.adr .stage .layers{display:none}.app.adr .mapwrap{height:44svh;max-height:none}.app.adr .file{scroll-margin-top:44svh;position:relative;z-index:1}.app.adr .file h2{font-size:30px}.app.adr .sunbar,.app.adr .metric{display:none}}
 @media (max-width:900px){.file .share{min-height:44px}}
+.vgl{overflow-x:auto}.vgl table th{overflow-wrap:anywhere;hyphens:auto}
