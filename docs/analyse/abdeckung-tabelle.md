@@ -7,6 +7,10 @@
 | Bodenrichtwert | – | ✓ | ✓ | – | ✓ | ✓ | ○/✓ | – | – | – | ✓ | ✓ | ✓/○ | ✓ | ✓ | ✓ | 11 |
 | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | – | – | – | ✓/○ | – | – | – | – | – | – | – | – | – | – | – | 1 |
 | Wohnlage nach Mietspiegel | – | ✓ | – | – | – | – | – | – | – | – | ○/✓ | – | – | – | – | – | 2 |
+| **Bau und Aufträge** | | | | | | | | | | | | | | | | | |
+| Freiflächen-Solar: Vorprüfung der Fläche | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 16 |
+| **Gemeinde und Kreis** | | | | | | | | | | | | | | | | | |
+| Bundestagswahlkreis und Abgeordnete | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 16 |
 | **Wohnen und Umfeld** | | | | | | | | | | | | | | | | | |
 | Pkw-Fahrzeit zu Hausarzt und Notaufnahme (Gemeinde) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 16 |
 | **Grundstück und Planung** | | | | | | | | | | | | | | | | | |
@@ -79,8 +83,8 @@
 | Mieter und Umziehende | Wie laut ist es, was gibt es in der Nähe, wie komme ich weg, wie schnell ist das Netz? | 72 % | 92 % | 83 % | 81 % | 86 % | 81 % | 75 % | 81 % | 83 % | 81 % | 97 % | 83 % | 75 % | 83 % | 75 % | 81 % | **83 %** |
 | Bauunternehmen | Wo gibt es Aufträge, kann ich morgen arbeiten, was steckt im Boden, wie komme ich hin? | 75 % | 81 % | 78 % | 63 % | 69 % | 50 % | 75 % | 78 % | 59 % | 63 % | 75 % | 81 % | 59 % | 72 % | 66 % | 63 % | **69 %** |
 | Architekten und Planungsbüros | Was gilt planungsrechtlich, welche Satzungen, welcher Baugrund, welche Wassergefahr? | 77 % | 92 % | 85 % | 69 % | 85 % | 54 % | 85 % | 65 % | 54 % | 69 % | 92 % | 92 % | 54 % | 65 % | 69 % | 62 % | **73 %** |
-| Energieberater und Installateure | Geht Erdwärme, gibt es ein Wärmenetz, wie alt und wie beheizt sind die Gebäude? | 78 % | 100 % | 89 % | 67 % | 89 % | 67 % | 89 % | 67 % | 78 % | 78 % | 89 % | 89 % | 56 % | 67 % | 78 % | 67 % | **79 %** |
-| Redaktionen und Kommunen | Wie steht die Gemeinde da, wo wird gebaut und vergeben, wo passieren Unfälle? | 86 % | 86 % | 79 % | 79 % | 79 % | 79 % | 79 % | 93 % | 86 % | 86 % | 86 % | 86 % | 79 % | 86 % | 79 % | 79 % | **83 %** |
+| Energieberater und Installateure | Geht Erdwärme, gibt es ein Wärmenetz, wie alt und wie beheizt sind die Gebäude? | 80 % | 100 % | 90 % | 70 % | 90 % | 70 % | 90 % | 70 % | 80 % | 80 % | 90 % | 90 % | 60 % | 70 % | 80 % | 70 % | **82 %** |
+| Redaktionen und Kommunen | Wie steht die Gemeinde da, wo wird gebaut und vergeben, wo passieren Unfälle? | 87 % | 87 % | 80 % | 80 % | 80 % | 80 % | 80 % | 93 % | 87 % | 87 % | 87 % | 87 % | 80 % | 87 % | 80 % | 80 % | **84 %** |
 
 Prozent = Anteil der Themen des Blickwinkels, zu denen an den zwei geprüften Orten des Landes Daten vorliegen (✓ oder ○); „gesamt“ gewichtet die Länder nach Einwohnern.
 
