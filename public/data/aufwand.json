@@ -2,7 +2,7 @@
  "stand": "2026-12-17",
  "hinweis": "Im Repo gemessen: die Schnittstelle eines Themas mit ihren Dateien in lib/ und die Skripte, die ihre Daten aufbereiten (tools/). Dienste = verschiedene fremde Rechner, die dieser Code anfragt. Änderungen = Commits an diesen Dateien seit Projektbeginn (8. Dezember 2026). Arbeitszeit ist nicht erfasst.",
  "gesamt": {
-  "themen": 59,
+  "themen": 61,
   "fremde_rechner": 100,
   "abfragearten": [
    "WMS",
@@ -30,10 +30,10 @@
    "ODbL",
    "GeoNutzV"
   ],
-  "code_kb": 765,
-  "quellen": 119,
+  "code_kb": 782,
+  "quellen": 121,
   "bildebenen_dienste": 84,
-  "commits": 280
+  "commits": 286
  },
  "themen": [
   {
@@ -170,6 +170,72 @@
     "CC BY 4.0"
    ],
    "commits": 3
+  },
+  {
+   "id": "solarflaeche",
+   "ids": [
+    "solarflaeche"
+   ],
+   "name": "Freiflächen-Solar: Vorprüfung der Fläche",
+   "gruppe": "Bau und Aufträge",
+   "pfad": "/api/v1/solarflaeche",
+   "dateien": [
+    "functions/api/v1/solarflaeche.js",
+    "lib/solarflaeche.js"
+   ],
+   "aufbereitung": [],
+   "code_kb": 7.6,
+   "aufbereitung_kb": 0,
+   "zeilen": 82,
+   "dienste": 0,
+   "dienste_live": 0,
+   "dienste_aufbereitung": 0,
+   "rechner": [],
+   "abfragearten": [
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [],
+   "lizenzen": [
+    "CC BY 4.0"
+   ],
+   "commits": 2
+  },
+  {
+   "id": "abgeordnete",
+   "ids": [
+    "abgeordnete"
+   ],
+   "name": "Bundestagswahlkreis und Abgeordnete",
+   "gruppe": "Gemeinde und Kreis",
+   "pfad": "/api/v1/abgeordnete",
+   "dateien": [
+    "functions/api/v1/abgeordnete.js",
+    "lib/abgeordnete.js"
+   ],
+   "aufbereitung": [
+    "abgeordnete"
+   ],
+   "code_kb": 3.9,
+   "aufbereitung_kb": 8.6,
+   "zeilen": 221,
+   "dienste": 2,
+   "dienste_live": 0,
+   "dienste_aufbereitung": 2,
+   "rechner": [
+    "www.abgeordnetenwatch.de",
+    "www.bundeswahlleiterin.de"
+   ],
+   "abfragearten": [
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [],
+   "lizenzen": [
+    "dl-de/by-2-0",
+    "CC0"
+   ],
+   "commits": 1
   },
   {
    "id": "fahrzeiten",
@@ -871,32 +937,47 @@
     "functions/api/v1/solar.js",
     "lib/solar.js"
    ],
-   "aufbereitung": [],
+   "aufbereitung": [
+    "solar"
+   ],
    "code_kb": 7.4,
-   "aufbereitung_kb": 0,
-   "zeilen": 67,
-   "dienste": 3,
+   "aufbereitung_kb": 16,
+   "zeilen": 319,
+   "dienste": 10,
    "dienste_live": 3,
-   "dienste_aufbereitung": 0,
+   "dienste_aufbereitung": 7,
    "rechner": [
     "api.hamburg.de",
+    "data.geobasis-bb.de",
+    "daten.gdz.bkg.bund.de",
+    "geoportal.saarland.de",
+    "maps.mail.ru",
+    "overpass-api.de",
+    "overpass.kumi.systems",
     "www.energieatlas.nrw.de",
+    "www.opengeodata.nrw.de",
     "www.wms.nrw.de"
    ],
    "abfragearten": [
     "WMS",
+    "WFS",
+    "ArcGIS-REST",
     "OGC-API",
     "eigene JSON-Schnittstelle",
     "aufbereitete Datei"
    ],
    "koordinatensysteme": [
+    "25832",
+    "3035",
     "4326"
    ],
    "lizenzen": [
     "dl-de/by-2-0",
-    "dl-de/zero-2-0"
+    "dl-de/zero-2-0",
+    "CC BY 4.0",
+    "ODbL"
    ],
-   "commits": 2
+   "commits": 3
   },
   {
    "id": "standort.geologie",
@@ -918,7 +999,7 @@
     "kostra",
     "ueberflutung"
    ],
-   "code_kb": 23.6,
+   "code_kb": 23.7,
    "aufbereitung_kb": 19.5,
    "zeilen": 513,
    "dienste": 6,
@@ -948,7 +1029,7 @@
     "CC BY 4.0",
     "GeoNutzV"
    ],
-   "commits": 14
+   "commits": 15
   },
   {
    "id": "emissionen",
