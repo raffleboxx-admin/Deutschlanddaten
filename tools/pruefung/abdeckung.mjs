@@ -35,6 +35,7 @@ export const THEMEN = [
   ['bodenrichtwert', 'Bodenrichtwert', 'Grundstück und Planung', '/api/v1/bodenrichtwert', (j) => abg(j, (j.werte || []).length > 0)],
   ['immobilienrichtwert', 'Immobilienrichtwert (Kaufpreis je m² Wohnfläche)', 'Grundstück und Planung', '/api/v1/immobilienrichtwert', (j) => abg(j, (j.werte || []).length > 0)],
   ['wohnlage', 'Wohnlage nach Mietspiegel', 'Grundstück und Planung', '/api/v1/wohnlage', (j) => abg(j, !!j.gefunden)],
+  ['fahrzeiten', 'Pkw-Fahrzeit zu Hausarzt und Notaufnahme (Gemeinde)', 'Wohnen und Umfeld', '/api/v1/fahrzeiten', (j) => (j.gefunden ? ['ja', 'Hausarzt ' + ((j.werte.find((w) => w.id === 'hausarzt') || {}).minuten ?? '–') + ' Min.'] : ['fehlt', j.grund || ''])],
   ['mietenstufe', 'Wohngeld-Mietenstufe der Gemeinde', 'Grundstück und Planung', '/api/v1/mietenstufe', (j) => (j.gefunden ? ['ja', 'Stufe ' + j.mietenstufe.stufe] : ['fehlt', j.grund || ''])],
   ['bebauungsplan', 'Bebauungsplan', 'Grundstück und Planung', '/api/v1/bebauungsplan', (j) => abg(j, j.anzahl > 0)],
   ['flurstueck', 'Flurstück', 'Grundstück und Planung', '/api/v1/flurstueck', (j) => abg(j, !!j.flurstueck)],
@@ -128,7 +129,7 @@ export const BLICKWINKEL = [
   ['kauf', 'Hauskäufer und Eigentümer', 'Was darf ich hier bauen, was ist der Boden wert, droht Wasser, wie werde ich heizen?',
     ['bodenrichtwert', 'immobilienrichtwert', 'bebauungsplan', 'flurstueck', 'denkmal', 'standort.hochwassergefahr', 'standort.starkregen', 'wasserrecht', 'altlasten', 'waerme', 'laerm.strasse', 'laerm.schiene', 'standort.radon', 'gebaeude']],
   ['miete', 'Mieter und Umziehende', 'Wie laut ist es, was gibt es in der Nähe, wie komme ich weg, wie schnell ist das Netz?',
-    ['laerm.strasse', 'laerm.schiene', 'umfeld', 'haltestellen', 'sharing', 'parken', 'breitband', 'unfaelle', 'gesundheit', 'waldbrand', 'baeume', 'gemeinde', 'schulen', 'wohnlage', 'mietenstufe', 'emissionen', 'krankenhaus']],
+    ['laerm.strasse', 'laerm.schiene', 'umfeld', 'haltestellen', 'sharing', 'parken', 'breitband', 'unfaelle', 'gesundheit', 'waldbrand', 'baeume', 'gemeinde', 'schulen', 'wohnlage', 'mietenstufe', 'fahrzeiten', 'emissionen', 'krankenhaus']],
   ['bau', 'Bauunternehmen', 'Wo gibt es Aufträge, kann ich morgen arbeiten, was steckt im Boden, wie komme ich hin?',
     ['vergabe', 'bauwetter', 'boden', 'grundwasser', 'bohrungen', 'altlasten', 'georisiko', 'anfahrt', 'ort.baustellen', 'zaehlstellen', 'verkehrsmeldungen', 'flurstueck', 'bebauungsplan', 'bauprojekte', 'klima', 'angebote']],
   ['plan', 'Architekten und Planungsbüros', 'Was gilt planungsrechtlich, welche Satzungen, welcher Baugrund, welche Wassergefahr?',
@@ -136,7 +137,7 @@ export const BLICKWINKEL = [
   ['energie', 'Energieberater und Installateure', 'Geht Erdwärme, gibt es ein Wärmenetz, wie alt und wie beheizt sind die Gebäude?',
     ['waerme', 'solar', 'regionalplan', 'gebaeude', 'energie', 'standort.geologie', 'grundwasser', 'wasserrecht', 'boden']],
   ['presse', 'Redaktionen und Kommunen', 'Wie steht die Gemeinde da, wo wird gebaut und vergeben, wo passieren Unfälle?',
-    ['gemeinde', 'kennzahlen', 'wirtschaft', 'unfaelle', 'gitter', 'gebaeude', 'vergabe', 'ort.baustellen', 'schulen', 'wahl', 'radzaehlung', 'angebote', 'mietenstufe']],
+    ['gemeinde', 'kennzahlen', 'wirtschaft', 'unfaelle', 'gitter', 'gebaeude', 'vergabe', 'ort.baustellen', 'schulen', 'wahl', 'radzaehlung', 'angebote', 'mietenstufe', 'fahrzeiten']],
 ];
 const DA = new Set(['ja', 'leer']);
 // Einwohner je Land aus den Kreisdaten des Projekts (Summe der Kreise; Grundlage der Häufigkeitszahlen, Zensus 2022)

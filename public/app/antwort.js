@@ -21,6 +21,11 @@ const umArt = (frage) => (UMART.find(([w]) => hat(frage, ...w)) || [null, 'super
 // Gewerk zum Wort der Frage (v1/vergabe)
 const GEWERK = [[['tiefbau', 'strasse', 'kanal'], 'tiefbau'], [['hochbau', 'rohbau'], 'rohbau'], [['abbruch', 'erdbau', 'aussenanlage'], 'erdbau'], [['gleis'], 'gleis'],
   [['dach', 'zimmer', 'holzbau'], 'dach'], [['elektro'], 'elektro'], [['heizung', 'lueftung', 'sanitaer'], 'hls'], [['planung', 'bauueberwachung'], 'planung'], [['ausbau', 'maler', 'trockenbau'], 'ausbau']];
+// Kennzahl der Fahrzeiten zum Wort der Frage (v1/fahrzeiten)
+const FZWORT = [[['hausarzt', 'arzt', 'praxis'], 'hausarzt'], [['apotheke'], 'apotheke'], [['notaufnahme', 'notfall', 'krankenhaus', 'klinik'], 'notaufnahme'], [['supermarkt', 'einkauf'], 'supermarkt'],
+  [['grundschule'], 'grundschule'], [['gymnas', 'oberstufe', 'abitur'], 'sekundarstufe_2'], [['schule'], 'sekundarstufe_1'], [['hallenbad', 'schwimm'], 'hallenbad'], [['freibad', 'badesee'], 'freibad'],
+  [['schnelllade'], 'schnellladesaeule'], [['lade', 'e-auto', 'elektroauto'], 'ladesaeule'], [['polizei'], 'polizei'], [['luftrettung', 'hubschrauber'], 'luftrettung']];
+const min = (v) => v == null ? '–' : f1.format(v).replace(',0', '') + ' Min.';
 const gewerk = (frage) => (GEWERK.find(([w]) => hat(frage, ...w)) || [null, null])[1];
 
 export const ANTWORT = {
@@ -93,6 +98,10 @@ export const ANTWORT = {
     const p = d.plaene || [];
     if (!p.length) return { t: (d.im_dienst_vollstaendig ? b('Kein Bebauungsplan') + ' in Kraft laut Dienst.' : b('Kein Bebauungsplan') + ' im Dienst erfasst; der Dienst ist nicht vollständig.') + ' Ohne Plan richtet sich das Bauen nach § 34 BauGB (bebauter Ortsteil) oder § 35 BauGB (Außenbereich); verbindlich ist das Bauamt.', q: 'Land', a: 'bebauungsplan' };
     return { t: 'Bebauungsplan: ' + b(esc(p[0].name || p[0].nummer)) + (p[0].art ? ' (' + esc(p[0].art) + ')' : '') + (p[0].in_kraft_seit ? ', in Kraft seit ' + dat(p[0].in_kraft_seit) : '') + (p.length > 1 ? ' · ' + (p.length - 1) + ' weitere' : '') + (p[0].dokument && /^https:/.test(p[0].dokument) ? ' · <a href="' + esc(p[0].dokument) + '" target="_blank" rel="noopener">Plan ansehen</a>' : ''), q: 'Land', a: 'bebauungsplan' }; } },
+  fahrzeiten: { url: (pt) => 'api/v1/fahrzeiten' + k5(pt), lies: (d, f) => { if (!d.gefunden) return { t: esc(d.grund || 'Für diese Gemeinde nennt der Deutschlandatlas keine Fahrzeiten.'), q: 'Deutschlandatlas', a: 'fahrzeiten', leer: true };
+    const W = Object.fromEntries(d.werte.map((w) => [w.id, w])), id = FZWORT.find(([w]) => hat(f, ...w)), ids = id ? [id[1]] : ['hausarzt', 'notaufnahme', 'apotheke'];
+    const t = ids.map((i) => W[i]).filter((w) => w && w.minuten != null).map((w, n) => (n ? '' : 'Mit dem Auto bis zur nächsten ') + esc(w.ziel.replace(/ \(.*\)$/, '')) + ': ' + b(min(w.minuten)) + (n ? '' : ' im Mittel der Gemeinde ' + esc(d.gemeinde)) + ' (Kreis ' + min(w.kreis_minuten) + ', Deutschland ' + min(w.deutschland_minuten) + ')');
+    return t.length ? { t: t.join(' · '), q: 'Deutschlandatlas', a: 'fahrzeiten' } : { t: 'Für diese Gemeinde nennt der Deutschlandatlas diesen Wert nicht.', q: 'Deutschlandatlas', a: 'fahrzeiten', leer: true }; } },
   angebote: { url: (pt) => 'api/v1/angebote' + k5(pt), lies: (d) => { const e = (d.eintraege || [])[0];
     if (!d.abgedeckt) return { t: 'Für diesen Ort veröffentlicht keine Stelle eine Flächen- oder Leerstandsbörse als offene Daten. Angebote des Bundes und Zwangsversteigerungen: Verweise darunter.', q: 'Börse', a: 'angebote', leer: true };
     if (!e) return { t: 'Im Umkreis von ' + weg(d.radius_m) + ' steht in der offenen Börse nichts.', q: 'Börse', a: 'angebote', leer: true };

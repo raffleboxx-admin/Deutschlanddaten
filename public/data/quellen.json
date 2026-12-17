@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle. Quellen mit nutzung \"nur nicht kommerziell\" dürfen nur nicht kommerziell genutzt werden (Bedingung in nutzungsbedingung); die Schnittstelle gibt sie nur mit nutzung=nichtkommerziell aus.",
- "anzahl": 118,
+ "anzahl": 119,
  "quellen": [
   {
    "id": "vergabe",
@@ -180,6 +180,18 @@
    "stand": "Wöchentlich neu geladen (/data/angebote.json, Abrufdatum je Quelle in der Datei); Rhein-Kreis Neuss täglich aktualisiert, Gelsenkirchen laut Katalog zuletzt im Oktober 2026, Saarland im November 2026.",
    "verarbeitung": "Aus Gelsenkirchen nur Adresse, Lage und Art der leeren Einheit; Telefonnummern, E-Mail-Adressen und Internetseiten früherer Nutzer werden nicht übernommen. Aus dem Rhein-Kreis Neuss nur Flächen mit Verfügbarkeit (sofort, bis 2 Jahre, 2–5 Jahre, Option), mit Exposé-Link, wenn vorhanden. Aus dem Kreis Kleve nur Grundstücke „in der Vermarktung“ oder „reserviert“, mit Größe, Kaufpreis, Grundstücksart, Bemerkung und Link der Gemeinde; verkaufte Grundstücke bleiben weg. Flächen werden auf ihren Mittelpunkt verkürzt.",
    "grenzen": "Nur vier Gebiete veröffentlichen ihre Börsen als offene Daten; im Kreis Kleve sind es sechs von 16 Gemeinden, Bedburg-Hau und Wachtendonk melden derzeit keine Grundstücke; für alle anderen Orte bleibt der Abschnitt leer. Wohnungen und Häuser aus Portalen (ImmoScout24, Immowelt, Kleinanzeigen), Wohnungsunternehmen, Angebote des Bundes und der Länder, Zwangsversteigerungen und Insolvenzverkäufe sind nicht enthalten, weil deren Bedingungen die Übernahme nicht erlauben; für den Bund und die Zwangsversteigerungen gibt die Seite nur Verweise. Ob eine Fläche noch frei ist, weiß nur die anbietende Stelle.",
+   "nutzung": "offen"
+  },
+  {
+   "id": "fahrzeiten",
+   "titel": "Fahrzeiten mit dem Auto je Gemeinde (Deutschlandatlas)",
+   "gruppe": "Für Bauunternehmen",
+   "url": "https://deutschlandatlas.bund.de/service/daten-herunterladen/aktuelle-downloaddaten/aktuelle-downloaddateien",
+   "herausgeber": "Deutschlandatlas des Bundes (Statistisches Bundesamt mit dem Bundesministerium für Wohnen, Stadtentwicklung und Bauwesen und weiteren Bundesministerien), Downloaddateien Stand 2026 (CSV je Gemeinde, Beschreibung als Excel-Datei)",
+   "lizenz": "„Vervielfältigung und Verbreitung, auch auszugsweise, mit Quellenangabe gestattet.“ (Impressum der Beschreibungsdatei)",
+   "stand": "Bezugsjahre je Kennzahl verschieden: Hausarztpraxis und Supermarkt 2021, Schulen 2021 bis 2024, Apotheke, Notaufnahme, Hallen- und Freibad 2024, Ladesäulen und Polizei 2026, Luftrettung 2016. Gebietsstände 31.12.2018 bis 31.12.2025.",
+   "verarbeitung": "Werte je Gemeinde unverändert übernommen; „-9999“ (kein Wert) bleibt leer. Kreis- und Deutschlandmittel rechnet diese Seite selbst, gewichtet mit den Einwohnern der Gemeinden (Regionalstatistik, Stand 31.12.2025); der Atlas nennt sie für die Fahrzeiten nicht.",
+   "grenzen": "Mittel über die Wohnorte der ganzen Gemeinde, nicht die Fahrzeit von einer Adresse. Gemeinden, die es im Gebietsstand einer Kennzahl noch nicht gab, haben dort keinen Wert. Bei Polizei ist es die Fahrzeit von der Dienststelle zum Ort, bei der Luftrettung die Anflugzeit am Tag.",
    "nutzung": "offen"
   },
   {
