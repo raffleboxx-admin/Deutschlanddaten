@@ -116,4 +116,6 @@ $('#q').oninput=()=>{clearTimeout(tmr);tmr=setTimeout(async()=>{const raw=$('#q'
 $('#q').onkeydown=e=>{if(e.key==='Enter'&&res[0]){e.preventDefault();setOrt({lat:res[0].lat,lon:res[0].lon,label:res[0].a})}};
 $('#hits').onclick=e=>{const b=e.target.closest('[data-i]');if(b){const x=res[+b.dataset.i];setOrt({lat:x.lat,lon:x.lon,label:x.a})}};
 if(ausHash()||O)lade();addEventListener('hashchange',()=>{if(ausHash())lade()});
-</script></body></html>
+</script>
+<!-- VERSION --><p class="version" data-version>Version wird geladen …</p><script src="app/version.js" defer></script><!-- /VERSION -->
+</body></html>

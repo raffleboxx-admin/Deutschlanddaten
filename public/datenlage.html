@@ -123,4 +123,5 @@ fetch('data/abdeckung.json').then(r=>r.json()).then(A=>{
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+c.join('\n')],{type:'text/csv'}));a.download='abdeckung-'+A.stand+'.csv';a.click()};
 }).catch(()=>{document.getElementById('stand').textContent='Die Prüfung ließ sich nicht laden.'});
 </script>
+<!-- VERSION --><p class="version" data-version>Version wird geladen …</p><script src="app/version.js" defer></script><!-- /VERSION -->
 </body></html>

@@ -17,4 +17,5 @@ $("#liste").addEventListener("click",async ev=>{const b=ev.target.closest("butto
   const r=await ruf("api/v1/wuensche",{method:"POST",body:JSON.stringify(body)});if(r.ok)lade();else $("#meld").textContent=(await r.json()).error||"Fehler"});
 </script>
 </main>
+<!-- VERSION --><p class="version" data-version>Version wird geladen …</p><script src="app/version.js" defer></script><!-- /VERSION -->
 </body></html>

@@ -49,7 +49,7 @@ Dieses Dokument enthält Aufbau, Grundsätze und Regeln. Die Einzelheiten je Ber
 - `docs/recherche/bedarf.md`: Bedarf von Privatleuten und Firmen, Ranglisten, rechtliche Grenzen (kein Adress-Score über Personen, § 37a BDSG).
 - `docs/recherche/`: Katalog weiterer Datenquellen mit Prüfstand und Rangliste, Vergleich mit bestehenden Angeboten. Helfer in `lib/core.js`.
 - Tests in `test/` (seit 13. Dezember 2026 je Bereich eine Datei: `grundlagen`, `verkehr`, `bau`, `standort`, `schnittstellen`, `wuensche`, jeweils `.test.mjs`; gemeinsamer Kopf `test/hilfe.mjs` mit `ctx()`): `npm test` führt alle parallel aus (`node --test`), einzeln `node test/<datei>.test.mjs`; läuft ohne Cloudflare. Neue Prüfungen in die Datei des Bereichs.
-- Deploy: Push auf einen Branch baut eine Vorschau bei Cloudflare Pages, `main` ist Produktion (`lagebild-dah.pages.dev`); Einzelheiten in `docs/betrieb.md`.
+- Deploy: Push auf einen Branch baut eine Vorschau bei Cloudflare Pages, `main` ist Produktion (`lagebild-dah.pages.dev`); Einzelheiten in `docs/betrieb.md`. Seit 1.168.0 (Wunsch des Nutzers) steht unten auf jeder Seite die ausgelieferte Version (`/api/version`, `public/app/version.js`, eingesetzt von `tools/seiten/kopf.py`); nach jeder Versionsänderung in `lib/openapi.js` damit prüfen, ob sie live ist.
 
 ## Regeln für dieses Projekt
 

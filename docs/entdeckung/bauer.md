@@ -20,6 +20,10 @@ Eingerichtet am 14. Dezember 2026 auf Wunsch des Nutzers: Ein Sucher findet offe
 5. `npm test` muss grün sein. Version in `lib/openapi.js` anheben (`VERSION` und ein Eintrag in `AENDERUNGEN`), committen, pushen und mit `bash tools/betrieb/zusammenfuehren.sh "Titel" text.txt <Version>` zusammenführen. Danach den neuen Punkt auf der Produktion abfragen.
 6. Auch wenn nichts eingebaut wurde: die geänderte `warteschlange.json` (Status, Notizen) zusammenführen, damit der nächste Lauf nicht dieselben Einträge prüft.
 
+## Vor jedem Lauf: veraltete Daten
+
+`curl -s https://lagebild-dah.pages.dev/api/status` lesen. Steht `vergabe` unter `ueberfaellig`, `python3 tools/vergabe/build.py` laufen lassen und `public/data/vergabe.json` mit zusammenführen. Grund: Der Bekanntmachungsservice (oeffentlichevergabe.de) beantwortet Abrufe von den Rechnern von GitHub seit Mitte Dezember 2026 nicht (Zeitüberschreitung im Daten-Workflow), aus der Cloud-Sitzung schon. Fällt der Workflow aus einem anderen Grund aus, die Ursache in der Zusammenfassung nennen.
+
 ## Bekannte Quellen zur Nachprüfung
 
 Vor der Warteschlange kurz prüfen (ein Abruf je Dienst); antwortet einer richtig, ihn wie einen Eintrag der Warteschlange einbauen und hier streichen:

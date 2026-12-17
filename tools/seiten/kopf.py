@@ -26,6 +26,9 @@ OHNE = {'bericht.html', 'mitnehmen.html'}
 PUB = pathlib.Path(__file__).resolve().parents[2] / 'public'
 
 
+FUSS = '<!-- VERSION --><p class="version" data-version>Version wird geladen …</p><script src="app/version.js" defer></script><!-- /VERSION -->'
+
+
 def aktuell(datei):
     if datei == 'index.html':
         return './'
@@ -55,6 +58,9 @@ def main():
             n = re.sub(r'<nav>.*?</nav>', lambda m: nav(p.name), s, count=1)
         if n == s and '<nav' not in s:
             raise SystemExit(f'{p.name}: keine Kopfleiste gefunden')
+        # Fußzeile mit der ausgelieferten Version (Wunsch des Nutzers, 17. Dezember 2026), aus /api/version
+        n = re.sub(r'\n?<!-- VERSION -->.*?<!-- /VERSION -->', '', n, flags=re.S)
+        n = n.replace('</body>', FUSS + '\n</body>', 1)
         if n != s:
             p.write_text(n, encoding='utf-8')
             geaendert += 1

@@ -308,3 +308,9 @@ console.log('ort ok');
   assert.ok(/Hausarztpraxis: <b>6,2 Min\.<\/b>/.test(t) && !/Notaufnahme/.test(t), 'nur der gefragte Weg: ' + t);
   assert.ok(/Notaufnahme: <b>21,4 Min\.<\/b>/.test(ANTWORT.fahrzeiten.lies(d, 'Notaufnahme Garz').t));
 }
+// Versionsanzeige: /api/version liefert die Version aus lib/openapi.js; jede Seite außer den Druckseiten hat die Fußzeile
+{ const v = await import('../functions/api/version.js'), { VERSION } = await import('../lib/openapi.js'), fs = await import('node:fs');
+  const j = await (await v.onRequestGet()).json(); assert.ok(j.version === VERSION && j.datum && j.aenderung, 'api/version');
+  for (const f of fs.readdirSync(new URL('../public/', import.meta.url)).filter((x) => x.endsWith('.html') && !['bericht.html', 'mitnehmen.html'].includes(x)))
+    assert.ok(/data-version/.test(fs.readFileSync(new URL('../public/' + f, import.meta.url), 'utf8')), 'Fußzeile mit Version fehlt in ' + f);
+}

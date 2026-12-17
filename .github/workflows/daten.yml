@@ -23,7 +23,7 @@ jobs:
           python-version: '3.12'
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
       # Jede Quelle für sich: Fällt eine aus, bleibt ihre alte Datei, die übrigen werden trotzdem gespeichert.
       # Der letzte Schritt meldet den Ausfall dann als Fehler (bis 12.12.2026 brach eine Zeitüberschreitung alles ab).
       - name: Arbeitsstellen auf Autobahnen (BASt)
