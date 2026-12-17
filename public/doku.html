@@ -98,4 +98,5 @@ Promise.all([fetch('api').then(r=>r.json()),fetch('api/openapi.json').then(r=>r.
 document.addEventListener('click',async ev=>{const b=ev.target.closest('button.go');if(!b)return;const pre=b.closest('.in').querySelector('pre[hidden],pre:last-of-type');pre.hidden=false;pre.textContent='Lädt …';
   try{const r=await fetch(b.dataset.u),ct=r.headers.get('content-type')||'';let t=ct.includes('json')?JSON.stringify(await r.json(),null,1):await r.text();if(t.length>6000)t=t.slice(0,6000)+'\n… gekürzt, die ganze Antwort über den Link daneben';pre.textContent='HTTP '+r.status+' · '+ct+'\n\n'+t}catch(x){pre.textContent='Der Abruf ist fehlgeschlagen.'}});
 </script>
+<!-- VERSION --><p class="version" data-version>Version wird geladen …</p><script src="app/version.js" defer></script><!-- /VERSION -->
 </body></html>

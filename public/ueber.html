@@ -45,4 +45,5 @@
 <p>Die Daten gibt es als <a href="quellen.html#api">Schnittstelle</a>. Wer einen Fehler findet oder eine offene Quelle kennt, die hier fehlt: bitte auf der Seite <a href="wuensche.html">Wünsche</a> melden. Was beim Bauen schiefgeht, steht im <a href="blog.html">Blog</a>. Besonders gesucht sind Länder, die ihre Baustellen veröffentlichen möchten. Es wären dann schon vier.</p>
 </main>
 <script>fetch("data/betreiber.json").then(r=>r.json()).then(b=>{const e=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));document.querySelectorAll("[data-b]").forEach(n=>{const v=b[n.dataset.b];if(v){n.innerHTML=e(v).replace(/\n/g,"<br>");n.closest("[data-wenn]")&&(n.closest("[data-wenn]").hidden=false)}else if(n.dataset.leer){n.textContent=n.dataset.leer}})}).catch(()=>{})</script>
+<!-- VERSION --><p class="version" data-version>Version wird geladen …</p><script src="app/version.js" defer></script><!-- /VERSION -->
 </body></html>
