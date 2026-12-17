@@ -299,3 +299,12 @@ console.log('ort ok');
   const m = ANTWORT.miete.lies({ werte: { miete: { wert: 10.45 } }, zelle_100m: { in_den_daten: false, werte: {} } }, 'Miete in Hamburg-Altona');
   assert.ok(/10,5 € je m²<\/b> in der 1-km-Zelle/.test(m.t) && !/0,0/.test(m.t), 'leere 100-m-Zelle ergibt keine 0,0 €');
 }
+{ const { verstehen } = await import('../public/app/suche.js'), { ANTWORT } = await import('../public/app/antwort.js');
+  const v = verstehen('Wie weit zum Hausarzt in Garz');
+  assert.ok(v.thema.id === 'fahrzeiten' && v.ort === 'Garz', 'Frage nach der Fahrzeit');
+  assert.equal(verstehen('Hausarzt in Prenzlau').thema.id, 'nahversorgung'); assert.equal(verstehen('Weiterstadt Lärm').ort, 'Weiterstadt');
+  const d = { gefunden: true, gemeinde: 'Garz/Rügen', werte: [{ id: 'hausarzt', ziel: 'Hausarztpraxis', minuten: 6.2, kreis_minuten: 4.2, deutschland_minuten: 3.1 }, { id: 'notaufnahme', ziel: 'Notaufnahme (zentrale Notaufnahme oder Notfallambulanz)', minuten: 21.4, kreis_minuten: 16, deutschland_minuten: 11.1 }] };
+  const t = ANTWORT.fahrzeiten.lies(d, 'Wie weit zum Hausarzt in Garz').t;
+  assert.ok(/Hausarztpraxis: <b>6,2 Min\.<\/b>/.test(t) && !/Notaufnahme/.test(t), 'nur der gefragte Weg: ' + t);
+  assert.ok(/Notaufnahme: <b>21,4 Min\.<\/b>/.test(ANTWORT.fahrzeiten.lies(d, 'Notaufnahme Garz').t));
+}

@@ -26,7 +26,7 @@ const ort = await import('../functions/api/v1/ort.js');
   assert.equal(uebersicht('https://example.test').schnittstellen.length, ENDPUNKTE.length);
   // Felder aus dem Verzeichnis müssen in der Antwort vorkommen (nur Schnittstellen, die ohne fremde Dienste antworten)
   const hat = (obj, pfad) => { let c = [obj]; for (const t of pfad.split('.')) { const arr = t.endsWith('[]'), k = t.replace('[]', ''); c = c.flatMap((x) => { if (x == null || x === 'leer') return x === 'leer' ? ['leer'] : []; const v = x[k]; return v === undefined ? [] : arr ? (Array.isArray(v) ? (v.length ? [v[0]] : ['leer']) : []) : [v]; }); if (!c.length) return false; } return true; };
-  const lokal = ['/api/v1/kreise', '/api/v1/bauprojekte', '/api/status', '/api/v1/vergabe', '/api/v1/energie', '/api/v1/haltestellen', '/api/v1/unfaelle', '/api/v1/gitter', '/api/v1/punkt', '/api/v1/kreis/{ags}', '/api/v1/quellen', '/api/v1/baupreise', '/api', '/api/openapi.json', '/api/v1/feed/vergabe', '/api/v1/feed/fristen', '/api/v1/gemeinde', '/api/v1/gemeinden', '/api/v1/breitband', '/api/v1/wuensche', '/api/v1/angebote', '/api/v1/mietenstufe'];
+  const lokal = ['/api/v1/kreise', '/api/v1/bauprojekte', '/api/status', '/api/v1/vergabe', '/api/v1/energie', '/api/v1/haltestellen', '/api/v1/unfaelle', '/api/v1/gitter', '/api/v1/punkt', '/api/v1/kreis/{ags}', '/api/v1/quellen', '/api/v1/baupreise', '/api', '/api/openapi.json', '/api/v1/feed/vergabe', '/api/v1/feed/fristen', '/api/v1/gemeinde', '/api/v1/gemeinden', '/api/v1/breitband', '/api/v1/wuensche', '/api/v1/angebote', '/api/v1/mietenstufe', '/api/v1/fahrzeiten'];
   for (const p of lokal) { const e = ENDPUNKTE.find((x) => x.pfad === p), f = dateien.find((d) => pfadVon(d) === p), mod = await import('../functions/api/' + f);
     const res = await mod.onRequestGet(ctx(beispiel(e), p.includes('{ags}') ? { ags: '02000' } : {})); assert.equal(res.status, 200, p);
     assert.equal(res.headers.get('access-control-allow-origin'), '*', p + ' ohne CORS');
@@ -400,4 +400,15 @@ const ort = await import('../functions/api/v1/ort.js');
   const k = await import('../lib/karte.js'), f = await k.karte(ctx('/api/v1/karte'), 'angebote', [6.9, 51.45, 7.2, 51.6]);
   assert.ok(f.features.length > 100 && f.lizenz, 'Kartenebene');
   console.log('angebote ok:', ge.anzahl, ge.eintraege[0].ort, sl.eintraege[0].titel);
+}
+// Fahrzeiten aus dem Deutschlandatlas: Gemeindewert mit Kreis- und Deutschlandmittel, keine Platzhalter (-9999)
+{ const m = await import('../functions/api/v1/fahrzeiten.js'), M = JSON.parse(lesen(new URL('../public/data/fahrzeiten/meta.json', import.meta.url), 'utf8'));
+  const fz = async (la, lo) => (await m.onRequestGet(ctx(`/api/v1/fahrzeiten?lat=${la}&lon=${lo}`))).json();
+  const gr = await fz(51.09, 6.585), ru = await fz(54.30, 13.40), H = (j, id) => j.werte.find((w) => w.id === id);
+  assert.ok(gr.gefunden && gr.gemeinde === 'Grevenbroich' && H(gr, 'hausarzt').minuten > 0 && H(gr, 'hausarzt').kreis_minuten > 0 && H(gr, 'hausarzt').deutschland_minuten > 0, 'Grevenbroich');
+  assert.ok(ru.gefunden && H(ru, 'notaufnahme').minuten > H(gr, 'notaufnahme').minuten, 'Rügen weiter zur Notaufnahme als Grevenbroich');
+  assert.ok(M.deutschland.every((v) => v === null || (v > 0 && v < 60)), 'Deutschlandmittel ohne Platzhalter');
+  assert.ok(/Quellenangabe gestattet/.test(M.lizenz) && M.werte.every((w) => w.jahr && w.beschreibung), 'Bedingung und Beschreibung je Kennzahl');
+  assert.equal((await m.onRequestGet(ctx('/api/v1/fahrzeiten?lat=40&lon=10'))).status, 400);
+  console.log('fahrzeiten ok:', gr.gemeinde, H(gr, 'hausarzt').minuten, ru.gemeinde, H(ru, 'notaufnahme').minuten);
 }

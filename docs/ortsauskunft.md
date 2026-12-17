@@ -233,3 +233,21 @@ Wunsch des Nutzers nach der Prüfung der Sichtbarkeit (`docs/analyse/sichtbarkei
 - **Antwortzeile:** Register `ANTWORT` in `public/app/antwort.js`, je Thema `url(pt, frage)` und `lies(daten, frage)` → `{ t, q, a, leer }`. Ausgabe in `#antw` über dem Fokuskasten, gestartet von `antwortZeigen()` in `loadOrt()`. Abrufe über `holJ()`, damit vorab gestartete Abrufe derselben Adresse wiederverwendet werden. Test in `test/grundlagen.test.mjs`: Jedes Thema aus `THEMEN` hat einen Eintrag.
 - **Adresssuche:** zuerst `api/v1/adresse`, Photon unmittelbar nur als Rückfall (`ortsuche()` in `app.js`, gleich in `vergleich.js`).
 - **Handy:** Bei gewähltem Ort (`.app.adr`) bleibt die Karte oben (sticky, 44 % der Höhe), Antwort und Auskunft laufen darunter. Stile am Ende von `public/app/karte.css`.
+
+## Fahrzeiten mit dem Auto (1.166.0, 17. Dezember 2026)
+
+Wunsch des Nutzers, nach der Recherche `docs/recherche/neue-daten-2026-12.md`.
+
+- **Daten:** `python3 tools/fahrzeiten/build.py [ordner]` lädt die Downloaddateien des Deutschlandatlas (HA26). Je Kennzahl stammt sie aus der Datei ihres Gebietsstands (`GEM1221`, `GEM1222`, `GEM1224`, `GEM1225`, `GEM1218`).
+  - Der Platzhalter −9999 (kein Wert) bleibt leer.
+  - Kreis- und Deutschlandmittel rechnet das Skript selbst, gewichtet mit den Einwohnern aus `public/data/gemeinden`.
+  - Ausgabe: `public/data/fahrzeiten/meta.json` (Kennzahlen mit Beschreibung, Bezugsjahr, Gebietsstand; Deutschlandmittel) und je Kreis `{kreis}.json`, gebündelt (`BUENDEL`, Präfix 2).
+  - Das Skript bricht ab, wenn die Nutzungsbedingung oder ein Bezugsjahr in der Beschreibungsdatei nicht mehr stimmt.
+- **Schnittstelle:** `v1/fahrzeiten` (`lib/fahrzeiten.js`). Gemeinde über `gemeindeAusAssets`, dann die Datei ihres Kreises. Die Werte gelten für die ganze Gemeinde, nicht für die Adresse.
+- **Seite:**
+  - Zeile `#rfz` „Mit dem Auto in …: Hausarztpraxis, Notaufnahme, Apotheke“ (Gruppe Gemeinde, Lebenslage Kinder).
+  - Abschnitt `#fzf` mit allen 13 Kennzahlen neben Kreis und Deutschland.
+  - Suchthema `fahrzeiten`: „Fahrzeit“, „Notaufnahme“; Fragen mit „wie weit“ oder „wie lange“ erkennt `verstehen()` ausdrücklich.
+  - Antwortzeile in `antwort.js` (Kennzahl nach dem Wort der Frage, Register `FZWORT`).
+  - Adressvergleich: Hausarzt, Notaufnahme und Apotheke.
+- **Stand am 17.12.2026:** 11.186 Gemeindeschlüssel mit Werten, 98 bis 99 % der heutigen Gemeinden je Kennzahl. Deutschlandmittel (einwohnergewichtet): Hausarzt 3,1 Min., Apotheke 4,0, Notaufnahme 11,1.

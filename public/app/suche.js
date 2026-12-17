@@ -24,6 +24,7 @@ export const THEMEN = [
   { id: 'bauwetter', name: 'Bauwetter', worte: ['bauwetter', 'frost', 'betonier'], ziel: ['bau', 'baub'], beispiel: 'Bauwetter Rostock' },
   { id: 'baugrund', name: 'Baugrund, Grundwasser, Altlasten', worte: ['baugrund', 'boden', 'grundwasser', 'altlast', 'bohrung', 'geologie', 'erdwaerme', 'radon', 'erdfall', 'erdfaelle'], ziel: ['bau', 'baub'], beispiel: 'Grundwasser Hamburg-Wilhelmsburg' },
   { id: 'planung', name: 'Bebauungsplan, Flurstück, Denkmal', worte: ['bebauungsplan', 'bebauungsplaene', 'b-plan', 'bplan', 'flurstueck', 'denkmal', 'denkmaeler', 'denkmalschutz', 'bauen', 'baurecht', 'satzung'], ziel: ['bau', 'baub'], beispiel: 'Bebauungsplan Frankfurt Sachsenhausen' },
+  { id: 'fahrzeiten', name: 'Fahrzeit zu Arzt, Notaufnahme, Schule', worte: ['fahrzeit', 'erreichbar', 'erreichbarkeit', 'notaufnahme', 'notfallambulanz', 'luftrettung', 'rettungshubschrauber'], ziel: ['ort', 'fzf'], beispiel: 'Fahrzeit zur Notaufnahme in Prenzlau' },
   { id: 'angebote', name: 'Freie Flächen, Leerstand, Versteigerungen', worte: ['zwangsversteiger', 'versteigerung', 'gewerbeflaech', 'gewerbegrundstueck', 'ladenlokal', 'ladenflaech', 'gewerbeimmobil', 'insolvenzimmobil', 'immobilienangebot', 'bundesimmobil', 'baugrundstueck', 'bauplatz', 'bauplaetze', 'grundstueck kaufen'], ziel: ['ort', 'angf'], beispiel: 'Gewerbeflächen in Grevenbroich' },
   { id: 'baustellen', name: 'Baustellen und Sperrungen', worte: ['baustelle', 'sperrung', 'umleitung', 'stau'], ziel: ['ort', 's-bst'], beispiel: 'Baustellen in München' },
 ];
@@ -44,8 +45,12 @@ export const klein = (s) => String(s).toLowerCase().replace(/ä/g, 'ae').replace
 export function verstehen(text) {
   const teile = String(text || '').replace(/[?!.;:„“"]/g, ' ').split(/\s+/).filter(Boolean);
   let thema = null, zusammengesetzt = false; const rest = [];
+  // „Wie weit / wie lange … zum Hausarzt“: Frage nach der Fahrzeit, auch wenn danach ein Ziel wie Hausarzt oder Apotheke folgt
+  const fz = /\bwie\s+(weit|lange)\b|\bfahrzeit/i.test(String(text || '')) ? THEMEN.find((t) => t.id === 'fahrzeiten') : null;
+  if (fz) thema = fz;
   for (const w of teile) {
     const k = klein(w).replace(/[,()]/g, '');
+    if (fz && /^(weit|lange|dauert|brauche|braucht|fahre|faehrt|fahrt|auto|pkw|minuten)$/.test(k)) continue;
     const [t, z] = !/\d/.test(k.replace(/^5g$/, '')) && k.length >= 2 ? themaZu(k) : [null, false];
     if (t) { if (!thema) { thema = t; zusammengesetzt = z; } continue; }
     if (FUELL.has(k) && (thema || rest.length === 0 || /^(in|im|am|an|bei|beim|auf)$/.test(k))) continue;
