@@ -484,3 +484,12 @@ const ort = await import('../functions/api/v1/ort.js');
   const { ANTWORT } = await import('../public/app/antwort.js'); assert.ok(/Fahrraddiebstähle/.test(ANTWORT.fahrraddiebstahl.lies(a).t));
   console.log('fahrraddiebstahl ok:', a.faelle);
 }
+// Rechenzentrum: Vorprüfung setzt Bausteine zusammen; ohne Netz (Dienste tot) trotzdem Antwort ohne Eignungsurteil
+{ const m = await import('../lib/rechenzentrum.js'), tot = async () => { throw new Error('offline'); };
+  const r = await m.rechenzentrumAm(ctx('/api/v1/rechenzentrum'), 8.66, 50.10, tot);
+  assert.ok(r.gefunden && r.strom.umspannwerk && r.strom.umspannwerk.entfernung_km < 5 && r.strom.umspannwerke_ab_110kv_10km > 5, JSON.stringify(r.strom).slice(0, 200));
+  assert.ok(r.kuehlung.temperatur_jahr > 8 && r.fehlt.includes('freie Netzanschlusskapazität') && !('note' in r) && !('eignung' in r));
+  assert.equal((await m.rechenzentrumAm(ctx('/api/v1/rechenzentrum'), 7.0, 54.5, tot)).gefunden, false);
+  const { ANTWORT } = await import('../public/app/antwort.js'); assert.ok(/Netzkapazität nicht offen/.test(ANTWORT.rechenzentrum.lies(r).t));
+  console.log('rechenzentrum ok');
+}

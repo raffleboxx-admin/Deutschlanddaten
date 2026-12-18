@@ -68,3 +68,15 @@ Wunsch des Nutzers („Möglichkeiten und Plätze für Solarparks, Rechenzentren
   - Keine Biotope, keine Hangneigung.
   - Benachteiligte Gebiete nur in drei Ländern offen.
   - Netzkapazität nicht offen.
+
+## Vorprüfung für Rechenzentren (1.173.0, 18. Dezember 2026)
+
+Wunsch des Nutzers vom 17. Dezember 2026 („Plätze für … RZ Parks, Solarparks“), Vorschlag 2 aus `docs/recherche/flaechensuche-2026-12.md`. `v1/rechenzentrum` (`lib/rechenzentrum.js`) fügt vorhandene Bausteine zusammen und rechnet nichts Neues vor:
+
+- Strom: nächstes Umspannwerk ab 110 kV und ab 220 kV, Zahl ab 110 kV im Umkreis von 10 km (`public/data/solarflaeche/umspannwerke.json`, OSM).
+- Ausschlüsse: Naturschutzgebiet, Nationalpark, Naturmonument, FFH- und Vogelschutzgebiet am Punkt (BfN) sowie Wald und Gewässer der Rasterzelle (Flächensuche); Überschwemmungsgebiete (BfG) als eigener Hinweis. Siedlungsfläche ist kein Ausschluss (Gewerbe- und Industriegebiete).
+- Kühlung: Jahresmitteltemperatur, Juli, Sommertage, heiße Tage (DWD 1991–2020, 1 km).
+- Anbindung: Gigabit und Glasfaser der Haushalte in der 100-m-Zelle (Breitbandatlas), mit dem Hinweis, dass Gewerbeanschlüsse und Trassen fehlen.
+- Erdbeben ab M 2 seit 2000 im Umkreis von 50 km (GFZ); freie Gewerbeflächen und Baugrundstücke aus offenen Börsen im Umkreis von 15 km.
+- Feld `fehlt`: freie Netzanschlusskapazität, Internetknoten, Abwärmeabnehmer. Kein Punktwert, keine Rangfolge.
+- Abschnitt `#rzf` in der Ortsauskunft (lädt beim Öffnen), Suchthema `rechenzentrum` („Rechenzentrum bei Frankfurt Griesheim“), Kartenebene Umspannwerke im Fokus.
