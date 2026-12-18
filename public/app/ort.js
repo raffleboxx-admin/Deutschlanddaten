@@ -347,7 +347,7 @@ async function loadWahl(my,pt){const el=$('#wahlb');if(!el||wahlPt===pt)return;w
   if(d.kreis&&d.kreis.zweitstimmen&&!(g&&g.zweitstimmen&&g.ags.slice(0,5)===d.kreis.ags&&g.wahlberechtigte===d.kreis.wahlberechtigte))h+=tab(d.kreis,'Kreis');
   h+='<p class="src">'+esc(d.hinweis)+' Wahl vom 23.02.2025. Quelle: '+esc(d.quelle)+' · <a href="quellen.html#wahl">Einzelheiten</a></p>';
   el.innerHTML=h}
-async function loadSch(my,pt){const el=$('#schb');if(!el||schPt===pt)return;schPt=pt;let d=null;try{const r=await fetch('api/v1/schulen?lat='+pt.lat.toFixed(5)+'&lon='+pt.lon.toFixed(5));if(r.ok)d=await r.json()}catch(e){}
+async function loadSch(my,pt){const el=$('#schb');if(!el||schPt===pt)return;schPt=pt;let d=null;try{const r=await fetch('api/v1/schulen?lat='+pt.lat.toFixed(4)+'&lon='+pt.lon.toFixed(4));if(r.ok)d=await r.json()}catch(e){}
   if(my!==kern.seq()||!$('#schb'))return;if(!d){el.innerHTML='<p class="note">Die Schuldaten sind gerade nicht erreichbar.</p>';schPt=null;return}
   const N=d.in_der_naehe,K=d.kreis,L=d.land,km=m=>m<1000?fmt(m)+' m':f1.format(m/1000).replace(',0','')+' km',z=v=>v==null?'–':f1.format(v),p=v=>v==null?'–':String(v).replace('.',',')+' %';
   if(kern.drawSch)kern.drawSch(N&&!N.fehler?N.schulen:null);

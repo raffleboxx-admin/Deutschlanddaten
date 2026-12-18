@@ -493,3 +493,9 @@ const ort = await import('../functions/api/v1/ort.js');
   const { ANTWORT } = await import('../public/app/antwort.js'); assert.ok(/Netzkapazität nicht offen/.test(ANTWORT.rechenzentrum.lies(r).t));
   console.log('rechenzentrum ok');
 }
+// Angebote: dieselbe Fläche aus derselben Quelle (interkommunales Gebiet je Gemeinde) zählt nur einmal
+{ const { imUmkreis } = await import('../lib/angebote.js');
+  const e = (ort) => ['rkn', 'gewerbeflaeche', 'Industriepark', ort, 6.54301, 51.0918, 83000, '', ''];
+  const t = imUmkreis({ eintraege: [e('Grevenbroich'), e('Jüchen'), ['rkn', 'gewerbeflaeche', 'B', 'Grevenbroich', 6.55, 51.09, 500, '', '']] }, 6.54, 51.09, 5000);
+  assert.equal(t.length, 2); assert.equal(t.find(([x]) => x[6] === 83000)[0][3], 'Grevenbroich / Jüchen');
+}
