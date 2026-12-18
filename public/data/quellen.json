@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle. Quellen mit nutzung \"nur nicht kommerziell\" dürfen nur nicht kommerziell genutzt werden (Bedingung in nutzungsbedingung); die Schnittstelle gibt sie nur mit nutzung=nichtkommerziell aus.",
- "anzahl": 125,
+ "anzahl": 126,
  "quellen": [
   {
    "id": "vergabe",
@@ -456,6 +456,17 @@
    "stand": "Laufend geführtes Kataster; abgefragt wird bei jeder Anfrage, die Antwort wird einen Tag zwischengespeichert",
    "verarbeitung": "Am Punkt wird das Flurstück gelesen, in dessen Fläche der Punkt liegt (eigene Prüfung an der Geometrie): Kennzeichen, Gemarkung, Flur, Nummer, amtliche Fläche und, wo der Dienst sie führt, Lagebezeichnung und tatsächliche Nutzung. Andere Felder der Dienste werden nicht übernommen.",
    "grenzen": "Kein amtlicher Auszug; verbindlich sind Katasteramt und Grundbuch. Keine Eigentümerangaben. Bayern fehlt, weil die Flurstücksdienste dort eine Anmeldung verlangen und gebührenpflichtig sind. Berlin, Hessen, Baden-Württemberg und Schleswig-Holstein nennen keine Nutzung, Schleswig-Holstein auch keinen Namen der Gemarkung. Die angezeigte Lage hängt davon ab, wie genau der Ort gewählt wurde.",
+   "nutzung": "offen"
+  },
+  {
+   "id": "fnp",
+   "titel": "Flächennutzungspläne (Kartenbilder)",
+   "gruppe": "Für Bauunternehmen",
+   "herausgeber": "Berlin: Senatsverwaltung für Stadtentwicklung, Flächennutzungsplan (aktuelle Arbeitskarte, WMS gdi.berlin.de/services/wms/fnp_ak). Mecklenburg-Vorpommern: Bauleitplanung der Gemeinden im Geoportal M-V (WMS bauleitplan_wms, Ebene F_Plan). Schleswig-Holstein: Bauleitplanung der Gemeinden nach XPlanung, GDI-SH (WMS WMS_SH_PLANUNG, Ebene FP_Planvektor).",
+   "lizenz": "Berlin dl-de/zero-2-0; Mecklenburg-Vorpommern und Schleswig-Holstein dl-de/by-2-0 (Dienstbeschreibungen, geprüft am 18. Dezember 2026)",
+   "stand": "Laufend, wie die Länder die Pläne führen; die Seite speichert Kartenbilder einen Tag.",
+   "verarbeitung": "Kartenbilder unverändert als Kacheln weitergereicht.",
+   "grenzen": "Ein Flächennutzungsplan gibt kein Baurecht. In Schleswig-Holstein und Mecklenburg-Vorpommern sind nur die Pläne und Änderungen enthalten, die Gemeinden digital geliefert haben. Hamburg bietet einen Dienst an, der aber keine Bilder liefert; Brandenburg (PLIS) nennt keine Lizenz.",
    "nutzung": "offen"
   },
   {

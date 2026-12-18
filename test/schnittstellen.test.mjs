@@ -263,7 +263,7 @@ const ort = await import('../functions/api/v1/ort.js');
   k = await w.kachel(w.DIENST.nw_uesg, 14, 8510, 5469, async (a) => { gefragt.push(a); return new Response('<ServiceException/>', { headers: { 'content-type': 'text/xml' } }); });
   assert.equal(gefragt.length, 3); assert.ok(gefragt[2].endsWith('&_v=1')); assert.ok(k.headers.get('x-kachel') && (await k.arrayBuffer()).byteLength < 100);
   const hol = (q) => fn.onRequestGet(ctx('/api/v1/wms' + q));
-  let a = await hol(''); assert.equal(a.status, 200); const j = await a.json(); assert.ok(j.themen.length === 9 && j.dienste[0].kachel.includes('{z}'));
+  let a = await hol(''); assert.equal(a.status, 200); const j = await a.json(); assert.ok(j.themen.length === 10 && j.dienste[0].kachel.includes('{z}'));
   assert.equal((await hol('?dienst=gibtsnicht&z=1&x=0&y=0')).status, 400); assert.equal((await hol('?dienst=nw_uesg&z=3&x=9&y=0')).status, 400);
   a = await hol('?dienst=nw_brw&z=8&x=133&y=85'); assert.equal(a.status, 200); assert.ok(/Zoomstufe/.test(a.headers.get('x-kachel')));
   assert.deepEqual(v.dienste.find((x) => x.id === 'dd_bplan').bounds, [13.58, 50.97, 13.97, 51.18]); assert.equal(w.DIENST.he_bplan_06432005.kreis, '06432'); assert.ok(/CRS=EPSG:4326&BBOX=5/.test(w.kachelUrl(w.DIENST.bb_dk, 14, 8786, 5390)));
