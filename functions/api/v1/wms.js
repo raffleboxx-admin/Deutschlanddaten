@@ -1,16 +1,19 @@
 // GET /api/v1/wms                                   ->  Verzeichnis der Kartenbilder der Länder (Themen, Dienste, Kachel-Vorlage, Quelle, Lizenz)
 // GET /api/v1/wms?dienst=nw_uesg&z=14&x=8510&y=5469  ->  Kachel (PNG) aus dem Kartendienst des Landes (lib/wmskarte.js)
+// GET /api/v1/wms?dienst=nw_hist&jahr=1960&z=17&x=…&y=…  ->  Kachel eines Jahrgangs (Dienste mit Jahrgängen, z. B. frühere Luftbilder NRW)
 // GET /api/v1/wms?dienst=nw_uesg&legende=0           ->  Legende der ersten Ebene (Bild) bzw. Legende des ArcGIS-Dienstes (JSON)
 import { json } from '../../../lib/core.js';
-import { DIENST, kachel, verzeichnis, legende, leereKachel } from '../../../lib/wmskarte.js';
+import { DIENST, kachel, verzeichnis, legende, leereKachel, mitJahr } from '../../../lib/wmskarte.js';
 
 const ganz = (v) => (/^\d{1,7}$/.test(v || '') ? Number(v) : null);
 
 export async function onRequestGet(ctx) {
   const url = new URL(ctx.request.url), p = url.searchParams, id = p.get('dienst');
   if (!id) return json(verzeichnis(), 200, 3600);
-  const d = DIENST[id];
-  if (!d) return json({ error: 'Parameter dienst: unbekannt. Die Liste steht unter /api/v1/wms.' }, 400, 0);
+  const d0 = DIENST[id];
+  if (!d0) return json({ error: 'Parameter dienst: unbekannt. Die Liste steht unter /api/v1/wms.' }, 400, 0);
+  const d = mitJahr(d0, p.get('jahr'));
+  if (!d) return json({ error: 'Parameter jahr: für diesen Dienst gibt es die Jahrgänge ' + d0.jahre.join(', ') + '.' }, 400, 0);
   if (p.has('legende')) {
     const i = ganz(p.get('legende'));
     try {

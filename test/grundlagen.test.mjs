@@ -314,3 +314,8 @@ console.log('ort ok');
   for (const f of fs.readdirSync(new URL('../public/', import.meta.url)).filter((x) => x.endsWith('.html') && !['bericht.html', 'mitnehmen.html'].includes(x)))
     assert.ok(/data-version/.test(fs.readFileSync(new URL('../public/' + f, import.meta.url), 'utf8')), 'Fußzeile mit Version fehlt in ' + f);
 }
+{ const { verstehen } = await import('../public/app/suche.js'), { ANTWORT } = await import('../public/app/antwort.js');
+  const v = verstehen('Luftbild Dortmund Innenstadt'); assert.ok(v.thema.id === 'luftbild' && v.ort === 'Dortmund Innenstadt');
+  const t = ANTWORT.luftbild.lies({ gefunden: true, luftbild: { name: 'Luftbild Nordrhein-Westfalen (DOP, 10 cm)' }, zeitreise: { jahrgaenge: [{ jahr: 2023 }, { jahr: 1952 }] } }).t;
+  assert.ok(/2 Jahrgängen/.test(t) && /1952/.test(t), t);
+}
