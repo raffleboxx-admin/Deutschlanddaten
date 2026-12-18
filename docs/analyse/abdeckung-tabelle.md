@@ -1,4 +1,4 @@
-<!-- erzeugt von tools/pruefung/abdeckung.mjs am 2026-12-17; nicht von Hand ändern -->
+<!-- erzeugt von tools/pruefung/abdeckung.mjs am 2026-12-18; nicht von Hand ändern -->
 ## Land und Thema
 
 | Thema | SH | HH | NI | HB | NW | HE | RP | BW | BY | SL | BE | BB | MV | SN | ST | TH | Länder mit Daten |
@@ -12,6 +12,7 @@
 | **Gemeinde und Kreis** | | | | | | | | | | | | | | | | | |
 | Bundestagswahlkreis und Abgeordnete | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 16 |
 | **Wohnen und Umfeld** | | | | | | | | | | | | | | | | | |
+| Luftbild des Landes am Punkt | ✓ | – | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 15 |
 | Pkw-Fahrzeit zu Hausarzt und Notaufnahme (Gemeinde) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 16 |
 | **Grundstück und Planung** | | | | | | | | | | | | | | | | | |
 | Wohngeld-Mietenstufe der Gemeinde | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 16 |
@@ -80,7 +81,7 @@
 | Blickwinkel | Kernfrage | SH | HH | NI | HB | NW | HE | RP | BW | BY | SL | BE | BB | MV | SN | ST | TH | gesamt, nach Einwohnern |
 |---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
 | Hauskäufer und Eigentümer | Was darf ich hier bauen, was ist der Boden wert, droht Wasser, wie werde ich heizen? | 71 % | 86 % | 86 % | 75 % | 93 % | 71 % | 71 % | 54 % | 50 % | 71 % | 86 % | 86 % | 64 % | 68 % | 64 % | 71 % | **73 %** |
-| Mieter und Umziehende | Wie laut ist es, was gibt es in der Nähe, wie komme ich weg, wie schnell ist das Netz? | 72 % | 92 % | 83 % | 81 % | 86 % | 81 % | 75 % | 81 % | 83 % | 81 % | 97 % | 83 % | 75 % | 83 % | 75 % | 81 % | **83 %** |
+| Mieter und Umziehende | Wie laut ist es, was gibt es in der Nähe, wie komme ich weg, wie schnell ist das Netz? | 74 % | 87 % | 84 % | 82 % | 87 % | 82 % | 76 % | 82 % | 84 % | 82 % | 97 % | 84 % | 76 % | 84 % | 76 % | 82 % | **84 %** |
 | Bauunternehmen | Wo gibt es Aufträge, kann ich morgen arbeiten, was steckt im Boden, wie komme ich hin? | 75 % | 81 % | 78 % | 63 % | 69 % | 50 % | 75 % | 78 % | 59 % | 63 % | 75 % | 81 % | 59 % | 72 % | 66 % | 63 % | **69 %** |
 | Architekten und Planungsbüros | Was gilt planungsrechtlich, welche Satzungen, welcher Baugrund, welche Wassergefahr? | 77 % | 92 % | 85 % | 69 % | 85 % | 54 % | 85 % | 65 % | 54 % | 69 % | 92 % | 92 % | 54 % | 65 % | 69 % | 62 % | **73 %** |
 | Energieberater und Installateure | Geht Erdwärme, gibt es ein Wärmenetz, wie alt und wie beheizt sind die Gebäude? | 80 % | 100 % | 90 % | 70 % | 90 % | 70 % | 90 % | 70 % | 80 % | 80 % | 90 % | 90 % | 60 % | 70 % | 80 % | 70 % | **82 %** |
@@ -115,6 +116,7 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | 21 | Bodenrichtwert | 10 von 32 | SH, HB, BW, BY, SL | 29,2 | Hauskäufer und Eigentümer | 29 |
 | 22 | Bohrungen | 6 von 32 | HB, HE, SL | 8,0 | Bauunternehmen, Architekten und Planungsbüros | 16 |
 | 23 | Bodenkarte des Landes | 4 von 32 | HB, MV | 2,3 | Bauunternehmen, Architekten und Planungsbüros, Energieberater und Installateure | 7 |
+| 24 | Luftbild des Landes am Punkt | 2 von 32 | HH | 1,9 | Mieter und Umziehende | 2 |
 
 ## Fehlt und Fehler im Einzelnen
 
@@ -153,12 +155,14 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | SH | Heide | Parkhäuser mit freien Plätzen (ParkAPI) | – | keine Anlage mit offener Lizenz im Umkreis |
 | SH | Heide | Leihräder (nextbike) | – | Kein nextbike-System in der Nähe. |
 | HH | Hamburg-Mitte | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
+| HH | Hamburg-Mitte | Luftbild des Landes am Punkt | – | Für Hamburg gibt es hier kein offenes Luftbild; die Karte zeigt nur das Satellitenbild. |
 | HH | Hamburg-Mitte | Georisiken (Erdfall, Bergbau, Rutschung) | – | Hamburg: kein offener Dienst des Landes mit Punktabfrage und Lizenz gefunden. |
 | HH | Hamburg-Mitte | Altlasten | – | Für dieses Land ist kein offener Dienst mit Altlasten eingebunden. Die Altlastenkataster führen meist die Kreise und kreisfreien Städte; Auskunft gibt die unter |
 | HH | Hamburg-Mitte | Freie Gewerbeflächen und Leerstand (offene Börsen) | – | Für diesen Ort veröffentlicht keine Stelle eine Flächen- oder Leerstandsbörse als offene Daten. |
 | HH | Hamburg-Mitte | Fahrradzählstellen (BW, München) | – | nur Baden-Württemberg und München |
 | HH | Hamburg-Mitte | Leihräder (nextbike) | – | Kein nextbike-System in der Nähe. |
 | HH | Bergedorf | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
+| HH | Bergedorf | Luftbild des Landes am Punkt | – | Für Hamburg gibt es hier kein offenes Luftbild; die Karte zeigt nur das Satellitenbild. |
 | HH | Bergedorf | Georisiken (Erdfall, Bergbau, Rutschung) | – | Hamburg: kein offener Dienst des Landes mit Punktabfrage und Lizenz gefunden. |
 | HH | Bergedorf | Altlasten | – | Für dieses Land ist kein offener Dienst mit Altlasten eingebunden. Die Altlastenkataster führen meist die Kreise und kreisfreien Städte; Auskunft gibt die unter |
 | HH | Bergedorf | Freie Gewerbeflächen und Leerstand (offene Börsen) | – | Für diesen Ort veröffentlicht keine Stelle eine Flächen- oder Leerstandsbörse als offene Daten. |
