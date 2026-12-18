@@ -37,6 +37,16 @@ async function nominatim(holen, pfad) {
   const j = await r.json(); return ausNominatim(j.type === 'Feature' ? { features: [j] } : j);
 }
 
+// Steht eine Verwaltungsgrenze vorn (etwa „Freiburg“: ein Verwaltungsverband mit Mittelpunkt im Umland), die Stadt gleichen Namens
+// aber weiter hinten („Freiburg im Breisgau“), kommt die Stadt nach vorn; sonst bleibt die Reihenfolge des Dienstes.
+export function stadtZuerst(features, q) {
+  const w = String(q || '').trim().toLowerCase().split(/[\s,]+/)[0]; if (!w || /\d/.test(q) || !features.length) return features;
+  const p0 = features[0].properties || {};
+  if (p0.osm_key !== 'boundary') return features;
+  const i = features.findIndex((f) => { const p = f.properties || {}; return p.osm_key === 'place' && /^(city|town)$/.test(p.osm_value || '') && String(p.name || '').toLowerCase().startsWith(w); });
+  return i > 0 ? [features[i], ...features.slice(0, i), ...features.slice(i + 1)] : features;
+}
+
 export async function onRequestGet(ctx, holen = fetch) {
   const u = new URL(ctx.request.url), q = (u.searchParams.get('q') || '').trim(), lat = parseFloat(u.searchParams.get('lat')), lon = parseFloat(u.searchParams.get('lon'));
   const um = isFinite(lat) && isFinite(lon), ebene = u.searchParams.get('ebene') === 'street' ? 'street' : u.searchParams.get('ebene') === 'house' ? 'house' : null;
@@ -48,7 +58,7 @@ export async function onRequestGet(ctx, holen = fetch) {
       ['Nominatim (OpenStreetMap)', async () => { const f = await nominatim(holen, `reverse?format=geojson&addressdetails=1&zoom=${ebene === 'street' ? 17 : 18}&accept-language=de&lat=${lat.toFixed(5)}&lon=${lon.toFixed(5)}`);
         // Nominatim nennt immer den nächsten Treffer: zu weit entfernte (über radius km) und bei ebene=house solche ohne Hausnummer weglassen
         return f.filter((x) => (ebene !== 'house' || x.properties.housenumber) && abstandKm(lat, lon, x.geometry) <= radius); }]]
-    : [['Photon (komoot)', () => photon(holen, `api/?q=${encodeURIComponent(q)}&lang=de&limit=8&bbox=${BOX}`)], ['Nominatim (OpenStreetMap)', () => nominatim(holen, `search?format=geojson&addressdetails=1&countrycodes=de&limit=8&accept-language=de&q=${encodeURIComponent(q)}`)]];
+    : [['Photon (komoot)', async () => stadtZuerst(await photon(holen, `api/?q=${encodeURIComponent(q)}&lang=de&limit=8&bbox=${BOX}`), q)], ['Nominatim (OpenStreetMap)', () => nominatim(holen, `search?format=geojson&addressdetails=1&countrycodes=de&limit=8&accept-language=de&q=${encodeURIComponent(q)}`)]];
   const fehler = [];
   for (const [name, hol] of wege) {
     try { const features = await hol(); if (features.length || name !== wege[0][0]) return json({ type: 'FeatureCollection', features, dienst: name, ausgefallen: fehler, quelle: name + ', Daten © OpenStreetMap-Mitwirkende', lizenz: 'ODbL 1.0' }, 200, 86400); }

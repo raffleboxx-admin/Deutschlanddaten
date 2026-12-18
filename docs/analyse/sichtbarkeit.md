@@ -146,3 +146,12 @@ Danach behoben (1.173.2), weil die Ursache eindeutig war:
 - Aufzüge und Fahrraddiebstahl laden erst nach der Antwort (1,8 s später) und nur, wo sinnvoll (Berlin; Aufzüge nicht mehr nach einer Antwort „nicht eingerichtet“), damit sie den Aufbau nicht bremsen.
 
 Offen und Entscheidung des Nutzers: Legenden für Themen ohne eigene Kartenebene (Gemeinde, Wetter, Pollen, Ausschreibungen), Ort bei bloßen Stadtnamen (Freiburg: Pin am Stadtrand), Fachwörter (Flurabstand, Flächenkulisse, § 34 BauGB), Aufzüge erst nach Einrichtung des DB-Zugangs.
+
+Auf Wunsch des Nutzers („Na dann weiter beheben“, 18. Dezember 2026) auch die übrigen Befunde des Richters angegangen (1.174.0):
+- Ortssuche: Steht eine Verwaltungsgrenze vor der gleichnamigen Stadt, kommt die Stadt nach vorn (`stadtZuerst()` in `functions/api/v1/adresse.js`; Freiburg → Freiburg im Breisgau).
+- Kartenlegende: Jedes Suchthema hat einen Eintrag in `FK`; Themen ohne eigene Ebene sagen mit `leg`, wofür die Zahl gilt (Gemeinde, Kreis, Vorhersageregion, Wahlkreis am Punkt, Planungsraum).
+- Hochwasser: Antwortzeile aus `v1/standort` (Gefahrenfläche und Wassertiefe am Punkt) statt des nächsten Pegels.
+- Fachwörter erklärt: Flurabstand, § 34 und § 35 BauGB, Hebesatz, Flächenkulisse, Gigabit über Kabel oder Glasfaser, Bauwetter als Zahl von Tagen.
+- Vergleichstabelle Bodenrichtwert: Zeile heißt „Durchschnitt der Kaufpreise für Bauland (kein Bodenrichtwert)“, „Hier“ leer statt „unten“.
+- Lärm: Hinweis an der Straße erklärt, warum der Wert am Punkt höher sein kann.
+Offen: Antwortzeit unter 3 s (P2), Kartenanteil auf dem iPhone bei großen Legenden (P6), Aufzüge bis zum DB-Zugang, Ladebalken „wird zusammengestellt“ neben fertiger Antwort.

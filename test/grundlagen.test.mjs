@@ -319,3 +319,11 @@ console.log('ort ok');
   const t = ANTWORT.luftbild.lies({ gefunden: true, luftbild: { name: 'Luftbild Nordrhein-Westfalen (DOP, 10 cm)' }, zeitreise: { jahrgaenge: [{ jahr: 2023 }, { jahr: 1952 }] } }).t;
   assert.ok(/2 Jahrgängen/.test(t) && /1952/.test(t), t);
 }
+// Ortssuche: steht eine Verwaltungsgrenze vorn und die Stadt gleichen Namens dahinter, kommt die Stadt nach vorn (Freiburg)
+{ const { stadtZuerst } = await import('../functions/api/v1/adresse.js');
+  const f = (name, k, v) => ({ properties: { name, osm_key: k, osm_value: v } });
+  const r = stadtZuerst([f('Freiburg', 'boundary', 'political'), f('Freiburg', 'shop', 'bakery'), f('Freiburg im Breisgau', 'place', 'city')], 'Freiburg');
+  assert.equal(r[0].properties.name, 'Freiburg im Breisgau');
+  assert.equal(stadtZuerst([f('Kastanienallee', 'highway', 'residential'), f('Berlin', 'place', 'city')], 'Kastanienallee Berlin')[0].properties.name, 'Kastanienallee');
+  assert.equal(stadtZuerst([f('Freiburg', 'boundary', 'political'), f('Freiburg im Breisgau', 'place', 'city')], 'Freiburg 12')[0].properties.osm_key, 'boundary');
+}
