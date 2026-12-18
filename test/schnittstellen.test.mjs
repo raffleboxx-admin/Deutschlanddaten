@@ -250,7 +250,7 @@ const ort = await import('../functions/api/v1/ort.js');
 { const w = await import('../lib/wmskarte.js'), fn = await import('../functions/api/v1/wms.js');
   const v = w.verzeichnis(); assert.equal(v.dienste.length, w.DIENSTE.length); assert.equal(new Set(w.DIENSTE.map((d) => d.id)).size, w.DIENSTE.length, 'Kennung doppelt');
   for (const d of w.DIENSTE) { assert.ok(w.THEMEN[d.thema] && w.LAND[d.land], d.id); const vb = v.dienste.find((x) => x.id === d.id).bounds; assert.ok(Array.isArray(vb) && vb[0] < vb[2] && vb[1] < vb[3], d.id + ': Ausdehnung'); assert.ok(typeof d.quelle === 'string' && d.quelle.length > 10 && d.lizenz, d.id + ': Quelle und Lizenz');
-    assert.ok(!/Nutzungsbedingungen|kommerziell/i.test(d.lizenz), d.id + ': keine NK-Quelle'); assert.ok(d.minzoom >= 7 && d.maxzoom <= 18 && d.minzoom < d.maxzoom, d.id); }
+    assert.ok(!/Nutzungsbedingungen|kommerziell/i.test(d.lizenz), d.id + ': keine NK-Quelle'); assert.ok(d.minzoom >= (d.foto ? 5 : 7) && d.maxzoom <= 18 && d.minzoom < d.maxzoom, d.id); }
   // Kachel 14/8510/5469 liegt im Bergischen Land; Rechteck in Web-Mercator und Adresse
   const r = w.kachelRechteck(14, 8510, 5469); assert.ok(Math.abs(r[2] - r[0] - 2445.98) < 0.1 && r[0] > 770000 && r[0] < 780000 && r[1] > 6650000 && r[1] < 6670000);
   const u = w.kachelUrl(w.DIENST.nw_uesg, 14, 8510, 5469); assert.ok(/REQUEST=GetMap&LAYERS=6&STYLES=&CRS=EPSG:3857&BBOX=[\d.]+,[\d.]+,[\d.]+,[\d.]+&WIDTH=256/.test(u), u);
@@ -263,7 +263,7 @@ const ort = await import('../functions/api/v1/ort.js');
   k = await w.kachel(w.DIENST.nw_uesg, 14, 8510, 5469, async (a) => { gefragt.push(a); return new Response('<ServiceException/>', { headers: { 'content-type': 'text/xml' } }); });
   assert.equal(gefragt.length, 3); assert.ok(gefragt[2].endsWith('&_v=1')); assert.ok(k.headers.get('x-kachel') && (await k.arrayBuffer()).byteLength < 100);
   const hol = (q) => fn.onRequestGet(ctx('/api/v1/wms' + q));
-  let a = await hol(''); assert.equal(a.status, 200); const j = await a.json(); assert.ok(j.themen.length === 7 && j.dienste[0].kachel.includes('{z}'));
+  let a = await hol(''); assert.equal(a.status, 200); const j = await a.json(); assert.ok(j.themen.length === 9 && j.dienste[0].kachel.includes('{z}'));
   assert.equal((await hol('?dienst=gibtsnicht&z=1&x=0&y=0')).status, 400); assert.equal((await hol('?dienst=nw_uesg&z=3&x=9&y=0')).status, 400);
   a = await hol('?dienst=nw_brw&z=8&x=133&y=85'); assert.equal(a.status, 200); assert.ok(/Zoomstufe/.test(a.headers.get('x-kachel')));
   assert.deepEqual(v.dienste.find((x) => x.id === 'dd_bplan').bounds, [13.58, 50.97, 13.97, 51.18]); assert.equal(w.DIENST.he_bplan_06432005.kreis, '06432'); assert.ok(/CRS=EPSG:4326&BBOX=5/.test(w.kachelUrl(w.DIENST.bb_dk, 14, 8786, 5390)));
@@ -444,4 +444,22 @@ const ort = await import('../functions/api/v1/ort.js');
   const ffh = async () => new Response(JSON.stringify({ features: [{ layerName: 'Fauna_Flora_Habitat_Gebiete', properties: { name: 'Testgebiet' } }] }), { status: 200 });
   const s = await m.solarflaecheAm(ctx('/api/v1/solarflaeche'), 13.11, 52.013, ffh);
   assert.ok(s.ergebnis === 'kulisse_mit_ausschluss' && s.ausschluesse_am_punkt.length && /FFH/.test(s.ergebnis_text), 'FFH-Gebiet am Punkt ist Ausschluss: ' + s.ergebnis_text);
+}
+// Luftbild: Jahrgänge NRW aus GetFeatureInfo, Dienst des Landes, Hamburg nur Satellit, Jahrgang in v1/wms
+{ const m = await import('../lib/luftbild.js'), w = await import('../lib/wmskarte.js'), wms = await import('../functions/api/v1/wms.js');
+  const gfi = "GetFeatureInfo results:\n\nLayer 'nw_hist_dop_info'\n  Feature 1: \n    Bildflugdatum = '2023-06-04'\n    Bodenauflösung Originalbild [m/Pixel] = '0.1'\n  Feature 2: \n    Bildflugdatum = '1952-05-21'\n    Bodenauflösung Originalbild [m/Pixel] = '0.400000000000000'\n  Feature 3: \n    Bildflugdatum = '1952-04-02'\n";
+  const j = m.liesJahrgaenge(gfi);
+  assert.deepEqual(j.map((x) => x.jahr), [2023, 1952]); assert.equal(j[1].datum, '1952-04-02', 'frühester Bildflug des Jahres');
+  const holen = async () => new Response(gfi, { status: 200 });
+  const nw = await m.luftbildAm(ctx('/api/v1/luftbild'), 7.466, 51.514, holen);
+  assert.equal(nw.luftbild.dienst, 'nw_dop'); assert.equal(nw.zeitreise.jahrgaenge.length, 2); assert.ok(/jahr=\{jahr\}/.test(nw.zeitreise.kachel));
+  const hh = await m.luftbildAm(ctx('/api/v1/luftbild'), 10.0, 53.55, holen);
+  assert.equal(hh.luftbild, null); assert.ok(hh.luftbild_fehlt && hh.satellit.dienst === 'de_sen2' && !hh.zeitreise);
+  assert.ok(!(await m.luftbildAm(ctx('/api/v1/luftbild'), 2.35, 48.85, holen)).gefunden, 'Paris');
+  assert.equal(w.mitJahr(w.DIENST.nw_hist, '1960').ebenen, 'nw_hist_dop_1960'); assert.equal(w.mitJahr(w.DIENST.nw_hist, '1965'), null);
+  assert.ok(/FORMAT=image\/jpeg&TRANSPARENT=FALSE/.test(w.kachelUrl(w.DIENST.de_sen2, 12, 2190, 1340)));
+  assert.equal((await wms.onRequestGet(ctx('/api/v1/wms?dienst=nw_hist&jahr=1890&z=17&x=1&y=1'))).status, 400);
+  const v = w.verzeichnis(); assert.ok(v.dienste.filter((d) => d.thema === 'luftbild').every((d) => d.foto && d.legenden === 0));
+  assert.equal(new Set(v.dienste.filter((d) => d.thema === 'luftbild' && d.land !== 'Deutschland').map((d) => d.land)).size, 15);
+  console.log('luftbild ok:', j.length, hh.luftbild_fehlt);
 }

@@ -270,3 +270,16 @@ Wunsch des Nutzers, nach der Recherche `docs/recherche/neue-daten-2026-12.md`.
   - Suchthema `abgeordnete`; „Wer vertritt mich …“ erkennt `verstehen()` ausdrücklich.
   - Antwortzeile in `antwort.js`, Zeile im Adressvergleich.
 - **Grenzen:** Nur Bundestag. Abgeordnete ohne Wahlkreiskandidatur (21) erscheinen an keinem Ort. Keine Fotos oder Lebensläufe, keine Bewertung.
+
+## Luftbild, früher und heute (1.170.0, 18. Dezember 2026)
+
+Wunsch des Nutzers („Gibt es nicht irgendwo freie Satellitenbilder?“, dann „Ja bau das ein“).
+
+- **Karte:** Ebene „Luftbild und Satellitenbild“ im Menü ☰ (`llb`, Register `LT`). Dienste im Thema `luftbild` von `lib/wmskarte.js`: Digitale Orthophotos von NW, RP, BE, BB, SN, TH, BY, SH, MV, ST, SL, BW, HB, HE, NI (ab Zoomstufe 12), darunter das Sentinel-2-Mosaik des BKG (Zoomstufe 5 bis 14) für ganz Deutschland. Lizenzen aus den Capabilities, geprüft am 18. Dezember 2026 (Liste in `quellen.html#luftbild`).
+- **Format:** Die Länder kommen als PNG mit durchsichtigem Rand, weil sich die Ausdehnungen der Länder überlappen und ein JPEG außerhalb des Landes weiß wäre (so verdeckte Niedersachsen zunächst Dortmund). Das kostet Datenmenge (100 bis 200 KB je Kachel statt rund 20 KB); Cloudflare speichert einen Tag zwischen. Sentinel und die früheren Luftbilder NRW kommen als JPEG.
+- **Reihenfolge:** Luftbilder unter allen anderen Länderkarten; alle Länderkarten über den Flächen der Grundkarte (Parks, Gebäudegrundrisse) und unter Straßen und Beschriftung.
+- **Hamburg fehlt:** Die offenen Luftbildreihen (`wms_dop_zeitreihe_belaubt`, `…_unbelaubt`) nennen neben dl-de/by-2-0 eine „andere geschlossene Lizenz“ für Satellitenbilder (Maxar, Airbus). Dort steht nur Sentinel-2.
+- **`v1/luftbild`** (`lib/luftbild.js`): Dienst des Landes am Punkt mit Kachel-Vorlage, Satellitenbild, Kachel z17 mit dem Punkt; in NRW die Jahrgänge der früheren Luftbilder (GetFeatureInfo der Ebene `nw_hist_dop_info`, je Jahr der früheste Bildflug, mit Bodenauflösung). In Dortmund-Mitte 13 Jahrgänge seit 1952.
+- **Ortsauskunft:** Abschnitt „Luftbild, früher und heute“ (`#lbf`, lädt beim Öffnen): 3 × 3 Kacheln um den Ort mit Markierung des Punkts, in NRW Auswahl des Jahrgangs; Knopf schaltet die Kartenebene ein. Suchthema `luftbild` (Antwortzeile in `antwort.js`).
+- **`v1/wms`** nimmt `jahr` für Dienste mit Jahrgängen (`jahre`, `{jahr}` in den Ebenen, `mitJahr()`).
+- **Offen:** frühere Luftbilder anderer Länder (offen bislang nur NRW gefunden); ein neueres Satellitenbild als Sentinel-2 2021 bräuchte den Copernicus Data Space mit Anmeldung (siehe `docs/recherche/anmeldung-2026-12.md`).
