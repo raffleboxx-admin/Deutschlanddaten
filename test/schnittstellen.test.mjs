@@ -463,3 +463,15 @@ const ort = await import('../functions/api/v1/ort.js');
   assert.equal(new Set(v.dienste.filter((d) => d.thema === 'luftbild' && d.land !== 'Deutschland').map((d) => d.land)).size, 15);
   console.log('luftbild ok:', j.length, hh.luftbild_fehlt);
 }
+// Aufzüge (FaSta): ohne Geheimnisse nicht eingerichtet, mit Geheimnissen Abruf mit Kopfzeilen, Ordnung nach Bahnhof
+{ const m = await import('../lib/aufzuege.js');
+  assert.equal((await m.aufzuegeAm(ctx('/api/v1/aufzuege'), 10.006, 53.553)).eingerichtet, false);
+  const anl = [{ equipmentnumber: 1, type: 'ELEVATOR', state: 'INACTIVE', stateExplanation: 'not available', description: 'zu Gleis 5/6', geocoordX: 10.0065, geocoordY: 53.5532, stationnumber: 2514, operationalResumeDate: '2026-12-22' },
+    { equipmentnumber: 2, type: 'ESCALATOR', state: 'ACTIVE', geocoordX: 10.0066, geocoordY: 53.5531, stationnumber: 2514 }, { equipmentnumber: 3, type: 'ELEVATOR', state: 'ACTIVE', geocoordX: 10.2, geocoordY: 53.6, stationnumber: 9 }];
+  const gesehen = []; const holen = async (u, o) => { gesehen.push([u, o.headers['DB-Client-ID'], o.headers['DB-Api-Key']]); return new Response(JSON.stringify(/stations\//.test(u) ? { stationnumber: 2514, name: 'Hamburg Hbf' } : anl)); };
+  const c = ctx('/api/v1/aufzuege'); c.env = { ...(c.env || {}), DB_CLIENT_ID: 'id', DB_API_KEY: 'k' };
+  const d = await m.aufzuegeAm(c, 10.006, 53.553, holen);
+  assert.ok(d.eingerichtet && d.stationen.length === 1 && d.stationen[0].name === 'Hamburg Hbf' && d.stationen[0].ausser_betrieb === 1, JSON.stringify(d));
+  assert.ok(/facilities\?area=[\d.]+,[\d.]+,[\d.]+,[\d.]+$/.test(gesehen[0][0]) && gesehen[0][1] === 'id' && gesehen[0][2] === 'k');
+  console.log('aufzuege ok');
+}

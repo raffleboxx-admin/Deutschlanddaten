@@ -283,3 +283,7 @@ Wunsch des Nutzers („Gibt es nicht irgendwo freie Satellitenbilder?“, dann �
 - **Ortsauskunft:** Abschnitt „Luftbild, früher und heute“ (`#lbf`, lädt beim Öffnen): 3 × 3 Kacheln um den Ort mit Markierung des Punkts, in NRW Auswahl des Jahrgangs; Knopf schaltet die Kartenebene ein. Suchthema `luftbild` (Antwortzeile in `antwort.js`).
 - **`v1/wms`** nimmt `jahr` für Dienste mit Jahrgängen (`jahre`, `{jahr}` in den Ebenen, `mitJahr()`).
 - **Offen:** frühere Luftbilder anderer Länder (offen bislang nur NRW gefunden); ein neueres Satellitenbild als Sentinel-2 2021 bräuchte den Copernicus Data Space mit Anmeldung (siehe `docs/recherche/anmeldung-2026-12.md`).
+
+## Aufzüge am Bahnhof (1.171.0, 18. Dezember 2026)
+
+`v1/aufzuege` (`lib/aufzuege.js`): Aufzüge und Rolltreppen der DB-Bahnhöfe im Umkreis von 1,5 km aus FaSta v2 (DB InfraGO, CC BY 4.0), höchstens drei Bahnhöfe, mit Zustand, Grund und geplantem Datum der Wiederinbetriebnahme; fünf Minuten zwischengespeichert. Braucht die Geheimnisse `DB_CLIENT_ID` und `DB_API_KEY` (legt der Nutzer an, Schritte in `docs/recherche/anmeldung-2026-12.md`); ohne sie `eingerichtet: false`, und der Abschnitt „Aufzüge am Bahnhof“ (`#azf`, `loadAufzuege()` in `app.js`) erscheint nicht. In der Abdeckungsprüfung erst eintragen, wenn der Zugang steht.
