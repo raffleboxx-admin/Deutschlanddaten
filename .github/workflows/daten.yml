@@ -68,7 +68,7 @@ jobs:
           python3 tools/abgeordnete/build.py --nur-abgeordnete || echo "Abgeordnete: Abruf gescheitert, die alte Datei bleibt"
           if [ -n "$fehler" ]; then echo "Gescheitert:$fehler"; exit 1; fi
       - name: Regionalstatistik mit Konto (Stufe 1, Katalog und Proben; nur mit REGIO_USER und REGIO_PASS)
-        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '43 3 * * 1'
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '43 3 * * 1' || hashFiles('public/data/regionalstatistik/katalog.json') == ''
         env:
           REGIO_USER: ${{ secrets.REGIO_USER }}
           REGIO_PASS: ${{ secrets.REGIO_PASS }}
