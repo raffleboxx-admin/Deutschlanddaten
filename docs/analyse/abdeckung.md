@@ -22,6 +22,8 @@ Zeichen in der Matrix:
 
 ## Kurzfassung
 
+Nachtrag 18. Dezember 2026, später (1.173.1, 2048 Prüfungen, 2 Fehler beim Bodenkartendienst Schleswig-Holstein): neu „Rechenzentrum: Vorprüfung“ in allen 16 Ländern und „Fahrraddiebstahl im Planungsraum“ nur in Berlin; die Rangliste der Lücken führt Fahrraddiebstahl deshalb weit oben, weil kein anderes Land solche Daten offen anbietet.
+
 Nachtrag 18. Dezember 2026 (1.170.0, Lauf mit 1984 Prüfungen, 0 Fehler): neues Thema „Luftbild des Landes am Punkt“ in 15 von 16 Ländern; Hamburg fehlt, weil seine Luftbildreihe Fremdanteile unter geschlossener Lizenz enthält (dort nur Sentinel-2). Frühere Jahrgänge gibt es nur in Nordrhein-Westfalen.
 
 1. **22 von 38 Themen gibt es überall.** An allen 32 Orten liefern sie Daten:

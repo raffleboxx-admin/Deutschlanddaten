@@ -6,7 +6,8 @@
 import { esc, fmt, f1, holJ } from './hilfen.js';
 import { klein } from './suche.js';
 
-const k5 = (pt) => '?lat=' + pt.lat.toFixed(5) + '&lon=' + pt.lon.toFixed(5);
+// Gleiche Rundung wie api/v1/ort (4 Nachkommastellen, rund 10 m), damit Antwortzeile und Abschnitte dieselben Zahlen nennen
+const k5 = (pt) => '?lat=' + pt.lat.toFixed(4) + '&lon=' + pt.lon.toFixed(4);
 const hat = (frage, ...w) => { const k = klein(frage || ''); return w.some((x) => k.includes(x)); };
 const weg = (m) => m < 1000 ? fmt(Math.round(m / 10) * 10) + ' m' : f1.format(m / 1000).replace(',0', '') + ' km';
 const pz = (v) => (Math.round(v * 10) / 10).toLocaleString('de-DE') + ' %';

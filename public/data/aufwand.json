@@ -2,8 +2,8 @@
  "stand": "2026-12-18",
  "hinweis": "Im Repo gemessen: die Schnittstelle eines Themas mit ihren Dateien in lib/ und die Skripte, die ihre Daten aufbereiten (tools/). Dienste = verschiedene fremde Rechner, die dieser Code anfragt. Änderungen = Commits an diesen Dateien seit Projektbeginn (8. Dezember 2026). Arbeitszeit ist nicht erfasst.",
  "gesamt": {
-  "themen": 62,
-  "fremde_rechner": 100,
+  "themen": 64,
+  "fremde_rechner": 101,
   "abfragearten": [
    "WMS",
    "WFS",
@@ -30,10 +30,10 @@
    "ODbL",
    "GeoNutzV"
   ],
-  "code_kb": 794,
-  "quellen": 122,
-  "bildebenen_dienste": 101,
-  "commits": 290
+  "code_kb": 811,
+  "quellen": 126,
+  "bildebenen_dienste": 104,
+  "commits": 296
  },
  "themen": [
   {
@@ -238,6 +238,79 @@
    "commits": 1
   },
   {
+   "id": "rechenzentrum",
+   "ids": [
+    "rechenzentrum"
+   ],
+   "name": "Rechenzentrum: Vorprüfung des Standorts",
+   "gruppe": "Bau und Aufträge",
+   "pfad": "/api/v1/rechenzentrum",
+   "dateien": [
+    "functions/api/v1/rechenzentrum.js",
+    "lib/erdbeben.js",
+    "lib/rechenzentrum.js"
+   ],
+   "aufbereitung": [
+    "erdbeben"
+   ],
+   "code_kb": 7.2,
+   "aufbereitung_kb": 2.2,
+   "zeilen": 120,
+   "dienste": 1,
+   "dienste_live": 0,
+   "dienste_aufbereitung": 1,
+   "rechner": [
+    "geofon.gfz.de"
+   ],
+   "abfragearten": [
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [],
+   "lizenzen": [
+    "CC BY 4.0"
+   ],
+   "commits": 2
+  },
+  {
+   "id": "fahrraddiebstahl",
+   "ids": [
+    "fahrraddiebstahl"
+   ],
+   "name": "Fahrraddiebstahl im Planungsraum (Berlin)",
+   "gruppe": "Wohnen und Umfeld",
+   "pfad": "/api/v1/fahrraddiebstahl",
+   "dateien": [
+    "functions/api/v1/fahrraddiebstahl.js",
+    "lib/fahrrad.js"
+   ],
+   "aufbereitung": [
+    "fahrraddiebstahl"
+   ],
+   "code_kb": 3.1,
+   "aufbereitung_kb": 6.8,
+   "zeilen": 152,
+   "dienste": 2,
+   "dienste_live": 0,
+   "dienste_aufbereitung": 2,
+   "rechner": [
+    "gdi.berlin.de",
+    "www.polizei-berlin.eu"
+   ],
+   "abfragearten": [
+    "WFS",
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [
+    "4326"
+   ],
+   "lizenzen": [
+    "CC BY 3.0 DE"
+   ],
+   "commits": 1
+  },
+  {
    "id": "luftbild",
    "ids": [
     "luftbild"
@@ -251,9 +324,9 @@
     "lib/wmskarte.js"
    ],
    "aufbereitung": [],
-   "code_kb": 36.7,
+   "code_kb": 38,
    "aufbereitung_kb": 0,
-   "zeilen": 299,
+   "zeilen": 304,
    "dienste": 39,
    "dienste_live": 39,
    "dienste_aufbereitung": 0,
@@ -313,7 +386,7 @@
     "dl-de/zero-2-0",
     "CC BY 4.0"
    ],
-   "commits": 3
+   "commits": 4
   },
   {
    "id": "fahrzeiten",
@@ -2465,6 +2538,14 @@
    "herausgeber": 16,
    "rechner": 16,
    "laender": 16
+  },
+  {
+   "thema": "fnp",
+   "name": "Flächennutzungspläne (Kartendienste der Länder)",
+   "dienste": 3,
+   "herausgeber": 3,
+   "rechner": 3,
+   "laender": 3
   },
   {
    "thema": "zeitreise",

@@ -133,3 +133,16 @@ Entscheidung des Nutzers: „Antwortzeilen, eigene Adresssuche und Handy-Aufteil
 - Der erste Lauf maß mit vier Seiten gleichzeitig, der dritte mit zwei. Vier Seiten teilen sich die Rechenzeit der 3D-Karte und machen die Zeiten länger; einzeln gemessen stand „Glasfaser in Erfurt“ nach 1,7 s (Rechner) und 2,1 s (iPhone). Der Vergleich der Zeiten ist deshalb nur ungefähr. Die Prüfpunkte hängen davon kaum ab.
 - Rest: 11 Prüfungen über 3 s (vor allem Adressen ohne Thema, Bebauungsplan, Baustellen), 2 mit zu wenig Karte auf dem Handy (Hinweiskästen verdecken sie), 2 mit gemeldeter Straße in Wilhelmsburg. Ursache dort: Die Adresssuche fand zuerst die Autobahn-Anschlussstelle „Hamburg-Wilhelmsburg“. Behoben in 1.165.2: Verkehrspunkte (Anschlussstellen, Haltestellen) rücken hinter Orte und gelten nicht als Straße (`STRASSENART`, `verkehrspunkt()` in `app.js`).
 - Das Zehntel bei der Zeit (0,7 s) erreicht die Seite so nicht: Allein die Adresssuche dauert rund 0,35 s, die schnellsten Schnittstellen 0,1 bis 0,4 s. Möglichkeit D (Gemeindewerte vorrechnen) und ein Vorabruf beim Tippen wären die nächsten Schritte; entschieden ist das nicht.
+
+### Vierter Lauf (1.173.1, 18. Dezember 2026)
+
+29 Fragen (neu: Rechenzentrum, Fahrraddiebstahl, Aufzug, Luftbild) × 2 Geräte: Median 3 s (zuvor 2,5 s), 32 Nein (zuvor 15), davon 26 bei P2 (Antwort nach mehr als 3 s, meist 3,0 bis 3,9 s), 3 bei P6 (Karte unter 25 % auf dem iPhone: Baustellen München, Bebauungsplan Frankfurt, Miete Altona), 1 bei P5. Urteil des Richters in `sichtbarkeit-richter.md`.
+
+Danach behoben (1.173.2), weil die Ursache eindeutig war:
+- Antwortzeile und Abschnitte fragten mit verschieden gerundeten Koordinaten (5 und 4 Nachkommastellen) und nannten deshalb verschiedene Zahlen (Unfälle am Alexanderplatz 175 und 172, Schule 650 m und 648 m). Jetzt überall 4 Nachkommastellen wie `v1/ort`.
+- Gewerbeflächen im interkommunalen Industriepark Elsbachtal standen je Gemeinde einmal in der Börse und wurden doppelt gezählt (Grevenbroich 16 statt 11). `imUmkreis()` in `lib/angebote.js` fasst gleiche Flächen derselben Quelle zusammen.
+- Legende im Fokus „Baustellen“ sagte „keine eigene Kartenebene“, obwohl die Baustellenpunkte eingeschaltet werden.
+- Solar: „kein geprüfter Ausschluss“ neben einem Trinkwasserschutzgebiet; der Satz nennt jetzt Wasserschutz- und Überschwemmungsgebiete als „zu beachten“.
+- Aufzüge und Fahrraddiebstahl laden erst nach der Antwort (1,8 s später) und nur, wo sinnvoll (Berlin; Aufzüge nicht mehr nach einer Antwort „nicht eingerichtet“), damit sie den Aufbau nicht bremsen.
+
+Offen und Entscheidung des Nutzers: Legenden für Themen ohne eigene Kartenebene (Gemeinde, Wetter, Pollen, Ausschreibungen), Ort bei bloßen Stadtnamen (Freiburg: Pin am Stadtrand), Fachwörter (Flurabstand, Flächenkulisse, § 34 BauGB), Aufzüge erst nach Einrichtung des DB-Zugangs.

@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-16",
+ "stand": "2026-12-18",
  "url": "https://lagebild-dah.pages.dev",
  "schwelle": {
   "antwort_ms": 3000,
@@ -7,17 +7,17 @@
   "tippziel_px": 44
  },
  "kennzahlen": {
-  "antwort_ms_median": 2452,
+  "antwort_ms_median": 2967,
   "scroll_px_median": 0,
-  "nein": 15,
+  "nein": 32,
   "ohne_antwort": 0
  },
  "vorher": {
   "stand": "2026-12-16",
   "kennzahlen": {
-   "antwort_ms_median": 4887,
+   "antwort_ms_median": 2452,
    "scroll_px_median": 0,
-   "nein": 58,
+   "nein": 15,
    "ohne_antwort": 0
   }
  },
@@ -26,11 +26,11 @@
    "frage": "Schulen in Leipzig",
    "thema": "schulen",
    "geraet": "Rechner",
-   "antwort_ms": 3891,
+   "antwort_ms": 3227,
    "antwort": {
     "text": "Nächste Schule: Anna-Magdalena-Bach-Schule, 650 m Luftlinie · 39 Schulen im Umkreis von 2 km",
-    "oben": 160,
-    "unten": 229
+    "oben": 251,
+    "unten": 320
    },
    "scroll_px": 0,
    "ort": "Leipzig",
@@ -60,7 +60,7 @@
    "frage": "Schulen in Leipzig",
    "thema": "schulen",
    "geraet": "iPhone 13",
-   "antwort_ms": 1849,
+   "antwort_ms": 3334,
    "antwort": {
     "text": "Nächste Schule: Anna-Magdalena-Bach-Schule, 650 m Luftlinie · 39 Schulen im Umkreis von 2 km",
     "oben": 403,
@@ -79,7 +79,7 @@
    "fehler": [],
    "ja": {
     "P1": true,
-    "P2": true,
+    "P2": false,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -94,7 +94,7 @@
    "frage": "Bodenrichtwert Mainz",
    "thema": "bodenrichtwert",
    "geraet": "Rechner",
-   "antwort_ms": 2142,
+   "antwort_ms": 3133,
    "antwort": {
     "text": "Bodenrichtwert: 6.535 € je m² Grundstück, ohne Gebäude · Zone 1017, Kerngebiet (MK) · Stichtag 01.01.2026",
     "oben": 162,
@@ -113,7 +113,7 @@
    "fehler": [],
    "ja": {
     "P1": true,
-    "P2": true,
+    "P2": false,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -128,7 +128,7 @@
    "frage": "Bodenrichtwert Mainz",
    "thema": "bodenrichtwert",
    "geraet": "iPhone 13",
-   "antwort_ms": 1548,
+   "antwort_ms": 2919,
    "antwort": {
     "text": "Bodenrichtwert: 6.535 € je m² Grundstück, ohne Gebäude · Zone 1017, Kerngebiet (MK) · Stichtag 01.01.2026",
     "oben": 405,
@@ -162,7 +162,7 @@
    "frage": "Wie laut ist es in der Kastanienallee Berlin?",
    "thema": "laerm",
    "geraet": "Rechner",
-   "antwort_ms": 2908,
+   "antwort_ms": 2226,
    "antwort": {
     "text": "Straßenlärm: 69 bis 74 dB(A) über 24 Stunden, nachts 60 bis 64 dB(A). Die WHO empfiehlt für Straßenverkehr unter 53 dB(A), nachts unter 45 dB(A).",
     "oben": 161,
@@ -196,7 +196,7 @@
    "frage": "Wie laut ist es in der Kastanienallee Berlin?",
    "thema": "laerm",
    "geraet": "iPhone 13",
-   "antwort_ms": 2211,
+   "antwort_ms": 2320,
    "antwort": {
     "text": "Straßenlärm: 69 bis 74 dB(A) über 24 Stunden, nachts 60 bis 64 dB(A). Die WHO empfiehlt für Straßenverkehr unter 53 dB(A), nachts unter 45 dB(A).",
     "oben": 434,
@@ -230,7 +230,7 @@
    "frage": "Glasfaser in Erfurt",
    "thema": "internet",
    "geraet": "Rechner",
-   "antwort_ms": 1719,
+   "antwort_ms": 2207,
    "antwort": {
     "text": "Glasfaser bis ins Haus: 0 % der Haushalte in der 100-m-Zelle · mindestens 1.000 Mbit/s über irgendeine Technik: 100 %",
     "oben": 162,
@@ -264,7 +264,7 @@
    "frage": "Glasfaser in Erfurt",
    "thema": "internet",
    "geraet": "iPhone 13",
-   "antwort_ms": 2452,
+   "antwort_ms": 1831,
    "antwort": {
     "text": "Glasfaser bis ins Haus: 0 % der Haushalte in der 100-m-Zelle · mindestens 1.000 Mbit/s über irgendeine Technik: 100 %",
     "oben": 405,
@@ -298,7 +298,7 @@
    "frage": "Hebesatz Gewerbesteuer Köln",
    "thema": "gemeinde",
    "geraet": "Rechner",
-   "antwort_ms": 2229,
+   "antwort_ms": 3449,
    "antwort": {
     "text": "Köln: Hebesatz Gewerbesteuer: 475 % (2023)",
     "oben": 162,
@@ -317,7 +317,7 @@
    "fehler": [],
    "ja": {
     "P1": true,
-    "P2": true,
+    "P2": false,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -332,7 +332,7 @@
    "frage": "Hebesatz Gewerbesteuer Köln",
    "thema": "gemeinde",
    "geraet": "iPhone 13",
-   "antwort_ms": 2623,
+   "antwort_ms": 2963,
    "antwort": {
     "text": "Köln: Hebesatz Gewerbesteuer: 475 % (2023)",
     "oben": 425,
@@ -366,7 +366,7 @@
    "frage": "Wie heizen die Häuser in Freiburg?",
    "thema": "gebaeude",
    "geraet": "Rechner",
-   "antwort_ms": 2121,
+   "antwort_ms": 1814,
    "antwort": {
     "text": "Im Umkreis von rund 150 m führt der Zensus 2022 keine Gebäude mit Wohnraum, oder die Zahlen sind geheim gehalten.",
     "oben": 159,
@@ -400,7 +400,7 @@
    "frage": "Wie heizen die Häuser in Freiburg?",
    "thema": "gebaeude",
    "geraet": "iPhone 13",
-   "antwort_ms": 1721,
+   "antwort_ms": 2605,
    "antwort": {
     "text": "Im Umkreis von rund 150 m führt der Zensus 2022 keine Gebäude mit Wohnraum, oder die Zahlen sind geheim gehalten.",
     "oben": 423,
@@ -434,7 +434,7 @@
    "frage": "Arbeitslosigkeit in Gelsenkirchen",
    "thema": "kennzahlen",
    "geraet": "Rechner",
-   "antwort_ms": 1930,
+   "antwort_ms": 2552,
    "antwort": {
     "text": "Arbeitslosenquote im Kreis 2025: 15,2 % (Deutschland 6,3 %) · 20.770 Arbeitslose, davon 9.089 langzeitarbeitslos",
     "oben": 159,
@@ -468,7 +468,7 @@
    "frage": "Arbeitslosigkeit in Gelsenkirchen",
    "thema": "kennzahlen",
    "geraet": "iPhone 13",
-   "antwort_ms": 1324,
+   "antwort_ms": 3543,
    "antwort": {
     "text": "Arbeitslosenquote im Kreis 2025: 15,2 % (Deutschland 6,3 %) · 20.770 Arbeitslose, davon 9.089 langzeitarbeitslos",
     "oben": 423,
@@ -487,7 +487,7 @@
    "fehler": [],
    "ja": {
     "P1": true,
-    "P2": true,
+    "P2": false,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -502,7 +502,7 @@
    "frage": "Miete in Hamburg-Altona",
    "thema": "miete",
    "geraet": "Rechner",
-   "antwort_ms": 2315,
+   "antwort_ms": 3666,
    "antwort": {
     "text": "Nettokaltmiete laut Zensus 2022: 10,5 € je m² in der 1-km-Zelle · Bestandsmieten im Mai 2022, keine Angebotsmieten",
     "oben": 159,
@@ -521,7 +521,7 @@
    "fehler": [],
    "ja": {
     "P1": true,
-    "P2": true,
+    "P2": false,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -536,7 +536,7 @@
    "frage": "Miete in Hamburg-Altona",
    "thema": "miete",
    "geraet": "iPhone 13",
-   "antwort_ms": 2277,
+   "antwort_ms": 3896,
    "antwort": {
     "text": "Nettokaltmiete laut Zensus 2022: 10,5 € je m² in der 1-km-Zelle · Bestandsmieten im Mai 2022, keine Angebotsmieten",
     "oben": 460,
@@ -555,7 +555,7 @@
    "fehler": [],
    "ja": {
     "P1": true,
-    "P2": true,
+    "P2": false,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -570,7 +570,7 @@
    "frage": "Wetterwarnung Dresden",
    "thema": "wetter",
    "geraet": "Rechner",
-   "antwort_ms": 2655,
+   "antwort_ms": 3474,
    "antwort": {
     "text": "Keine Wetterwarnung des Deutschen Wetterdienstes für diese Gemeinde.",
     "oben": 162,
@@ -589,7 +589,7 @@
    "fehler": [],
    "ja": {
     "P1": true,
-    "P2": true,
+    "P2": false,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -604,7 +604,7 @@
    "frage": "Wetterwarnung Dresden",
    "thema": "wetter",
    "geraet": "iPhone 13",
-   "antwort_ms": 2406,
+   "antwort_ms": 3880,
    "antwort": {
     "text": "Keine Wetterwarnung des Deutschen Wetterdienstes für diese Gemeinde.",
     "oben": 405,
@@ -623,7 +623,7 @@
    "fehler": [],
    "ja": {
     "P1": true,
-    "P2": true,
+    "P2": false,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -638,7 +638,7 @@
    "frage": "Hochwasser Passau",
    "thema": "hochwasser",
    "geraet": "Rechner",
-   "antwort_ms": 3269,
+   "antwort_ms": 3102,
    "antwort": {
     "text": "Pegel Passau (Donau), 0,2 km: kein Hochwasser. Der nächste Pegel muss nicht an dem Gewässer liegen, das diesen Ort betrifft; ob das Grundstück in einer Hochwass",
     "oben": 160,
@@ -672,7 +672,7 @@
    "frage": "Hochwasser Passau",
    "thema": "hochwasser",
    "geraet": "iPhone 13",
-   "antwort_ms": 2619,
+   "antwort_ms": 2718,
    "antwort": {
     "text": "Pegel Passau (Donau), 0,2 km: kein Hochwasser. Der nächste Pegel muss nicht an dem Gewässer liegen, das diesen Ort betrifft; ob das Grundstück in einer Hochwass",
     "oben": 403,
@@ -706,7 +706,7 @@
    "frage": "Pollenflug in Stuttgart",
    "thema": "luft",
    "geraet": "Rechner",
-   "antwort_ms": 2061,
+   "antwort_ms": 3241,
    "antwort": {
     "text": "Pollenflug heute: keine Belastung bei allen acht Pollenarten · Gebiet Hohenlohe/mittlerer Neckar/Oberschwaben",
     "oben": 161,
@@ -725,7 +725,7 @@
    "fehler": [],
    "ja": {
     "P1": true,
-    "P2": true,
+    "P2": false,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -740,7 +740,7 @@
    "frage": "Pollenflug in Stuttgart",
    "thema": "luft",
    "geraet": "iPhone 13",
-   "antwort_ms": 1583,
+   "antwort_ms": 2968,
    "antwort": {
     "text": "Pollenflug heute: keine Belastung bei allen acht Pollenarten · Gebiet Hohenlohe/mittlerer Neckar/Oberschwaben",
     "oben": 425,
@@ -774,7 +774,7 @@
    "frage": "Unfälle am Alexanderplatz",
    "thema": "unfaelle",
    "geraet": "Rechner",
-   "antwort_ms": 2942,
+   "antwort_ms": 2477,
    "antwort": {
     "text": "175 Unfälle mit Verletzten im Umkreis von 300 m, 2023 bis 2025, davon 16 mit Getöteten oder Schwerverletzten",
     "oben": 161,
@@ -808,7 +808,7 @@
    "frage": "Unfälle am Alexanderplatz",
    "thema": "unfaelle",
    "geraet": "iPhone 13",
-   "antwort_ms": 2547,
+   "antwort_ms": 1967,
    "antwort": {
     "text": "175 Unfälle mit Verletzten im Umkreis von 300 m, 2023 bis 2025, davon 16 mit Getöteten oder Schwerverletzten",
     "oben": 434,
@@ -842,7 +842,7 @@
    "frage": "Wie gut ist Bergedorf angebunden?",
    "thema": "nahverkehr",
    "geraet": "Rechner",
-   "antwort_ms": 2247,
+   "antwort_ms": 2963,
    "antwort": {
     "text": "1.886 Abfahrten am Werktag an 11 Haltestellen im Umkreis von 500 m · nächste: Spieringstraße, 110 m (Bus 332)",
     "oben": 161,
@@ -876,7 +876,7 @@
    "frage": "Wie gut ist Bergedorf angebunden?",
    "thema": "nahverkehr",
    "geraet": "iPhone 13",
-   "antwort_ms": 2679,
+   "antwort_ms": 1878,
    "antwort": {
     "text": "1.886 Abfahrten am Werktag an 11 Haltestellen im Umkreis von 500 m · nächste: Spieringstraße, 110 m (Bus 332)",
     "oben": 405,
@@ -910,11 +910,11 @@
    "frage": "Kita in der Nähe Potsdam",
    "thema": "nahversorgung",
    "geraet": "Rechner",
-   "antwort_ms": 3160,
+   "antwort_ms": 2542,
    "antwort": {
     "text": "Nächste Kita: Kindertagesstätte am Holländischen Viertel \"Clara Zetkin\", 430 m Luftlinie · 32 im Umkreis von 2 km",
-    "oben": 251,
-    "unten": 320
+    "oben": 160,
+    "unten": 229
    },
    "scroll_px": 0,
    "ort": "Potsdam",
@@ -929,7 +929,7 @@
    "fehler": [],
    "ja": {
     "P1": true,
-    "P2": false,
+    "P2": true,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -944,7 +944,7 @@
    "frage": "Kita in der Nähe Potsdam",
    "thema": "nahversorgung",
    "geraet": "iPhone 13",
-   "antwort_ms": 1885,
+   "antwort_ms": 2752,
    "antwort": {
     "text": "Nächste Kita: Kindertagesstätte am Holländischen Viertel \"Clara Zetkin\", 430 m Luftlinie · 32 im Umkreis von 2 km",
     "oben": 423,
@@ -978,9 +978,9 @@
    "frage": "Ausschreibungen Tiefbau Hannover",
    "thema": "auftraege",
    "geraet": "Rechner",
-   "antwort_ms": 2822,
+   "antwort_ms": 3335,
    "antwort": {
-    "text": "11 offene Ausschreibungen für Tiefbau, Straße, Kanal im Umkreis von 50 km · nächste Frist 17.12.2026: Oberflächenbehandlung und Markierungsarbeiten auf Kreisstr",
+    "text": "11 offene Ausschreibungen für Tiefbau, Straße, Kanal im Umkreis von 50 km · nächste Frist 22.12.2026: Stadtwerke Barsinghausen: Neubau des Wasserwerks Eckerde -",
     "oben": 272,
     "unten": 291
    },
@@ -997,7 +997,7 @@
    "fehler": [],
    "ja": {
     "P1": true,
-    "P2": true,
+    "P2": false,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -1012,9 +1012,9 @@
    "frage": "Ausschreibungen Tiefbau Hannover",
    "thema": "auftraege",
    "geraet": "iPhone 13",
-   "antwort_ms": 2371,
+   "antwort_ms": 2655,
    "antwort": {
-    "text": "11 offene Ausschreibungen für Tiefbau, Straße, Kanal im Umkreis von 50 km · nächste Frist 17.12.2026: Oberflächenbehandlung und Markierungsarbeiten auf Kreisstr",
+    "text": "11 offene Ausschreibungen für Tiefbau, Straße, Kanal im Umkreis von 50 km · nächste Frist 22.12.2026: Stadtwerke Barsinghausen: Neubau des Wasserwerks Eckerde -",
     "oben": 425,
     "unten": 444
    },
@@ -1046,9 +1046,9 @@
    "frage": "Bauwetter Rostock",
    "thema": "bauwetter",
    "geraet": "Rechner",
-   "antwort_ms": 2487,
+   "antwort_ms": 2402,
    "antwort": {
-    "text": "Bauwetter, 7 Tage in der Arbeitszeit: 4 unter 5 °C",
+    "text": "Bauwetter, 7 Tage in der Arbeitszeit: 6 unter 5 °C",
     "oben": 159,
     "unten": 205
    },
@@ -1080,9 +1080,9 @@
    "frage": "Bauwetter Rostock",
    "thema": "bauwetter",
    "geraet": "iPhone 13",
-   "antwort_ms": 1705,
+   "antwort_ms": 2749,
    "antwort": {
-    "text": "Bauwetter, 7 Tage in der Arbeitszeit: 4 unter 5 °C",
+    "text": "Bauwetter, 7 Tage in der Arbeitszeit: 6 unter 5 °C",
     "oben": 423,
     "unten": 469
    },
@@ -1114,14 +1114,14 @@
    "frage": "Grundwasser Hamburg-Wilhelmsburg",
    "thema": "baugrund",
    "geraet": "Rechner",
-   "antwort_ms": 1951,
+   "antwort_ms": 2976,
    "antwort": {
     "text": "Grundwasser: Kleinster Flurabstand (hoher Grundwasserstand) 2,0 - 3,0 m unter Gelände (Übersichtskarte aus Messstellen)",
-    "oben": 185,
-    "unten": 204
+    "oben": 318,
+    "unten": 337
    },
    "scroll_px": 0,
-   "ort": "Hamburg-Wilhelmsburg",
+   "ort": "Wilhelmsburg, Hamburg",
    "ortOk": true,
    "quelle": true,
    "fokus_sichtbar": true,
@@ -1129,7 +1129,7 @@
    "ueberbreite": 0,
    "rohwerte": [],
    "kleinster_knopf": null,
-   "strasse_gemeldet": true,
+   "strasse_gemeldet": false,
    "fehler": [],
    "ja": {
     "P1": true,
@@ -1141,48 +1141,48 @@
     "P7": true,
     "P8": true,
     "P9": null,
-    "P10": false
+    "P10": true
    }
   },
   {
    "frage": "Grundwasser Hamburg-Wilhelmsburg",
    "thema": "baugrund",
    "geraet": "iPhone 13",
-   "antwort_ms": 2042,
+   "antwort_ms": 3879,
    "antwort": {
     "text": "Grundwasser: Kleinster Flurabstand (hoher Grundwasserstand) 2,0 - 3,0 m unter Gelände (Übersichtskarte aus Messstellen)",
     "oben": 457,
     "unten": 476
    },
    "scroll_px": 0,
-   "ort": "Hamburg-Wilhelmsburg",
+   "ort": "Wilhelmsburg, Hamburg",
    "ortOk": true,
    "quelle": true,
-   "fokus_sichtbar": true,
-   "karte_anteil": 0.31,
+   "fokus_sichtbar": false,
+   "karte_anteil": 0.42,
    "ueberbreite": 0,
    "rohwerte": [],
    "kleinster_knopf": null,
-   "strasse_gemeldet": true,
+   "strasse_gemeldet": false,
    "fehler": [],
    "ja": {
     "P1": true,
-    "P2": true,
+    "P2": false,
     "P3": true,
     "P4": true,
-    "P5": true,
+    "P5": false,
     "P6": true,
     "P7": true,
     "P8": true,
     "P9": true,
-    "P10": false
+    "P10": true
    }
   },
   {
    "frage": "Bebauungsplan Frankfurt Sachsenhausen",
    "thema": "planung",
    "geraet": "Rechner",
-   "antwort_ms": 3971,
+   "antwort_ms": 1979,
    "antwort": {
     "text": "Kein Bebauungsplan in Kraft laut Dienst. Ohne Plan richtet sich das Bauen nach § 34 BauGB (bebauter Ortsteil) oder § 35 BauGB (Außenbereich); verbindlich ist da",
     "oben": 159,
@@ -1201,7 +1201,7 @@
    "fehler": [],
    "ja": {
     "P1": true,
-    "P2": false,
+    "P2": true,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -1216,7 +1216,7 @@
    "frage": "Bebauungsplan Frankfurt Sachsenhausen",
    "thema": "planung",
    "geraet": "iPhone 13",
-   "antwort_ms": 3079,
+   "antwort_ms": 3093,
    "antwort": {
     "text": "Kein Bebauungsplan in Kraft laut Dienst. Ohne Plan richtet sich das Bauen nach § 34 BauGB (bebauter Ortsteil) oder § 35 BauGB (Außenbereich); verbindlich ist da",
     "oben": 451,
@@ -1227,7 +1227,143 @@
    "ortOk": true,
    "quelle": true,
    "fokus_sichtbar": true,
-   "karte_anteil": 0.275,
+   "karte_anteil": 0.24,
+   "ueberbreite": 0,
+   "rohwerte": [],
+   "kleinster_knopf": null,
+   "strasse_gemeldet": false,
+   "fehler": [],
+   "ja": {
+    "P1": true,
+    "P2": false,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": false,
+    "P7": true,
+    "P8": true,
+    "P9": true,
+    "P10": true
+   }
+  },
+  {
+   "frage": "Solarpark bei Jüterbog",
+   "thema": "solarflaeche",
+   "geraet": "Rechner",
+   "antwort_ms": 3030,
+   "antwort": {
+    "text": "Die Zelle liegt in der Flächenkulisse, und kein geprüfter Ausschluss greift. · nächste Autobahn oder Bahn rund 1000 m · Umspannwerk ab 110 kV 1,2 km",
+    "oben": 159,
+    "unten": 252
+   },
+   "scroll_px": 0,
+   "ort": "Jüterbog",
+   "ortOk": true,
+   "quelle": true,
+   "fokus_sichtbar": true,
+   "karte_anteil": 0.565,
+   "ueberbreite": 0,
+   "rohwerte": [],
+   "kleinster_knopf": null,
+   "strasse_gemeldet": false,
+   "fehler": [],
+   "ja": {
+    "P1": true,
+    "P2": false,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true,
+    "P8": true,
+    "P9": null,
+    "P10": true
+   }
+  },
+  {
+   "frage": "Solarpark bei Jüterbog",
+   "thema": "solarflaeche",
+   "geraet": "iPhone 13",
+   "antwort_ms": 2967,
+   "antwort": {
+    "text": "Die Zelle liegt in der Flächenkulisse, und kein geprüfter Ausschluss greift. · nächste Autobahn oder Bahn rund 1000 m · Umspannwerk ab 110 kV 1,2 km",
+    "oben": 423,
+    "unten": 516
+   },
+   "scroll_px": 0,
+   "ort": "Jüterbog",
+   "ortOk": true,
+   "quelle": true,
+   "fokus_sichtbar": true,
+   "karte_anteil": 0.32,
+   "ueberbreite": 0,
+   "rohwerte": [],
+   "kleinster_knopf": null,
+   "strasse_gemeldet": false,
+   "fehler": [],
+   "ja": {
+    "P1": true,
+    "P2": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true,
+    "P8": true,
+    "P9": true,
+    "P10": true
+   }
+  },
+  {
+   "frage": "Rechenzentrum bei Frankfurt Griesheim",
+   "thema": "rechenzentrum",
+   "geraet": "Rechner",
+   "antwort_ms": 3291,
+   "antwort": {
+    "text": "Kein geprüfter Ausschluss · Umspannwerk ab 110 kV 0,6 km, ab 220 kV 1,2 km · freie Netzkapazität nicht offen",
+    "oben": 160,
+    "unten": 229
+   },
+   "scroll_px": 0,
+   "ort": "Frankfurt-Griesheim Übergabebahnof, Gutleutstraße, Frankfurt am Main",
+   "ortOk": true,
+   "quelle": true,
+   "fokus_sichtbar": true,
+   "karte_anteil": 0.565,
+   "ueberbreite": 0,
+   "rohwerte": [],
+   "kleinster_knopf": null,
+   "strasse_gemeldet": false,
+   "fehler": [],
+   "ja": {
+    "P1": true,
+    "P2": false,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true,
+    "P8": true,
+    "P9": null,
+    "P10": true
+   }
+  },
+  {
+   "frage": "Rechenzentrum bei Frankfurt Griesheim",
+   "thema": "rechenzentrum",
+   "geraet": "iPhone 13",
+   "antwort_ms": 3794,
+   "antwort": {
+    "text": "Kein geprüfter Ausschluss · Umspannwerk ab 110 kV 0,6 km, ab 220 kV 1,2 km · freie Netzkapazität nicht offen",
+    "oben": 480,
+    "unten": 549
+   },
+   "scroll_px": 0,
+   "ort": "Frankfurt-Griesheim Übergabebahnof, Gutleutstraße, Frankfurt am Main",
+   "ortOk": true,
+   "quelle": true,
+   "fokus_sichtbar": true,
+   "karte_anteil": 0.325,
    "ueberbreite": 0,
    "rohwerte": [],
    "kleinster_knopf": null,
@@ -1247,10 +1383,342 @@
    }
   },
   {
+   "frage": "Fahrraddiebstahl Berlin Kreuzberg",
+   "thema": "fahrraddiebstahl",
+   "geraet": "Rechner",
+   "antwort_ms": 3029,
+   "antwort": {
+    "text": "Planungsraum Wassertorplatz: 55 Fahrraddiebstähle angezeigt in den letzten 12 Monaten · Berlin im Mittel 31,2 je Planungsraum",
+    "oben": 161,
+    "unten": 204
+   },
+   "scroll_px": 0,
+   "ort": "Kreuzberg, Berlin",
+   "ortOk": true,
+   "quelle": true,
+   "fokus_sichtbar": true,
+   "karte_anteil": 0.585,
+   "ueberbreite": 0,
+   "rohwerte": [],
+   "kleinster_knopf": null,
+   "strasse_gemeldet": false,
+   "fehler": [],
+   "ja": {
+    "P1": true,
+    "P2": false,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true,
+    "P8": true,
+    "P9": null,
+    "P10": true
+   }
+  },
+  {
+   "frage": "Fahrraddiebstahl Berlin Kreuzberg",
+   "thema": "fahrraddiebstahl",
+   "geraet": "iPhone 13",
+   "antwort_ms": 2859,
+   "antwort": {
+    "text": "Planungsraum Wassertorplatz: 55 Fahrraddiebstähle angezeigt in den letzten 12 Monaten · Berlin im Mittel 31,2 je Planungsraum",
+    "oben": 405,
+    "unten": 448
+   },
+   "scroll_px": 0,
+   "ort": "Kreuzberg, Berlin",
+   "ortOk": true,
+   "quelle": true,
+   "fokus_sichtbar": true,
+   "karte_anteil": 0.395,
+   "ueberbreite": 0,
+   "rohwerte": [],
+   "kleinster_knopf": null,
+   "strasse_gemeldet": false,
+   "fehler": [],
+   "ja": {
+    "P1": true,
+    "P2": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true,
+    "P8": true,
+    "P9": true,
+    "P10": true
+   }
+  },
+  {
+   "frage": "Aufzug Hamburg Hauptbahnhof",
+   "thema": "aufzuege",
+   "geraet": "Rechner",
+   "antwort_ms": 2650,
+   "antwort": null,
+   "scroll_px": null,
+   "ort": "Hamburg Hauptbahnhof, Glockengießerwall",
+   "ortOk": true,
+   "quelle": true,
+   "fokus_sichtbar": true,
+   "karte_anteil": 0.525,
+   "ueberbreite": 0,
+   "rohwerte": [],
+   "kleinster_knopf": null,
+   "strasse_gemeldet": false,
+   "fehler": [],
+   "ja": {
+    "P1": false,
+    "P2": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true,
+    "P8": true,
+    "P9": null,
+    "P10": true
+   }
+  },
+  {
+   "frage": "Aufzug Hamburg Hauptbahnhof",
+   "thema": "aufzuege",
+   "geraet": "iPhone 13",
+   "antwort_ms": 2683,
+   "antwort": null,
+   "scroll_px": null,
+   "ort": "Hamburg Hauptbahnhof, Glockengießerwall",
+   "ortOk": true,
+   "quelle": true,
+   "fokus_sichtbar": true,
+   "karte_anteil": 0.37,
+   "ueberbreite": 0,
+   "rohwerte": [],
+   "kleinster_knopf": null,
+   "strasse_gemeldet": false,
+   "fehler": [],
+   "ja": {
+    "P1": false,
+    "P2": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true,
+    "P8": true,
+    "P9": true,
+    "P10": true
+   }
+  },
+  {
+   "frage": "Luftbild Dortmund Innenstadt",
+   "thema": "luftbild",
+   "geraet": "Rechner",
+   "antwort_ms": 3002,
+   "antwort": {
+    "text": "Luftbild Nordrhein-Westfalen (DOP, 10 cm) · frühere Luftbilder aus 13 Jahrgängen, der älteste von 1952",
+    "oben": 161,
+    "unten": 180
+   },
+   "scroll_px": 0,
+   "ort": "Innenstadt Ost, Dortmund",
+   "ortOk": true,
+   "quelle": true,
+   "fokus_sichtbar": true,
+   "karte_anteil": 0.575,
+   "ueberbreite": 0,
+   "rohwerte": [],
+   "kleinster_knopf": null,
+   "strasse_gemeldet": false,
+   "fehler": [],
+   "ja": {
+    "P1": true,
+    "P2": false,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true,
+    "P8": true,
+    "P9": null,
+    "P10": true
+   }
+  },
+  {
+   "frage": "Luftbild Dortmund Innenstadt",
+   "thema": "luftbild",
+   "geraet": "iPhone 13",
+   "antwort_ms": 3435,
+   "antwort": {
+    "text": "Luftbild Nordrhein-Westfalen (DOP, 10 cm) · frühere Luftbilder aus 13 Jahrgängen, der älteste von 1952",
+    "oben": 453,
+    "unten": 472
+   },
+   "scroll_px": 0,
+   "ort": "Innenstadt Ost, Dortmund",
+   "ortOk": true,
+   "quelle": true,
+   "fokus_sichtbar": true,
+   "karte_anteil": 0.34,
+   "ueberbreite": 0,
+   "rohwerte": [],
+   "kleinster_knopf": null,
+   "strasse_gemeldet": false,
+   "fehler": [],
+   "ja": {
+    "P1": true,
+    "P2": false,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true,
+    "P8": true,
+    "P9": true,
+    "P10": true
+   }
+  },
+  {
+   "frage": "Abgeordnete Wahlkreis Leipzig",
+   "thema": "abgeordnete",
+   "geraet": "Rechner",
+   "antwort_ms": 2031,
+   "antwort": {
+    "text": "Bundestagswahlkreis 152 Leipzig II: Sören Pellmann (Die Linke, Direktmandat) · aus dem Wahlkreis außerdem Paula Piechotta (BÜNDNIS 90/DIE GRÜNEN)",
+    "oben": 160,
+    "unten": 252
+   },
+   "scroll_px": 0,
+   "ort": "Leipzig",
+   "ortOk": true,
+   "quelle": true,
+   "fokus_sichtbar": true,
+   "karte_anteil": 0.58,
+   "ueberbreite": 0,
+   "rohwerte": [],
+   "kleinster_knopf": null,
+   "strasse_gemeldet": false,
+   "fehler": [],
+   "ja": {
+    "P1": true,
+    "P2": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true,
+    "P8": true,
+    "P9": null,
+    "P10": true
+   }
+  },
+  {
+   "frage": "Abgeordnete Wahlkreis Leipzig",
+   "thema": "abgeordnete",
+   "geraet": "iPhone 13",
+   "antwort_ms": 2264,
+   "antwort": {
+    "text": "Bundestagswahlkreis 152 Leipzig II: Sören Pellmann (Die Linke, Direktmandat) · aus dem Wahlkreis außerdem Paula Piechotta (BÜNDNIS 90/DIE GRÜNEN)",
+    "oben": 403,
+    "unten": 496
+   },
+   "scroll_px": 0,
+   "ort": "Leipzig",
+   "ortOk": true,
+   "quelle": true,
+   "fokus_sichtbar": true,
+   "karte_anteil": 0.385,
+   "ueberbreite": 0,
+   "rohwerte": [],
+   "kleinster_knopf": null,
+   "strasse_gemeldet": false,
+   "fehler": [],
+   "ja": {
+    "P1": true,
+    "P2": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true,
+    "P8": true,
+    "P9": true,
+    "P10": true
+   }
+  },
+  {
+   "frage": "Fahrzeit zur Notaufnahme in Prenzlau",
+   "thema": "fahrzeiten",
+   "geraet": "Rechner",
+   "antwort_ms": 3677,
+   "antwort": {
+    "text": "Mit dem Auto bis zur nächsten Notaufnahme: 8,4 Min. im Mittel der Gemeinde Prenzlau (Kreis 14,9 Min., Deutschland 11,1 Min.)",
+    "oben": 185,
+    "unten": 204
+   },
+   "scroll_px": 0,
+   "ort": "Prenzlau",
+   "ortOk": true,
+   "quelle": true,
+   "fokus_sichtbar": true,
+   "karte_anteil": 0.575,
+   "ueberbreite": 0,
+   "rohwerte": [],
+   "kleinster_knopf": null,
+   "strasse_gemeldet": false,
+   "fehler": [],
+   "ja": {
+    "P1": true,
+    "P2": false,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true,
+    "P8": true,
+    "P9": null,
+    "P10": true
+   }
+  },
+  {
+   "frage": "Fahrzeit zur Notaufnahme in Prenzlau",
+   "thema": "fahrzeiten",
+   "geraet": "iPhone 13",
+   "antwort_ms": 2541,
+   "antwort": {
+    "text": "Mit dem Auto bis zur nächsten Notaufnahme: 8,4 Min. im Mittel der Gemeinde Prenzlau (Kreis 14,9 Min., Deutschland 11,1 Min.)",
+    "oben": 448,
+    "unten": 467
+   },
+   "scroll_px": 0,
+   "ort": "Prenzlau",
+   "ortOk": true,
+   "quelle": true,
+   "fokus_sichtbar": true,
+   "karte_anteil": 0.38,
+   "ueberbreite": 0,
+   "rohwerte": [],
+   "kleinster_knopf": null,
+   "strasse_gemeldet": false,
+   "fehler": [],
+   "ja": {
+    "P1": true,
+    "P2": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "P7": true,
+    "P8": true,
+    "P9": true,
+    "P10": true
+   }
+  },
+  {
    "frage": "Gewerbeflächen in Grevenbroich",
    "thema": "angebote",
    "geraet": "Rechner",
-   "antwort_ms": 2935,
+   "antwort_ms": 2469,
    "antwort": {
     "text": "16 freie Gewerbeflächen im Umkreis von 5 km · nächste: Gewerbefläche im Gewerbegebiet Industriepark Elsbachtal, Grevenbroich, 3 km, 83.000 m²",
     "oben": 161,
@@ -1318,7 +1786,7 @@
    "frage": "Baustellen in München",
    "thema": "baustellen",
    "geraet": "Rechner",
-   "antwort_ms": 3983,
+   "antwort_ms": 3745,
    "antwort": {
     "text": "12 laufende Baustellen und Sperrungen in der Nähe · nächste: Weinstr. 4, 0,1 km, bis 31.03.2027",
     "oben": 162,
@@ -1352,7 +1820,7 @@
    "frage": "Baustellen in München",
    "thema": "baustellen",
    "geraet": "iPhone 13",
-   "antwort_ms": 3818,
+   "antwort_ms": 3660,
    "antwort": {
     "text": "12 laufende Baustellen und Sperrungen in der Nähe · nächste: Weinstr. 4, 0,1 km, bis 31.03.2027",
     "oben": 405,
@@ -1386,7 +1854,7 @@
    "frage": "Marienplatz 1, München",
    "thema": null,
    "geraet": "Rechner",
-   "antwort_ms": 4286,
+   "antwort_ms": 2666,
    "antwort": {
     "text": "Am Grundstück: keine Hochwassergefahrenfläche · kein Überschwemmungs- oder Wasserschutzgebiet · EinzelheitenLänder, BfG",
     "oben": 349,
@@ -1405,7 +1873,7 @@
    "fehler": [],
    "ja": {
     "P1": true,
-    "P2": false,
+    "P2": true,
     "P3": true,
     "P4": true,
     "P5": null,
@@ -1420,7 +1888,7 @@
    "frage": "Marienplatz 1, München",
    "thema": null,
    "geraet": "iPhone 13",
-   "antwort_ms": 3136,
+   "antwort_ms": 3211,
    "antwort": {
     "text": "Am Grundstück: keine Hochwassergefahrenfläche · kein Überschwemmungs- oder Wasserschutzgebiet · EinzelheitenLänder, BfG",
     "oben": 526,
@@ -1454,7 +1922,7 @@
    "frage": "Bahnhofstraße 10, Kleve",
    "thema": null,
    "geraet": "Rechner",
-   "antwort_ms": 3821,
+   "antwort_ms": 3093,
    "antwort": {
     "text": "Grün: Park ab 1 ha etwa 300 m, Wald etwa 400 m · 4 % Grün in 500 m · WHO-Empfehlung erfüllt (Deutschland: für 52,2 % erfüllt) ›OSM",
     "oben": 349,
@@ -1488,7 +1956,7 @@
    "frage": "Bahnhofstraße 10, Kleve",
    "thema": null,
    "geraet": "iPhone 13",
-   "antwort_ms": 4123,
+   "antwort_ms": 3241,
    "antwort": {
     "text": "Grün: Park ab 1 ha etwa 300 m, Wald etwa 400 m · 4 % Grün in 500 m · WHO-Empfehlung erfüllt (Deutschland: für 52,2 % erfüllt) ›OSM",
     "oben": 517,

@@ -1,5 +1,542 @@
 # Befund des feindseligen Richters (Prüfung der Sichtbarkeit)
 
+## Lauf vom 18. Dezember 2026 (Version 1.173.1)
+
+58 Bildschirmfotos aus `node tools/pruefung/sichtbarkeit.mjs` (29 Fragen × Rechner und iPhone 13) gegen die Produktion. Geurteilt hat ein frisches Modell ohne Vorwissen über das Projekt und ohne Zugriff auf den Code (Claude Sonnet in eigenem Kontext, nur `tools/pruefung/richter.md`, die Tabelle und die Fotos). Das Urteil steht unverändert darunter; die Entscheidung, was daraus folgt, trifft der Nutzer.
+
+---
+
+### Urteil des Richters (Sichtbarkeit), Lauf vom 18.12.2026, Version 1.173.1
+
+Geprüft wurden alle 58 Bildschirmfotos (29 Fragen, je Rechner und iPhone 13) und die Tabelle. Bei R1 bis R4 bedeutet Ja, dass der Punkt erfüllt ist. Bei R5 und R6 bedeutet Ja, dass das Problem vorliegt.
+
+#### Schritt 1: Was die Seite leisten soll
+
+Die Seite soll auf eine Suche wie „Miete in Hamburg-Altona" sofort und ohne Scrollen die zugehörige amtliche Kennzahl nennen, mit Quelle. Die Karte soll zeigen, welches Thema und welcher Ort gemeint sind. Annahmen, die ich dabei treffe:
+1. Das gelbe Kästchen oben rechts bzw. oben unter der Karte gilt als „die Antwort".
+2. Der Pin sitzt an dem Ort, den der Nutzer meint. Bei einem bloßen Stadtnamen heißt das: in der Stadt, an einem sinnvollen Punkt.
+3. Die Karte ist keine Dekoration, sondern soll das gesuchte Thema sichtbar machen (Fokus-Chip und Legende „Auf der Karte").
+
+#### Schritt 2: Prüfpunkte je Bildschirmfoto
+
+**Schulen_in_Leipzig_Rechner.png**
+- R1 Ja: „Nächste Schule: Anna-Magdalena-Bach-Schule, 650 m · 39 Schulen im Umkreis von 2 km".
+- R2 Ja: Einheit und „Luftlinie" stehen da.
+- R3 Ja: Suchfeld und Titel nennen Leipzig, der Pin steht bei „Leipzig".
+- R4 Nein: Die Legende nennt „Schulen im Umkreis". Am Pin ist kein Schulpunkt zu sehen, nur weit entfernte violette Punkte.
+- R5 Nein.
+- R6 Ja: Es stehen 650 m, 648 m (Tabelle) und 652 m (Liste) im Bild. Der Text spricht von „blauen Punkten", die Karte zeigt violette.
+
+**Schulen_in_Leipzig_iPhone_13.png**
+- R1 Ja.
+- R2 Ja.
+- R3 Ja.
+- R4 Nein: Auf der Karte ist nur ein violetter Punkt ganz links unten zu sehen.
+- R5 Nein.
+- R6 Nein: Im Bild steht nur 650 m, die Abweichung liegt unterhalb.
+
+**Bodenrichtwert_Mainz_Rechner.png**
+- R1 Ja: „6.535 € je m² Grundstück".
+- R2 Nein: In der Tabelle steht in der Spalte „Hier" nur „unten". Daneben stehen 1.329 €/m² und 225 €/m², die nicht erklärt werden und der Zahl 6.535 widersprechen.
+- R3 Ja.
+- R4 Nein: Die Legende nennt „Bodenrichtwerte (Karten der Länder)", die Karte zeigt keine Werteebene.
+- R5 Nein.
+- R6 Nein.
+
+**Bodenrichtwert_Mainz_iPhone_13.png**
+- R1 Ja.
+- R2 Nein: Die Tabelle ist angeschnitten, die Zahl steht ohne Einordnung da.
+- R3 Ja.
+- R4 Nein: Legende ohne sichtbare Ebene.
+- R5 Nein.
+- R6 Nein.
+
+**Wie_laut_ist_es_in_der_Kastanienallee_Berlin__Rechner.png**
+- R1 Ja: „69 bis 74 dB(A)", WHO-Wert dabei.
+- R2 Ja.
+- R3 Ja: Der Pin liegt an der Kreuzung Schönhauser Allee.
+- R4 Ja: „Straßenlärm 2022", farbige Linien an den Straßen.
+- R5 Nein.
+- R6 Ja: Der Kasten darunter sagt „unter der Kartierschwelle bis 69 dB(A)", der Kopf sagt „69 bis 74". Der Text nennt „Abstand rund 80 m", der Pin steht aber auf der Fahrbahn.
+
+**Wie_laut_ist_es_in_der_Kastanienallee_Berlin__iPhone_13.png**
+- R1 Ja.
+- R2 Ja.
+- R3 Ja.
+- R4 Ja.
+- R5 Nein.
+- R6 Nein: Der Widerspruch liegt unterhalb.
+
+**Glasfaser_in_Erfurt_Rechner.png**
+- R1 Ja: „Glasfaser bis ins Haus: 0 % … mindestens 1.000 Mbit/s über irgendeine Technik: 100 %".
+- R2 Nein: „100-m-Zelle" und „irgendeine Technik" werden nicht erklärt. 0 % neben 100 % wirkt widersprüchlich.
+- R3 Ja.
+- R4 Nein: Die Legende besteht nur aus dem Satz „Weiß umrandet: die Gitterzelle". Es gibt keine Farbskala, und die Zelle ist im Maßstab nicht erkennbar.
+- R5 Nein.
+- R6 Nein.
+
+**Glasfaser_in_Erfurt_iPhone_13.png**
+- R1 Ja.
+- R2 Nein.
+- R3 Ja.
+- R4 Nein: Die weiße Zelle ist nicht zu sehen.
+- R5 Nein.
+- R6 Nein.
+
+**Hebesatz_Gewerbesteuer_Köln_Rechner.png**
+- R1 Ja: „Hebesatz Gewerbesteuer: 475 % (2023)".
+- R2 Nein: Es gibt keinen Vergleichswert und keine Erklärung, was „Hebesatz" bedeutet.
+- R3 Ja.
+- R4 Nein: Der Fokus „Gemeinde" hat keine Legende. Die Karte zeigt violette Punkte und Linien ohne Bezug.
+- R5 Nein.
+- R6 Nein.
+
+**Hebesatz_Gewerbesteuer_Köln_iPhone_13.png**
+- R1 Ja.
+- R2 Nein.
+- R3 Ja.
+- R4 Nein.
+- R5 Nein.
+- R6 Nein.
+
+**Wie_heizen_die_Häuser_in_Freiburg__Rechner.png**
+- R1 Nein: Die Antwort lautet „keine Gebäude mit Wohnraum, oder die Zahlen sind geheim gehalten". Zur Heizart steht nichts da.
+- R2 Nein: Die Alternative „oder geheim gehalten" ist mehrdeutig.
+- R3 Nein: Der Pin steht auf freiem Feld an der Opfinger Straße am Rieselfeld, nicht im bebauten Freiburg. Das Suchfeld sagt nur „Freiburg".
+- R4 Nein: Es gibt keine Legende, nur ein weißes Quadrat auf dunklem Grund.
+- R5 Nein.
+- R6 Nein.
+
+**Wie_heizen_die_Häuser_in_Freiburg__iPhone_13.png**
+- R1 Nein.
+- R2 Nein.
+- R3 Nein: Der Pin liegt auf einem Feld, „Opfinger Straße" ist im Bild lesbar.
+- R4 Nein.
+- R5 Nein.
+- R6 Nein.
+
+**Arbeitslosigkeit_in_Gelsenkirchen_Rechner.png**
+- R1 Ja: „Arbeitslosenquote im Kreis 2025: 15,2 %".
+- R2 Ja: Der Vergleich mit Deutschland (6,3 %) steht dabei. Nur „im Kreis" für eine kreisfreie Stadt irritiert.
+- R3 Ja.
+- R4 Nein: Der Fokus „Zahlen zu Gemeinde und Kreis" hat keine Legende, die Karte zeigt keine Arbeitslosigkeit.
+- R5 Nein.
+- R6 Nein: Jahre sind gemischt (2025 und 2023), aber ausgewiesen.
+
+**Arbeitslosigkeit_in_Gelsenkirchen_iPhone_13.png**
+- R1 Ja.
+- R2 Ja.
+- R3 Ja.
+- R4 Nein.
+- R5 Nein.
+- R6 Nein.
+
+**Miete_in_Hamburg_Altona_Rechner.png**
+- R1 Ja: „10,5 € je m² in der 1-km-Zelle".
+- R2 Ja: Die Tabelle zeigt Hamburg 9,2 und Deutschland 7,3, der Hinweis auf Bestandsmieten steht da.
+- R3 Ja.
+- R4 Nein: Die Legende sagt „Ab der Stadtansicht: Miete im 1-km-Gitter". Im Bild ist kein Gitter zu sehen, nur beige Gebäude. Die Farbskala endet bei 8,8, die Antwort ist 10,5.
+- R5 Nein.
+- R6 Nein.
+
+**Miete_in_Hamburg_Altona_iPhone_13.png**
+- R1 Ja.
+- R2 Ja.
+- R3 Ja.
+- R4 Nein: Die Legende bedeckt die obere Hälfte der Karte, ein Gitter fehlt (Karte laut Tabelle nur 25 %).
+- R5 Nein.
+- R6 Nein.
+
+**Wetterwarnung_Dresden_Rechner.png**
+- R1 Ja: „Keine Wetterwarnung des Deutschen Wetterdienstes für diese Gemeinde."
+- R2 Ja.
+- R3 Ja.
+- R4 Nein: Der Fokus „Wetter, Warnungen, Regen" hat keine Legende und keine Warnflächen.
+- R5 Nein.
+- R6 Nein.
+
+**Wetterwarnung_Dresden_iPhone_13.png**
+- R1 Ja.
+- R2 Ja.
+- R3 Ja.
+- R4 Nein: Der Pin ist teilweise vom Fokus-Chip überdeckt.
+- R5 Nein.
+- R6 Nein.
+
+**Hochwasser_Passau_Rechner.png**
+- R1 Nein: „Pegel Passau (Donau), 0,2 km: kein Hochwasser" beantwortet nicht, ob der Ort gefährdet ist. Der Text verweist selbst auf die Zeile „Am Grundstück", die nicht im Bild steht.
+- R2 Nein: „Der nächste Pegel muss nicht an dem Gewässer liegen …" ist für Laien nicht auswertbar.
+- R3 Ja.
+- R4 Nein: Die Legende nennt „Hochwasser und Wasserschutz", der große olivfarbene Bereich und die schwarze Fläche haben keine Farberklärung.
+- R5 Nein.
+- R6 Ja: „kein Hochwasser" steht neben dem sichtbaren Pegelwert 448 cm ohne Schwelle. Die Antwort relativiert sich selbst („muss nicht an dem Gewässer liegen"). Für Passau in Bayern heißt es: „liegt nichts vor".
+
+**Hochwasser_Passau_iPhone_13.png**
+- R1 Nein.
+- R2 Nein.
+- R3 Ja.
+- R4 Nein: Die olivfarbene Fläche bleibt unerklärt.
+- R5 Nein.
+- R6 Ja: Die Antwort relativiert sich selbst, wie auf dem Rechner.
+
+**Pollenflug_in_Stuttgart_Rechner.png**
+- R1 Ja: „keine Belastung bei allen acht Pollenarten".
+- R2 Ja.
+- R3 Ja.
+- R4 Nein: Es gibt keine Legende, im Süden liegt ein großer unbeschrifteter olivfarbener Bereich.
+- R5 Nein.
+- R6 Nein.
+
+**Pollenflug_in_Stuttgart_iPhone_13.png**
+- R1 Ja.
+- R2 Ja.
+- R3 Ja.
+- R4 Nein.
+- R5 Nein.
+- R6 Nein.
+
+**Unfälle_am_Alexanderplatz_Rechner.png**
+- R1 Ja: „175 Unfälle mit Verletzten im Umkreis von 300 m, … davon 16 mit Getöteten oder Schwerverletzten".
+- R2 Ja.
+- R3 Ja.
+- R4 Ja: Legende „Unfälle", Warnsymbole, gestrichelter Umkreis. Die orangen 3D-Türme sind unerklärt.
+- R5 Nein.
+- R6 Ja: Der Kopf nennt 175 und 16, der Abschnitt darunter 172 (53+57+62) und 15 Getötete oder Schwerverletzte (0+15).
+
+**Unfälle_am_Alexanderplatz_iPhone_13.png**
+- R1 Ja.
+- R2 Ja.
+- R3 Ja.
+- R4 Ja.
+- R5 Nein.
+- R6 Nein: Im Bild steht nur 175.
+
+**Wie_gut_ist_Bergedorf_angebunden__Rechner.png**
+- R1 Nein: Es gibt nur Rohzahlen („1.886 Abfahrten"), keine Einordnung von „gut".
+- R2 Nein: Der Kopf nennt keinen Vergleichswert. Der Vergleich steht erst in der Tabelle darunter.
+- R3 Ja: Der Pin liegt in einem Wohngebiet, nicht am Bahnhof, aber in Bergedorf.
+- R4 Ja: Haltestellen-Symbole und Legende „Haltestellen".
+- R5 Nein.
+- R6 Ja: „Spieringstraße, 110 m" im Kopf, 112 m in der Liste.
+
+**Wie_gut_ist_Bergedorf_angebunden__iPhone_13.png**
+- R1 Nein.
+- R2 Nein.
+- R3 Ja.
+- R4 Ja.
+- R5 Nein.
+- R6 Nein.
+
+**Kita_in_der_Nähe_Potsdam_Rechner.png**
+- R1 Ja: „Nächste Kita: … „Clara Zetkin", 430 m Luftlinie · 32 im Umkreis von 2 km".
+- R2 Ja.
+- R3 Ja.
+- R4 Nein: Die Legende nennt nur „Krankenhäuser" und „Geschäfte, Ärzte, Schulen und mehr". Kitas kommen nicht vor, die roten und violetten Punkte bleiben unklar.
+- R5 Nein.
+- R6 Ja: Der Kopf nennt 430 m, die Tabelle „Kita … 432 m".
+
+**Kita_in_der_Nähe_Potsdam_iPhone_13.png**
+- R1 Ja.
+- R2 Ja.
+- R3 Ja.
+- R4 Nein.
+- R5 Nein.
+- R6 Nein.
+
+**Ausschreibungen_Tiefbau_Hannover_Rechner.png**
+- R1 Ja: „11 offene Ausschreibungen für Tiefbau, Straße, Kanal im Umkreis von 50 km".
+- R2 Nein: „VE 2", „LV05" und die nächste Frist betreffen Barsinghausen, nicht Hannover.
+- R3 Ja.
+- R4 Nein: Der Fokus-Chip hat keine Legende, auf der Karte sind keine Ausschreibungsmarker zu sehen.
+- R5 Nein.
+- R6 Nein.
+
+**Ausschreibungen_Tiefbau_Hannover_iPhone_13.png**
+- R1 Ja.
+- R2 Nein.
+- R3 Ja.
+- R4 Nein.
+- R5 Nein.
+- R6 Nein.
+
+**Bauwetter_Rostock_Rechner.png**
+- R1 Ja: „6 unter 5 °C".
+- R2 Nein: Es steht nicht da, dass es sechs Tage sind und was die 5 °C für den Bau bedeuten.
+- R3 Ja.
+- R4 Nein: Es gibt keine Legende und keine Wetterdarstellung.
+- R5 Nein.
+- R6 Nein.
+
+**Bauwetter_Rostock_iPhone_13.png**
+- R1 Ja.
+- R2 Nein.
+- R3 Ja.
+- R4 Nein.
+- R5 Nein.
+- R6 Nein.
+
+**Grundwasser_Hamburg_Wilhelmsburg_Rechner.png**
+- R1 Ja: „Kleinster Flurabstand … 2,0 – 3,0 m unter Gelände".
+- R2 Nein: „Flurabstand" ist ein Fachwort, „kleinster" und „hoher Grundwasserstand" stehen unverbunden da.
+- R3 Ja.
+- R4 Nein: Die Legende nennt „Georisiken und Bergbau", gesucht war Grundwasser. Im Bild ist keine Ebene zu sehen.
+- R5 Nein.
+- R6 Ja: Der Text „Die Angaben … werden zusammengestellt" mit Fortschrittsbalken steht neben dem fertigen Ergebnis. Die Legende passt nicht zum Thema.
+
+**Grundwasser_Hamburg_Wilhelmsburg_iPhone_13.png**
+- R1 Ja.
+- R2 Nein.
+- R3 Ja.
+- R4 Nein: Im Bild fehlen Fokus-Chip und Legende (P5 der Tabelle ebenfalls Nein).
+- R5 Nein.
+- R6 Ja: Der Ladebalken „werden zusammengestellt" steht neben der fertigen Antwort.
+
+**Bebauungsplan_Frankfurt_Sachsenhausen_Rechner.png**
+- R1 Ja: „Kein Bebauungsplan in Kraft laut Dienst".
+- R2 Nein: „§ 34 BauGB / § 35 BauGB" bleiben unerklärt.
+- R3 Ja.
+- R4 Ja: Die Legende nennt Bebauungspläne, Denkmäler und Flächennutzungspläne. Welche Farbe was bedeutet, fehlt.
+- R5 Nein: Darunter steht ein geöffneter Block „Bauwetter für 7 Tage" ohne Bezug zur Frage, die Spalte „unter 5 °C" ist rechts abgeschnitten.
+- R6 Ja: Die Karte zeigt blaue Flächen und eine rosa Linie um den Pin, der Text sagt „Kein Bebauungsplan".
+
+**Bebauungsplan_Frankfurt_Sachsenhausen_iPhone_13.png**
+- R1 Ja.
+- R2 Nein.
+- R3 Ja.
+- R4 Ja.
+- R5 Nein.
+- R6 Ja: Die Karte zeigt eine Rasterung rings um den Pin, der Text sagt „Kein Bebauungsplan".
+
+**Solarpark_bei_Jüterbog_Rechner.png**
+- R1 Nein: Gefragt war „Solarpark bei Jüterbog", geliefert wird eine Eignungsprüfung einer Fläche.
+- R2 Nein: „Flächenkulisse" und „geprüfter Ausschluss greift" sind Fachsprache.
+- R3 Ja.
+- R4 Ja: Die Legende nennt „Solar-Flächenkulisse" und „Umspannwerke", grüne und gelbe Flächen sind sichtbar.
+- R5 Nein.
+- R6 Ja: „kein geprüfter Ausschluss greift" steht neben „Überschwemmungs- und Wasserschutzgebiet: Trinkwasserschutzgebiet". Der Pin liegt in der Ortslage.
+
+**Solarpark_bei_Jüterbog_iPhone_13.png**
+- R1 Nein.
+- R2 Nein.
+- R3 Ja.
+- R4 Ja.
+- R5 Nein.
+- R6 Nein: Der Widerspruch liegt unterhalb.
+
+**Rechenzentrum_bei_Frankfurt_Griesheim_Rechner.png**
+- R1 Ja: „Kein geprüfter Ausschluss · Umspannwerk ab 110 kV 0,6 km … freie Netzkapazität nicht offen".
+- R2 Nein: Die Begriffe „Ausschluss" und „kV" werden nicht erklärt.
+- R3 Ja: Das Suchfeld ist abgeschnitten („… Frankfu"), der Titel schreibt „Übergabebahnof".
+- R4 Nein: Die Legende nennt „Umspannwerke", im Bild ist kein Umspannwerk-Symbol erkennbar.
+- R5 Nein.
+- R6 Nein.
+
+**Rechenzentrum_bei_Frankfurt_Griesheim_iPhone_13.png**
+- R1 Ja.
+- R2 Nein.
+- R3 Ja.
+- R4 Nein.
+- R5 Nein.
+- R6 Nein.
+
+**Fahrraddiebstahl_Berlin_Kreuzberg_Rechner.png**
+- R1 Ja: „Planungsraum Wassertorplatz: 55 Fahrraddiebstähle angezeigt in den letzten 12 Monaten".
+- R2 Nein: „Planungsraum" und „angezeigt" werden nicht erklärt. Verglichen wird ein 0,4-km²-Raum mit dem Mittel „31,2 je Planungsraum", das Dichtevergleich (141,4 gegen 19 je km²) steht erst darunter.
+- R3 Nein: Gefragt war Kreuzberg, gezeigt wird ein kleiner Teilraum am Landwehrkanal.
+- R4 Nein: Im Bild sind nur Haltestellen (H) und ein weißes Quadrat zu sehen, eine Legende fehlt.
+- R5 Nein.
+- R6 Nein.
+
+**Fahrraddiebstahl_Berlin_Kreuzberg_iPhone_13.png**
+- R1 Ja.
+- R2 Nein.
+- R3 Nein.
+- R4 Nein.
+- R5 Nein.
+- R6 Nein.
+
+**Aufzug_Hamburg_Hauptbahnhof_Rechner.png**
+- R1 Nein: Es steht „Der Zugang zum Dienst der DB ist noch nicht eingerichtet", Aufzüge werden nicht genannt.
+- R2 Ja: Der Satz ist verständlich, aber für den Nutzer ohne Nutzen.
+- R3 Ja.
+- R4 Nein: Der Fokus lautet „Aufzüge am Bahnhof", die Karte zeigt Haltestellen und Linien, keine Aufzüge.
+- R5 Ja: Der Legendenkasten „Punkte in der Stadt" mit acht Kategorien belegt die Karte, im Antwortbereich folgen Hochwasser, Grün und Hitze.
+- R6 Nein.
+
+**Aufzug_Hamburg_Hauptbahnhof_iPhone_13.png**
+- R1 Nein.
+- R2 Ja.
+- R3 Ja.
+- R4 Nein.
+- R5 Nein.
+- R6 Nein.
+
+**Luftbild_Dortmund_Innenstadt_Rechner.png**
+- R1 Ja: Das Luftbild liegt auf der Karte, „13 Jahrgänge, der älteste von 1952" steht im Text.
+- R2 Nein: „DOP, 10 cm" ist ein Fachbegriff, das Dropdown ist abgeschnitten („… (DOP, 10 c").
+- R3 Ja.
+- R4 Ja: Legende „Luftbild und Satellitenbild". Das Luftbild endet an einem harten Rechteckrand, außen ist es verschwommen.
+- R5 Nein.
+- R6 Nein: Die große schwarze Vorschaufläche rechts mit Ladekringel ist leer.
+
+**Luftbild_Dortmund_Innenstadt_iPhone_13.png**
+- R1 Ja.
+- R2 Nein.
+- R3 Ja.
+- R4 Ja.
+- R5 Nein.
+- R6 Nein.
+
+**Abgeordnete_Wahlkreis_Leipzig_Rechner.png**
+- R1 Ja: „Bundestagswahlkreis 152 Leipzig II: Sören Pellmann (Die Linke, Direktmandat)".
+- R2 Ja.
+- R3 Nein: Leipzig hat mehr als einen Wahlkreis, gezeigt wird nur der am Pin. Dass es einen zweiten gibt, steht nirgends.
+- R4 Nein: Der Fokus-Chip hat keine Legende, die Karte zeigt keine Wahlkreisgrenze.
+- R5 Nein.
+- R6 Nein.
+
+**Abgeordnete_Wahlkreis_Leipzig_iPhone_13.png**
+- R1 Ja.
+- R2 Ja.
+- R3 Nein.
+- R4 Nein.
+- R5 Nein.
+- R6 Nein.
+
+**Fahrzeit_zur_Notaufnahme_in_Prenzlau_Rechner.png**
+- R1 Ja: „8,4 Min. im Mittel der Gemeinde Prenzlau (Kreis 14,9 Min., Deutschland 11,1 Min.)".
+- R2 Ja: Der Vergleich ist dabei. Der Zusatz „im Mittel der Gemeinde" macht klar, dass es nicht die Adresse ist.
+- R3 Ja.
+- R4 Nein: Es gibt keine Legende, die türkisen Flächen bleiben unerklärt.
+- R5 Nein.
+- R6 Nein.
+
+**Fahrzeit_zur_Notaufnahme_in_Prenzlau_iPhone_13.png**
+- R1 Ja.
+- R2 Ja.
+- R3 Ja.
+- R4 Nein.
+- R5 Nein.
+- R6 Nein.
+
+**Gewerbeflächen_in_Grevenbroich_Rechner.png**
+- R1 Ja: „16 freie Gewerbeflächen im Umkreis von 5 km".
+- R2 Ja.
+- R3 Ja.
+- R4 Nein: Die Legende nennt nur „Autobahnen hervorheben", Gewerbeflächen sind auf der Karte nicht erkennbar.
+- R5 Nein.
+- R6 Ja: Die Liste führt dieselben Flächen mit 83.000 m², 90.000 m² und 88.000 m² doppelt auf, einmal unter Grevenbroich und einmal unter Jüchen. Die „16" zählt sie offenbar doppelt.
+
+**Gewerbeflächen_in_Grevenbroich_iPhone_13.png**
+- R1 Ja.
+- R2 Ja.
+- R3 Ja.
+- R4 Nein: Die Legende nennt nur „Autobahnen hervorheben", die grünen Punkte sind unerklärt.
+- R5 Nein.
+- R6 Nein: Die Doppelung liegt unterhalb.
+
+**Baustellen_in_München_Rechner.png**
+- R1 Ja: „12 laufende Baustellen und Sperrungen in der Nähe · nächste: Weinstr. 4, 0,1 km, bis 31.03.2027".
+- R2 Ja.
+- R3 Ja.
+- R4 Nein: Das Kästchen sagt „Für dieses Thema gibt es keine eigene Kartenebene; die übrigen Punkte sind ausgeblendet". Die Karte ist aber voller gelber Punkte, dazu ein großes Fenster „Bauprojekte im Verkehr".
+- R5 Nein.
+- R6 Ja: Der Kasten verneint eine Kartenebene, die Karte zeigt hunderte Punkte. „12 Baustellen" steht neben „München: 2.695" im Legendentext.
+
+**Baustellen_in_München_iPhone_13.png**
+- R1 Ja.
+- R2 Ja.
+- R3 Ja.
+- R4 Nein: Zwei Fenster („Auf der Karte", „Bauprojekte im Verkehr") verdecken fast die ganze Karte samt Pin, darunter liegen dichte gelbe Punkte. Die Tabelle nennt nur 12 % Kartenanteil.
+- R5 Ja: Beide Fenster liegen vor der Antwort und füllen die Karte fast ganz.
+- R6 Ja: Das Fenster verneint eine Ebene, die gelben Punkte sind sichtbar.
+
+**Marienplatz_1_München_Rechner.png**
+- R1 Nein: Es wurde nur eine Adresse eingegeben, die erste Karte ist Hochwasser, ein Kurzergebnis fehlt.
+- R2 Ja.
+- R3 Ja: Der Titel lautet „Thomass-Eck, Marienplatz 1, München".
+- R4 Ja: Die Legende „Punkte in der Stadt" zeigt Farben und Punkte.
+- R5 Nein.
+- R6 Nein.
+
+**Marienplatz_1_München_iPhone_13.png**
+- R1 Nein.
+- R2 Ja.
+- R3 Ja.
+- R4 Nein: Die Legende ist zugeklappt („Punkte in der Stadt ▸"), die farbigen Punkte sind unerklärt.
+- R5 Nein.
+- R6 Nein.
+
+**Bahnhofstraße_10_Kleve_Rechner.png**
+- R1 Nein: Es wurde nur eine Adresse eingegeben, die erste Karte ist „Grün: Park ab 1 ha etwa 300 m".
+- R2 Nein: „4 % Grün in 500 m" und „WHO-Empfehlung erfüllt" stehen ohne Erklärung nebeneinander.
+- R3 Ja.
+- R4 Ja.
+- R5 Nein.
+- R6 Ja: „4 % Grün" und „WHO-Empfehlung erfüllt" wirken widersprüchlich, ohne Erklärung.
+
+**Bahnhofstraße_10_Kleve_iPhone_13.png**
+- R1 Nein.
+- R2 Nein.
+- R3 Ja.
+- R4 Nein: Die Legende ist zugeklappt.
+- R5 Nein.
+- R6 Ja: Dieselbe Aussage wie auf dem Rechner.
+
+#### Schritt 3: Befunde (höchstens zehn, schlimmste zuerst)
+
+1. **Baustellen_in_München_Rechner.png, Baustellen_in_München_iPhone_13.png.**
+   - Das Kartenfenster sagt „Für dieses Thema gibt es keine eigene Kartenebene; die übrigen Punkte sind ausgeblendet". Die Karte ist aber voller gelber Punkte.
+   - „12 Baustellen" steht neben „München: 2.695" im Legendentext.
+   - Auf dem iPhone verdecken zwei Fenster fast die gesamte Karte samt Pin.
+   - Der Nutzer weiß nicht, ob 12 oder 2.695 gilt und was die Punkte sind.
+
+2. **Aufzug_Hamburg_Hauptbahnhof_Rechner.png, Aufzug_Hamburg_Hauptbahnhof_iPhone_13.png.**
+   - Es gibt keine Antwort, nur die Betreibermeldung „Der Zugang zum Dienst der DB ist noch nicht eingerichtet".
+   - Die Karte zeigt nur Haltestellen und die Legende „Punkte in der Stadt", keine Aufzüge.
+   - Wer wissen muss, ob der Aufzug geht, erfährt nichts und sieht auf dem Rechner Hochwasser-, Grün- und Hitzekarten.
+
+3. **Wie_heizen_die_Häuser_in_Freiburg__Rechner.png, Wie_heizen_die_Häuser_in_Freiburg__iPhone_13.png.**
+   - Der Pin steht auf einem Feld bei der Opfinger Straße, nicht im bebauten Freiburg.
+   - Die Antwort „keine Gebäude mit Wohnraum, oder die Zahlen sind geheim gehalten" sagt nichts zur Heizart.
+   - Der Nutzer bekommt ein Ergebnis zu einem Ort, den er nicht gemeint hat.
+
+4. **Unfälle_am_Alexanderplatz_Rechner.png.**
+   - Der Kopf nennt 175 Unfälle und 16 mit Getöteten oder Schwerverletzten. Darunter stehen 172 Unfälle (53+57+62) und 0 plus 15, also 15.
+   - Zwei Zahlen für dieselbe Größe untergraben das Vertrauen in alle anderen Zahlen.
+
+5. **Gewerbeflächen_in_Grevenbroich_Rechner.png.**
+   - Dieselben Flächen (83.000, 90.000 und 88.000 m²) stehen doppelt in der Liste, einmal unter Grevenbroich und einmal unter Jüchen.
+   - Die „16 freien Gewerbeflächen" sind damit vermutlich überzählt, und ein Unternehmer plant mit einer falschen Menge.
+
+6. **Solarpark_bei_Jüterbog_Rechner.png, Solarpark_bei_Jüterbog_iPhone_13.png.**
+   - Gefragt war nach einem Solarpark, die Antwort ist eine Eignungsprüfung.
+   - Die Überschrift „kein geprüfter Ausschluss greift" steht neben „Trinkwasserschutzgebiet" bei einem Pin in der Ortslage.
+   - „Flächenkulisse" und „Ausschluss" sind für Laien unverständlich.
+
+7. **Schulen_in_Leipzig_Rechner.png.**
+   - Die nächste Schule steht mit 650 m im Kopf, 648 m in der Tabelle und 652 m in der Liste.
+   - Im Text heißt es „blaue Punkte", die Karte zeigt violette.
+   - Der Nutzer findet die Schulen auf der Karte nicht sicher wieder.
+
+8. **Hochwasser_Passau_Rechner.png, Hochwasser_Passau_iPhone_13.png.**
+   - „Kein Hochwasser" bezieht sich nur auf den Pegel, die Antwort relativiert sich selbst („muss nicht an dem Gewässer liegen") und verweist auf eine Zeile außerhalb des Bildes.
+   - Auf der Karte steht daneben der Pegel mit 448 cm ohne Schwelle, eine große olivfarbene Fläche ist unerklärt.
+   - Der Nutzer kann nicht erkennen, ob seine Adresse gefährdet ist.
+
+9. **Wie_laut_ist_es_in_der_Kastanienallee_Berlin__Rechner.png.**
+   - Der Kopf sagt „69 bis 74 dB(A)", der Kasten darunter „unter der Kartierschwelle bis 69 dB(A)".
+   - Der Text nennt „Abstand rund 80 m", der Pin steht auf der Fahrbahn.
+   - Der Nutzer weiß nicht, welcher Wert für ihn gilt.
+
+10. **Karte erklärt das Thema nicht** (Querschnitt): Hebesatz_Gewerbesteuer_Köln_Rechner.png, Arbeitslosigkeit_in_Gelsenkirchen_Rechner.png, Wetterwarnung_Dresden_Rechner.png, Bauwetter_Rostock_Rechner.png, Pollenflug_in_Stuttgart_Rechner.png, Ausschreibungen_Tiefbau_Hannover_Rechner.png, Fahrzeit_zur_Notaufnahme_in_Prenzlau_Rechner.png, Abgeordnete_Wahlkreis_Leipzig_Rechner.png, Fahrraddiebstahl_Berlin_Kreuzberg_Rechner.png, Grundwasser_Hamburg_Wilhelmsburg_iPhone_13.png.
+    - Auf diesen Fotos hat der Fokus-Chip keine Legende „Auf der Karte" oder die Legende passt nicht zum Thema. Auf dem Wilhelmsburg-Foto fehlt der Fokus-Chip ganz, auf dem Rechner nennt die Legende „Georisiken" statt Grundwasser.
+    - Die Karte zeigt unbeschriftete Flächen, Linien und Punkte (olivfarben, türkis, violett). Der Nutzer sieht auf der Karte nicht, was er gesucht hat.
+
+---
+
+## Früherer Lauf (16. Dezember 2026)
+
 Lauf vom 16. Dezember 2026 gegen die Produktion (Version 1.163.0), 44 Bildschirmfotos aus `node tools/pruefung/sichtbarkeit.mjs`. Geurteilt hat ein frisches Modell ohne Vorwissen über das Projekt und ohne Zugriff auf den Code (Claude Sonnet in eigener Sitzung, nur `tools/pruefung/richter.md`, die Messtabelle und die Fotos). Es ist nicht das Modell, das die Seite baut, aber vom selben Hersteller; eine Prüfung mit einem Modell anderer Herkunft (ChatGPT, Gemini) steht noch aus und gehört als eigener Abschnitt darunter. Inhalt unverändert; die Belege sind zu einer Zeile je Bildpaar zusammengezogen.
 
 Nach dem Urteil, aber vor diesem Eintrag behoben (1.164.0): der Kasten „Woher die Zahlen kommen“ (auf Wunsch des Nutzers auf die Seite Datenlage verlegt), die gemeldete Straße bei Fragen ohne Straße (Altona, Wilhelmsburg), der zugeklappte Abschnitt bei „Arbeitslosigkeit in Gelsenkirchen“ (jetzt offen, Suchfeld der Kennzahlen mit „arbeitslos“ vorbelegt), Knöpfe unter 44 px auf dem Handy. Alles Übrige ist offen; die Entscheidung trifft der Nutzer in `sichtbarkeit-pruefung.md`.
