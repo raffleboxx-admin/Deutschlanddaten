@@ -43,7 +43,7 @@ Solarparks wie vorgeschlagen, aber ohne Natura 2000 in der Rasterkarte (EEA gest
    - Ausschlüsse: Natura 2000, Naturschutzgebiete, Nationalparke, Wald, Wasser, Siedlung (LBM-DE), festgesetzte Überschwemmungsgebiete.
    - Hinweise ohne Wertung: Landschaftsschutzgebiet, Hangneigung, Globalstrahlung, Abstand zum nächsten Umspannwerk.
    - Grenzen: Netzkapazität unbekannt, geschützte Biotope fehlen, benachteiligte Gebiete nicht in allen Ländern offen. NRW als Probe gegen die amtliche Kulisse.
-2. **Rechenzentren:** nur Ausschlüsse und Hinweise (Gewerbe- und Industrieflächen, Hochwasserfreiheit, Abstand zu Umspannwerken ab 110 kV, Breitband, Gewässer); dass die Netzkapazität fehlt, muss sichtbar dabei stehen.
+2. **Rechenzentren** (**umgesetzt 1.173.0** als Vorprüfung am Punkt, `v1/rechenzentrum`): nur Ausschlüsse und Hinweise (Gewerbe- und Industrieflächen, Hochwasserfreiheit, Abstand zu Umspannwerken ab 110 kV, Breitband, Gewässer); dass die Netzkapazität fehlt, muss sichtbar dabei stehen.
 3. **Wohnbau:** Ausschlüsse bundesweit; positive Flächen nur als FNP in SH, MV, BB und Baulücken in einzelnen Städten.
 
 Offen vor dem Bau: EEA-Download erneut abrufen (503), BfN-WFS aus anderer Umgebung prüfen, BGR-AGB im Wortlaut, PLIS-Lizenz im Metadatensatz.
