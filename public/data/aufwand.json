@@ -1,8 +1,8 @@
 {
- "stand": "2026-12-17",
+ "stand": "2026-12-18",
  "hinweis": "Im Repo gemessen: die Schnittstelle eines Themas mit ihren Dateien in lib/ und die Skripte, die ihre Daten aufbereiten (tools/). Dienste = verschiedene fremde Rechner, die dieser Code anfragt. Änderungen = Commits an diesen Dateien seit Projektbeginn (8. Dezember 2026). Arbeitszeit ist nicht erfasst.",
  "gesamt": {
-  "themen": 61,
+  "themen": 62,
   "fremde_rechner": 100,
   "abfragearten": [
    "WMS",
@@ -30,10 +30,10 @@
    "ODbL",
    "GeoNutzV"
   ],
-  "code_kb": 782,
-  "quellen": 121,
-  "bildebenen_dienste": 84,
-  "commits": 286
+  "code_kb": 794,
+  "quellen": 122,
+  "bildebenen_dienste": 101,
+  "commits": 290
  },
  "themen": [
   {
@@ -236,6 +236,84 @@
     "CC0"
    ],
    "commits": 1
+  },
+  {
+   "id": "luftbild",
+   "ids": [
+    "luftbild"
+   ],
+   "name": "Luftbild des Landes am Punkt",
+   "gruppe": "Wohnen und Umfeld",
+   "pfad": "/api/v1/luftbild",
+   "dateien": [
+    "functions/api/v1/luftbild.js",
+    "lib/luftbild.js",
+    "lib/wmskarte.js"
+   ],
+   "aufbereitung": [],
+   "code_kb": 36.7,
+   "aufbereitung_kb": 0,
+   "zeilen": 299,
+   "dienste": 39,
+   "dienste_live": 39,
+   "dienste_aufbereitung": 0,
+   "rechner": [
+    "dienste.gdi-sh.de",
+    "gdi.berlin.de",
+    "geo.sv.rostock.de",
+    "geo4.service24.rlp.de",
+    "geodienste-umwelt.hessen.de",
+    "geodienste-wasser.rlp-umwelt.de",
+    "geodienste.bremen.de",
+    "geodienste.denkx.de",
+    "geodienste.hamburg.de",
+    "geodienste.sachsen.de",
+    "geoportal.saarland.de",
+    "geoservices.bayern.de",
+    "gis-bldam-brandenburg.de",
+    "gis.amberg-sulzbach.de",
+    "gmsck09.kc-systemhaus.de",
+    "inspire.brandenburg.de",
+    "isk.geobasis-bb.de",
+    "kommisdd.dresden.de",
+    "luis.sachsen.de",
+    "maps.brandenburg.de",
+    "opendata.lgln.niedersachsen.de",
+    "owsproxy.lgl-bw.de",
+    "planas.frankfurt.de",
+    "plis-bb.de",
+    "risby.bayern.de",
+    "service.gdi-sh.de",
+    "services.lgrb-bw.de",
+    "sgx.geodatenzentrum.de",
+    "www.gdi-inspireumsetzer.de",
+    "www.gds-srv.hessen.de",
+    "www.geodaten-mv.de",
+    "www.geodatenportal.sachsen-anhalt.de",
+    "www.geoportal-raumordnung-bw.de",
+    "www.geoproxy.geoportal-th.de",
+    "www.landesvermessung.sachsen.de",
+    "www.lfu.bayern.de",
+    "www.luis.sachsen.de",
+    "www.umweltkarten-niedersachsen.de",
+    "www.wms.nrw.de"
+   ],
+   "abfragearten": [
+    "WMS",
+    "ArcGIS-REST",
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [
+    "3857",
+    "4326"
+   ],
+   "lizenzen": [
+    "dl-de/by-2-0",
+    "dl-de/zero-2-0",
+    "CC BY 4.0"
+   ],
+   "commits": 3
   },
   {
    "id": "fahrzeiten",
@@ -2379,6 +2457,22 @@
    "herausgeber": 23,
    "rechner": 12,
    "laender": 10
+  },
+  {
+   "thema": "luftbild",
+   "name": "Luftbilder der Länder und Satellitenbild",
+   "dienste": 16,
+   "herausgeber": 16,
+   "rechner": 16,
+   "laender": 16
+  },
+  {
+   "thema": "zeitreise",
+   "name": "Frühere Luftbilder (Nordrhein-Westfalen)",
+   "dienste": 1,
+   "herausgeber": 1,
+   "rechner": 1,
+   "laender": 1
   },
   {
    "thema": "denkmal",
