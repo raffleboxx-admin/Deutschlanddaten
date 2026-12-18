@@ -287,3 +287,12 @@ Wunsch des Nutzers („Gibt es nicht irgendwo freie Satellitenbilder?“, dann �
 ## Aufzüge am Bahnhof (1.171.0, 18. Dezember 2026)
 
 `v1/aufzuege` (`lib/aufzuege.js`): Aufzüge und Rolltreppen der DB-Bahnhöfe im Umkreis von 1,5 km aus FaSta v2 (DB InfraGO, CC BY 4.0), höchstens drei Bahnhöfe, mit Zustand, Grund und geplantem Datum der Wiederinbetriebnahme; fünf Minuten zwischengespeichert. Braucht die Geheimnisse `DB_CLIENT_ID` und `DB_API_KEY` (legt der Nutzer an, Schritte in `docs/recherche/anmeldung-2026-12.md`); ohne sie `eingerichtet: false`, und der Abschnitt „Aufzüge am Bahnhof“ (`#azf`, `loadAufzuege()` in `app.js`) erscheint nicht. In der Abdeckungsprüfung erst eintragen, wenn der Zugang steht.
+
+## Fahrraddiebstahl in Berlin (1.172.0, 18. Dezember 2026)
+
+Aus `docs/recherche/neue-daten-2026-12.md`, Vorschlag 3 („Kriminalität näher am Ort“); die Kreiswerte des Deutschlandatlas zu Einbrüchen und Straftaten bringen nichts Neues, weil die Kreistabellen der PKS schon im Reiter Kriminalität stehen.
+
+- `python3 tools/fahrraddiebstahl/build.py [--grenzen]` liest die CSV der Polizei Berlin (alle angezeigten Taten seit 1. Januar des Vorjahres, täglich neu) und zählt die letzten 365 Tage je Planungsraum (LOR 2021): Taten, Versuche, je km², Tageszeit des Tatbeginns, Fahrradarten, Median der Schadenshöhe. Grenzen aus dem WFS `lor_2021` (CC BY 3.0 DE, nur mit `--grenzen` oder wenn `plr.json` fehlt; braucht ogr2ogr). Wöchentlich im Daten-Workflow.
+- Ausgabe `public/data/fahrrad_berlin/`: `meta.json` (Berlin gesamt, Verzeichnis mit Ausdehnung je Planungsraum), `b/<bezirk>.json` (Grenzen mit Werten). So liest die Schnittstelle je Abfrage rund 27 KB plus eine Bezirksdatei statt 500 KB (10 ms Rechenzeit).
+- `v1/fahrraddiebstahl` (`lib/fahrrad.js`), Abschnitt `#frf` (erscheint nur in Berlin, `loadFahrrad()`), Suchthema `fahrraddiebstahl` („Fahrrad geklaut in Neukölln“), Antwortzeile. Vergleich nur mit dem Berliner Mittel und je km², keine Rangfolge; der Hinweis nennt, dass viele abgestellte Räder mehr Taten bedeuten.
+- Stand 18. Dezember 2026: 16.932 Taten vom 18.12.2025 bis 17.12.2026, alle 542 Planungsräume zugeordnet.
