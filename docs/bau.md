@@ -80,3 +80,7 @@ Wunsch des Nutzers vom 17. Dezember 2026 („Plätze für … RZ Parks, Solarpar
 - Erdbeben ab M 2 seit 2000 im Umkreis von 50 km (GFZ); freie Gewerbeflächen und Baugrundstücke aus offenen Börsen im Umkreis von 15 km.
 - Feld `fehlt`: freie Netzanschlusskapazität, Internetknoten, Abwärmeabnehmer. Kein Punktwert, keine Rangfolge.
 - Abschnitt `#rzf` in der Ortsauskunft (lädt beim Öffnen), Suchthema `rechenzentrum` („Rechenzentrum bei Frankfurt Griesheim“), Kartenebene Umspannwerke im Fokus.
+
+## Flächennutzungspläne als Kartenebene (1.173.1, 18. Dezember 2026)
+
+Für die Frage „Wo kann künftig gebaut werden?“ (Wohnbau, Recherche `docs/recherche/flaechensuche-2026-12.md`): Thema `fnp` in `DIENSTE` von `lib/wmskarte.js`, Menüeintrag `lfnp`, auch im Fokus „Bebauungsplan, Flurstück, Denkmal“. Berlin (`fnp_ak`, dl-de/zero), Mecklenburg-Vorpommern (`F_Plan`) und Schleswig-Holstein (`FP_Planvektor`, nur digital gelieferte Pläne und Änderungen), beide dl-de/by-2-0. Nicht dabei: Hamburg (`HH_WMS_FNP` liefert in allen Koordinatensystemen leere Bilder), Brandenburg (PLIS ohne Lizenzangabe). Eine Abfrage am Punkt („Wohnbaufläche im FNP?“) fehlt noch; der SH-WFS liefert die XPlan-Objekte (`xplan:FP_BebauungsFlaeche`), aber nur für wenige Gemeinden.
