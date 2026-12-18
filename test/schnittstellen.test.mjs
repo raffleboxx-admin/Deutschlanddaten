@@ -475,3 +475,12 @@ const ort = await import('../functions/api/v1/ort.js');
   assert.ok(/facilities\?area=[\d.]+,[\d.]+,[\d.]+,[\d.]+$/.test(gesehen[0][0]) && gesehen[0][1] === 'id' && gesehen[0][2] === 'k');
   console.log('aufzuege ok');
 }
+// Fahrraddiebstahl Berlin: Planungsraum am Punkt, Werte und Berlin, außerhalb Berlins Fehlanzeige
+{ const f = await import('../functions/api/v1/fahrraddiebstahl.js');
+  const a = await (await f.onRequestGet(ctx('/api/v1/fahrraddiebstahl?lat=52.5065&lon=13.3326'))).json();
+  assert.ok(a.gefunden && a.planungsraum.name === 'Breitscheidplatz' && a.faelle > 0 && a.berlin.faelle > 5000 && a.planungsraum.id.length === 8, JSON.stringify(a).slice(0, 300));
+  assert.ok(/CC BY/.test(a.lizenz) && a.zeitraum.length === 2);
+  assert.equal((await (await f.onRequestGet(ctx('/api/v1/fahrraddiebstahl?lat=53.55&lon=10.0'))).json()).gefunden, false);
+  const { ANTWORT } = await import('../public/app/antwort.js'); assert.ok(/Fahrraddiebstähle/.test(ANTWORT.fahrraddiebstahl.lies(a).t));
+  console.log('fahrraddiebstahl ok:', a.faelle);
+}
