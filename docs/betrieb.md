@@ -76,3 +76,12 @@ Am 14. Dezember 2026 antwortete `api.brightsky.dev/alerts` mit 500 und 502; die 
 - „Daten erneuern“ schlug ab dem 14. Dezember bei jedem Lauf im Schritt „Prüfen“ fehl: Der Test des D1-Imports (`test/bau.test.mjs`) braucht `node:sqlite`, der Workflow lief mit Node 20. Deshalb wurde nichts zurückgeschrieben, und Ausschreibungen und Baustellen blieben auf dem Stand vom 13. Dezember. Behoben am 17. Dezember mit `node-version: '22'` in `.github/workflows/daten.yml`.
 - Gleichzeitig antwortet der Bekanntmachungsservice den GitHub-Rechnern nicht mehr (Zeitüberschreitung je Tagesexport). Aus der Cloud-Sitzung ist er erreichbar. Deshalb erneuert der tägliche Bauer-Lauf die Vergabe, wenn `/api/status` sie als überfällig meldet (`docs/entdeckung/bauer.md`).
 - Die Fußzeile aller Seiten zeigt seit 1.168.0 die ausgelieferte Version aus `/api/version`. Steht dort nicht die erwartete Nummer, ist der Merge noch nicht live.
+
+## Geplante Aufgaben ohne Schreibrecht (13. bis 18. Dezember 2026)
+
+Die geplanten Aufgaben „Bauer“ (täglich 3:17 Uhr, seit 14. Dezember) und „Blog“ (täglich 7:43 Uhr, seit 13. Dezember) starteten jeweils eine neue Sitzung, in der das Repository nicht mit Schreibrecht eingetragen war. Klonen und Lesen gingen, der Push wurde mit 403 abgewiesen. Belegt aus den Laufprotokollen:
+
+- Bauer am 18. Dezember: Lauf von 2:18:31 bis 2:19:34 Uhr (UTC), Warteschlange gelesen (1.654 von 1.793 Einträgen offen), nichts eingebaut, Hinweis auf das fehlende Schreibrecht.
+- Blog am 17. Dezember: zwei Beiträge geschrieben („Ein Richter, der nicht lobt“, „Zehn Millisekunden“), `npm test` 6 von 6 bestanden, iPhone-Prüfung ohne Befund, Push mit 403 abgewiesen; der Commit lag nur im Container und ist verloren.
+
+Seit 18. Dezember 2026 (Wunsch des Nutzers: „Mach alles eigenständig weiter“) feuern beide Aufgaben in die Arbeitssitzung des Projekts, die Schreibrecht hat; die alten Aufgaben sind abgeschaltet.
