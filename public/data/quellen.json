@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle. Quellen mit nutzung \"nur nicht kommerziell\" dürfen nur nicht kommerziell genutzt werden (Bedingung in nutzungsbedingung); die Schnittstelle gibt sie nur mit nutzung=nichtkommerziell aus.",
- "anzahl": 126,
+ "anzahl": 127,
  "quellen": [
   {
    "id": "vergabe",
@@ -445,6 +445,17 @@
    "stand": "Export vom 16. März 2026, Berichtsjahr 2024; jährlich neu mit python3 tools/emissionen/build.py aus dem CSV-Export",
    "verarbeitung": "Aus der Datei „Freisetzung“ das jüngste Berichtsjahr: je Betrieb Name, Ort, Branche, Tätigkeit, Lage und alle gemeldeten Freisetzungen (Schadstoff, Luft, Wasser oder Boden, Kilogramm je Jahr, Bestimmungsmethode), Mengen unverändert. 1.385 Betriebe. Am Punkt die Betriebe im Umkreis (Standard 5 km), die nächsten zuerst.",
    "grenzen": "Nur Betriebe mit Tätigkeiten nach Anhang I der PRTR-Verordnung und nur Mengen über dem Schwellenwert; die übrigen Betriebe melden nicht. Die gemeldete Menge sagt nichts über die Belastung am Punkt. Abfälle und Abwasser, die an Kläranlagen gehen, sind nicht enthalten. Bei wenigen Betrieben ist der Name aus Gründen der Geheimhaltung nicht veröffentlicht.",
+   "nutzung": "offen"
+  },
+  {
+   "id": "flurstuecksgrenzen",
+   "titel": "Flurstücksgrenzen Bayern (Kartenbild)",
+   "gruppe": "Für Bauunternehmen",
+   "herausgeber": "Bayerische Vermessungsverwaltung, ALKIS-Parzellarkarte (WMS geoservices.bayern.de/od/wms/alkis/v1/parzellarkarte, Ebene Umrisse gelb)",
+   "lizenz": "CC BY 4.0, Namensnennung „Bayerische Vermessungsverwaltung – www.geodaten.bayern.de“ (Dienstbeschreibung, geprüft am 19. Dezember 2026). Die Ausgabe „Stand 01.01.2024“ steht unter CC BY-ND 4.0 und ist deshalb nicht eingebunden.",
+   "stand": "Laufend, wie die Vermessungsverwaltung den Dienst führt; die Seite speichert Kartenbilder einen Tag.",
+   "verarbeitung": "Kartenbilder unverändert als Kacheln weitergereicht, ab Zoomstufe 15.",
+   "grenzen": "Nur Grenzen, keine Flurstücksnummern und keine Abfrage am Punkt (der Dienst ist nicht abfragbar). Kein amtlicher Nachweis; maßgeblich ist der Auszug aus dem Liegenschaftskataster.",
    "nutzung": "offen"
   },
   {

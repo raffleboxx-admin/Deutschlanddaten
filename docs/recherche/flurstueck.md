@@ -19,7 +19,7 @@ Gesucht: je Land ein offener Dienst, der zu einer Koordinate das Flurstück nenn
 | Baden-Württemberg | WFS `owsproxy.lgl-bw.de/owsproxy/wfs/WFS_LGL-BW_ALKIS` | dl-de/by-2-0 | Stuttgart, Flurstück 6 (ohne Nutzung) |
 | Bremen | WFS `geodienste.bremen.de/wfs_hduk2958loah3976niun` | CC BY 4.0 | Altstadt 3, Flur 3, 148/32 |
 | Schleswig-Holstein | WFS INSPIRE `service.gdi-sh.de/SH_INSPIREDOWNLOAD_AI_CP_ALKIS` | CC BY 4.0 | Kiel: Flur 17, Flurstück 335 (nur Kennzeichen und Fläche) |
-| Bayern | – | – | Flurstücksdienste nur mit Anmeldung und gegen Gebühr; offen ist ein Kartenbild ohne Nummern |
+| Bayern | – | – | Flurstücksdienste nur mit Anmeldung und gegen Gebühr; offen ist ein Kartenbild ohne Nummern (seit 1.175.0 als Kartenebene „Flurstücksgrenzen“, ALKIS-Parzellarkarte CC BY 4.0) |
 
 Antwortzeiten 0,4 bis 1,4 Sekunden. Die Dienste liefern alle Flurstücke im Suchfenster (2 m); welches den Punkt enthält, prüft die Seite selbst an der Geometrie.
 
