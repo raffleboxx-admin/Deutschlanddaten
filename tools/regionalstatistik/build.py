@@ -31,17 +31,25 @@ def text(roh):
             pass
 
 
+def status(**k):
+    # Kurzer Zustand für die Sitzung, die die Logs des Workflows nicht lesen kann; nie Zugangsdaten hineinschreiben
+    os.makedirs(ZIEL, exist_ok=True)
+    with open(os.path.join(ZIEL, 'status.json'), 'w', encoding='utf-8') as f:
+        json.dump({'zeit': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'), **k}, f, ensure_ascii=False, indent=1)
+
+
 def main():
     nutzer, passwort = os.environ.get('REGIO_USER', ''), os.environ.get('REGIO_PASS', '')
     if not nutzer:
         print('REGIO_USER fehlt: Regionalstatistik übersprungen')
+        status(eingerichtet=False, grund='REGIO_USER ist im Workflow leer (GitHub-Secret fehlt oder heißt anders)', passwort_gesetzt=bool(passwort))
         return
     erg = {'stand': datetime.date.today().isoformat(), 'quelle': 'Regionaldatenbank Deutschland (www.regionalstatistik.de)', 'lizenz': 'dl-de/by-2-0', 'tabellen': [], 'proben': {}}
     for a in AUSWAHL:
         roh, _ = frage('catalogue/tables', {'selection': a, 'area': 'all', 'pagelength': '500'}, nutzer, passwort)
         j = json.loads(roh)
-        if j.get('Type') == 'ERROR' or j.get('Status', {}).get('Type') == 'ERROR':
-            print('Fehler im Katalog:', str(j)[:300]); sys.exit(1)
+        if j.get('Type') == 'ERROR' or (j.get('Status') or {}).get('Type') == 'ERROR':
+            print('Fehler im Katalog:', str(j)[:300]); status(eingerichtet=True, fehler='Katalog: ' + str(j.get('Content') or j.get('Status'))[:300]); sys.exit(1)
         for t in (j.get('List') or []):
             erg['tabellen'].append({'code': t.get('Code'), 'inhalt': t.get('Content'), 'zeit': t.get('Time')})
         time.sleep(1)
@@ -56,8 +64,15 @@ def main():
     os.makedirs(ZIEL, exist_ok=True)
     with open(os.path.join(ZIEL, 'katalog.json'), 'w', encoding='utf-8') as f:
         json.dump(erg, f, ensure_ascii=False, indent=1)
+    status(eingerichtet=True, tabellen=len(erg['tabellen']), proben=len(erg['proben']))
     print(len(erg['tabellen']), 'Tabellen,', len(erg['proben']), 'Proben')
 
 
 if __name__ == '__main__':
-    main()
+    try:
+        main()
+    except SystemExit:
+        raise
+    except Exception as e:
+        status(eingerichtet=bool(os.environ.get('REGIO_USER')), fehler=(type(e).__name__ + ': ' + str(e))[:300])
+        raise

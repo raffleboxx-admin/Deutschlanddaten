@@ -28,8 +28,8 @@ Eingerichtet am 14. Dezember 2026 auf Wunsch des Nutzers: Ein Sucher findet offe
 
 Vor der Warteschlange kurz prüfen (ein Abruf je Dienst); antwortet einer richtig, ihn wie einen Eintrag der Warteschlange einbauen und hier streichen:
 
-- Gewerbeflächen Ludwigslust-Parchim und Schwerin (dl-de/by-2-0): `https://geoportal.kreis-lup.de/ows/gdimrh/gewerbeflaechen-lup` und `…-sn`, `REQUEST=GetFeature&TYPENAMES=ms:Gewerbeflaechen`; bis 16. Dezember 2026 Datenbankfehler. Einbau als Quelle in `tools/angebote/build.py` (Art `gewerbeflaeche`, Kreise 13076 und 13004).
-- Baugrundstücke Wesel (dl-de/zero-2-0): `https://geoportal.wesel.de/opendata/Baugrundstuecke/Baugrundstuecke.kmz`; bis 16. Dezember 2026 404. Einbau in `tools/angebote/build.py` (Art `baugrundstueck`, Kreis 05170).
+- Gewerbeflächen Ludwigslust-Parchim und Schwerin (dl-de/by-2-0): `https://geoportal.kreis-lup.de/ows/gdimrh/gewerbeflaechen-lup` und `…-sn`, `REQUEST=GetFeature&TYPENAMES=ms:Gewerbeflaechen`; bis 19. Dezember 2026 Datenbankfehler (msPostGISLayerGetItems). Einbau als Quelle in `tools/angebote/build.py` (Art `gewerbeflaeche`, Kreise 13076 und 13004).
+- Baugrundstücke Wesel (dl-de/zero-2-0): `https://geoportal.wesel.de/opendata/Baugrundstuecke/Baugrundstuecke.kmz`; bis 19. Dezember 2026 keine Antwort. Einbau in `tools/angebote/build.py` (Art `baugrundstueck`, Kreis 05170).
 - Badegewässer der EEA: siehe `docs/recherche/luecken-2026-12.md`.
 
 ## Grenzen
@@ -39,3 +39,7 @@ Vor der Warteschlange kurz prüfen (ein Abruf je Dienst); antwortet einer richti
 - Nichts erfinden: Was der Dienst nicht liefert, bleibt leer.
 - Schlägt ein Test fehl, der nichts mit dem Eintrag zu tun hat, nicht zusammenführen und den Fehler in der Zusammenfassung nennen.
 - Höchstens drei Einträge je Lauf, damit jede Änderung prüfbar bleibt.
+
+## Läufe in dieser Sitzung
+
+Seit 18. Dezember 2026 läuft der Bauer als geplante Aufgabe in der Arbeitssitzung des Projekts (nicht mehr in einer eigenen Sitzung, die keine Schreibrechte hatte). Lauf vom 19. Dezember 2026 (1.175.0): ALKIS-Parzellarkarte Bayern eingebaut (Kartenebene Flurstücksgrenzen), Umweltindikatoren NRW und Institutionen Erkrath zurückgestellt.
