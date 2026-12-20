@@ -357,3 +357,20 @@ console.log('ort ok');
   assert.ok(lies('blog.html').includes('blog-was-ki-nicht-herbeischafft.html') && lies('sitemap-seiten.xml').includes('/vor-dem-kauf</loc>'));
   console.log('Vor dem Kauf ok');
 }
+
+// Nutzung zählen (lib/nutzung.js): nur Schnittstelle, Herkunftsklasse, Status; ohne Bindung nichts; Middleware reicht durch
+{
+  const n = await import('../lib/nutzung.js'), mw = await import('../functions/_middleware.js');
+  assert.equal(n.schnittstelle('/api/v1/ort'), 'v1/ort'); assert.equal(n.schnittstelle('/api/live/wetter'), 'live/wetter');
+  assert.equal(n.schnittstelle('/ort/05162016-kaarst'), 'ort/gemeinde'); assert.equal(n.schnittstelle('/ort/k/05162-rhein-kreis-neuss'), 'ort/kreis');
+  assert.equal(n.herkunft('opendata-client'), 'pruefung'); assert.equal(n.herkunft('Mozilla/5.0 (compatible; Googlebot/2.1)'), 'crawler');
+  assert.equal(n.herkunft('Mozilla/5.0 (iPhone; CPU iPhone OS 17_0) Safari'), 'browser'); assert.equal(n.herkunft(''), 'skript');
+  const punkte = [], env = { NUTZUNG: { writeDataPoint: (d) => punkte.push(d) } };
+  const req = new Request('https://x/api/v1/ort?lat=51.2&lon=6.6', { headers: { 'user-agent': 'Mozilla/5.0 Firefox' } });
+  const r = await mw.onRequest({ env, request: req, next: async () => new Response('ok', { status: 200 }) });
+  assert.equal(await r.text(), 'ok'); assert.equal(punkte.length, 1);
+  assert.deepEqual(punkte[0].blobs, ['v1/ort', 'browser', '200'], 'nur Schnittstelle, Herkunft, Status');
+  assert.ok(!JSON.stringify(punkte).includes('51.2'), 'keine Koordinaten in der Zählung');
+  assert.equal(n.zaehlen({}, req, 200), false, 'ohne Bindung keine Zählung');
+  console.log('Nutzung zählen ok');
+}
