@@ -60,7 +60,8 @@ def www(u):
 
 
 def ohne_zusatz(t):
-    return re.sub(r'\s*\((Bundestag|EU-Parlament|Landtag)[^)]*\)\s*$', '', (t or '').replace('\xad', '')).strip()
+    t = re.sub(r'\s*\((Bundestag|EU-Parlament|Landtag)[^)]*\)\s*$', '', (t or '').replace('\xad', ''))
+    return re.sub(r'\s*\([^()]*\d{4}\s*-\s*\d{4}\)\s*$', '', t).strip()  # Landtage: „SPD (Hamburg 2025 - 2029)“
 
 
 def grenzen(ordner):

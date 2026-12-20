@@ -36,6 +36,7 @@ export const THEMEN = [
   ['immobilienrichtwert', 'Immobilienrichtwert (Kaufpreis je m² Wohnfläche)', 'Grundstück und Planung', '/api/v1/immobilienrichtwert', (j) => abg(j, (j.werte || []).length > 0)],
   ['wohnlage', 'Wohnlage nach Mietspiegel', 'Grundstück und Planung', '/api/v1/wohnlage', (j) => abg(j, !!j.gefunden)],
   ['solarflaeche', 'Freiflächen-Solar: Vorprüfung der Fläche', 'Bau und Aufträge', '/api/v1/solarflaeche', (j) => (j.gefunden ? ['ja', j.ergebnis + (j.kulisse.benachteiligt === null ? ', benachteiligte Gebiete nicht offen' : '')] : ['fehlt', j.grund || ''])],
+  ['abgeordnete.landtag', 'Landtagswahlkreis und Abgeordnete', 'Gemeinde und Kreis', '/api/v1/abgeordnete', (j) => (j.landtag && j.landtag.gefunden ? ['ja', 'WK ' + j.landtag.wahlkreis.nummer] : ['fehlt', (j.landtag && j.landtag.grund) || ''])],
   ['abgeordnete', 'Bundestagswahlkreis und Abgeordnete', 'Gemeinde und Kreis', '/api/v1/abgeordnete', (j) => (j.gefunden ? ['ja', 'WK ' + j.wahlkreis.nummer + (j.direktmandat ? '' : ', ohne Direktmandat')] : ['fehlt', j.grund || ''])],
   ['rechenzentrum', 'Rechenzentrum: Vorprüfung des Standorts', 'Bau und Aufträge', '/api/v1/rechenzentrum', (j) => (j.gefunden ? ['ja', (j.strom.umspannwerk ? 'Umspannwerk ' + j.strom.umspannwerk.entfernung_km + ' km' : 'kein Umspannwerk') + (j.ausschluesse.length ? ', Ausschluss' : '')] : ['fehlt', j.grund || ''])],
   ['fahrraddiebstahl', 'Fahrraddiebstahl im Planungsraum (Berlin)', 'Wohnen und Umfeld', '/api/v1/fahrraddiebstahl', (j) => (j.gefunden ? ['ja', j.planungsraum.name + ': ' + j.faelle + ' Taten in 12 Monaten'] : ['fehlt', j.grund || ''])],
@@ -142,7 +143,7 @@ export const BLICKWINKEL = [
   ['energie', 'Energieberater und Installateure', 'Geht Erdwärme, gibt es ein Wärmenetz, wie alt und wie beheizt sind die Gebäude?',
     ['waerme', 'solar', 'regionalplan', 'gebaeude', 'energie', 'standort.geologie', 'grundwasser', 'wasserrecht', 'boden', 'solarflaeche', 'rechenzentrum']],
   ['presse', 'Redaktionen und Kommunen', 'Wie steht die Gemeinde da, wo wird gebaut und vergeben, wo passieren Unfälle?',
-    ['gemeinde', 'kennzahlen', 'wirtschaft', 'unfaelle', 'gitter', 'gebaeude', 'vergabe', 'ort.baustellen', 'schulen', 'wahl', 'radzaehlung', 'angebote', 'mietenstufe', 'fahrzeiten', 'abgeordnete']],
+    ['gemeinde', 'kennzahlen', 'wirtschaft', 'unfaelle', 'gitter', 'gebaeude', 'vergabe', 'ort.baustellen', 'schulen', 'wahl', 'radzaehlung', 'angebote', 'mietenstufe', 'fahrzeiten', 'abgeordnete', 'abgeordnete.landtag']],
 ];
 const DA = new Set(['ja', 'leer']);
 // Einwohner je Land aus den Kreisdaten des Projekts (Summe der Kreise; Grundlage der Häufigkeitszahlen, Zensus 2022)
