@@ -92,8 +92,9 @@ async function gemeinde(ctx, ags) {
     h1: g.name, unter: `${esc(g.art)}${nachbarn.length || K.name !== g.name ? ` · Kreis: <a href="${K.pfad}">${esc(K.name)}</a>` : ''} · Land: <a href="${L.pfad}">${esc(L.name)}</a>`,
     ld: { '@context': 'https://schema.org', '@type': 'Place', name: g.name, containedInPlace: { '@type': 'AdministrativeArea', name: K.name }, geo: { '@type': 'GeoCoordinates', latitude: g.lat, longitude: g.lon }, url: BASIS + g.pfad },
     inhalt: `<p>Für jede Adresse in ${esc(g.name)} zeigt die Ortsauskunft, was dort gilt, mit Quelle und Stand an jeder Zahl. Adresse eingeben oder auf die Karte tippen:</p>
-<p><a class="knopf" href="/">Adresse in ${esc(g.name)} suchen</a><a class="knopf" href="${karte}" style="background:transparent;color:var(--glow);border:1px solid var(--glow)">${esc(g.name)} auf der Karte</a></p>
+<p><a class="knopf" href="/?q=${encodeURIComponent(g.name)}">Adresse in ${esc(g.name)} suchen</a><a class="knopf" href="${karte}" style="background:transparent;color:var(--glow);border:1px solid var(--glow)">${esc(g.name)} auf der Karte</a></p>
 <h2>Zahlen für ${esc(g.name)}</h2>${z.length ? `<table class="z"><tbody>${z.join('')}</tbody></table><p class="klein">Amtliche Werte für die ganze Gemeinde, nicht für eine einzelne Adresse. ${esc((d && d.quelle) || L.quelle)}; Mietenstufen: Wohngeldverordnung; Fahrzeiten: Deutschlandatlas. Lizenzen und Grenzen: <a href="/quellen.html">Quellen</a>.</p>` : '<p>Für diese Gemeinde liegen keine Kennzahlen vor.</p>'}
+<p>Grundstück oder Haus in ${esc(g.name)} im Blick? <a href="/vor-dem-kauf">Prüfliste vor dem Kauf</a>: Bebauungsplan, Denkmal, Bodenrichtwert, Hochwasser, Altlasten, Lärm.</p>
 <h2>Was die Ortsauskunft an Adressen in ${esc(g.name)} beantwortet</h2><p>In ${esc(L.name)} lieferten an den Prüforten zuletzt diese ${themen.length} Themen Daten; an einer bestimmten Adresse kann einzelnes fehlen.</p>${themenListe(L)}
 ${nachbarn.length ? `<h2>Weitere Gemeinden: ${esc(K.name)}</h2><ul class="liste">${nachbarn.map((x) => `<li><a href="${x.pfad}">${esc(x.name)}</a></li>`).join('')}</ul>` : ''}` });
 }

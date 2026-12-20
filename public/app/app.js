@@ -1178,4 +1178,6 @@ let SONNE=false;try{SONNE=localStorage.getItem('sonneAn')==='1'}catch(e){}$('#zs
 setInterval(()=>{const sb=document.querySelector('.sunbar');if(sb)sb.style.display=SONNE&&ready&&map.getZoom()>=12?'':'none'},800);document.querySelector('.sunbar').style.display='none';
 const EMB=new URLSearchParams(location.search).has('einbetten');if(EMB){appEl.classList.add('emb');const l=document.getElementById('embl');l.href=location.pathname+location.hash;addEventListener('hashchange',()=>{l.href=location.pathname+location.hash})}
 setLive('warn'); if(fromHash())stopOrbit();else if(EMB)heroZu();else heroAuf(); addEventListener('hashchange',fromHash);
+// Suche aus einem Link (?q=Bebauungsplan Kaarst), etwa von den Ortsseiten und „Vor dem Kauf“: wie Eintippen und Enter
+{const QS=(new URLSearchParams(location.search).get('q')||'').trim().slice(0,200);if(QS&&!location.hash){heroZu();q.value=QS;suche().then(()=>{if(res.length)pick(0)}).catch(()=>{})}}
 })();

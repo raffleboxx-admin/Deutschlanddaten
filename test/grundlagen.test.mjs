@@ -346,3 +346,14 @@ console.log('ort ok');
   const idx = fs.readFileSync(new URL('../public/index.html', import.meta.url), 'utf8'), texte = (x) => [...x.matchAll(/>([^<]+)<\/a>/g)].map((a) => a[1]).join('|');
   assert.equal(texte(NAV), texte(/<nav class="meta">(.*?)<\/nav>/.exec(idx)[1]), 'Kopfleiste der Ortsseiten weicht ab: python3 tools/seiten/kopf.py');
 }
+
+// Vor dem Kauf: Prüfliste verlinkt Themen in die Karte (?q=), die Karte führt die Suche aus einem Link aus; Abschnitt zur Datenlage mit Blogbeitrag
+{
+  const fs = await import('node:fs'), lies = (p) => fs.readFileSync(new URL('../public/' + p, import.meta.url), 'utf8');
+  const vk = lies('vor-dem-kauf.html'), app = lies('app/app.js');
+  assert.ok((vk.match(/class="knopf" data-t="/g) || []).length >= 10, 'Prüfliste mit mindestens zehn Themen');
+  assert.ok(/get\('q'\)/.test(app), 'app.js liest ?q= aus dem Link');
+  assert.ok(vk.includes('id="warum"') && vk.includes('blog-was-ki-nicht-herbeischafft.html'), 'Abschnitt „Warum nicht überall alles da ist“ mit Verweis');
+  assert.ok(lies('blog.html').includes('blog-was-ki-nicht-herbeischafft.html') && lies('sitemap-seiten.xml').includes('/vor-dem-kauf</loc>'));
+  console.log('Vor dem Kauf ok');
+}
