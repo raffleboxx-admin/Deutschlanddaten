@@ -50,7 +50,7 @@ def nav(datei, klasse=''):
 def main():
     geaendert = 0
     for p in sorted(PUB.glob('*.html')):
-        if p.name in OHNE:
+        if p.name in OHNE or re.fullmatch(r'google[0-9a-f]+\.html', p.name):  # Bestätigungsdatei der Google Search Console, unverändert lassen
             continue
         s = p.read_text(encoding='utf-8')
         if p.name == 'index.html':

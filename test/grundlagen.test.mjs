@@ -273,7 +273,7 @@ console.log('ort ok');
   const pub = new URL('../public/', import.meta.url);
   const reiter = (s) => [...s.matchAll(/<nav(?: class="meta")?>(.*?)<\/nav>/g)].map((m) => [...m[1].matchAll(/href="([^"]+)"/g)].map((h) => h[1]).join(' '));
   let soll = null;
-  for (const f of fs.readdirSync(pub).filter((f) => f.endsWith('.html') && !['bericht.html', 'mitnehmen.html'].includes(f))) {
+  for (const f of fs.readdirSync(pub).filter((f) => f.endsWith('.html') && !['bericht.html', 'mitnehmen.html'].includes(f) && !/^google[0-9a-f]+\.html$/.test(f))) {
     const navs = reiter(fs.readFileSync(new URL(f, pub), 'utf8'));
     assert.ok(navs.length >= 1, f + ': keine Kopfleiste');
     for (const n of navs) { soll ??= n; assert.equal(n, soll, f + ': Reiter weichen ab, python3 tools/seiten/kopf.py laufen lassen'); }
@@ -311,7 +311,7 @@ console.log('ort ok');
 // Versionsanzeige: /api/version liefert die Version aus lib/openapi.js; jede Seite außer den Druckseiten hat die Fußzeile
 { const v = await import('../functions/api/version.js'), { VERSION } = await import('../lib/openapi.js'), fs = await import('node:fs');
   const j = await (await v.onRequestGet()).json(); assert.ok(j.version === VERSION && j.datum && j.aenderung, 'api/version');
-  for (const f of fs.readdirSync(new URL('../public/', import.meta.url)).filter((x) => x.endsWith('.html') && !['bericht.html', 'mitnehmen.html'].includes(x)))
+  for (const f of fs.readdirSync(new URL('../public/', import.meta.url)).filter((x) => x.endsWith('.html') && !['bericht.html', 'mitnehmen.html'].includes(x) && !/^google[0-9a-f]+\.html$/.test(x)))
     assert.ok(/data-version/.test(fs.readFileSync(new URL('../public/' + f, import.meta.url), 'utf8')), 'Fußzeile mit Version fehlt in ' + f);
 }
 { const { verstehen } = await import('../public/app/suche.js'), { ANTWORT } = await import('../public/app/antwort.js');
