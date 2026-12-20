@@ -252,7 +252,7 @@ Wunsch des Nutzers, nach der Recherche `docs/recherche/neue-daten-2026-12.md`.
   - Adressvergleich: Hausarzt, Notaufnahme und Apotheke.
 - **Stand am 17.12.2026:** 11.186 Gemeindeschlüssel mit Werten, 98 bis 99 % der heutigen Gemeinden je Kennzahl. Deutschlandmittel (einwohnergewichtet): Hausarzt 3,1 Min., Apotheke 4,0, Notaufnahme 11,1.
 
-## Wer vertritt mich im Bundestag (1.167.0, 17. Dezember 2026)
+## Wer vertritt mich im Bundestag und Landtag (1.167.0, 17. Dezember 2026; Landtage 1.181.0)
 
 Wunsch des Nutzers, nach der Recherche `docs/recherche/neue-daten-2026-12.md`.
 
@@ -269,7 +269,33 @@ Wunsch des Nutzers, nach der Recherche `docs/recherche/neue-daten-2026-12.md`.
   - Abschnitt `#abgf` mit Liste und Abstimmungstabelle (Spalte je Abgeordneter, Nachname).
   - Suchthema `abgeordnete`; „Wer vertritt mich …“ erkennt `verstehen()` ausdrücklich.
   - Antwortzeile in `antwort.js`, Zeile im Adressvergleich.
-- **Grenzen:** Nur Bundestag. Abgeordnete ohne Wahlkreiskandidatur (21) erscheinen an keinem Ort. Keine Fotos oder Lebensläufe, keine Bewertung.
+- **Grenzen:** Abgeordnete ohne Wahlkreiskandidatur (21) erscheinen an keinem Ort. Keine Fotos oder Lebensläufe, keine Bewertung.
+
+### Landtage (1.181.0, 20. Dezember 2026)
+
+Wunsch des Nutzers („Landtage einbauen“).
+
+- **Daten:** `python3 tools/abgeordnete/landtage.py [ordner] [--land=NW,BE] [--nur-abgeordnete]`.
+  - Schreibt je Land `public/data/abgeordnete/lt/<Kürzel>.json` mit Wahlkreisen, Abgeordneten, Abstimmungen und der Herkunft der Grenzen.
+  - Grenzen je Wahlkreis liegen in `lt/<Kürzel>-<nr>.json`, gebündelt als `pack-<Kürzel>.bin`.
+- **Abgeordnete:** Alle 16 Landtage in der laufenden Wahlperiode, über abgeordnetenwatch.de (Periode aus `parliaments.current_project`). Stand 20.12.2026: von 51 (Saarland) bis 203 (Bayern) Abgeordnete. Abstimmungen gibt es, soweit abgeordnetenwatch.de sie führt. Berlin, Mecklenburg-Vorpommern, Rheinland-Pfalz und Sachsen-Anhalt haben noch keine.
+- **Wahlkreis am Punkt:** nur mit offen lizenzierten Grenzen. Recherche vom 20.12.2026, Lizenzen im Wortlaut in `quellen.html#abgeordnete`.
+  - **Als Datei** (Register `LAENDER`):
+    - Berlin: WFS, CC BY 3.0, 78 Wahlkreise.
+    - Hamburg: dl-de/by-2-0 laut Transparenzportal, 17 Wahlkreise.
+    - Schleswig-Holstein: amtliches Werk nach § 5 UrhG, 35 Wahlkreise.
+    - Sachsen-Anhalt: dl-de/by-2-0 über die Bedingungen des LVermGeo, 41 Wahlkreise.
+  - **Ohne Datei** (Register `ANDERS`):
+    - Sachsen: Abfrage am Punkt beim WMS des Verwaltungsatlas (dl-de/by-2-0), mit Tagescache.
+    - Bremen (Wahlbereiche Bremen und Bremerhaven) und Saarland (drei Wahlkreise aus ganzen Kreisen): Zuordnung des Kreises nach Landeswahlrecht.
+  - **Nicht offen:** Baden-Württemberg, Bayern (nur über eine FragDenStaat-Antwort), Brandenburg (nur auf Anfrage), Hessen, Mecklenburg-Vorpommern, Niedersachsen, Nordrhein-Westfalen, Rheinland-Pfalz und Thüringen. Sie veröffentlichen Grenzen nur mit Copyright-Vermerk, ohne Lizenz oder auf Anfrage. Die Schnittstelle sagt dort `landtag.gefunden: false` mit Grund und nennt die Zahl der Abgeordneten. Ob ein Copyright-Vermerk genügt, entscheidet der Nutzer. Links, Formate und Feldnamen stehen in der Recherche dieses Tages.
+  - **Zuordnung Gemeinde zu Wahlkreis:** Sie gibt es offen als Tabelle (NRW, BW) und folgt aus den Landeswahlgesetzen. Damit ließe sich der Wahlkreis in Gemeinden mit genau einem Wahlkreis bestimmen. Großstädte mit mehreren Wahlkreisen blieben offen. Das ist nicht gebaut.
+- **Schnittstelle:** Feld `landtag` in `v1/abgeordnete`. Es enthält `gefunden`, `parlament`, `wahlkreis`, `direktmandate` (Hamburg und Bremen haben mehrere), `weitere_abgeordnete`, `abstimmungen` und `quellen`, ohne Direktmandat dazu `ohne_direktmandat`.
+- **Seite:**
+  - Zeile `#rabg` mit Landtag.
+  - Abschnitt `#abgf` mit Teilen „Bundestag“ und „Landtag“, die Abstimmungstabellen aufklappbar.
+  - Antwortzeile mit `ltZeile()`.
+  - Abdeckungsthema `abgeordnete.landtag`.
 
 ## Luftbild, früher und heute (1.170.0, 18. Dezember 2026)
 

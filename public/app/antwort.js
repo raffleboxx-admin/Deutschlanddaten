@@ -29,6 +29,10 @@ const FZWORT = [[['hausarzt', 'arzt', 'praxis'], 'hausarzt'], [['apotheke'], 'ap
 const min = (v) => v == null ? '–' : f1.format(v).replace(',0', '') + ' Min.';
 const gewerk = (frage) => (GEWERK.find(([w]) => hat(frage, ...w)) || [null, null])[1];
 
+// Landtag zur Antwortzeile der Abgeordneten: Direktmandat(e) im Landtagswahlkreis oder der Grund, warum es fehlt
+const ltZeile = (lt) => { if (!lt) return ''; if (!lt.gefunden) return lt.parlament ? ' · ' + esc(lt.parlament.split(',')[0]) + ': Wahlkreis nicht bestimmbar' + (/offenen Lizenz/.test(lt.grund || '') ? ' (Grenzen nicht offen lizenziert)' : '') : '';
+  const d = lt.direktmandate || [], w = lt.weitere_abgeordnete || [];
+  return ' · Landtagswahlkreis ' + esc(lt.wahlkreis.name) + ': ' + (d.length ? d.map((a) => b(esc(a.name)) + ' (' + esc(a.fraktion) + ')').join(', ') : w.length ? w.length + ' Abgeordnete aus dem Wahlkreis, kein Direktmandat' : b('kein Direktmandat')); };
 export const ANTWORT = {
   schulen: { url: (pt) => 'api/v1/schulen' + k5(pt), lies: (d) => { const n = d.in_der_naehe, s = n && n.schulen && n.schulen[0];
     return { t: s ? 'Nächste Schule: ' + b(esc(s.name)) + ', ' + weg(s.entfernung_m) + ' Luftlinie · ' + fmt(n.anzahl) + ' Schulen im Umkreis von ' + weg(n.radius_m) : 'Im Umkreis von ' + weg(n ? n.radius_m : 2000) + ' ist keine Schule in OpenStreetMap eingetragen.', q: 'OSM', a: 'schulen' }; } },
@@ -118,7 +122,7 @@ export const ANTWORT = {
     return { t: (d.luftbild ? b(esc(d.luftbild.name)) : esc(d.luftbild_fehlt)) + (j.length ? ' · frühere Luftbilder aus ' + b(j.length + ' Jahrgängen') + ', der älteste von ' + j[j.length - 1].jahr : d.luftbild ? ' · frühere Jahrgänge bietet das Land nicht offen an' : ''), q: 'Land', a: 'luftbild', leer: !d.luftbild }; } },
   abgeordnete: { url: (pt) => 'api/v1/abgeordnete' + k5(pt), lies: (d) => { if (!d.gefunden) return { t: esc(d.grund || 'Kein Wahlkreis gefunden.'), q: 'Bundeswahlleiterin', a: 'abgeordnete', leer: true };
     const w = d.wahlkreis, dm = d.direktmandat, wt = d.weitere_abgeordnete || [];
-    return { t: 'Bundestagswahlkreis ' + w.nummer + ' ' + esc(w.name) + ': ' + (dm ? b(esc(dm.name)) + ' (' + esc(dm.fraktion) + ', Direktmandat)' : b('kein Direktmandat')) + (wt.length ? ' · aus dem Wahlkreis außerdem ' + wt.map((a) => esc(a.name) + ' (' + esc(a.fraktion) + ')').join(', ') : ''), q: 'abgeordnetenwatch', a: 'abgeordnete' }; } },
+    return { t: 'Bundestagswahlkreis ' + w.nummer + ' ' + esc(w.name) + ': ' + (dm ? b(esc(dm.name)) + ' (' + esc(dm.fraktion) + ', Direktmandat)' : b('kein Direktmandat')) + (wt.length ? ' · aus dem Wahlkreis außerdem ' + wt.map((a) => esc(a.name) + ' (' + esc(a.fraktion) + ')').join(', ') : '') + ltZeile(d.landtag), q: 'abgeordnetenwatch', a: 'abgeordnete' }; } },
   fahrzeiten: { url: (pt) => 'api/v1/fahrzeiten' + k5(pt), lies: (d, f) => { if (!d.gefunden) return { t: esc(d.grund || 'Für diese Gemeinde nennt der Deutschlandatlas keine Fahrzeiten.'), q: 'Deutschlandatlas', a: 'fahrzeiten', leer: true };
     const W = Object.fromEntries(d.werte.map((w) => [w.id, w])), id = FZWORT.find(([w]) => hat(f, ...w)), ids = id ? [id[1]] : ['hausarzt', 'notaufnahme', 'apotheke'];
     const t = ids.map((i) => W[i]).filter((w) => w && w.minuten != null).map((w, n) => (n ? '' : 'Mit dem Auto bis zur nächsten ') + esc(w.ziel.replace(/ \(.*\)$/, '')) + ': ' + b(min(w.minuten)) + (n ? '' : ' im Mittel der Gemeinde ' + esc(d.gemeinde)) + ' (Kreis ' + min(w.kreis_minuten) + ', Deutschland ' + min(w.deutschland_minuten) + ')');

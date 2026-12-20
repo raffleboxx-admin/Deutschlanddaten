@@ -374,3 +374,13 @@ console.log('ort ok');
   assert.equal(n.zaehlen({}, req, 200), false, 'ohne Bindung keine Zählung');
   console.log('Nutzung zählen ok');
 }
+
+// Landtag am Punkt (lib/abgeordnete.js): Grenzen offen nur in einigen Ländern; Bremen/Saarland aus Kreisen; sonst Grund statt Wahlkreis
+{
+  const ab = await import('../functions/api/v1/abgeordnete.js'), hol = async (lat, lon) => (await (await ab.onRequestGet(ctx(`/api/v1/abgeordnete?lat=${lat}&lon=${lon}`))).json()).landtag;
+  let l = await hol(52.5219, 13.4132); assert.ok(l.gefunden && l.wahlkreis.name.startsWith('Mitte'), 'Berlin Mitte'); assert.ok(l.quellen.some((q) => /CC BY/.test(q.lizenz)));
+  l = await hol(49.3133, 6.7516); assert.ok(l.gefunden && l.wahlkreis.name === 'Saarlouis', 'Saarland aus Kreisen');
+  l = await hol(53.5396, 8.5809); assert.ok(l.gefunden && l.wahlkreis.name === 'Bremerhaven');
+  l = await hol(50.9375, 6.9603); assert.ok(!l.gefunden && /offenen Lizenz/.test(l.grund) && l.abgeordnete_im_landtag > 100, 'NRW ohne offene Grenzen');
+  console.log('Landtag am Punkt ok');
+}

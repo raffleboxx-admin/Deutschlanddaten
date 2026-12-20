@@ -934,14 +934,15 @@
   },
   {
    "id": "abgeordnete",
-   "titel": "Abgeordnete und Bundestagswahlkreise",
+   "titel": "Abgeordnete, Bundestags- und Landtagswahlkreise",
    "gruppe": "An der Adresse",
    "url": "https://www.bundeswahlleiterin.de/bundestagswahlen/2025/wahlkreiseinteilung/downloads.html",
    "herausgeber": "Wahlkreise: Die Bundeswahlleiterin, Wahlkreiseinteilung für die Wahl zum 21. Deutschen Bundestag (Geometrie auf Grundlage VG250 © GeoBasis-DE / BKG, Wahlkreisnamen). Abgeordnete, Fraktionen und namentliche Abstimmungen: abgeordnetenwatch.de (Parlamentwatch e. V.)",
    "lizenz": "Wahlkreise: Datenlizenz Deutschland – Namensnennung – Version 2.0 (Kopf der Datei der Wahlkreisnamen). abgeordnetenwatch.de: CC0 1.0 (Feld „licence“ jeder Antwort der Schnittstelle; die Seite „Werte und Haltung“ nennt ODbL, beides offen)",
    "stand": "Wahlkreise Stand 2024 (Wahl 2025). Abgeordnete mit laufendem Mandat und die letzten acht namentlichen Abstimmungen zum Abrufdatum in /data/abgeordnete/meta.json.",
    "verarbeitung": "Grenzen vereinfacht auf rund 10 m. Zum Wahlkreis gehören die Abgeordneten, die dort kandidiert haben: Direktmandat, über die Landesliste oder nachgerückt. Übernommen werden nur Name, Fraktion, Mandat, Landesliste, Link und Stimmen; keine Fotos oder Lebensläufe.",
-   "grenzen": "Nur Bundestag; Landtage und Europaparlament fehlen noch. An Wahlkreisgrenzen kann wegen der Vereinfachung der Nachbarwahlkreis gelten. Abgeordnete, die in keinem Wahlkreis kandidiert haben (21 von 630), erscheinen bei keinem Ort. „Nicht abgegeben“ heißt nur, dass keine Stimme verzeichnet ist, nicht warum.",
+   "landtage": "Abgeordnete aller 16 Landtage in der laufenden Wahlperiode über abgeordnetenwatch.de (CC0 1.0), Abstimmungen soweit dort geführt. Landtagswahlkreise nur dort, wo die Grenzen offen lizenziert sind: Berlin (Amt für Statistik Berlin-Brandenburg, Wahlgebiete Abgeordnetenhaus 2026, WFS, CC BY 3.0), Hamburg (Statistikamt Nord, Wahlkreise Bürgerschaftswahl 2025, dl-de/by-2-0 laut Transparenzportal; die Datei selbst behält „alle übrigen Rechte“ vor), Schleswig-Holstein (Landtagswahlkreise 2022, Open-Data-Portal, amtliches Werk nach § 5 UrhG), Sachsen-Anhalt (Statistisches Landesamt, Wahlkreise Landtagswahl 2026, © GeoBasis-DE / LVermGeo ST, dl-de/by-2-0), Sachsen (Verwaltungsatlas Sachsen, Abfrage am Punkt beim WMS, dl-de/by-2-0), Bremen und Saarland (Wahlkreise aus ganzen Stadtgemeinden bzw. Kreisen nach Landeswahlrecht, Grenzen VG250 © GeoBasis-DE / BKG, dl-de/by-2-0). Baden-Württemberg, Bayern, Brandenburg, Hessen, Mecklenburg-Vorpommern, Niedersachsen, Nordrhein-Westfalen, Rheinland-Pfalz und Thüringen veröffentlichen ihre Grenzen ohne offene Lizenz (nur Copyright-Vermerk) oder nur auf Anfrage; dort nennt die Seite keinen Landtagswahlkreis.",
+   "grenzen": "Europaparlament fehlt. An Wahlkreisgrenzen kann wegen der Vereinfachung der Nachbarwahlkreis gelten. Abgeordnete, die in keinem Wahlkreis kandidiert haben (21 von 630), erscheinen bei keinem Ort. „Nicht abgegeben“ heißt nur, dass keine Stimme verzeichnet ist, nicht warum.",
    "nutzung": "offen"
   },
   {
