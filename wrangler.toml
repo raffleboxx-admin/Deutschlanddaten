@@ -15,3 +15,8 @@ id = "3a92227f440448c1bfd3cdfe79dc0752"
 # Sprachmodell für die Suche (functions/api/v1/suche.js, Workers AI); eingeschaltet am 14. Dezember 2026 auf Wunsch des Nutzers (ohne Bindung versteht die Suche Fragen nur mit festen Regeln):
 [ai]
 binding = "AI"
+# Nutzung zählen ohne Personenbezug (lib/nutzung.js, functions/_middleware.js): Workers Analytics Engine; der Nutzer schaltet sie ein,
+# indem er die drei Zeilen unten entkommentiert (der Datensatz entsteht beim ersten Schreiben). Lesen: node tools/betrieb/nutzung.mjs
+# [[analytics_engine_datasets]]
+# binding = "NUTZUNG"
+# dataset = "lagebild_nutzung"

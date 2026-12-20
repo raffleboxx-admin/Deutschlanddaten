@@ -53,6 +53,21 @@ Die Suche (`public/app/suche.js`, Schnittstelle `v1/suche`) erkennt Thema und Or
 
 Kosten: Workers AI rechnet in „Neurons“ ab und hat ein freies Tageskontingent; Höhe und Preise vor dem Einschalten in der Cloudflare-Doku nachsehen (in dieser Sitzung nicht geprüft). Die Anfrage ist kurz (rund 300 Token Eingabe, höchstens 60 Ausgabe). Das Projekt speichert die Suchanfrage nicht; was Cloudflare mit Eingaben an Workers AI macht, steht in deren Bedingungen und ist nicht geprüft. Der Datenschutzhinweis nennt den Weg schon.
 
+## Nutzung zählen einrichten (vorbereitet am 20. Dezember 2026)
+
+Möglichkeit B aus `docs/analyse/wert-2026-12.md`. `functions/_middleware.js` schreibt je Anfrage an eine Function einen Datenpunkt nach Workers Analytics Engine (`lib/nutzung.js`). Ein Datenpunkt enthält nur drei Angaben:
+- die Schnittstelle, z. B. `v1/ort` oder `ort/gemeinde`;
+- die Herkunftsklasse nach User-Agent: browser, crawler, skript oder pruefung;
+- den Status.
+
+Nicht gespeichert werden IP-Adresse, Koordinaten, Suchwörter und Referrer. Ohne Bindung reicht die Middleware nur durch.
+
+Einrichten (Nutzer):
+1. In `wrangler.toml` die drei Zeilen `[[analytics_engine_datasets]]`, `binding = "NUTZUNG"` und `dataset = "lagebild_nutzung"` entkommentieren und zusammenführen. Analytics Engine muss im Konto verfügbar sein (Workers-Tarif). Der Datensatz entsteht beim ersten Schreiben.
+2. Im Datenschutzhinweis einen Satz ergänzen, sobald dort Angaben stehen: „Wir zählen Abrufe je Schnittstelle ohne IP-Adresse und ohne Ortsangabe.“
+
+Lesen: `NODE_USE_ENV_PROXY=1 node tools/betrieb/nutzung.mjs 7` schreibt `docs/analyse/nutzung.md`. Den Wert in der Spalte Browser über die Zeit beobachten, getrennt nach Ortsseiten (`ort/*`) und Ortsauskunft (`v1/ort`).
+
 ## Reihenfolge, die sich anbietet
 
 1. Deployen und die Liste "Nie geprüft" abarbeiten.
