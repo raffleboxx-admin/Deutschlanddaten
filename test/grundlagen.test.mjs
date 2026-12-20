@@ -327,3 +327,20 @@ console.log('ort ok');
   assert.equal(stadtZuerst([f('Kastanienallee', 'highway', 'residential'), f('Berlin', 'place', 'city')], 'Kastanienallee Berlin')[0].properties.name, 'Kastanienallee');
   assert.equal(stadtZuerst([f('Freiburg', 'boundary', 'political'), f('Freiburg im Breisgau', 'place', 'city')], 'Freiburg 12')[0].properties.osm_key, 'boundary');
 }
+// Seiten je Ort für Suchmaschinen (/ort/…): Übersicht, Land, Kreis, Gemeinde, 404; Sitemap und robots.txt; Kopfleiste wie auf den übrigen Seiten
+{ const m = await import('../functions/ort/[[pfad]].js'), fs = await import('node:fs'), { NAV } = await import('../lib/seitenkopf.js');
+  const hol = async (p) => { const t = p.replace(/^\/ort\/?/, '').split('/').filter(Boolean), r = await m.onRequestGet(ctx(p, { pfad: t })); return [r.status, await r.text()]; };
+  let [s, h] = await hol('/ort/'); assert.equal(s, 200); assert.ok(/Nordrhein-Westfalen/.test(h) && /href="\/ort\/l\/05-nordrhein-westfalen"/.test(h));
+  [s, h] = await hol('/ort/l/05-nordrhein-westfalen'); assert.equal(s, 200); assert.ok(/href="\/ort\/k\/05162-rhein-kreis-neuss"/.test(h));
+  [s, h] = await hol('/ort/k/05162-rhein-kreis-neuss'); assert.equal(s, 200); assert.ok(/href="\/ort\/05162016-kaarst"/.test(h));
+  [s, h] = await hol('/ort/05162016-kaarst'); assert.equal(s, 200);
+  assert.ok(/<title>Kaarst:/.test(h) && /<meta name="description" content="[^"]{80,}/.test(h) && /<link rel="canonical" href="https:\/\/[^"]+\/ort\/05162016-kaarst">/.test(h), 'Titel, Beschreibung, kanonische Adresse');
+  assert.ok(/Hebesatz Grundsteuer B/.test(h) && /href="\/#o-51\.\d+,6\.\d+"/.test(h) && /application\/ld\+json/.test(h), 'Zahlen, Link in die Karte, strukturierte Daten');
+  assert.ok(h.includes(NAV) && !/undefined|NaN|\[object/.test(h));
+  [s] = await hol('/ort/99999999-nirgendwo'); assert.equal(s, 404);
+  const sm = fs.readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8'), rb = fs.readFileSync(new URL('../public/robots.txt', import.meta.url), 'utf8');
+  assert.ok(sm.includes('/ort/05162016-kaarst</loc>') && (sm.match(/<url>/g) || []).length > 11000, 'Sitemap mit allen Gemeinden');
+  assert.ok(/Sitemap: https:\/\/\S+\/sitemap\.xml/.test(rb) && /Disallow: \/api\//.test(rb));
+  const idx = fs.readFileSync(new URL('../public/index.html', import.meta.url), 'utf8'), texte = (x) => [...x.matchAll(/>([^<]+)<\/a>/g)].map((a) => a[1]).join('|');
+  assert.equal(texte(NAV), texte(/<nav class="meta">(.*?)<\/nav>/.exec(idx)[1]), 'Kopfleiste der Ortsseiten weicht ab: python3 tools/seiten/kopf.py');
+}

@@ -5,10 +5,11 @@ Die Reiter stehen nur hier (REITER). Nach einer Änderung laufen lassen:
     python3 tools/seiten/kopf.py
 Der Test in test/grundlagen.test.mjs prüft, dass alle Seiten dieselben Reiter tragen.
 """
-import pathlib, re
+import json, pathlib, re
 
 REITER = [
     ('./', 'Karte'),
+    ('ort/', 'Orte'),
     ('vergleich.html', 'Vergleichen'),
     ('bau.html', 'Für den Bau'),
     ('quellen.html', 'Quellen'),
@@ -65,6 +66,14 @@ def main():
             p.write_text(n, encoding='utf-8')
             geaendert += 1
             print('neu:', p.name)
+    # Kopfleiste für die Seiten, die eine Function erzeugt (/ort/…): gleiche Reiter mit festen Pfaden ab der Wurzel
+    teile = ''.join(f'<a href="/{"" if h == "./" else h}"{" aria-current=\"page\"" if h == "ort/" else ""}>{t}</a>' for h, t in REITER)
+    js = ('// Erzeugt von tools/seiten/kopf.py, nicht von Hand ändern: Kopfleiste und Fußzeile der Seiten unter /ort/\n'
+          f'export const NAV = {json.dumps("<nav>" + teile + "</nav>", ensure_ascii=False)};\n'
+          f'export const FUSS = {json.dumps(FUSS.replace("app/version.js", "/app/version.js"), ensure_ascii=False)};\n')
+    ziel = PUB.parent / 'lib' / 'seitenkopf.js'
+    if not ziel.exists() or ziel.read_text(encoding='utf-8') != js:
+        ziel.write_text(js, encoding='utf-8'); print('neu: lib/seitenkopf.js')
     print(geaendert, 'Seiten geändert')
 
 
