@@ -99,9 +99,20 @@ def main():
         urls.append(out['pfad'])
         n += len(v['gemeinden'])
     heute = datetime.date.today().isoformat()
-    alle = ['/', '/ort/', '/quellen.html', '/datenlage.html', '/bau.html', '/doku.html', '/blog.html', '/vergleich.html'] + sorted(set(urls))
-    (PUB / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                                     + ''.join(f'<url><loc>{BASIS}{u}</loc><lastmod>{heute}</lastmod></url>\n' for u in alle) + '</urlset>\n')
+    # Sitemap-Verzeichnis mit einer Datei je Land und einer für die festen Seiten; Adressen ohne „.html“, weil Pages diese umleitet
+    kopf = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    teil = lambda us: kopf + ''.join(f'<url><loc>{BASIS}{u}</loc><lastmod>{heute}</lastmod></url>\n' for u in us) + '</urlset>\n'
+    for alt in PUB.glob('sitemap-*.xml'):
+        alt.unlink()
+    fest = ['/', '/ort/', '/quellen', '/datenlage', '/bau', '/doku', '/blog', '/vergleich'] + [s_ for s_ in sorted(urls) if s_.startswith('/ort/k/') is False and s_.startswith('/ort/l/')]
+    dateien_sm = {'sitemap-seiten.xml': fest}
+    for land in sorted(je_land):
+        dateien_sm[f'sitemap-{land}.xml'] = sorted(u for u in urls if (u.startswith('/ort/k/' + land) or re.match(r'/ort/' + land + r'\d{6}-', u)))
+    for name, us in dateien_sm.items():
+        (PUB / name).write_text(teil(us))
+    (PUB / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                     + ''.join(f'<sitemap><loc>{BASIS}/{n}</loc><lastmod>{heute}</lastmod></sitemap>\n' for n in dateien_sm) + '</sitemapindex>\n')
+    alle = [u for us in dateien_sm.values() for u in us]
     (PUB / 'robots.txt').write_text('# Alle Seiten dürfen gelesen werden; die Schnittstellen unter /api/ sind für Programme, nicht für die Suche.\n'
                                     'User-agent: *\nAllow: /\nDisallow: /api/\n\n' f'Sitemap: {BASIS}/sitemap.xml\n')
     print(n, 'Gemeinden,', sum(len(v['kreise']) for v in je_land.values()), 'Kreise,', len(je_land), 'Länder,', len(alle), 'Adressen in der Sitemap')
