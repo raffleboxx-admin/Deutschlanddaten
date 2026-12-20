@@ -85,3 +85,7 @@ Die geplanten Aufgaben „Bauer“ (täglich 3:17 Uhr, seit 14. Dezember) und �
 - Blog am 17. Dezember: zwei Beiträge geschrieben („Ein Richter, der nicht lobt“, „Zehn Millisekunden“), `npm test` 6 von 6 bestanden, iPhone-Prüfung ohne Befund, Push mit 403 abgewiesen; der Commit lag nur im Container und ist verloren.
 
 Seit 18. Dezember 2026 (Wunsch des Nutzers: „Mach alles eigenständig weiter“) feuern beide Aufgaben in die Arbeitssitzung des Projekts, die Schreibrecht hat; die alten Aufgaben sind abgeschaltet.
+
+## Zusagen statt Einzeltests (20. Dezember 2026)
+
+Auf Wunsch des Nutzers nach dem Blick auf Anthropics Forschungsprojekt Rattle (eine Programmiersprache mit bewiesenen Verträgen je Funktion; für dieses Projekt ungeeignet: nur x86-64-Linux, ausdrücklich „Research preview“, kein Weg in Browser oder Cloudflare). Übernommen ist die Idee: feste Zusagen, die für alle Schnittstellen zugleich gelten, in `test/zusagen.test.mjs`. Der Test schaltet `fetch` ab, damit fremde Dienste die Prüfung nicht beeinflussen. Beim ersten Lauf gefunden und behoben: Kreisprofile (`v1/kreis/{ags}`) nannten die Lizenz nur als englisches Feld `license`, jetzt auch `lizenz`; `v1/fahrraddiebstahl` nannte außerhalb Berlins keine Quelle.
