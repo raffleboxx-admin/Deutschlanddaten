@@ -43,3 +43,4 @@ Vor der Warteschlange kurz prüfen (ein Abruf je Dienst); antwortet einer richti
 ## Läufe in dieser Sitzung
 
 Seit 18. Dezember 2026 läuft der Bauer als geplante Aufgabe in der Arbeitssitzung des Projekts (nicht mehr in einer eigenen Sitzung, die keine Schreibrechte hatte). Lauf vom 19. Dezember 2026 (1.175.0): ALKIS-Parzellarkarte Bayern eingebaut (Kartenebene Flurstücksgrenzen), Umweltindikatoren NRW und Institutionen Erkrath zurückgestellt.
+Lauf vom 20. Dezember 2026 (1.175.3): BK50 Bodenkarte NRW als schon eingebunden markiert (v1/boden), Quellenkataster NRW und Landschaftsräume NRW zurückgestellt. Gewerbeflächen Ludwigslust-Parchim und Schwerin weiter mit Datenbankfehler.
