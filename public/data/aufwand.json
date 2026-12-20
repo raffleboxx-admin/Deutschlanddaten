@@ -1,9 +1,9 @@
 {
- "stand": "2026-12-18",
+ "stand": "2026-12-20",
  "hinweis": "Im Repo gemessen: die Schnittstelle eines Themas mit ihren Dateien in lib/ und die Skripte, die ihre Daten aufbereiten (tools/). Dienste = verschiedene fremde Rechner, die dieser Code anfragt. Änderungen = Commits an diesen Dateien seit Projektbeginn (8. Dezember 2026). Arbeitszeit ist nicht erfasst.",
  "gesamt": {
-  "themen": 64,
-  "fremde_rechner": 101,
+  "themen": 65,
+  "fremde_rechner": 103,
   "abfragearten": [
    "WMS",
    "WFS",
@@ -30,10 +30,10 @@
    "ODbL",
    "GeoNutzV"
   ],
-  "code_kb": 811,
-  "quellen": 126,
-  "bildebenen_dienste": 104,
-  "commits": 296
+  "code_kb": 824,
+  "quellen": 127,
+  "bildebenen_dienste": 105,
+  "commits": 320
  },
  "themen": [
   {
@@ -184,7 +184,7 @@
     "lib/solarflaeche.js"
    ],
    "aufbereitung": [],
-   "code_kb": 7.6,
+   "code_kb": 7.8,
    "aufbereitung_kb": 0,
    "zeilen": 82,
    "dienste": 0,
@@ -199,14 +199,15 @@
    "lizenzen": [
     "CC BY 4.0"
    ],
-   "commits": 2
+   "commits": 4
   },
   {
-   "id": "abgeordnete",
+   "id": "abgeordnete.landtag",
    "ids": [
+    "abgeordnete.landtag",
     "abgeordnete"
    ],
-   "name": "Bundestagswahlkreis und Abgeordnete",
+   "name": "Landtagswahlkreis und Abgeordnete, Bundestagswahlkreis und Abgeordnete",
    "gruppe": "Gemeinde und Kreis",
    "pfad": "/api/v1/abgeordnete",
    "dateien": [
@@ -216,26 +217,38 @@
    "aufbereitung": [
     "abgeordnete"
    ],
-   "code_kb": 3.9,
-   "aufbereitung_kb": 8.6,
-   "zeilen": 221,
-   "dienste": 2,
+   "code_kb": 7.5,
+   "aufbereitung_kb": 22.4,
+   "zeilen": 475,
+   "dienste": 9,
    "dienste_live": 0,
-   "dienste_aufbereitung": 2,
+   "dienste_aufbereitung": 9,
    "rechner": [
+    "gdi.berlin.de",
+    "geodienste.sachsen.de",
+    "opendata.schleswig-holstein.de",
+    "statistik.sachsen-anhalt.de",
     "www.abgeordnetenwatch.de",
-    "www.bundeswahlleiterin.de"
+    "www.bundeswahlleiterin.de",
+    "www.saarland.de",
+    "www.statistik-nord.de",
+    "www.statistik.bremen.de"
    ],
    "abfragearten": [
+    "WMS",
     "eigene JSON-Schnittstelle",
     "aufbereitete Datei"
    ],
-   "koordinatensysteme": [],
+   "koordinatensysteme": [
+    "25832",
+    "4326"
+   ],
    "lizenzen": [
     "dl-de/by-2-0",
+    "CC BY 3.0 DE",
     "CC0"
    ],
-   "commits": 1
+   "commits": 2
   },
   {
    "id": "rechenzentrum",
@@ -287,9 +300,9 @@
    "aufbereitung": [
     "fahrraddiebstahl"
    ],
-   "code_kb": 3.1,
+   "code_kb": 3.3,
    "aufbereitung_kb": 6.8,
-   "zeilen": 152,
+   "zeilen": 153,
    "dienste": 2,
    "dienste_live": 0,
    "dienste_aufbereitung": 2,
@@ -308,7 +321,7 @@
    "lizenzen": [
     "CC BY 3.0 DE"
    ],
-   "commits": 1
+   "commits": 2
   },
   {
    "id": "luftbild",
@@ -324,9 +337,9 @@
     "lib/wmskarte.js"
    ],
    "aufbereitung": [],
-   "code_kb": 38,
+   "code_kb": 38.7,
    "aufbereitung_kb": 0,
-   "zeilen": 304,
+   "zeilen": 306,
    "dienste": 39,
    "dienste_live": 39,
    "dienste_aufbereitung": 0,
@@ -386,7 +399,7 @@
     "dl-de/zero-2-0",
     "CC BY 4.0"
    ],
-   "commits": 4
+   "commits": 5
   },
   {
    "id": "fahrzeiten",
@@ -1560,9 +1573,9 @@
    "aufbereitung": [
     "angebote"
    ],
-   "code_kb": 3.9,
+   "code_kb": 4.4,
    "aufbereitung_kb": 10.3,
-   "zeilen": 219,
+   "zeilen": 226,
    "dienste": 5,
    "dienste_live": 1,
    "dienste_aufbereitung": 4,
@@ -1587,7 +1600,7 @@
     "dl-de/zero-2-0",
     "CC BY 4.0"
    ],
-   "commits": 2
+   "commits": 3
   },
   {
    "id": "vergabe",
@@ -2538,6 +2551,14 @@
    "herausgeber": 16,
    "rechner": 16,
    "laender": 16
+  },
+  {
+   "thema": "flurstueck",
+   "name": "Flurstücksgrenzen (Kartendienste der Länder)",
+   "dienste": 1,
+   "herausgeber": 1,
+   "rechner": 1,
+   "laender": 1
   },
   {
    "thema": "fnp",

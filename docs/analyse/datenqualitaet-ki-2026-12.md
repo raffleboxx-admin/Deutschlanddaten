@@ -84,6 +84,7 @@ Die Uneinheitlichkeit hat Gründe im Recht. Sie ist kein Versehen der Verwaltung
 | Bodenrichtwert | Gutachterausschüsse der Länder | 11 | BW, BY, HB, SL, SH |
 | Straßenlärm | Länder (EU-Umgebungslärm) | 11 | BW, MV, RP, SH, ST |
 | Denkmal | Länder | 10, dazu ST nur nicht kommerziell | BY, MV, RP, SN, TH |
+| Landtagswahlkreis (Grenzen) | Länder (Landeswahlrecht); zum Vergleich Bundestag: eine Datei der Bundeswahlleiterin für alle 299 Wahlkreise | 7 (BE, HH, SH, ST, SN, dazu HB und SL aus Kreisen; Messung vom 20.12.2026) | BW, BY, BB, HE, MV, NI, NW, RP, TH: Grenzen nur mit Copyright-Vermerk, ohne Lizenz oder auf Anfrage |
 | Grundwasser-Flurabstand | Länder | 5 | 11 Länder |
 | Altlasten | Länder (§ 11 BBodSchG) | 1 (NI) | 15 Länder |
 
