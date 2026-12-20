@@ -104,7 +104,7 @@ def main():
     teil = lambda us: kopf + ''.join(f'<url><loc>{BASIS}{u}</loc><lastmod>{heute}</lastmod></url>\n' for u in us) + '</urlset>\n'
     for alt in PUB.glob('sitemap-*.xml'):
         alt.unlink()
-    fest = ['/', '/ort/', '/quellen', '/datenlage', '/bau', '/doku', '/blog', '/vergleich'] + [s_ for s_ in sorted(urls) if s_.startswith('/ort/k/') is False and s_.startswith('/ort/l/')]
+    fest = ['/', '/ort/', '/vor-dem-kauf', '/quellen', '/datenlage', '/bau', '/doku', '/blog', '/vergleich'] + sorted('/' + f.stem for f in PUB.glob('blog-*.html')) + [s_ for s_ in sorted(urls) if s_.startswith('/ort/k/') is False and s_.startswith('/ort/l/')]
     dateien_sm = {'sitemap-seiten.xml': fest}
     for land in sorted(je_land):
         dateien_sm[f'sitemap-{land}.xml'] = sorted(u for u in urls if (u.startswith('/ort/k/' + land) or re.match(r'/ort/' + land + r'\d{6}-', u)))
