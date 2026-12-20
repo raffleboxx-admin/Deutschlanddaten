@@ -1,0 +1,6 @@
+# Alle Seiten dürfen gelesen werden; die Schnittstellen unter /api/ sind für Programme, nicht für die Suche.
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://lagebild-dah.pages.dev/sitemap.xml

@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Deutschland Digital Twin</title>
-<meta name="description" content="Offene Deutschlandkarte für alle 400 Kreise und kreisfreien Städte: aktuelle Wetterwarnungen, Luftqualität, Hochwasserlage und Strommix, dazu Miete, Leerstand und Alter aus dem Zensus 2022 bis ins 1-km-Gitter, Verkehrsunfälle und polizeilich erfasste Kriminalität. Adresse eingeben oder Kreis antippen; jede Zahl mit Quelle, Stand und Lizenz, auch über eine offene Schnittstelle.">
+<title>Deutschland Digital Twin: Was gilt an deiner Adresse? Bebauungsplan, Hochwasser, Lärm, Bodenrichtwert</title>
+<meta name="description" content="Was gilt an deiner Adresse? Bebauungsplan, Hochwasser und Starkregen, Lärm, Bodenrichtwert, Internet, Schulen, Fahrzeiten zu Arzt und Notaufnahme, Luftbilder und mehr für jeden Ort in Deutschland, aus amtlichen offenen Daten. Kostenlos, ohne Anmeldung, jede Zahl mit Quelle, Stand und Lizenz, auch über eine offene Schnittstelle."><link rel="canonical" href="https://lagebild-dah.pages.dev/">
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
 <link rel="stylesheet" href="vendor/fonts.css">
 <link rel="stylesheet" href="app/karte.css">
 </head>
 <body>
+<noscript><p style="padding:16px">Die Karte braucht JavaScript. Ohne JavaScript: <a href="/ort/">Ortsauskunft für jede Gemeinde</a> · <a href="/quellen.html">Quellen</a> · <a href="/doku.html">Schnittstelle</a></p></noscript>
 
 <div class="app">
 <a id="embl" href="./" target="_blank" rel="noopener">Deutschland Digital Twin ↗</a>
@@ -20,7 +21,7 @@
     <input id="q" type="search" autocomplete="off" spellcheck="false" aria-label="Adresse, Ort oder Frage suchen, zum Beispiel Schulen in Leipzig" aria-controls="hits" placeholder="Adresse, Ort oder Frage, z. B. Schulen in Leipzig">
     <ul class="hits" id="hits" role="listbox"></ul>
   </div>
-  <nav class="meta"><a href="./" aria-current="page">Karte</a><a href="vergleich.html">Vergleichen</a><a href="bau.html">Für den Bau</a><a href="quellen.html">Quellen</a><a href="datenlage.html">Datenlage</a><a href="doku.html">API</a><a href="blog.html">Blog</a><a href="wuensche.html">Wünsche</a><a href="ueber.html">Über</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+  <nav class="meta"><a href="./" aria-current="page">Karte</a><a href="ort/">Orte</a><a href="vergleich.html">Vergleichen</a><a href="bau.html">Für den Bau</a><a href="quellen.html">Quellen</a><a href="datenlage.html">Datenlage</a><a href="doku.html">API</a><a href="blog.html">Blog</a><a href="wuensche.html">Wünsche</a><a href="ueber.html">Über</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
 </header>
 
 <section class="stage" aria-label="Karte">
@@ -36,7 +37,7 @@
     <small id="hmsg">Adresse und Standort werden nur für diese Abfrage verwendet und nicht gespeichert.</small>
     <a id="hbau" href="bau.html">Für Bauunternehmen: Aufträge und Vorhaben im Umkreis →</a>
     <button id="hgo">Ohne Adresse die Karte erkunden →</button>
-    <nav class="meta"><a href="./" aria-current="page">Karte</a><a href="vergleich.html">Vergleichen</a><a href="bau.html">Für den Bau</a><a href="quellen.html">Quellen</a><a href="datenlage.html">Datenlage</a><a href="doku.html">API</a><a href="blog.html">Blog</a><a href="wuensche.html">Wünsche</a><a href="ueber.html">Über</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <nav class="meta"><a href="./" aria-current="page">Karte</a><a href="ort/">Orte</a><a href="vergleich.html">Vergleichen</a><a href="bau.html">Für den Bau</a><a href="quellen.html">Quellen</a><a href="datenlage.html">Datenlage</a><a href="doku.html">API</a><a href="blog.html">Blog</a><a href="wuensche.html">Wünsche</a><a href="ueber.html">Über</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
   </div>
   <div class="layers" id="layers" role="group" aria-label="Thema und Ebene wählen"></div>
   <div class="mapwrap">
