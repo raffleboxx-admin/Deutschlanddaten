@@ -1,4 +1,4 @@
-<!-- erzeugt von tools/pruefung/abdeckung.mjs am 2026-12-18; nicht von Hand ändern -->
+<!-- erzeugt von tools/pruefung/abdeckung.mjs am 2026-12-20; nicht von Hand ändern -->
 ## Land und Thema
 
 | Thema | SH | HH | NI | HB | NW | HE | RP | BW | BY | SL | BE | BB | MV | SN | ST | TH | Länder mit Daten |
@@ -10,6 +10,7 @@
 | **Bau und Aufträge** | | | | | | | | | | | | | | | | | |
 | Freiflächen-Solar: Vorprüfung der Fläche | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 16 |
 | **Gemeinde und Kreis** | | | | | | | | | | | | | | | | | |
+| Landtagswahlkreis und Abgeordnete | ✓ | ✓ | – | ✓ | – | – | – | – | – | ✓ | ✓ | – | – | ✓ | ✓ | – | 7 |
 | Bundestagswahlkreis und Abgeordnete | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 16 |
 | **Bau und Aufträge** | | | | | | | | | | | | | | | | | |
 | Rechenzentrum: Vorprüfung des Standorts | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 16 |
@@ -88,7 +89,7 @@
 | Bauunternehmen | Wo gibt es Aufträge, kann ich morgen arbeiten, was steckt im Boden, wie komme ich hin? | 69 % | 81 % | 78 % | 63 % | 69 % | 50 % | 75 % | 78 % | 59 % | 63 % | 75 % | 81 % | 59 % | 72 % | 66 % | 63 % | **69 %** |
 | Architekten und Planungsbüros | Was gilt planungsrechtlich, welche Satzungen, welcher Baugrund, welche Wassergefahr? | 69 % | 92 % | 85 % | 69 % | 85 % | 54 % | 85 % | 65 % | 54 % | 69 % | 92 % | 92 % | 54 % | 65 % | 69 % | 62 % | **72 %** |
 | Energieberater und Installateure | Geht Erdwärme, gibt es ein Wärmenetz, wie alt und wie beheizt sind die Gebäude? | 73 % | 100 % | 91 % | 73 % | 91 % | 73 % | 91 % | 73 % | 82 % | 82 % | 91 % | 91 % | 64 % | 73 % | 82 % | 73 % | **83 %** |
-| Redaktionen und Kommunen | Wie steht die Gemeinde da, wo wird gebaut und vergeben, wo passieren Unfälle? | 87 % | 87 % | 80 % | 80 % | 80 % | 80 % | 80 % | 93 % | 87 % | 87 % | 87 % | 87 % | 80 % | 87 % | 80 % | 80 % | **84 %** |
+| Redaktionen und Kommunen | Wie steht die Gemeinde da, wo wird gebaut und vergeben, wo passieren Unfälle? | 88 % | 88 % | 75 % | 81 % | 75 % | 75 % | 75 % | 88 % | 81 % | 88 % | 88 % | 81 % | 75 % | 88 % | 81 % | 75 % | **80 %** |
 
 Prozent = Anteil der Themen des Blickwinkels, zu denen an den zwei geprüften Orten des Landes Daten vorliegen (✓ oder ○); „gesamt“ gewichtet die Länder nach Einwohnern.
 
@@ -106,21 +107,22 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | 8 | Satzungen (Stellplatz, Baumschutz) | 28 von 32 | SH, NI, HB, NW, HE, RP, BW, BY, SL, BB, MV, SN, ST, TH | 78,0 | Architekten und Planungsbüros | 78 |
 | 9 | Straßenbäume | 28 von 32 | SH, NI, HB, NW, HE, RP, BW, BY, SL, BB, MV, SN, ST, TH | 78,0 | Mieter und Umziehende | 78 |
 | 10 | Erdwärme, Wärmeplanung | 10 von 32 | HE, BW, MV, SN, TH | 25,2 | Hauskäufer und Eigentümer, Architekten und Planungsbüros, Energieberater und Installateure | 76 |
-| 11 | Fahrradzählstellen (BW, München) | 29 von 32 | SH, HH, NI, HB, NW, HE, RP, BY (teils), SL, BE, BB, MV, SN, ST, TH | 65,7 | Redaktionen und Kommunen | 66 |
-| 12 | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | 30 von 32 | SH, HH, NI, HB, HE, RP, BW, BY, SL, BE, BB, MV, SN, ST, TH | 65,5 | Hauskäufer und Eigentümer | 66 |
-| 13 | Solarpotenzial Dach | 28 von 32 | SH, NI, HB, HE, RP, BW, BY, SL, BE, BB, MV, SN, ST, TH | 63,7 | Energieberater und Installateure | 64 |
-| 14 | Verkehrsmeldungen (BW, HH) | 21 von 32 | NI (teils), NW, HE, RP, BY, SL, BE, BB, MV (teils), SN, ST (teils), TH | 60,9 | Bauunternehmen | 61 |
-| 15 | Denkmal | 12 von 32 | RP, BY, MV, SN, ST, TH | 27,2 | Hauskäufer und Eigentümer, Architekten und Planungsbüros | 54 |
-| 16 | Starkregen-Gefahrenkarte | 4 von 32 | BW, BY | 24,5 | Hauskäufer und Eigentümer, Architekten und Planungsbüros | 49 |
-| 17 | Lärm Straße | 11 von 32 | SH, HB (teils), RP, BW, MV, ST | 22,4 | Hauskäufer und Eigentümer, Mieter und Umziehende | 45 |
-| 18 | Parkhäuser mit freien Plätzen (ParkAPI) | 18 von 32 | SH, HH (teils), NI (teils), HB (teils), NW (teils), HE, RP, BY (teils), SL (teils), BE (teils), BB (teils), MV (teils), SN (teils), ST (teils), TH (teils) | 42,9 | Mieter und Umziehende | 43 |
-| 19 | Flurstück | 2 von 32 | BY | 13,2 | Hauskäufer und Eigentümer, Bauunternehmen, Architekten und Planungsbüros | 40 |
-| 20 | Georisiken (Erdfall, Bergbau, Rutschung) | 12 von 32 | SH, HH, HE, BE, MV, TH | 18,5 | Bauunternehmen, Architekten und Planungsbüros | 37 |
-| 21 | Leihräder (nextbike) | 20 von 32 | SH, HH, NI (teils), HB (teils), HE (teils), RP (teils), BW (teils), BY (teils), SL, BB (teils), MV, SN (teils), ST, TH | 36,8 | Mieter und Umziehende | 37 |
-| 22 | Bodenrichtwert | 10 von 32 | SH, HB, BW, BY, SL | 29,2 | Hauskäufer und Eigentümer | 29 |
-| 23 | Bohrungen | 6 von 32 | HB, HE, SL | 8,0 | Bauunternehmen, Architekten und Planungsbüros | 16 |
-| 24 | Bodenkarte des Landes | 4 von 32 | HB, MV | 2,3 | Bauunternehmen, Architekten und Planungsbüros, Energieberater und Installateure | 7 |
-| 25 | Luftbild des Landes am Punkt | 2 von 32 | HH | 1,9 | Mieter und Umziehende | 2 |
+| 11 | Landtagswahlkreis und Abgeordnete | 18 von 32 | NI, NW, HE, RP, BW, BY, BB, MV, TH | 67,2 | Redaktionen und Kommunen | 67 |
+| 12 | Fahrradzählstellen (BW, München) | 29 von 32 | SH, HH, NI, HB, NW, HE, RP, BY (teils), SL, BE, BB, MV, SN, ST, TH | 65,7 | Redaktionen und Kommunen | 66 |
+| 13 | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | 30 von 32 | SH, HH, NI, HB, HE, RP, BW, BY, SL, BE, BB, MV, SN, ST, TH | 65,5 | Hauskäufer und Eigentümer | 66 |
+| 14 | Solarpotenzial Dach | 28 von 32 | SH, NI, HB, HE, RP, BW, BY, SL, BE, BB, MV, SN, ST, TH | 63,7 | Energieberater und Installateure | 64 |
+| 15 | Verkehrsmeldungen (BW, HH) | 21 von 32 | NI (teils), NW, HE, RP, BY, SL, BE, BB, MV (teils), SN, ST (teils), TH | 60,9 | Bauunternehmen | 61 |
+| 16 | Denkmal | 12 von 32 | RP, BY, MV, SN, ST, TH | 27,2 | Hauskäufer und Eigentümer, Architekten und Planungsbüros | 54 |
+| 17 | Starkregen-Gefahrenkarte | 4 von 32 | BW, BY | 24,5 | Hauskäufer und Eigentümer, Architekten und Planungsbüros | 49 |
+| 18 | Lärm Straße | 11 von 32 | SH, HB (teils), RP, BW, MV, ST | 22,4 | Hauskäufer und Eigentümer, Mieter und Umziehende | 45 |
+| 19 | Parkhäuser mit freien Plätzen (ParkAPI) | 18 von 32 | SH, HH (teils), NI (teils), HB (teils), NW (teils), HE, RP, BY (teils), SL (teils), BE (teils), BB (teils), MV (teils), SN (teils), ST (teils), TH (teils) | 42,9 | Mieter und Umziehende | 43 |
+| 20 | Flurstück | 2 von 32 | BY | 13,2 | Hauskäufer und Eigentümer, Bauunternehmen, Architekten und Planungsbüros | 40 |
+| 21 | Georisiken (Erdfall, Bergbau, Rutschung) | 12 von 32 | SH, HH, HE, BE, MV, TH | 18,5 | Bauunternehmen, Architekten und Planungsbüros | 37 |
+| 22 | Leihräder (nextbike) | 20 von 32 | SH, HH, NI (teils), HB (teils), HE (teils), RP (teils), BW (teils), BY (teils), SL, BB (teils), MV, SN (teils), ST, TH | 36,8 | Mieter und Umziehende | 37 |
+| 23 | Bodenrichtwert | 10 von 32 | SH, HB, BW, BY, SL | 29,2 | Hauskäufer und Eigentümer | 29 |
+| 24 | Bohrungen | 6 von 32 | HB, HE, SL | 8,0 | Bauunternehmen, Architekten und Planungsbüros | 16 |
+| 25 | Bodenkarte des Landes | 4 von 32 | HB, MV | 2,3 | Bauunternehmen, Architekten und Planungsbüros, Energieberater und Installateure | 7 |
+| 26 | Luftbild des Landes am Punkt | 2 von 32 | HH | 1,9 | Mieter und Umziehende | 2 |
 
 ## Fehlt und Fehler im Einzelnen
 
@@ -181,6 +183,7 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | HH | Bergedorf | Leihräder (nextbike) | – | Kein nextbike-System in der Nähe. |
 | NI | Hannover | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
 | NI | Hannover | Wohnlage nach Mietspiegel | – | Wohnlagen und Mietspiegeldaten sind bisher für Berlin, Hamburg, Wuppertal, Bielefeld und Dortmund eingebunden. |
+| NI | Hannover | Landtagswahlkreis und Abgeordnete | – | Die Grenzen der Landtagswahlkreise von Niedersachsen gibt es nicht unter einer offenen Lizenz; den Wahlkreis kann die Seite deshalb nicht bestimmen. Im Landtag  |
 | NI | Hannover | Fahrraddiebstahl im Planungsraum (Berlin) | – | Offene Daten zu Fahrraddiebstählen je Gebiet gibt es bislang nur für Berlin. |
 | NI | Hannover | Bebauungsplan | – | Niedersachsen: kein landesweiter Dienst gefunden. |
 | NI | Hannover | Satzungen (Stellplatz, Baumschutz) | – | Für diesen Ort sind keine offenen Daten zu Sanierungs- und Erhaltungsgebieten eingebunden. Solche Satzungen erlassen die Gemeinden; eingebunden sind bisher die  |
@@ -194,6 +197,7 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | NI | Hannover | Hamburg: Tempo, Parkhäuser, WC | – | nur Hamburg |
 | NI | Soltau | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
 | NI | Soltau | Wohnlage nach Mietspiegel | – | Wohnlagen und Mietspiegeldaten sind bisher für Berlin, Hamburg, Wuppertal, Bielefeld und Dortmund eingebunden. |
+| NI | Soltau | Landtagswahlkreis und Abgeordnete | – | Die Grenzen der Landtagswahlkreise von Niedersachsen gibt es nicht unter einer offenen Lizenz; den Wahlkreis kann die Seite deshalb nicht bestimmen. Im Landtag  |
 | NI | Soltau | Fahrraddiebstahl im Planungsraum (Berlin) | – | Offene Daten zu Fahrraddiebstählen je Gebiet gibt es bislang nur für Berlin. |
 | NI | Soltau | Bebauungsplan | – | Niedersachsen: kein landesweiter Dienst gefunden. |
 | NI | Soltau | Satzungen (Stellplatz, Baumschutz) | – | Für diesen Ort sind keine offenen Daten zu Sanierungs- und Erhaltungsgebieten eingebunden. Solche Satzungen erlassen die Gemeinden; eingebunden sind bisher die  |
@@ -241,6 +245,7 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | HB | Bremerhaven | Parkhäuser mit freien Plätzen (ParkAPI) | – | keine Anlage mit offener Lizenz im Umkreis |
 | HB | Bremerhaven | Leihräder (nextbike) | – | Kein nextbike-System in der Nähe. |
 | NW | Düsseldorf | Wohnlage nach Mietspiegel | – | Wohnlagen und Mietspiegeldaten sind bisher für Berlin, Hamburg, Wuppertal, Bielefeld und Dortmund eingebunden. |
+| NW | Düsseldorf | Landtagswahlkreis und Abgeordnete | – | Die Grenzen der Landtagswahlkreise von Nordrhein-Westfalen gibt es nicht unter einer offenen Lizenz; den Wahlkreis kann die Seite deshalb nicht bestimmen. Im La |
 | NW | Düsseldorf | Fahrraddiebstahl im Planungsraum (Berlin) | – | Offene Daten zu Fahrraddiebstählen je Gebiet gibt es bislang nur für Berlin. |
 | NW | Düsseldorf | Satzungen (Stellplatz, Baumschutz) | – | Für diesen Ort sind keine offenen Daten zu Sanierungs- und Erhaltungsgebieten eingebunden. Solche Satzungen erlassen die Gemeinden; eingebunden sind bisher die  |
 | NW | Düsseldorf | Grundwasser-Flurabstand | – | Für dieses Land ist kein offener Dienst mit dem Flurabstand des Grundwassers eingebunden. Eingebunden sind Hamburg, Berlin, Brandenburg, Rheinland-Pfalz und Nie |
@@ -252,6 +257,7 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | NW | Düsseldorf | Fahrradzählstellen (BW, München) | – | nur Baden-Württemberg und München |
 | NW | Düsseldorf | Hamburg: Tempo, Parkhäuser, WC | – | nur Hamburg |
 | NW | Schmallenberg | Wohnlage nach Mietspiegel | – | Wohnlagen und Mietspiegeldaten sind bisher für Berlin, Hamburg, Wuppertal, Bielefeld und Dortmund eingebunden. |
+| NW | Schmallenberg | Landtagswahlkreis und Abgeordnete | – | Die Grenzen der Landtagswahlkreise von Nordrhein-Westfalen gibt es nicht unter einer offenen Lizenz; den Wahlkreis kann die Seite deshalb nicht bestimmen. Im La |
 | NW | Schmallenberg | Fahrraddiebstahl im Planungsraum (Berlin) | – | Offene Daten zu Fahrraddiebstählen je Gebiet gibt es bislang nur für Berlin. |
 | NW | Schmallenberg | Satzungen (Stellplatz, Baumschutz) | – | Für diesen Ort sind keine offenen Daten zu Sanierungs- und Erhaltungsgebieten eingebunden. Solche Satzungen erlassen die Gemeinden; eingebunden sind bisher die  |
 | NW | Schmallenberg | Grundwasser-Flurabstand | – | Für dieses Land ist kein offener Dienst mit dem Flurabstand des Grundwassers eingebunden. Eingebunden sind Hamburg, Berlin, Brandenburg, Rheinland-Pfalz und Nie |
@@ -265,6 +271,7 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | NW | Schmallenberg | Parkhäuser mit freien Plätzen (ParkAPI) | – | keine Anlage mit offener Lizenz im Umkreis |
 | HE | Wiesbaden | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
 | HE | Wiesbaden | Wohnlage nach Mietspiegel | – | Wohnlagen und Mietspiegeldaten sind bisher für Berlin, Hamburg, Wuppertal, Bielefeld und Dortmund eingebunden. |
+| HE | Wiesbaden | Landtagswahlkreis und Abgeordnete | – | Die Grenzen der Landtagswahlkreise von Hessen gibt es nicht unter einer offenen Lizenz; den Wahlkreis kann die Seite deshalb nicht bestimmen. Im Landtag sitzen  |
 | HE | Wiesbaden | Fahrraddiebstahl im Planungsraum (Berlin) | – | Offene Daten zu Fahrraddiebstählen je Gebiet gibt es bislang nur für Berlin. |
 | HE | Wiesbaden | Bebauungsplan | – | Hessen: kein landesweiter Dienst; eingebunden sind Frankfurt am Main, die Kreise Fulda, Limburg-Weilburg, Rheingau-Taunus, Hochtaunus, Groß-Gerau, Wetterau und  |
 | HE | Wiesbaden | Satzungen (Stellplatz, Baumschutz) | – | Für diesen Ort sind keine offenen Daten zu Sanierungs- und Erhaltungsgebieten eingebunden. Solche Satzungen erlassen die Gemeinden; eingebunden sind bisher die  |
@@ -284,6 +291,7 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | HE | Wiesbaden | Parkhäuser mit freien Plätzen (ParkAPI) | – | keine Anlage mit offener Lizenz im Umkreis |
 | HE | Alsfeld | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
 | HE | Alsfeld | Wohnlage nach Mietspiegel | – | Wohnlagen und Mietspiegeldaten sind bisher für Berlin, Hamburg, Wuppertal, Bielefeld und Dortmund eingebunden. |
+| HE | Alsfeld | Landtagswahlkreis und Abgeordnete | – | Die Grenzen der Landtagswahlkreise von Hessen gibt es nicht unter einer offenen Lizenz; den Wahlkreis kann die Seite deshalb nicht bestimmen. Im Landtag sitzen  |
 | HE | Alsfeld | Fahrraddiebstahl im Planungsraum (Berlin) | – | Offene Daten zu Fahrraddiebstählen je Gebiet gibt es bislang nur für Berlin. |
 | HE | Alsfeld | Bebauungsplan | – | Hessen: kein landesweiter Dienst; eingebunden sind Frankfurt am Main, die Kreise Fulda, Limburg-Weilburg, Rheingau-Taunus, Hochtaunus, Groß-Gerau, Wetterau und  |
 | HE | Alsfeld | Satzungen (Stellplatz, Baumschutz) | – | Für diesen Ort sind keine offenen Daten zu Sanierungs- und Erhaltungsgebieten eingebunden. Solche Satzungen erlassen die Gemeinden; eingebunden sind bisher die  |
@@ -304,6 +312,7 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | HE | Alsfeld | Leihräder (nextbike) | – | Kein nextbike-System in der Nähe. |
 | RP | Mainz | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
 | RP | Mainz | Wohnlage nach Mietspiegel | – | Wohnlagen und Mietspiegeldaten sind bisher für Berlin, Hamburg, Wuppertal, Bielefeld und Dortmund eingebunden. |
+| RP | Mainz | Landtagswahlkreis und Abgeordnete | – | Die Grenzen der Landtagswahlkreise von Rheinland-Pfalz gibt es nicht unter einer offenen Lizenz; den Wahlkreis kann die Seite deshalb nicht bestimmen. Im Landta |
 | RP | Mainz | Fahrraddiebstahl im Planungsraum (Berlin) | – | Offene Daten zu Fahrraddiebstählen je Gebiet gibt es bislang nur für Berlin. |
 | RP | Mainz | Satzungen (Stellplatz, Baumschutz) | – | Für diesen Ort sind keine offenen Daten zu Sanierungs- und Erhaltungsgebieten eingebunden. Solche Satzungen erlassen die Gemeinden; eingebunden sind bisher die  |
 | RP | Mainz | Denkmal | – | Rheinland-Pfalz: kein offener Dienst des Landes mit Punktabfrage und Lizenz gefunden. |
@@ -320,6 +329,7 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | RP | Mainz | Parkhäuser mit freien Plätzen (ParkAPI) | – | keine Anlage mit offener Lizenz im Umkreis |
 | RP | Daun | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
 | RP | Daun | Wohnlage nach Mietspiegel | – | Wohnlagen und Mietspiegeldaten sind bisher für Berlin, Hamburg, Wuppertal, Bielefeld und Dortmund eingebunden. |
+| RP | Daun | Landtagswahlkreis und Abgeordnete | – | Die Grenzen der Landtagswahlkreise von Rheinland-Pfalz gibt es nicht unter einer offenen Lizenz; den Wahlkreis kann die Seite deshalb nicht bestimmen. Im Landta |
 | RP | Daun | Fahrraddiebstahl im Planungsraum (Berlin) | – | Offene Daten zu Fahrraddiebstählen je Gebiet gibt es bislang nur für Berlin. |
 | RP | Daun | Satzungen (Stellplatz, Baumschutz) | – | Für diesen Ort sind keine offenen Daten zu Sanierungs- und Erhaltungsgebieten eingebunden. Solche Satzungen erlassen die Gemeinden; eingebunden sind bisher die  |
 | RP | Daun | Denkmal | – | Rheinland-Pfalz: kein offener Dienst des Landes mit Punktabfrage und Lizenz gefunden. |
@@ -338,6 +348,7 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | BW | Stuttgart | Bodenrichtwert | – | Nur als Kartenportal (BORIS-BW); der Kartendienst des Landes verlangt eine Anmeldung, der Dienst der Stadt Freiburg erlaubt nur das Ansehen. |
 | BW | Stuttgart | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
 | BW | Stuttgart | Wohnlage nach Mietspiegel | – | Wohnlagen und Mietspiegeldaten sind bisher für Berlin, Hamburg, Wuppertal, Bielefeld und Dortmund eingebunden. |
+| BW | Stuttgart | Landtagswahlkreis und Abgeordnete | – | Die Grenzen der Landtagswahlkreise von Baden-Württemberg gibt es nicht unter einer offenen Lizenz; den Wahlkreis kann die Seite deshalb nicht bestimmen. Im Land |
 | BW | Stuttgart | Fahrraddiebstahl im Planungsraum (Berlin) | – | Offene Daten zu Fahrraddiebstählen je Gebiet gibt es bislang nur für Berlin. |
 | BW | Stuttgart | Bebauungsplan | – | Der Dienst enthält keine Pläne aus dem Regierungsbezirk Stuttgart. |
 | BW | Stuttgart | Satzungen (Stellplatz, Baumschutz) | – | Für diesen Ort sind keine offenen Daten zu Sanierungs- und Erhaltungsgebieten eingebunden. Solche Satzungen erlassen die Gemeinden; eingebunden sind bisher die  |
@@ -354,6 +365,7 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | BW | Sigmaringen | Bodenrichtwert | – | Nur als Kartenportal (BORIS-BW); der Kartendienst des Landes verlangt eine Anmeldung, der Dienst der Stadt Freiburg erlaubt nur das Ansehen. |
 | BW | Sigmaringen | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
 | BW | Sigmaringen | Wohnlage nach Mietspiegel | – | Wohnlagen und Mietspiegeldaten sind bisher für Berlin, Hamburg, Wuppertal, Bielefeld und Dortmund eingebunden. |
+| BW | Sigmaringen | Landtagswahlkreis und Abgeordnete | – | Die Grenzen der Landtagswahlkreise von Baden-Württemberg gibt es nicht unter einer offenen Lizenz; den Wahlkreis kann die Seite deshalb nicht bestimmen. Im Land |
 | BW | Sigmaringen | Fahrraddiebstahl im Planungsraum (Berlin) | – | Offene Daten zu Fahrraddiebstählen je Gebiet gibt es bislang nur für Berlin. |
 | BW | Sigmaringen | Satzungen (Stellplatz, Baumschutz) | – | Für diesen Ort sind keine offenen Daten zu Sanierungs- und Erhaltungsgebieten eingebunden. Solche Satzungen erlassen die Gemeinden; eingebunden sind bisher die  |
 | BW | Sigmaringen | Grundwasser-Flurabstand | – | Für dieses Land ist kein offener Dienst mit dem Flurabstand des Grundwassers eingebunden. Eingebunden sind Hamburg, Berlin, Brandenburg, Rheinland-Pfalz und Nie |
@@ -370,6 +382,7 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | BY | München | Bodenrichtwert | – | Der Dienst des Landes gibt den Wert nur gegen Gebühr aus und erlaubt nur private Nutzung. |
 | BY | München | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
 | BY | München | Wohnlage nach Mietspiegel | – | Wohnlagen und Mietspiegeldaten sind bisher für Berlin, Hamburg, Wuppertal, Bielefeld und Dortmund eingebunden. |
+| BY | München | Landtagswahlkreis und Abgeordnete | – | Die Grenzen der Landtagswahlkreise von Bayern gibt es nicht unter einer offenen Lizenz; den Wahlkreis kann die Seite deshalb nicht bestimmen. Im Landtag sitzen  |
 | BY | München | Fahrraddiebstahl im Planungsraum (Berlin) | – | Offene Daten zu Fahrraddiebstählen je Gebiet gibt es bislang nur für Berlin. |
 | BY | München | Bebauungsplan | – | Bayern: Der Dienst der Landesverwaltung steht unter CC BY-ND 4.0 (keine Bearbeitung) und enthält nur teilnehmende Kommunen; eingebunden ist nur der Landkreis Am |
 | BY | München | Flurstück | – | Bayern: Die Flurstücksdienste der Vermessungsverwaltung verlangen eine Anmeldung und sind gebührenpflichtig; offen ist nur ein Kartenbild ohne Flurstücksnummern |
@@ -387,6 +400,7 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | BY | Cham | Bodenrichtwert | – | Der Dienst des Landes gibt den Wert nur gegen Gebühr aus und erlaubt nur private Nutzung. |
 | BY | Cham | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
 | BY | Cham | Wohnlage nach Mietspiegel | – | Wohnlagen und Mietspiegeldaten sind bisher für Berlin, Hamburg, Wuppertal, Bielefeld und Dortmund eingebunden. |
+| BY | Cham | Landtagswahlkreis und Abgeordnete | – | Die Grenzen der Landtagswahlkreise von Bayern gibt es nicht unter einer offenen Lizenz; den Wahlkreis kann die Seite deshalb nicht bestimmen. Im Landtag sitzen  |
 | BY | Cham | Fahrraddiebstahl im Planungsraum (Berlin) | – | Offene Daten zu Fahrraddiebstählen je Gebiet gibt es bislang nur für Berlin. |
 | BY | Cham | Bebauungsplan | – | Bayern: Der Dienst der Landesverwaltung steht unter CC BY-ND 4.0 (keine Bearbeitung) und enthält nur teilnehmende Kommunen; eingebunden ist nur der Landkreis Am |
 | BY | Cham | Flurstück | – | Bayern: Die Flurstücksdienste der Vermessungsverwaltung verlangen eine Anmeldung und sind gebührenpflichtig; offen ist nur ein Kartenbild ohne Flurstücksnummern |
@@ -459,6 +473,7 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | BE | Spandau | Parkhäuser mit freien Plätzen (ParkAPI) | – | keine Anlage mit offener Lizenz im Umkreis |
 | BB | Potsdam | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
 | BB | Potsdam | Wohnlage nach Mietspiegel | – | Wohnlagen und Mietspiegeldaten sind bisher für Berlin, Hamburg, Wuppertal, Bielefeld und Dortmund eingebunden. |
+| BB | Potsdam | Landtagswahlkreis und Abgeordnete | – | Die Grenzen der Landtagswahlkreise von Brandenburg gibt es nicht unter einer offenen Lizenz; den Wahlkreis kann die Seite deshalb nicht bestimmen. Im Landtag si |
 | BB | Potsdam | Fahrraddiebstahl im Planungsraum (Berlin) | – | Offene Daten zu Fahrraddiebstählen je Gebiet gibt es bislang nur für Berlin. |
 | BB | Potsdam | Satzungen (Stellplatz, Baumschutz) | – | Für diesen Ort sind keine offenen Daten zu Sanierungs- und Erhaltungsgebieten eingebunden. Solche Satzungen erlassen die Gemeinden; eingebunden sind bisher die  |
 | BB | Potsdam | Altlasten | – | Für dieses Land ist kein offener Dienst mit Altlasten eingebunden. Die Altlastenkataster führen meist die Kreise und kreisfreien Städte; Auskunft gibt die unter |
@@ -471,6 +486,7 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | BB | Potsdam | Hamburg: Tempo, Parkhäuser, WC | – | nur Hamburg |
 | BB | Prenzlau | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
 | BB | Prenzlau | Wohnlage nach Mietspiegel | – | Wohnlagen und Mietspiegeldaten sind bisher für Berlin, Hamburg, Wuppertal, Bielefeld und Dortmund eingebunden. |
+| BB | Prenzlau | Landtagswahlkreis und Abgeordnete | – | Die Grenzen der Landtagswahlkreise von Brandenburg gibt es nicht unter einer offenen Lizenz; den Wahlkreis kann die Seite deshalb nicht bestimmen. Im Landtag si |
 | BB | Prenzlau | Fahrraddiebstahl im Planungsraum (Berlin) | – | Offene Daten zu Fahrraddiebstählen je Gebiet gibt es bislang nur für Berlin. |
 | BB | Prenzlau | Satzungen (Stellplatz, Baumschutz) | – | Für diesen Ort sind keine offenen Daten zu Sanierungs- und Erhaltungsgebieten eingebunden. Solche Satzungen erlassen die Gemeinden; eingebunden sind bisher die  |
 | BB | Prenzlau | Altlasten | – | Für dieses Land ist kein offener Dienst mit Altlasten eingebunden. Die Altlastenkataster führen meist die Kreise und kreisfreien Städte; Auskunft gibt die unter |
@@ -485,6 +501,7 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | BB | Prenzlau | Leihräder (nextbike) | – | Kein nextbike-System in der Nähe. |
 | MV | Schwerin | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
 | MV | Schwerin | Wohnlage nach Mietspiegel | – | Wohnlagen und Mietspiegeldaten sind bisher für Berlin, Hamburg, Wuppertal, Bielefeld und Dortmund eingebunden. |
+| MV | Schwerin | Landtagswahlkreis und Abgeordnete | – | Die Grenzen der Landtagswahlkreise von Mecklenburg-Vorpommern gibt es nicht unter einer offenen Lizenz; den Wahlkreis kann die Seite deshalb nicht bestimmen. Im |
 | MV | Schwerin | Fahrraddiebstahl im Planungsraum (Berlin) | – | Offene Daten zu Fahrraddiebstählen je Gebiet gibt es bislang nur für Berlin. |
 | MV | Schwerin | Satzungen (Stellplatz, Baumschutz) | – | Für diesen Ort sind keine offenen Daten zu Sanierungs- und Erhaltungsgebieten eingebunden. Solche Satzungen erlassen die Gemeinden; eingebunden sind bisher die  |
 | MV | Schwerin | Denkmal | – | Mecklenburg-Vorpommern: kein offener Dienst des Landes gefunden; eingebunden sind nur die Hansestadt Rostock und der Landkreis Ludwigslust-Parchim. |
@@ -504,6 +521,7 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | MV | Schwerin | Leihräder (nextbike) | – | Kein nextbike-System in der Nähe. |
 | MV | Neustrelitz | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
 | MV | Neustrelitz | Wohnlage nach Mietspiegel | – | Wohnlagen und Mietspiegeldaten sind bisher für Berlin, Hamburg, Wuppertal, Bielefeld und Dortmund eingebunden. |
+| MV | Neustrelitz | Landtagswahlkreis und Abgeordnete | – | Die Grenzen der Landtagswahlkreise von Mecklenburg-Vorpommern gibt es nicht unter einer offenen Lizenz; den Wahlkreis kann die Seite deshalb nicht bestimmen. Im |
 | MV | Neustrelitz | Fahrraddiebstahl im Planungsraum (Berlin) | – | Offene Daten zu Fahrraddiebstählen je Gebiet gibt es bislang nur für Berlin. |
 | MV | Neustrelitz | Satzungen (Stellplatz, Baumschutz) | – | Für diesen Ort sind keine offenen Daten zu Sanierungs- und Erhaltungsgebieten eingebunden. Solche Satzungen erlassen die Gemeinden; eingebunden sind bisher die  |
 | MV | Neustrelitz | Denkmal | – | Mecklenburg-Vorpommern: kein offener Dienst des Landes gefunden; eingebunden sind nur die Hansestadt Rostock und der Landkreis Ludwigslust-Parchim. |
@@ -594,6 +612,7 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | ST | Stendal | Leihräder (nextbike) | – | Kein nextbike-System in der Nähe. |
 | TH | Erfurt | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
 | TH | Erfurt | Wohnlage nach Mietspiegel | – | Wohnlagen und Mietspiegeldaten sind bisher für Berlin, Hamburg, Wuppertal, Bielefeld und Dortmund eingebunden. |
+| TH | Erfurt | Landtagswahlkreis und Abgeordnete | – | Die Grenzen der Landtagswahlkreise von Thüringen gibt es nicht unter einer offenen Lizenz; den Wahlkreis kann die Seite deshalb nicht bestimmen. Im Landtag sitz |
 | TH | Erfurt | Fahrraddiebstahl im Planungsraum (Berlin) | – | Offene Daten zu Fahrraddiebstählen je Gebiet gibt es bislang nur für Berlin. |
 | TH | Erfurt | Satzungen (Stellplatz, Baumschutz) | – | Für diesen Ort sind keine offenen Daten zu Sanierungs- und Erhaltungsgebieten eingebunden. Solche Satzungen erlassen die Gemeinden; eingebunden sind bisher die  |
 | TH | Erfurt | Denkmal | – | Thüringen: kein offener Dienst des Landes mit Punktabfrage und Lizenz gefunden. |
@@ -612,6 +631,7 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | TH | Erfurt | Leihräder (nextbike) | – | Kein nextbike-System in der Nähe. |
 | TH | Schleiz | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
 | TH | Schleiz | Wohnlage nach Mietspiegel | – | Wohnlagen und Mietspiegeldaten sind bisher für Berlin, Hamburg, Wuppertal, Bielefeld und Dortmund eingebunden. |
+| TH | Schleiz | Landtagswahlkreis und Abgeordnete | – | Die Grenzen der Landtagswahlkreise von Thüringen gibt es nicht unter einer offenen Lizenz; den Wahlkreis kann die Seite deshalb nicht bestimmen. Im Landtag sitz |
 | TH | Schleiz | Fahrraddiebstahl im Planungsraum (Berlin) | – | Offene Daten zu Fahrraddiebstählen je Gebiet gibt es bislang nur für Berlin. |
 | TH | Schleiz | Satzungen (Stellplatz, Baumschutz) | – | Für diesen Ort sind keine offenen Daten zu Sanierungs- und Erhaltungsgebieten eingebunden. Solche Satzungen erlassen die Gemeinden; eingebunden sind bisher die  |
 | TH | Schleiz | Denkmal | – | Thüringen: kein offener Dienst des Landes mit Punktabfrage und Lizenz gefunden. |
