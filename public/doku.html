@@ -46,6 +46,21 @@ for a in v["ausschreibungen"]["liste"]:
 <p>Die Listen-Schnittstellen (<code>vergabe</code>, <code>energie</code>, <code>unfaelle</code>, <code>haltestellen</code>, <code>bauprojekte</code>) liefern mit <code>format=csv</code> eine Tabelle für Excel (Semikolon, Dezimalkomma, UTF-8, Quelle und Lizenz in Kommentarzeilen mit <code>#</code>; in pandas: <code>sep=";", decimal=",", comment="#"</code>) und mit <code>format=geojson</code> Punkte oder Linien für QGIS und Webkarten. Beide enthalten die ganze Liste, nicht nur die ersten Einträge.</p>
 <pre>curl "https://lagebild-dah.pages.dev/api/v1/vergabe?lat=53.553&amp;lon=9.9925&amp;umkreis=100&amp;format=csv" -o ausschreibungen.csv</pre>
 
+<h2 id="recherche">Für Recherchen</h2>
+<p>Zwei Wege für Datenjournalismus und Analysen, beide ohne Schlüssel. Eine Kennzahl für alle 400 Kreise (INKAR des BBSR; das Verzeichnis gibt es mit <code>?suche=</code>, z. B. <code>suche=Arbeitslos</code>):</p>
+<pre>import pandas as pd, requests
+d = requests.get("https://lagebild-dah.pages.dev/api/v1/kennzahlen",
+                 params={"kuerzel": "a_aloLang", "alle_kreise": "ja"}).json()
+kreise = pd.Series(d["werte"], name=d["kennzahl"]["name"])   # Kreisschlüssel → Wert
+print(d["jahre"], d["bund"], d["quelle"], d["lizenz"])</pre>
+<p>Alle Gemeinden eines Landes mit Schlüssel, Einwohnern, Fläche und einem Punkt im Gemeindegebiet (<code>01</code> bis <code>16</code>), etwa um für jede Gemeinde die Fahrzeit zum Hausarzt abzufragen:</p>
+<pre>orte = requests.get("https://lagebild-dah.pages.dev/data/orte/05.json").json()
+for g in orte["gemeinden"][:5]:
+    f = requests.get("https://lagebild-dah.pages.dev/api/v1/fahrzeiten",
+                     params={"lat": g["lat"], "lon": g["lon"]}).json()
+    print(g["name"], g["ew"], f.get("gefunden"))</pre>
+<p class="klein">Bitte bei vielen Abrufen langsam abfragen und zwischenspeichern; die Werte ändern sich höchstens täglich. Quelle und Lizenz stehen in jeder Antwort und gehören in die Veröffentlichung.</p>
+
 <h2 id="einbetten">Bericht und Einbetten</h2>
 <p>Zu jeder Koordinate gibt es einen druckbaren Standortbericht: <code>/bericht.html?lat=53.553&amp;lon=9.9925&amp;ort=Jungfernstieg</code>. Die Karte lässt sich mit dem Zusatz <code>?einbetten</code> ohne Kopfzeile in eine andere Seite setzen:</p>
 <pre>&lt;iframe src="https://lagebild-dah.pages.dev/?einbetten#o-53.55300,9.99250"
