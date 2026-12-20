@@ -14,7 +14,7 @@ BASIS = 'https://lagebild-dah.pages.dev'
 
 def main():
     schluessel = next(p.stem for p in PUB.glob('*.txt') if re.fullmatch(r'[0-9a-f]{32}', p.stem))
-    urls = re.findall(r'<loc>([^<]+)</loc>', (PUB / 'sitemap.xml').read_text())
+    urls = [u for f in sorted(PUB.glob('sitemap-*.xml')) for u in re.findall(r'<loc>([^<]+)</loc>', f.read_text())]
     if '--nur' in sys.argv:
         teil = sys.argv[sys.argv.index('--nur') + 1]
         urls = [u for u in urls if u.startswith(BASIS + teil)]
