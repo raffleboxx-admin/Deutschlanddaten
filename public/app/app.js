@@ -875,11 +875,25 @@ function antwortZeigen(){const el=$('#antw'),t=FOKUS;if(!el)return;const v=++ant
   const pt=S.pt,vf=verstehen(letzteFrage||''),fr=vf.thema&&vf.thema.id===t.id?letzteFrage:'';
   el.hidden=false;el.innerHTML='<span class="antk">'+esc(t.name)+'</span><p class="src">Wird geholt …</p>';
   antwortZeile(t.id,fr,pt,'api/v1/ort?lat='+pt.lat.toFixed(4)+'&lon='+pt.lon.toFixed(4)).then(h=>{if(v!==antV||!$('#antw'))return;if(!h){el.hidden=true;el.innerHTML='';return}el.innerHTML='<span class="antk">'+esc(t.name)+'</span>'+h;const lz=document.querySelector('#ortb .ladez p.plain');if(lz)lz.textContent='Die Antwort steht oben. Die übrigen Angaben zu diesem Ort werden noch zusammengestellt.'}).catch(()=>{if(v===antV){el.hidden=true}})}
+// Teilen sich mehrere Suchthemen einen Abschnitt, zeigt der Fokuskasten nur die Teile mit passender Zwischenüberschrift (h3);
+// der Rest steht hinter „Alles in diesem Abschnitt zeigen“. Ein neues Thema mit geteiltem Abschnitt bekommt hier einen Eintrag.
+const FKH={bodenrichtwert:/Bodenrichtwert|Immobilienrichtwert|Grundstücksmarkt/i,laerm:/lärm/i,internet:/Internet|Mobilfunk/i,gemeinde:/^(Gemeinde|Kreis|Deutschland)\b/i,
+  auftraege:/Bauaufträge|Vergeben|^Offen|Angekündigt|Wer hier baut|Auf dem Laufenden/i,bauwetter:/Bauwetter|Bodenfrost/i,
+  baugrund:/Standort|Boden|Bohrung|Wasserschutz|Bergbau|Georisik|Erdwärme|Radon|Grundwasser|Altlast|Erdbeben|Geländehöhe|Bemessungsregen|Starkregen/i,
+  planung:/Bebauungsplan|Flurstück|Denkmal|Regionalplan|Satzung|Sanierungs|Erhaltungs/i};
+function fokFiltern(){const b=$('#fokb'),t=FOKUS,re=t&&FKH[t.id];if(!b||!re||b.classList.contains('fkalle'))return;
+  const hs=[...b.querySelectorAll('h3')];if(!hs.some(h=>re.test(h.textContent.trim())))return;
+  const passt=h=>re.test(h.textContent.trim()),enthaelt=n=>[...n.querySelectorAll('h3')].some(passt);
+  hs.forEach(h=>{const an=passt(h);for(let n=h;n;n=n.nextElementSibling){if(n!==h&&n.tagName==='H3')break;n.classList.toggle('fkaus',!an&&!(n!==h&&enthaelt(n)))}});
+  if(!b.querySelector('.fkmehr')){const k=document.createElement('button');k.type='button';k.className='share fkmehr';k.textContent='Alles in diesem Abschnitt zeigen';k.onclick=()=>{b.classList.add('fkalle');b.querySelectorAll('.fkaus').forEach(x=>x.classList.remove('fkaus'));k.remove()};b.appendChild(k)}}
+let fokBeob=null;
 function zielOeffnen(){const t=FOKUS;if(!t)return;ortTab(t.ziel[0]);const el=document.getElementById(t.ziel[1]),ob=$('#ortb');if(!el||!ob)return;
   const pd=el.parentNode,d=pd&&pd.tagName==='DETAILS'&&pd.children.length<=2?pd:null,stk=d||el;if(d)d.open=true;if(el.tagName==='DETAILS'&&!el.open)el.open=true;if(t.id==='kennzahlen')kzVorbelegen(t); // Ziel ist selbst ein Abschnitt (z. B. „Mehr Zahlen“): aufgeklappt zeigen
   const box=document.createElement('section');box.className='fokus';box.id='fokb';box.dataset.op=t.ziel[0];
   box.innerHTML='<div class="fkopf"><span>Gesucht: <b>'+esc(t.name)+'</b></span><button class="fkzu" id="fokzu">Fokus aufheben ✕</button></div><div id="fokstr" hidden></div>'+vglHtml(t.id);
   fokusZurueck();FOKHER={el:stk,par:stk.parentNode,next:stk.nextSibling};ob.prepend(box);box.appendChild(stk);strasseNeu();
+  const ende=document.createElement('p');ende.className='fkende';ende.id='fkende';ende.textContent='Weitere Angaben zu diesem Ort';box.after(ende);
+  fokFiltern();if(fokBeob)fokBeob.disconnect();if(FKH[t.id]){let w=0;fokBeob=new MutationObserver(()=>{clearTimeout(w);w=setTimeout(fokFiltern,60)});fokBeob.observe(box,{childList:true,subtree:true})}
   // Auf dem Handy steht die Karte oben und der Kasten direkt darunter: nicht wegrollen, damit die Karte im Blick bleibt
   if(fokRoll){fokRoll=false;if(!matchMedia('(max-width:900px)').matches)setTimeout(()=>{const aw=$('#antw');(aw&&!aw.hidden?aw:box).scrollIntoView({behavior:'smooth',block:'start'})},150)}}
 // Weitere Zeilen der Kurzliste aus Bereichen, die sonst nur aufgeklappt zu sehen sind (Wunsch des Nutzers, 15. Dezember 2026):
@@ -1092,7 +1106,7 @@ function ortHash(){return '#o-'+S.pt.lat.toFixed(4)+','+S.pt.lon.toFixed(4)+(FOK
 function hashNeu(){if(!S.pt)return;try{history.replaceState(null,'',ortHash())}catch(e){}}
 // Den verschobenen Abschnitt an seinen alten Platz zurücklegen und den Kasten entfernen
 let FOKHER=null;
-function fokusZurueck(){const b=$('#fokb');if(FOKHER&&FOKHER.par&&FOKHER.par.isConnected){FOKHER.par.insertBefore(FOKHER.el,FOKHER.next&&FOKHER.next.parentNode===FOKHER.par?FOKHER.next:null)}FOKHER=null;if(b)b.remove()}
+function fokusZurueck(){const b=$('#fokb');if(fokBeob){fokBeob.disconnect();fokBeob=null}if(b)b.querySelectorAll('.fkaus').forEach(x=>x.classList.remove('fkaus'));const fe=$('#fkende');if(fe)fe.remove();if(FOKHER&&FOKHER.par&&FOKHER.par.isConnected){FOKHER.par.insertBefore(FOKHER.el,FOKHER.next&&FOKHER.next.parentNode===FOKHER.par?FOKHER.next:null)}FOKHER=null;if(b)b.remove()}
 // Jede Zeile der Kurzliste öffnet ihren Fokus (Zuordnung über den Text der Zeile)
 const SUMFK=[[/^Für die Baustelle/,'bauwetter'],[/Straßenlärm|Schienenlärm|Fluglärm/,'laerm'],[/^Bodenrichtwert|^Kaufpreis|^Immobilienrichtwert/,'bodenrichtwert'],[/^Wohnlage/,'miete'],[/^Mieten im Stadtbezirk/,'miete'],[/^Wohnungsmarkt/,'miete'],[/^Wohngeld/,'miete'],[/^Freie Flächen/,'angebote'],[/^Mit dem Auto/,'fahrzeiten'],[/^Bundestag, Wahlkreis/,'abgeordnete'],[/^Am Grundstück/,'hochwasser'],[/Baugrund|Radon/,'baugrund'],[/Wetterwarnung|regnet|Trocken|Regen|Waldbrand/,'wetter'],[/Hochwasser/,'hochwasser'],[/Pollen|UV-Index|^Luft/,'luft'],[/Umfeld|Miete/,'miete'],[/Internet|Mobilfunk/,'internet'],[/^In der Nähe/,'nahversorgung'],[/^Spielen und Baden/,'nahversorgung'],[/Haltestelle/,'nahverkehr'],[/Baustelle|Arbeitsstelle/,'baustellen'],[/Unfall|Unfälle/,'unfaelle']];
 function sumFokus(){document.querySelectorAll('#ortb .sum>div').forEach(r=>{if(r.dataset.fk)return;const tx=(r.querySelector('span')||r).textContent.trim(),h=SUMFK.find(([re])=>re.test(tx));if(!h)return;const T=THEMEN.find(t=>t.id===h[1]);if(!T)return;

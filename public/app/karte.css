@@ -181,6 +181,9 @@ ul.gbl li small{margin-left:auto}
 .fkzu{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:0 12px;min-height:36px;font:inherit;font-size:12px;text-transform:none;letter-spacing:0;cursor:pointer}
 .fokus>details.fold{border:0;margin:0}.fokus>details.fold>summary{font-size:16px}
 .fokus h3:first-child{margin-top:4px}
+.fokus .fkaus{display:none!important}
+.fokus .fkmehr{margin:6px 0 8px;min-height:44px}
+.fkende{margin:4px 0 10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);border-top:1px solid #ffffff22;padding-top:10px}
 .fokus .strasse{margin:2px 0 10px;padding:8px 10px;border-left:3px solid #4dd8ff;background:#4dd8ff12;border-radius:0 8px 8px 0;font-size:14px}
 .fokchip{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:6;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--glow);background:#0b1020e6;color:var(--ink);font:inherit;font-size:13px;cursor:pointer;backdrop-filter:blur(6px);white-space:nowrap}
 .fokchip b{color:var(--glow);font-weight:600}
