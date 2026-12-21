@@ -155,3 +155,25 @@ Auf Wunsch des Nutzers („Na dann weiter beheben“, 18. Dezember 2026) auch di
 - Vergleichstabelle Bodenrichtwert: Zeile heißt „Durchschnitt der Kaufpreise für Bauland (kein Bodenrichtwert)“, „Hier“ leer statt „unten“.
 - Lärm: Hinweis an der Straße erklärt, warum der Wert am Punkt höher sein kann.
 Offen: Antwortzeit unter 3 s (P2), Kartenanteil auf dem iPhone bei großen Legenden (P6), Aufzüge bis zum DB-Zugang, Ladebalken „wird zusammengestellt“ neben fertiger Antwort.
+
+## Lauf vom 21. Dezember 2026 (1.187.0)
+
+- **Messung:** 60 Prüfungen, Median 2,4 s bis zur Antwort, 17 Prüfpunkte nicht erfüllt (letzter Lauf: 3 s, 32).
+  - Ein erster Lauf mit drei Seiten gleichzeitig ergab 4,2 s und 62. Die Messung hängt also von der Last ab; verglichen wird nur bei gleicher Zahl paralleler Seiten (zwei).
+  - Der zweite Lauf traf schon gefüllte Zwischenspeicher.
+- **Langsamer erster Abruf:** Ein Ort, der noch nicht im Zwischenspeicher liegt, braucht in `v1/ort` bis zu rund 6 s. Lokal gemessen: Die Abfrage der DWD-Warnungen am Punkt dauerte rund 3,8 s. Offen.
+- **Urteil der Richterin** steht unverändert in `sichtbarkeit-richter.md`.
+- **Danach behoben (1.187.1), weil eindeutig Fehler:**
+  - Die Gitterzelle ist jetzt gelb statt weiß; weiß bleibt der gewählte Kreis. Die Legende hatte den Kreis als „Gitterzelle“ bezeichnet.
+  - Im Vergleich steht „nur für den Kreis“ statt „–“, wenn es keinen Wert am Ort gibt (Bodenrichtwert Mainz).
+  - Die Antwortzeile zu Gebäuden sagt „Quadrat von 300 m“ wie der Abschnitt.
+  - Wohnbau und Aufzüge sprechen ohne Fachwörter („in den offenen Daten des Landes“ statt „im Dienst“).
+  - Die Prüfung erkennt Fehlanzeigen mit „kein“ und „nicht offen“; bisher galt die Wohnbau-Antwort fälschlich als fehlend.
+- **Offen zur Entscheidung des Nutzers:**
+  - Fokuskasten mit fremden Abschnitten.
+  - Flächen ohne Farbschlüssel.
+  - Legenden nennen Ebenen, die nicht sichtbar sind.
+  - Fachwörter bei Solar und Rechenzentrum.
+  - Hebesatz ohne Vergleichswert.
+  - Stadtfrage beantwortet für einen Punkt (Baustellen München).
+

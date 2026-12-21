@@ -511,7 +511,7 @@ const ort = await import('../functions/api/v1/ort.js');
   assert.deepEqual(sh.map((x) => x.darstellung), ['Wohnbaufläche', 'Grünfläche']);
   const mv = f.mvAusGml('<wfs:FeatureCollection><sm:F_Plan_wfs><sm:anzeigename>FPlan Laage Nr. 0</sm:anzeigename><sm:rechtsstand_text>Wirksamkeit</sm:rechtsstand_text><sm:link>https://www.bauportal-mv.de/x?a=1&amp;b=2</sm:link></sm:F_Plan_wfs></wfs:FeatureCollection>');
   assert.equal(mv[0].plan, 'FPlan Laage'); assert.equal(mv[0].link, 'https://www.bauportal-mv.de/x?a=1&b=2');
-  const { ANTWORT } = await import('../public/app/antwort.js'); assert.ok(/nicht offen/.test(ANTWORT.wohnbau.lies(r).t));
+  const { ANTWORT } = await import('../public/app/antwort.js'); assert.ok(/keiner offenen Quelle/.test(ANTWORT.wohnbau.lies(r).t));
   console.log('wohnbau ok');
 }
 
