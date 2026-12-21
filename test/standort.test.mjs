@@ -578,3 +578,14 @@ import { ctx } from './hilfe.mjs';
   assert.deepEqual(r.lden, [75, null]); assert.deepEqual(r.lnight, [50, 54]);
   assert.deepEqual(l.LAENDER_STRASSE['04'].nur_kreise, ['04012']);
   console.log('bremen ok'); }
+
+// Bodenkarte NRW 1:5.000 (IS BK5): Felder aus der Antwort des ArcGIS-WMS, „Null“ und „nicht bewertet“ fallen weg
+{
+  const { nrwBk5AusXml } = await import('../lib/boden.js');
+  const x = '<FeatureInfoResponse><FIELDS VERFAHREN="W9701 Büttgen-Driesch" DOKU="1988, 2000" BE_TEXT="gS-L33: Pseudogley-Parabraunerde" SCHICHT_1="bis 5 dm: toniger Schluff" SCHICHT_2="Null" GRUNDWASSER="Grundwasser &gt; 20 dm" GRAB_TEXT="bis 10 dm mittel grabbar" SICK_TEXT="ungeeignet" KF_TEXT="nicht bewertet"/></FeatureInfoResponse>';
+  const r = nrwBk5AusXml(x); assert.equal(r.bodeneinheit, 'Pseudogley-Parabraunerde'); assert.equal(r.stand, '2000');
+  const n = r.merkmale.map((m) => m.name); assert.ok(n.includes('Schicht 1') && !n.includes('Schicht 2') && !n.includes('Wasserdurchlässigkeit'));
+  assert.equal(r.merkmale.find((m) => m.name === 'Grundwasser').wert, 'Grundwasser > 20 dm');
+  assert.equal(nrwBk5AusXml('<FeatureInfoResponse/>'), null);
+  console.log('Boden NRW BK5 ok');
+}
