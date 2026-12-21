@@ -1,6 +1,6 @@
 {
  "hinweis": "Dieselben Angaben wie auf der Seite quellen.html. Wer Daten weiterverwendet, nennt den Herausgeber und beachtet die Lizenz der jeweiligen Quelle. Quellen mit nutzung \"nur nicht kommerziell\" dürfen nur nicht kommerziell genutzt werden (Bedingung in nutzungsbedingung); die Schnittstelle gibt sie nur mit nutzung=nichtkommerziell aus.",
- "anzahl": 127,
+ "anzahl": 128,
  "quellen": [
   {
    "id": "vergabe",
@@ -180,6 +180,17 @@
    "stand": "Wöchentlich neu geladen (/data/angebote.json, Abrufdatum je Quelle in der Datei); Rhein-Kreis Neuss täglich aktualisiert, Gelsenkirchen laut Katalog zuletzt im Oktober 2026, Saarland im November 2026.",
    "verarbeitung": "Aus Gelsenkirchen nur Adresse, Lage und Art der leeren Einheit; Telefonnummern, E-Mail-Adressen und Internetseiten früherer Nutzer werden nicht übernommen. Aus dem Rhein-Kreis Neuss nur Flächen mit Verfügbarkeit (sofort, bis 2 Jahre, 2–5 Jahre, Option), mit Exposé-Link, wenn vorhanden. Aus dem Kreis Kleve nur Grundstücke „in der Vermarktung“ oder „reserviert“, mit Größe, Kaufpreis, Grundstücksart, Bemerkung und Link der Gemeinde; verkaufte Grundstücke bleiben weg. Flächen werden auf ihren Mittelpunkt verkürzt.",
    "grenzen": "Nur vier Gebiete veröffentlichen ihre Börsen als offene Daten; im Kreis Kleve sind es sechs von 16 Gemeinden, Bedburg-Hau und Wachtendonk melden derzeit keine Grundstücke; für alle anderen Orte bleibt der Abschnitt leer. Wohnungen und Häuser aus Portalen (ImmoScout24, Immowelt, Kleinanzeigen), Wohnungsunternehmen, Angebote des Bundes und der Länder, Zwangsversteigerungen und Insolvenzverkäufe sind nicht enthalten, weil deren Bedingungen die Übernahme nicht erlauben; für den Bund und die Zwangsversteigerungen gibt die Seite nur Verweise. Ob eine Fläche noch frei ist, weiß nur die anbietende Stelle.",
+   "nutzung": "offen"
+  },
+  {
+   "id": "flaechennutzungsplan",
+   "titel": "Flächennutzungspläne und Vorprüfung für Wohnbau",
+   "gruppe": "Für Bauunternehmen",
+   "url": "https://service.gdi-sh.de/WFS_SH_PLANUNG?SERVICE=WFS&amp;REQUEST=GetCapabilities",
+   "herausgeber": "Schleswig-Holstein: Land Schleswig-Holstein, Bauleitpläne nach XPlanung (WFS_SH_PLANUNG), Darstellungen der Flächennutzungspläne. Mecklenburg-Vorpommern: Bauleitpläne des Landes (bauleitplan_wfs), Geltungsbereich der Flächennutzungspläne mit Link ins Bauportal MV. Die Vorprüfung für Wohnbau setzt sich sonst aus vorhandenen Quellen zusammen: Bebauungspläne, Flächensuche (Übersichtsraster, BfN, BfG), Lärm der Länder und des Eisenbahn-Bundesamts, Bodenrichtwerte, Fahrzeiten.",
+   "lizenz": "Schleswig-Holstein: Datenlizenz Deutschland – Namensnennung – Version 2.0 (Fees des Dienstes). Mecklenburg-Vorpommern: dl-de/by-2-0 (AccessConstraints des Dienstes). Übrige Teile: siehe die jeweilige Quelle.",
+   "stand": "Abruf am Punkt, einen Tag zwischengespeichert. Rund 90 Flächennutzungspläne und Änderungen in Schleswig-Holstein, rund 1.770 in Mecklenburg-Vorpommern (Dezember 2026).",
+   "grenzen": "Der Flächennutzungsplan schafft kein Baurecht. Offene Flächennutzungspläne gibt es am Punkt nur in diesen zwei Ländern, in Schleswig-Holstein nicht vollständig. Die Vorprüfung trifft kein Eignungsurteil; Eigentum, Erschließung, Baulasten und Baulücken sind nicht offen.",
    "nutzung": "offen"
   },
   {
