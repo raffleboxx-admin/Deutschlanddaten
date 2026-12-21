@@ -19,8 +19,8 @@ Blöcke zu 100 × 100 Zellen, gzip, unter public/data/solarflaeche/b/{bx}_{by}.b
 
 Kacheln (Web-Mercator, z5–z11, PNG mit Farbtabelle) unter public/data/solarflaeche/k/{z}_{x}_{y}.png (gebündelt, über /api/v1/solarkachel):
   1 Streifen bis 200 m, 2 Streifen 200–500 m, 3 benachteiligtes Gebiet außerhalb der Streifen; jeweils nur ohne Ausschluss.
-FFH- und Vogelschutzgebiete (Natura 2000) und Landschaftsschutzgebiete sind nicht abgezogen (EEA am 17.12.2026 gestört, BfN-WFS von hier
-gesperrt); die Prüfung am Punkt fragt sie beim BfN ab.
+FFH- und Vogelschutzgebiete (Natura 2000) trägt danach tools/solar/natura.py ein (Bit 64 im zweiten Byte); nach jedem Lauf dieses Skripts
+auch natura.py laufen lassen. Landschaftsschutzgebiete sind nicht abgezogen; die Prüfung am Punkt fragt sie beim BfN ab.
 
 Braucht GDAL (ogr2ogr, gdal_rasterize, gdal_translate) und numpy.
 Aufruf: python3 tools/solar/build.py <ordner>   (der Ordner nimmt die Downloads auf; vorhandene Dateien werden wiederverwendet)

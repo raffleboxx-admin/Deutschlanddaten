@@ -24,9 +24,9 @@
   "Saarland"
  ],
  "flaeche_km2": {
-  "streifen_500m_ohne_ausschluss": 30805,
-  "streifen_200m_ohne_ausschluss": 15920,
-  "benachteiligt_ohne_ausschluss": 17040,
+  "streifen_500m_ohne_ausschluss": 28865,
+  "streifen_200m_ohne_ausschluss": 14948,
+  "benachteiligt_ohne_ausschluss": 14467,
   "deutschland": 357151
  },
  "bloecke": 3868,
@@ -63,8 +63,19 @@
    "name": "OpenStreetMap: Umspannwerke ab 110 kV",
    "lizenz": "ODbL 1.0",
    "vermerk": "© OpenStreetMap-Mitwirkende"
+  },
+  {
+   "name": "EEA, Natura 2000 (Stand Ende 2024): FFH- und Vogelschutzgebiete in Deutschland, über den Kartendienst ProtectedSites/Natura2000Sites",
+   "lizenz": "CC BY 4.0",
+   "vermerk": "© Europäische Kommission, Generaldirektion Umwelt; EEA",
+   "url": "https://www.eea.europa.eu/en/datahub/datahubitem-view/6fc8ad2d-195d-40f4-bdec-576e7d1268e4"
   }
  ],
  "abruf": "2026-12-17",
- "hinweis": "Vorprüfung auf einem 100-m-Raster aus Übersichtsdaten (1:250.000), keine Aussage über Genehmigung, Förderung, Zuschlag oder Netzanschluss. Streifen ab der Achse von Autobahnen und Bahnstrecken gemessen (das EEG misst ab dem äußeren Fahrbahnrand); als Schienenwege zählen alle Eisenbahnstrecken. Abgezogen sind Naturschutzgebiete, Nationalparke, Biosphärenreservate, Truppenübungsplätze, Wald, Gewässer und Siedlungsflächen. Nicht abgezogen: FFH- und Vogelschutzgebiete, Landschaftsschutzgebiete, gesetzlich geschützte Biotope, Überschwemmungsgebiete, Hangneigung; die Prüfung am Punkt nennt Schutzgebiete und Überschwemmungsgebiete. Benachteiligte Gebiete gibt es offen nur für Brandenburg, Nordrhein-Westfalen und das Saarland; ob ein Land Solarparks dort fördert, regelt seine Verordnung."
+ "hinweis": "Vorprüfung auf einem 100-m-Raster aus Übersichtsdaten (1:250.000), keine Aussage über Genehmigung, Förderung, Zuschlag oder Netzanschluss. Streifen ab der Achse von Autobahnen und Bahnstrecken gemessen (das EEG misst ab dem äußeren Fahrbahnrand); als Schienenwege zählen alle Eisenbahnstrecken. Abgezogen sind FFH- und Vogelschutzgebiete (Natura 2000), Naturschutzgebiete, Nationalparke, Biosphärenreservate, Truppenübungsplätze, Wald, Gewässer und Siedlungsflächen. Nicht abgezogen: Landschaftsschutzgebiete, gesetzlich geschützte Biotope, Überschwemmungsgebiete, Hangneigung; die Prüfung am Punkt nennt Schutzgebiete und Überschwemmungsgebiete. Benachteiligte Gebiete gibt es offen nur für Brandenburg, Nordrhein-Westfalen und das Saarland; ob ein Land Solarparks dort fördert, regelt seine Verordnung.",
+ "bits_byte2": {
+  "natura2000": 64
+ },
+ "natura2000_km2": 54927,
+ "abruf_natura2000": "2026-12-21"
 }
