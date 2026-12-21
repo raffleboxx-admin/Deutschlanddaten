@@ -34,7 +34,7 @@ Schutzgebiete am Punkt (BfN-WMS in `standort.js`, GeoNutzV), Hochwasser- und Was
 
 ## Umgesetzt (1.169.0, 17. Dezember 2026)
 
-Solarparks wie vorgeschlagen, aber ohne Natura 2000 in der Rasterkarte (EEA gestört) und ohne Bayern (nur Kartenbild). FFH-, Vogelschutz- und Landschaftsschutzgebiete prüft die Seite am Punkt über den Kartendienst des BfN. Einzelheiten in `docs/bau.md`. Offen: Natura 2000 ins Raster, sobald die EEA wieder liefert; Hangneigung (DGM200); benachteiligte Gebiete weiterer Länder; Rechenzentren und Wohnbau.
+Solarparks wie vorgeschlagen, aber ohne Natura 2000 in der Rasterkarte (EEA gestört) und ohne Bayern (nur Kartenbild). FFH-, Vogelschutz- und Landschaftsschutzgebiete prüft die Seite am Punkt über den Kartendienst des BfN. Einzelheiten in `docs/bau.md`. Natura 2000 seit 1.185.0 im Raster (über den Kartendienst der EEA, der Download war weiter gestört). Offen: Hangneigung (DGM200); benachteiligte Gebiete weiterer Länder; Rechenzentren und Wohnbau.
 
 ## Vorschlag
 

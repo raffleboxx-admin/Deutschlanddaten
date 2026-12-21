@@ -54,6 +54,12 @@ Wunsch des Nutzers („Möglichkeiten und Plätze für Solarparks, Rechenzentren
   - 500-m-Streifen ohne Ausschluss 30.805 km², 200-m-Streifen 15.920 km².
   - Benachteiligte Gebiete (BB, NW, SL) ohne Ausschluss 17.040 km².
   - 4.885 Umspannwerke ab 110 kV.
+- **Natura 2000 (1.185.0, 21. Dezember 2026):** `python3 tools/solar/natura.py <ordner>` ergänzt die vorhandenen Blöcke, ohne DLM250 und VG250 neu zu laden.
+  - Quelle: EEA, Stand Ende 2024, 5.203 deutsche FFH- und Vogelschutzgebiete. Abgerufen über den Kartendienst `ProtectedSites/Natura2000Sites`, Ebene 2, in Seiten zu 100, Geometrie in EPSG:3035, auf 20 m vereinfacht. Der Download (`sdi.eea.europa.eu`) meldete am 17. und 21.12. den Fehler 503.
+  - Lizenz CC BY 4.0, Rechteinhaber Generaldirektion Umwelt (Datahub der EEA).
+  - Im zweiten Byte jeder Zelle steht Bit 64 (`bits_byte2` in `meta.json`). Natura 2000 gilt jetzt als Ausschluss, auch in den Kacheln, in `v1/rechenzentrum` und in `v1/wohnbau`.
+  - Stand 21.12.2026: Natura 2000 auf dem Land 54.927 km² (15,4 %).
+  - Ohne Ausschluss bleiben: 500-m-Streifen 28.865 km², 200-m-Streifen 14.948 km², benachteiligte Gebiete 14.467 km².
 - **Schnittstellen:**
   - `v1/solarflaeche` (`lib/solarflaeche.js`): Zelle lesen; dazu am Punkt BfN-Schutzgebiete und BfG-Wasser (Abfragehelfer aus `functions/api/v1/standort.js`), Globalstrahlung aus `klimaAm()`, nächstes Umspannwerk. Ergebnis `in_kulisse`, `kulisse_mit_ausschluss` oder `ausserhalb_kulisse`, mit Text.
   - `v1/solarkachel?z&x&y`: Kachel aus dem Paket; prüft die PNG-Signatur, sonst 204.
@@ -64,7 +70,7 @@ Wunsch des Nutzers („Möglichkeiten und Plätze für Solarparks, Rechenzentren
 - **Grenzen:**
   - Übersichtsdaten 1:250.000.
   - Streifen ab der Achse statt ab dem Fahrbahnrand; alle Eisenbahnstrecken statt nur übergeordnetes Netz (200 m).
-  - Natura 2000 und Landschaftsschutz nicht im Raster, nur am Punkt.
+  - Landschaftsschutz nicht im Raster, nur am Punkt (BfN).
   - Keine Biotope, keine Hangneigung.
   - Benachteiligte Gebiete nur in drei Ländern offen.
   - Netzkapazität nicht offen.

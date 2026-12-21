@@ -589,3 +589,12 @@ import { ctx } from './hilfe.mjs';
   assert.equal(nrwBk5AusXml('<FeatureInfoResponse/>'), null);
   console.log('Boden NRW BK5 ok');
 }
+
+// Flächensuche: Bit 64 im zweiten Byte einer Zelle heißt Natura 2000 und zählt als Ausschluss (tools/solar/natura.py)
+{
+  const { zelle } = await import('../lib/solarflaeche.js');
+  const n = 4, blk = new Uint8Array(2 * n); blk[0] = 1; blk[n] = 128 | 64 | 3; blk[1] = 1; blk[n + 1] = 128 | 3;
+  assert.deepEqual(zelle(blk, n, 0).ausschluesse, ['FFH- oder Vogelschutzgebiet (Natura 2000)']); assert.equal(zelle(blk, n, 0).abstand_100m, 3);
+  assert.deepEqual(zelle(blk, n, 1).ausschluesse, []);
+  console.log('Natura 2000 im Raster ok');
+}
