@@ -514,3 +514,19 @@ const ort = await import('../functions/api/v1/ort.js');
   const { ANTWORT } = await import('../public/app/antwort.js'); assert.ok(/nicht offen/.test(ANTWORT.wohnbau.lies(r).t));
   console.log('wohnbau ok');
 }
+
+// Baulücken einzelner Städte (lib/bauluecken.js): Parser ohne Netz, ohne Eigentümernamen; außerhalb der Städte ein Grund
+{ const m = await import('../lib/bauluecken.js');
+  const k = m.koelnAusJson(JSON.stringify({ features: [{ properties: { Potenzialtyp: 'Baulücke', 'Flächengröße_in_m2': '412', 'Zulässigkeit_von_Vorhaben': '§ 34 BauGB', Stadtteil: 'Ehrenfeld', Eigentum: 'privat' } }] }));
+  assert.deepEqual([k[0].art, k[0].flaeche_m2, k[0].eigentum], ['Baulücke', 412, 'privat']);
+  const kr = m.krefeldAusGml('<wfs:FeatureCollection><wfs:member><gis:skre_bauluecken><gis:ART>Baulücke</gis:ART><gis:GROESSE_QM>593</gis:GROESSE_QM><gis:AKT_SITUATION>Garten</gis:AKT_SITUATION><gis:EIGENTUMSART>privat</gis:EIGENTUMSART></gis:skre_bauluecken></wfs:member></wfs:FeatureCollection>');
+  assert.equal(kr[0].flaeche_m2, 593); assert.match(kr[0].hinweis, /Garten/);
+  const d = m.duesseldorfAusJson(JSON.stringify({ features: [{ properties: { potenzial: 'Wohnbaufläche', area: '1.42', pdf: 'https://maps.duesseldorf.de/x.html' }, geometry: { type: 'Polygon', coordinates: [[[6.8462, 51.198], [6.847, 51.198], [6.847, 51.199], [6.8462, 51.198]]] } },
+    { properties: { potenzial: 'weit weg' }, geometry: { type: 'Polygon', coordinates: [[[6.7, 51.3], [6.71, 51.3], [6.71, 51.31], [6.7, 51.3]]] } }] }), 6.8462, 51.198);
+  assert.equal(d.length, 1); assert.equal(d[0].flaeche_m2, 14200);
+  const f = m.ffoAusJson(JSON.stringify({ features: [{ properties: { datensubtyp: '2 - klassische Baulücke', flaeche_qm: '522', planungsrecht: '§ 34 BauGB (Innenbereich)', hausnummer: 'Null', strasse: 'Maulbeerweg ' } }] }));
+  assert.equal(f[0].art, 'klassische Baulücke'); assert.equal(f[0].ort, 'Maulbeerweg');
+  assert.equal((await m.baulueckenAm('05162', 6.6, 51.2)).abgedeckt, false);
+  assert.ok(Object.values(m.STAEDTE).every((x) => /^(dl-de\/(zero|by)-2-0|CC BY 4\.0)$/.test(x.lizenz)));
+  console.log('bauluecken ok');
+}

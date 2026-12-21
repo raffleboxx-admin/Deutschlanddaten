@@ -99,6 +99,15 @@ Wunsch des Nutzers (Flächensuche, 17. Dezember 2026; „weitermachen“ am 21. 
   - Mecklenburg-Vorpommern: `bauleitplan_wfs`, `sm:F_Plan_wfs`, nur der Geltungsbereich mit Link ins Bauportal MV; rund 1.770 Pläne.
   - Beide unter dl-de/by-2-0.
   - Brandenburg (PLIS) nennt keine Lizenz.
+- **Baulücken** (1.184.0): `lib/bauluecken.js` (`baulueckenAm`, Register `STAEDTE` nach Kreisschlüssel). Gezählt wird im Ausschnitt von rund 300 m, in Frankfurt (Oder) nur am Punkt. Prüfung der Dienste am 21.12.2026.
+  - Köln: Baupotenziale (WFS, 1.026 Objekte, algorithmisch ermittelt).
+  - Krefeld: Baulandkataster mit Baulücken und mindergenutzten Flächen (KRZN-WFS, GML; GeoJSON scheitert an Kreisbögen).
+  - Düsseldorf: Potenzialflächen Wohnen 2026 (GeoJSON, ganze Datei).
+  - Landkreis Cham: ArcGIS, nur Gemeinde.
+  - Frankfurt (Oder): WMS GetFeatureInfo; die Vektordaten sind kostenpflichtig.
+  - Lizenzen: dl-de/zero-2-0, CC BY 4.0 bzw. dl-de/by-2-0.
+  - Übernommen wird nur die Eigentumsart, nie Namen.
+  - Nicht nutzbar: Elmshorn (Dienst leer), Bretten (nur PDF). Berlin StEP Wohnen 2040 enthält Großstandorte ab 200 Wohnungen und ist nicht eingebaut.
 - **Seite:**
   - Abschnitt `#wbf` „Wohnbau: Vorprüfung der Fläche“, wird erst beim Öffnen geladen.
   - Suchthema `wohnbau` (Bauland, Baugrundstück, Flächennutzungsplan, Neubaugebiet).
