@@ -169,8 +169,8 @@ Offen: Antwortzeit unter 3 s (P2), Kartenanteil auf dem iPhone bei großen Legen
   - Die Antwortzeile zu Gebäuden sagt „Quadrat von 300 m“ wie der Abschnitt.
   - Wohnbau und Aufzüge sprechen ohne Fachwörter („in den offenen Daten des Landes“ statt „im Dienst“).
   - Die Prüfung erkennt Fehlanzeigen mit „kein“ und „nicht offen“; bisher galt die Wohnbau-Antwort fälschlich als fehlend.
+- **Auf Wahl des Nutzers behoben (1.188.0):** Fokuskasten zeigt nur noch die Blöcke des gesuchten Themas, der Rest auf Knopfdruck (Register `FKH`, Einzelheiten in `docs/ortsauskunft.md`).
 - **Offen zur Entscheidung des Nutzers:**
-  - Fokuskasten mit fremden Abschnitten.
   - Flächen ohne Farbschlüssel.
   - Legenden nennen Ebenen, die nicht sichtbar sind.
   - Fachwörter bei Solar und Rechenzentrum.
