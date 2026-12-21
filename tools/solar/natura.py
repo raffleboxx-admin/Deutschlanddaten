@@ -24,27 +24,28 @@ DIENST = 'https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites
 NATURA = 64  # Bit in Byte 2
 
 
-def abrufen(ordner):
-    ziel = ordner / 'natura2000_de.geojson'
+def abrufen(ordner, dienst=None, wo="MS='DE'", felder='SITECODE,SITENAME,SITETYPE', datei='natura2000_de.geojson', mindestens=5000):
+    dienst = dienst or DIENST
+    ziel = ordner / datei
     if ziel.exists() and ziel.stat().st_size > 1000:
         return ziel
     alle, start = [], 0
     while True:
-        q = urllib.parse.urlencode({'where': "MS='DE'", 'outFields': 'SITECODE,SITENAME,SITETYPE', 'outSR': 3035, 'maxAllowableOffset': 20,
+        q = urllib.parse.urlencode({'where': wo, 'outFields': felder, 'outSR': 3035, 'maxAllowableOffset': 20,
                                     'resultOffset': start, 'resultRecordCount': 100, 'orderByFields': 'OBJECTID', 'f': 'geojson'})
         for v in range(4):
             try:
-                with urllib.request.urlopen(urllib.request.Request(DIENST + '?' + q, headers=UA), timeout=300) as r:
+                with urllib.request.urlopen(urllib.request.Request(dienst + '?' + q, headers=UA), timeout=300) as r:
                     d = json.loads(r.read()); break
             except Exception as e:  # noqa: BLE001
                 if v == 3: raise
                 print('  neuer Versuch', start, e, flush=True); time.sleep(5 * (v + 1))
         f = d.get('features') or []
         alle += f; start += len(f)
-        print('  Natura 2000:', start, flush=True)
+        print('  Abruf:', start, flush=True)
         if len(f) < 100:
             break
-    assert len(alle) > 5000, len(alle)
+    assert len(alle) > mindestens, len(alle)
     ziel.write_text(json.dumps({'type': 'FeatureCollection', 'crs': {'type': 'name', 'properties': {'name': 'urn:ogc:def:crs:EPSG::3035'}}, 'features': alle}))
     return ziel
 

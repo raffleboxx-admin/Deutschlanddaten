@@ -1,9 +1,9 @@
 {
- "stand": "2026-12-20",
+ "stand": "2026-12-21",
  "hinweis": "Im Repo gemessen: die Schnittstelle eines Themas mit ihren Dateien in lib/ und die Skripte, die ihre Daten aufbereiten (tools/). Dienste = verschiedene fremde Rechner, die dieser Code anfragt. Änderungen = Commits an diesen Dateien seit Projektbeginn (8. Dezember 2026). Arbeitszeit ist nicht erfasst.",
  "gesamt": {
-  "themen": 65,
-  "fremde_rechner": 103,
+  "themen": 66,
+  "fremde_rechner": 107,
   "abfragearten": [
    "WMS",
    "WFS",
@@ -30,10 +30,10 @@
    "ODbL",
    "GeoNutzV"
   ],
-  "code_kb": 824,
-  "quellen": 127,
+  "code_kb": 847,
+  "quellen": 128,
   "bildebenen_dienste": 105,
-  "commits": 320
+  "commits": 329
  },
  "themen": [
   {
@@ -184,9 +184,9 @@
     "lib/solarflaeche.js"
    ],
    "aufbereitung": [],
-   "code_kb": 7.8,
+   "code_kb": 9,
    "aufbereitung_kb": 0,
-   "zeilen": 82,
+   "zeilen": 87,
    "dienste": 0,
    "dienste_live": 0,
    "dienste_aufbereitung": 0,
@@ -197,9 +197,10 @@
    ],
    "koordinatensysteme": [],
    "lizenzen": [
+    "dl-de/by-2-0",
     "CC BY 4.0"
    ],
-   "commits": 4
+   "commits": 6
   },
   {
    "id": "abgeordnete.landtag",
@@ -251,6 +252,53 @@
    "commits": 2
   },
   {
+   "id": "wohnbau.fnp",
+   "ids": [
+    "wohnbau.fnp"
+   ],
+   "name": "Flächennutzungsplan",
+   "gruppe": "Grundstück und Planung",
+   "pfad": "/api/v1/wohnbau",
+   "dateien": [
+    "functions/api/v1/wohnbau.js",
+    "lib/bauluecken.js",
+    "lib/fnp.js",
+    "lib/wohnbau.js"
+   ],
+   "aufbereitung": [],
+   "code_kb": 17.6,
+   "aufbereitung_kb": 0,
+   "zeilen": 185,
+   "dienste": 7,
+   "dienste_live": 7,
+   "dienste_aufbereitung": 0,
+   "rechner": [
+    "geoportal.frankfurt-oder.de",
+    "geoportal.stadt-koeln.de",
+    "geoservices.krzn.de",
+    "gis.landkreis-cham.de",
+    "opendata.duesseldorf.de",
+    "service.gdi-sh.de",
+    "www.geodaten-mv.de"
+   ],
+   "abfragearten": [
+    "WMS",
+    "WFS",
+    "ArcGIS-REST",
+    "eigene JSON-Schnittstelle",
+    "aufbereitete Datei"
+   ],
+   "koordinatensysteme": [
+    "4326"
+   ],
+   "lizenzen": [
+    "dl-de/by-2-0",
+    "dl-de/zero-2-0",
+    "CC BY 4.0"
+   ],
+   "commits": 4
+  },
+  {
    "id": "rechenzentrum",
    "ids": [
     "rechenzentrum"
@@ -283,7 +331,7 @@
    "lizenzen": [
     "CC BY 4.0"
    ],
-   "commits": 2
+   "commits": 3
   },
   {
    "id": "fahrraddiebstahl",
@@ -696,9 +744,9 @@
     "lib/boden.js"
    ],
    "aufbereitung": [],
-   "code_kb": 25.3,
+   "code_kb": 27.2,
    "aufbereitung_kb": 0,
-   "zeilen": 203,
+   "zeilen": 222,
    "dienste": 15,
    "dienste_live": 15,
    "dienste_aufbereitung": 0,
@@ -734,7 +782,7 @@
     "dl-de/zero-2-0",
     "CC BY 4.0"
    ],
-   "commits": 10
+   "commits": 11
   },
   {
    "id": "grundwasser",
@@ -1105,19 +1153,21 @@
     "solar"
    ],
    "code_kb": 7.4,
-   "aufbereitung_kb": 16,
-   "zeilen": 319,
-   "dienste": 10,
+   "aufbereitung_kb": 30.6,
+   "zeilen": 579,
+   "dienste": 12,
    "dienste_live": 3,
-   "dienste_aufbereitung": 7,
+   "dienste_aufbereitung": 9,
    "rechner": [
     "api.hamburg.de",
+    "bio.discomap.eea.europa.eu",
     "data.geobasis-bb.de",
     "daten.gdz.bkg.bund.de",
     "geoportal.saarland.de",
     "maps.mail.ru",
     "overpass-api.de",
     "overpass.kumi.systems",
+    "www.eea.europa.eu",
     "www.energieatlas.nrw.de",
     "www.opengeodata.nrw.de",
     "www.wms.nrw.de"
@@ -1141,7 +1191,7 @@
     "CC BY 4.0",
     "ODbL"
    ],
-   "commits": 3
+   "commits": 5
   },
   {
    "id": "standort.geologie",
