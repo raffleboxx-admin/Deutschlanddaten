@@ -69,6 +69,12 @@
    "lizenz": "CC BY 4.0",
    "vermerk": "© Europäische Kommission, Generaldirektion Umwelt; EEA",
    "url": "https://www.eea.europa.eu/en/datahub/datahubitem-view/6fc8ad2d-195d-40f4-bdec-576e7d1268e4"
+  },
+  {
+   "name": "BKG, Digitales Geländemodell Gitterweite 200 m (DGM200): Hangneigung und Ausrichtung, eigene Berechnung",
+   "lizenz": "dl-de/by-2-0",
+   "vermerk": "© GeoBasis-DE / BKG (2021)",
+   "url": "https://daten.gdz.bkg.bund.de/produkte/dgm/dgm200/prod/hoehe/dgm200_utm32s.tif"
   }
  ],
  "abruf": "2026-12-17",
@@ -77,5 +83,12 @@
   "natura2000": 64
  },
  "natura2000_km2": 54927,
- "abruf_natura2000": "2026-12-21"
+ "abruf_natura2000": "2026-12-21",
+ "byte_je_zelle": 4,
+ "hangneigung": {
+  "byte3": "Neigung in halben Prozent, 254 = 127 % und mehr, 255 = kein Wert",
+  "byte4": "0 eben, 1 N, 2 NO, 3 O, 4 SO, 5 S, 6 SW, 7 W, 8 NW, 255 kein Wert",
+  "gitter_quelle_m": 200,
+  "anteil_ueber_10_prozent": 12.2
+ }
 }
