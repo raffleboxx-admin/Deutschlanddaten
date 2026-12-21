@@ -1,4 +1,4 @@
-<!-- erzeugt von tools/pruefung/abdeckung.mjs am 2026-12-20; nicht von Hand ändern -->
+<!-- erzeugt von tools/pruefung/abdeckung.mjs am 2026-12-21; nicht von Hand ändern -->
 ## Land und Thema
 
 | Thema | SH | HH | NI | HB | NW | HE | RP | BW | BY | SL | BE | BB | MV | SN | ST | TH | Länder mit Daten |
@@ -36,7 +36,7 @@
 | Solarpotenzial Dach | – | ✓ | – | – | ✓/○ | – | – | – | – | – | – | – | – | – | – | – | 2 |
 | Geologie (Bund, 1:250.000) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 16 |
 | Hochwassergefahrenfläche | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 16 |
-| Starkregen-Gefahrenkarte | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 14 |
+| Starkregen-Gefahrenkarte | ✗/✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓/✗ | ✓ | ✓/✗ | ✓ | ✓ | ✓ | 12,5 |
 | Radon-Vorsorgegebiet | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 16 |
 | **Umwelt und Lärm** | | | | | | | | | | | | | | | | | |
 | Industriebetriebe mit Emissionen (PRTR) | ✓ | ✓/○ | ✓/○ | ✓ | ✓/○ | ✓ | ✓/○ | ○ | ✓/○ | ✓/○ | ✓ | ○ | ○ | ✓/○ | ○/✓ | ✓/○ | 16 |
@@ -84,10 +84,10 @@
 
 | Blickwinkel | Kernfrage | SH | HH | NI | HB | NW | HE | RP | BW | BY | SL | BE | BB | MV | SN | ST | TH | gesamt, nach Einwohnern |
 |---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
-| Hauskäufer und Eigentümer | Was darf ich hier bauen, was ist der Boden wert, droht Wasser, wie werde ich heizen? | 71 % | 86 % | 86 % | 75 % | 93 % | 71 % | 71 % | 54 % | 50 % | 71 % | 86 % | 86 % | 64 % | 68 % | 64 % | 71 % | **73 %** |
+| Hauskäufer und Eigentümer | Was darf ich hier bauen, was ist der Boden wert, droht Wasser, wie werde ich heizen? | 68 % | 86 % | 86 % | 75 % | 93 % | 71 % | 71 % | 54 % | 50 % | 71 % | 82 % | 86 % | 61 % | 68 % | 64 % | 71 % | **72 %** |
 | Mieter und Umziehende | Wie laut ist es, was gibt es in der Nähe, wie komme ich weg, wie schnell ist das Netz? | 70 % | 83 % | 80 % | 78 % | 83 % | 78 % | 73 % | 78 % | 80 % | 78 % | 98 % | 80 % | 73 % | 80 % | 73 % | 78 % | **80 %** |
 | Bauunternehmen | Wo gibt es Aufträge, kann ich morgen arbeiten, was steckt im Boden, wie komme ich hin? | 69 % | 81 % | 78 % | 63 % | 69 % | 50 % | 75 % | 78 % | 59 % | 63 % | 75 % | 81 % | 59 % | 72 % | 66 % | 63 % | **69 %** |
-| Architekten und Planungsbüros | Was gilt planungsrechtlich, welche Satzungen, welcher Baugrund, welche Wassergefahr? | 69 % | 92 % | 85 % | 69 % | 85 % | 54 % | 85 % | 65 % | 54 % | 69 % | 92 % | 92 % | 54 % | 65 % | 69 % | 62 % | **72 %** |
+| Architekten und Planungsbüros | Was gilt planungsrechtlich, welche Satzungen, welcher Baugrund, welche Wassergefahr? | 65 % | 92 % | 85 % | 69 % | 85 % | 54 % | 85 % | 65 % | 54 % | 69 % | 88 % | 92 % | 50 % | 65 % | 69 % | 62 % | **72 %** |
 | Energieberater und Installateure | Geht Erdwärme, gibt es ein Wärmenetz, wie alt und wie beheizt sind die Gebäude? | 73 % | 100 % | 91 % | 73 % | 91 % | 73 % | 91 % | 73 % | 82 % | 82 % | 91 % | 91 % | 64 % | 73 % | 82 % | 73 % | **83 %** |
 | Redaktionen und Kommunen | Wie steht die Gemeinde da, wo wird gebaut und vergeben, wo passieren Unfälle? | 88 % | 88 % | 75 % | 81 % | 75 % | 75 % | 75 % | 88 % | 81 % | 88 % | 88 % | 81 % | 75 % | 88 % | 81 % | 75 % | **80 %** |
 
@@ -138,6 +138,7 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | SH | Kiel | Georisiken (Erdfall, Bergbau, Rutschung) | – | Schleswig-Holstein: kein offener Dienst des Landes mit Punktabfrage und Lizenz gefunden. |
 | SH | Kiel | Altlasten | – | Für dieses Land ist kein offener Dienst mit Altlasten eingebunden. Die Altlastenkataster führen meist die Kreise und kreisfreien Städte; Auskunft gibt die unter |
 | SH | Kiel | Solarpotenzial Dach | – | Ein Solarpotenzial je Gebäude ist bisher nur für Hamburg und Nordrhein-Westfalen eingebunden. |
+| SH | Kiel | Starkregen-Gefahrenkarte | ✗ | Der Starkregen-Dienst des BKG antwortet gerade nicht. |
 | SH | Kiel | Stadtklima (Wärmebelastung Tag und Nacht) | – |  |
 | SH | Kiel | Lärm Straße | – | Straßenlärm ist für 11 Länder eingebunden (Hamburg, Berlin, Saarland, Brandenburg, Sachsen, Thüringen, Bremerhaven, Nordrhein-Westfalen, Bayern, Niedersachsen,  |
 | SH | Kiel | Straßenbäume | – | Ein offenes Baumkataster ist hier bisher nicht eingebunden (eingebunden: Hamburg, Berlin, Leipzig). |
@@ -466,6 +467,7 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | BE | Spandau | Georisiken (Erdfall, Bergbau, Rutschung) | – | Berlin: kein offener Dienst des Landes mit Punktabfrage und Lizenz gefunden. |
 | BE | Spandau | Altlasten | – | Für dieses Land ist kein offener Dienst mit Altlasten eingebunden. Die Altlastenkataster führen meist die Kreise und kreisfreien Städte; Auskunft gibt die unter |
 | BE | Spandau | Solarpotenzial Dach | – | Ein Solarpotenzial je Gebäude ist bisher nur für Hamburg und Nordrhein-Westfalen eingebunden. |
+| BE | Spandau | Starkregen-Gefahrenkarte | ✗ | Der Starkregen-Dienst des BKG antwortet gerade nicht. |
 | BE | Spandau | Freie Gewerbeflächen und Leerstand (offene Börsen) | – | Für diesen Ort veröffentlicht keine Stelle eine Flächen- oder Leerstandsbörse als offene Daten. |
 | BE | Spandau | Verkehrsmeldungen (BW, HH) | – | nur Baden-Württemberg und Hamburg |
 | BE | Spandau | Fahrradzählstellen (BW, München) | – | nur Baden-Württemberg und München |
@@ -531,6 +533,7 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | MV | Neustrelitz | Altlasten | – | Für dieses Land ist kein offener Dienst mit Altlasten eingebunden. Die Altlastenkataster führen meist die Kreise und kreisfreien Städte; Auskunft gibt die unter |
 | MV | Neustrelitz | Erdwärme, Wärmeplanung | – | Für dieses Land ist kein Dienst zur Wärmeplanung eingebunden; eingebunden sind bisher die Wärmepläne von Hamburg, Berlin, Köln, Hamm, Wuppertal und Trier (für B |
 | MV | Neustrelitz | Solarpotenzial Dach | – | Ein Solarpotenzial je Gebäude ist bisher nur für Hamburg und Nordrhein-Westfalen eingebunden. |
+| MV | Neustrelitz | Starkregen-Gefahrenkarte | ✗ | Der Starkregen-Dienst des BKG antwortet gerade nicht. |
 | MV | Neustrelitz | Stadtklima (Wärmebelastung Tag und Nacht) | – |  |
 | MV | Neustrelitz | Lärm Straße | – | Straßenlärm ist für 11 Länder eingebunden (Hamburg, Berlin, Saarland, Brandenburg, Sachsen, Thüringen, Bremerhaven, Nordrhein-Westfalen, Bayern, Niedersachsen,  |
 | MV | Neustrelitz | Straßenbäume | – | Ein offenes Baumkataster ist hier bisher nicht eingebunden (eingebunden: Hamburg, Berlin, Leipzig). |
