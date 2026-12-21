@@ -946,6 +946,7 @@ async function loadSolar(my,pt){const b=$('#solb');if(!b)return;b.innerHTML='<p 
     li('Ausschluss in der Rasterkarte',s.ausschluesse.length?esc(s.ausschluesse.join(', ')):'keiner')+
     li('Schutzgebiete am Punkt (BfN)',sg.fehler?esc(sg.fehler):(sg.gebiete||[]).length?esc(sg.gebiete.map(g=>g.art+(g.name?' „'+g.name+'“':'')).join(', ')):'keine')+
     li('Überschwemmungs- und Wasserschutzgebiet (BfG)',wa.fehler?esc(wa.fehler):(wa.gebiete||[]).length?esc(wa.gebiete.map(g=>g.art).join(', ')):'keines')+
+    (s.landschaftsschutz?li('Landschaftsschutzgebiet',s.landschaftsschutz.im_gebiet?'<b>ja</b> (Schutzverordnung prüfen)':'nein'):'')+
     (s.hang?li('Hangneigung (200-m-Geländemodell)',f1.format(s.hang.neigung_prozent)+' %'+(s.hang.ausrichtung&&s.hang.ausrichtung!=='eben'?', nach '+esc(s.hang.ausrichtung):', eben')):'')+
     (s.globalstrahlung?li('Globalstrahlung',fmt(s.globalstrahlung.kwh_je_m2_jahr)+' kWh je m² und Jahr'):'')+
     (s.umspannwerk?li('Nächstes Umspannwerk ab 110 kV (Luftlinie)',f1.format(s.umspannwerk.entfernung_km).replace(',0','')+' km'+(s.umspannwerk.name?', '+esc(s.umspannwerk.name):'')+', bis '+fmt(s.umspannwerk.spannung_kv)+' kV'):'')+

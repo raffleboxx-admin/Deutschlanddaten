@@ -607,3 +607,12 @@ import { ctx } from './hilfe.mjs';
   assert.equal(zelle(new Uint8Array(2 * n), n, 0).neigung_prozent, null);
   console.log('Hangneigung ok');
 }
+
+// Landschaftsschutz (tools/solar/lsg.py): Bit 16 in Byte 4, Ausrichtung in den Bits 0–3
+{
+  const { zelle } = await import('../lib/solarflaeche.js');
+  const n = 1, blk = new Uint8Array(4); blk[1] = 128; blk[2] = 10; blk[3] = 16 | 5;
+  const z = zelle(blk, n, 0); assert.equal(z.landschaftsschutz, true); assert.equal(z.ausrichtung, 'Süd');
+  blk[3] = 255; assert.equal(zelle(blk, n, 0).landschaftsschutz, null);
+  console.log('Landschaftsschutz ok');
+}

@@ -60,6 +60,10 @@ Wunsch des Nutzers („Möglichkeiten und Plätze für Solarparks, Rechenzentren
   - Nur Hinweis, kein Ausschluss. Das 200-m-Gitter glättet: Böschungen und kleine Kuppen fehlen.
   - Feinere Geländemodelle (DGM1 bis DGM100) liegen zwar auf dem Server des BKG, ihre Lizenz ist aber nicht offen ausgewiesen; nicht genutzt.
   - Ausgabe: Feld `hang` in `v1/solarflaeche` und `lage.hang` in `v1/wohnbau`.
+- **Landschaftsschutz (1.187.0, 21. Dezember 2026):** `python3 tools/solar/lsg.py <ordner>` (nach `hang.py`) setzt Bit 16 in Byte 4.
+  - Quelle: EEA NatDA/CDDA, Bezeichnungstyp DE07, 9.195 Gebiete, über den Kartendienst `ProtectedSites/CDDA_Dyna_LAEA`, Ebene 4. Lizenz CC BY 4.0 laut Katalog der EEA (aus der Suche, der Katalog selbst meldete 503).
+  - Stand 21.12.2026: 102.894 km², 28,8 % der Fläche.
+  - Nur Hinweis (`landschaftsschutz` in `v1/solarflaeche`), kein Ausschluss: Was im Landschaftsschutzgebiet zulässig ist, regelt die jeweilige Verordnung.
 - **Natura 2000 (1.185.0, 21. Dezember 2026):** `python3 tools/solar/natura.py <ordner>` ergänzt die vorhandenen Blöcke, ohne DLM250 und VG250 neu zu laden.
   - Quelle: EEA, Stand Ende 2024, 5.203 deutsche FFH- und Vogelschutzgebiete. Abgerufen über den Kartendienst `ProtectedSites/Natura2000Sites`, Ebene 2, in Seiten zu 100, Geometrie in EPSG:3035, auf 20 m vereinfacht. Der Download (`sdi.eea.europa.eu`) meldete am 17. und 21.12. den Fehler 503.
   - Lizenz CC BY 4.0, Rechteinhaber Generaldirektion Umwelt (Datahub der EEA).
@@ -76,7 +80,7 @@ Wunsch des Nutzers („Möglichkeiten und Plätze für Solarparks, Rechenzentren
 - **Grenzen:**
   - Übersichtsdaten 1:250.000.
   - Streifen ab der Achse statt ab dem Fahrbahnrand; alle Eisenbahnstrecken statt nur übergeordnetes Netz (200 m).
-  - Landschaftsschutz nicht im Raster, nur am Punkt (BfN).
+  - Landschaftsschutz nur als Hinweis, nicht abgezogen.
   - Keine Biotope; Hangneigung nur grob (200 m).
   - Benachteiligte Gebiete nur in drei Ländern offen.
   - Netzkapazität nicht offen.
