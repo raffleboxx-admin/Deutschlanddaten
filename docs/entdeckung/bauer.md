@@ -28,8 +28,8 @@ Eingerichtet am 14. Dezember 2026 auf Wunsch des Nutzers: Ein Sucher findet offe
 
 Vor der Warteschlange kurz prüfen (ein Abruf je Dienst); antwortet einer richtig, ihn wie einen Eintrag der Warteschlange einbauen und hier streichen:
 
-- Gewerbeflächen Ludwigslust-Parchim und Schwerin (dl-de/by-2-0): `https://geoportal.kreis-lup.de/ows/gdimrh/gewerbeflaechen-lup` und `…-sn`, `REQUEST=GetFeature&TYPENAMES=ms:Gewerbeflaechen`; bis 19. Dezember 2026 Datenbankfehler (msPostGISLayerGetItems). Einbau als Quelle in `tools/angebote/build.py` (Art `gewerbeflaeche`, Kreise 13076 und 13004).
-- Baugrundstücke Wesel (dl-de/zero-2-0): `https://geoportal.wesel.de/opendata/Baugrundstuecke/Baugrundstuecke.kmz`; bis 19. Dezember 2026 keine Antwort. Einbau in `tools/angebote/build.py` (Art `baugrundstueck`, Kreis 05170).
+- Gewerbeflächen Ludwigslust-Parchim und Schwerin (dl-de/by-2-0): `https://geoportal.kreis-lup.de/ows/gdimrh/gewerbeflaechen-lup` und `…-sn`, `REQUEST=GetFeature&TYPENAMES=ms:Gewerbeflaechen`; bis 21. Dezember 2026 Datenbankfehler (msPostGISLayerGetItems). Einbau als Quelle in `tools/angebote/build.py` (Art `gewerbeflaeche`, Kreise 13076 und 13004).
+- Baugrundstücke Wesel (dl-de/zero-2-0): `https://geoportal.wesel.de/opendata/Baugrundstuecke/Baugrundstuecke.kmz`; bis 21. Dezember 2026 keine Antwort. Einbau in `tools/angebote/build.py` (Art `baugrundstueck`, Kreis 05170).
 - Badegewässer der EEA: siehe `docs/recherche/luecken-2026-12.md`.
 
 ## Grenzen
@@ -44,3 +44,4 @@ Vor der Warteschlange kurz prüfen (ein Abruf je Dienst); antwortet einer richti
 
 Seit 18. Dezember 2026 läuft der Bauer als geplante Aufgabe in der Arbeitssitzung des Projekts (nicht mehr in einer eigenen Sitzung, die keine Schreibrechte hatte). Lauf vom 19. Dezember 2026 (1.175.0): ALKIS-Parzellarkarte Bayern eingebaut (Kartenebene Flurstücksgrenzen), Umweltindikatoren NRW und Institutionen Erkrath zurückgestellt.
 Lauf vom 20. Dezember 2026 (1.175.3): BK50 Bodenkarte NRW als schon eingebunden markiert (v1/boden), Quellenkataster NRW und Landschaftsräume NRW zurückgestellt. Gewerbeflächen Ludwigslust-Parchim und Schwerin weiter mit Datenbankfehler.
+Lauf vom 21. Dezember 2026 (1.182.0): Bodenkarte NRW 1:5.000 (IS BK5, GD NRW, dl-de/by-2-0) in `v1/boden` eingebaut, vorrangig vor der BK50 in ihren kartierten Gebieten (6 Einträge). KRZN-Dienste Stadtkarte und POI (Krefeld, Kreise Kleve, Viersen, Wesel; 10 Einträge) zurückgestellt: nur Kartengrafik und allgemeine POI-Kategorien. Gewerbeflächen Ludwigslust-Parchim weiter Datenbankfehler, Baugrundstücke Wesel weiter ohne Antwort. Sucher nicht neu gelaufen (Stand 14.12., genau 7 Tage).
