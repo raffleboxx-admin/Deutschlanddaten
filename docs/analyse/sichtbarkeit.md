@@ -170,8 +170,8 @@ Offen: Antwortzeit unter 3 s (P2), Kartenanteil auf dem iPhone bei großen Legen
   - Wohnbau und Aufzüge sprechen ohne Fachwörter („in den offenen Daten des Landes“ statt „im Dienst“).
   - Die Prüfung erkennt Fehlanzeigen mit „kein“ und „nicht offen“; bisher galt die Wohnbau-Antwort fälschlich als fehlend.
 - **Auf Wahl des Nutzers behoben (1.188.0):** Fokuskasten zeigt nur noch die Blöcke des gesuchten Themas, der Rest auf Knopfdruck (Register `FKH`, Einzelheiten in `docs/ortsauskunft.md`).
+- **Auf Wahl des Nutzers behoben (1.189.0):** Flächen ohne Farbschlüssel: Kreisfärbung im Fokus ausgeblendet (sie war die olivfarbene Fläche), Farbschlüssel für die Solar-Flächenkulisse, Zeichenerklärung der Länderkarten im Kasten „Auf der Karte“.
 - **Offen zur Entscheidung des Nutzers:**
-  - Flächen ohne Farbschlüssel.
   - Legenden nennen Ebenen, die nicht sichtbar sind.
   - Fachwörter bei Solar und Rechenzentrum.
   - Hebesatz ohne Vergleichswert.

@@ -170,8 +170,8 @@ ul.gbl li small{margin-left:auto}
 @media (max-width:900px){.tabs{overflow-x:auto;scrollbar-width:none;max-width:100%;min-width:0}.tabs::-webkit-scrollbar{display:none}.tab{flex:none;padding:7px 12px}.iksel{max-width:none;font-size:15px;padding:10px 12px}}
 /* Legende der Länderkarten im Menü ☰ */
 #wlg{white-space:normal;width:232px;max-width:100%;font:12px/1.45 var(--body);color:var(--ink)}#wlg summary{cursor:pointer;padding:6px 2px;color:#9fd0ff;min-height:32px;display:flex;align-items:center}
-#wlgi .wlt{margin:6px 0 4px}#wlgi .wld{margin:6px 0 10px;padding-top:6px;border-top:1px solid var(--line)}#wlgi .wld span{color:var(--mute,#9aa3b5)}#wlgi .wld small{display:block;color:var(--mute,#9aa3b5);margin-top:3px}
-#wlgi .wli{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}#wlgi .wli img{max-width:100%;background:#fff;border-radius:3px}#wlgi .wle{display:flex;align-items:center;gap:6px;width:100%}#wlgi .wle img{background:transparent;flex:none}
+:is(#wlgi,.fwli) .wlt{margin:6px 0 4px}:is(#wlgi,.fwli) .wld{margin:6px 0 10px;padding-top:6px;border-top:1px solid var(--line)}:is(#wlgi,.fwli) .wld span{color:var(--mute,#9aa3b5)}:is(#wlgi,.fwli) .wld small{display:block;color:var(--mute,#9aa3b5);margin-top:3px}
+:is(#wlgi,.fwli) .wli{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}:is(#wlgi,.fwli) .wli img{max-width:100%;background:#fff;border-radius:3px}:is(#wlgi,.fwli) .wle{display:flex;align-items:center;gap:6px;width:100%}:is(#wlgi,.fwli) .wle img{background:transparent;flex:none}
 @media (max-width:900px){#wlg{width:auto}}
 
 /* Themen-Fokus: Kasten oben in der Ortsauskunft und Hinweis auf der Karte */
@@ -187,8 +187,8 @@ ul.gbl li small{margin-left:auto}
 .fokus .strasse{margin:2px 0 10px;padding:8px 10px;border-left:3px solid #4dd8ff;background:#4dd8ff12;border-radius:0 8px 8px 0;font-size:14px}
 .fokchip{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:6;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--glow);background:#0b1020e6;color:var(--ink);font:inherit;font-size:13px;cursor:pointer;backdrop-filter:blur(6px);white-space:nowrap}
 .fokchip b{color:var(--glow);font-weight:600}
-.foklg{position:absolute;left:50%;top:66px;transform:translateX(-50%);z-index:6;max-width:min(380px,80%);padding:8px 12px;border-radius:10px;border:1px solid var(--glow);background:#0b1020ee;color:var(--ink);font-size:12.5px;line-height:1.4}
-.foklg p{margin:4px 0 0;color:var(--mute)}.foklg .hint{font-size:11px;color:var(--mute)}@media (max-width:900px){.foklg .hint{display:none}}.foklg .fgr{margin-top:4px}.foklg .fgr strong{font-weight:500;color:var(--mute)}
+.foklg{position:absolute;left:50%;top:66px;max-height:calc(100% - 90px);overflow:auto;overscroll-behavior:contain;transform:translateX(-50%);z-index:6;max-width:min(380px,80%);padding:8px 12px;border-radius:10px;border:1px solid var(--glow);background:#0b1020ee;color:var(--ink);font-size:12.5px;line-height:1.4}
+.foklg p{margin:4px 0 0;color:var(--mute)}.foklg .hint{font-size:11px;color:var(--mute)}@media (max-width:900px){.foklg .hint{display:none}}.foklg .fgr{margin-top:4px}.foklg .fschl{display:flex;flex-direction:column;gap:3px}.foklg .fschl span{display:flex;gap:6px;align-items:center}.foklg .fschl i{flex:0 0 14px;height:10px;border-radius:2px}.foklg .fwl summary{cursor:pointer;color:var(--accent,#ffd166);margin-top:4px;min-height:44px;display:flex;align-items:center}.foklg .fwli small{font-size:10.5px}.foklg .fwli img{max-width:100%;display:block}.foklg .fwli .wlt{display:none}.foklg .fgr strong{font-weight:500;color:var(--mute)}
 #ortb .sum>div.fkan{outline:2px solid var(--glow);outline-offset:-2px;background:#ffd16614;border-radius:8px}
 @media (max-width:900px){.fokchip{top:auto;bottom:10px;left:auto;right:12px;transform:none}.foklg{top:10px;left:10px;right:auto;transform:none;max-width:70%;font-size:12px}}
 
