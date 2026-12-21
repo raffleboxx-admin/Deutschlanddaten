@@ -54,6 +54,12 @@ Wunsch des Nutzers („Möglichkeiten und Plätze für Solarparks, Rechenzentren
   - 500-m-Streifen ohne Ausschluss 30.805 km², 200-m-Streifen 15.920 km².
   - Benachteiligte Gebiete (BB, NW, SL) ohne Ausschluss 17.040 km².
   - 4.885 Umspannwerke ab 110 kV.
+- **Hangneigung (1.186.0, 21. Dezember 2026):** `python3 tools/solar/hang.py <ordner>` (nach `build.py` und `natura.py`) hängt an jeden Block zwei Byte je Zelle an: Neigung in halben Prozent und Ausrichtung in acht Richtungen.
+  - Quelle: DGM200 des BKG (dl-de/by-2-0), mit gdaldem auf dem 200-m-Gitter gerechnet. Danach auf 100 m gebracht: die Neigung bilinear, die Ausrichtung als nächster Nachbar.
+  - Stand 21.12.2026: 12,2 % der Fläche Deutschlands haben über 10 % Neigung.
+  - Nur Hinweis, kein Ausschluss. Das 200-m-Gitter glättet: Böschungen und kleine Kuppen fehlen.
+  - Feinere Geländemodelle (DGM1 bis DGM100) liegen zwar auf dem Server des BKG, ihre Lizenz ist aber nicht offen ausgewiesen; nicht genutzt.
+  - Ausgabe: Feld `hang` in `v1/solarflaeche` und `lage.hang` in `v1/wohnbau`.
 - **Natura 2000 (1.185.0, 21. Dezember 2026):** `python3 tools/solar/natura.py <ordner>` ergänzt die vorhandenen Blöcke, ohne DLM250 und VG250 neu zu laden.
   - Quelle: EEA, Stand Ende 2024, 5.203 deutsche FFH- und Vogelschutzgebiete. Abgerufen über den Kartendienst `ProtectedSites/Natura2000Sites`, Ebene 2, in Seiten zu 100, Geometrie in EPSG:3035, auf 20 m vereinfacht. Der Download (`sdi.eea.europa.eu`) meldete am 17. und 21.12. den Fehler 503.
   - Lizenz CC BY 4.0, Rechteinhaber Generaldirektion Umwelt (Datahub der EEA).
@@ -71,7 +77,7 @@ Wunsch des Nutzers („Möglichkeiten und Plätze für Solarparks, Rechenzentren
   - Übersichtsdaten 1:250.000.
   - Streifen ab der Achse statt ab dem Fahrbahnrand; alle Eisenbahnstrecken statt nur übergeordnetes Netz (200 m).
   - Landschaftsschutz nicht im Raster, nur am Punkt (BfN).
-  - Keine Biotope, keine Hangneigung.
+  - Keine Biotope; Hangneigung nur grob (200 m).
   - Benachteiligte Gebiete nur in drei Ländern offen.
   - Netzkapazität nicht offen.
 

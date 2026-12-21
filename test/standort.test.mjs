@@ -598,3 +598,12 @@ import { ctx } from './hilfe.mjs';
   assert.deepEqual(zelle(blk, n, 1).ausschluesse, []);
   console.log('Natura 2000 im Raster ok');
 }
+
+// Hangneigung und Ausrichtung (tools/solar/hang.py): Byte 3 halbe Prozent, Byte 4 Richtung; alte Blöcke mit zwei Byte bleiben lesbar
+{
+  const { zelle } = await import('../lib/solarflaeche.js');
+  const n = 2, blk = new Uint8Array(4 * n); blk[n] = 128; blk[n + 1] = 128; blk[2 * n] = 19; blk[3 * n] = 5; blk[2 * n + 1] = 255; blk[3 * n + 1] = 255;
+  assert.equal(zelle(blk, n, 0).neigung_prozent, 9.5); assert.equal(zelle(blk, n, 0).ausrichtung, 'Süd'); assert.equal(zelle(blk, n, 1).neigung_prozent, null);
+  assert.equal(zelle(new Uint8Array(2 * n), n, 0).neigung_prozent, null);
+  console.log('Hangneigung ok');
+}
