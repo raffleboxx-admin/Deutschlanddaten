@@ -100,14 +100,14 @@ Wunsch des Nutzers (Flächensuche, 17. Dezember 2026; „weitermachen“ am 21. 
   - Beide unter dl-de/by-2-0.
   - Brandenburg (PLIS) nennt keine Lizenz.
 - **Baulücken** (1.184.0): `lib/bauluecken.js` (`baulueckenAm`, Register `STAEDTE` nach Kreisschlüssel). Gezählt wird im Ausschnitt von rund 300 m, in Frankfurt (Oder) nur am Punkt. Prüfung der Dienste am 21.12.2026.
-  - Köln: Baupotenziale (WFS, 1.026 Objekte, algorithmisch ermittelt).
-  - Krefeld: Baulandkataster mit Baulücken und mindergenutzten Flächen (KRZN-WFS, GML; GeoJSON scheitert an Kreisbögen).
-  - Düsseldorf: Potenzialflächen Wohnen 2026 (GeoJSON, ganze Datei).
-  - Landkreis Cham: ArcGIS, nur Gemeinde.
-  - Frankfurt (Oder): WMS GetFeatureInfo; die Vektordaten sind kostenpflichtig.
+  - Köln: Baupotenziale (WFS, 1.026 Objekte: 178 Baulücken, 816 Aufstockungen, 32 Umstrukturierungen; algorithmisch ermittelt).
+  - Krefeld: Baulandkataster mit 568 Baulücken und 165 mindergenutzten Flächen (KRZN-WFS, GML; GeoJSON scheitert an Kreisbögen).
+  - Düsseldorf: Potenzialflächen Wohnen 2026 (GeoJSON, ganze Datei; 64 Wohnbauflächen, dazu 30 gemischte, die nicht eingebunden sind).
+  - Landkreis Cham: ArcGIS, nur Gemeinde; 725 Baulücken aus 10 der 39 Gemeinden.
+  - Frankfurt (Oder): WMS GetFeatureInfo; 224 Einträge; die Vektordaten sind laut Metadaten kostenpflichtig.
   - Lizenzen: dl-de/zero-2-0, CC BY 4.0 bzw. dl-de/by-2-0.
   - Übernommen wird nur die Eigentumsart, nie Namen.
-  - Nicht nutzbar: Elmshorn (Dienst leer), Bretten (nur PDF). Berlin StEP Wohnen 2040 enthält Großstandorte ab 200 Wohnungen und ist nicht eingebaut.
+  - Nicht nutzbar: Elmshorn (Dienst antwortet mit Status 200 und leerem Inhalt), Bretten (nur PDF mit 12 gerasterten Kartenblättern). Berlin StEP Wohnen 2040 enthält Großstandorte ab 200 Wohnungen und ist nicht eingebaut.
 - **Seite:**
   - Abschnitt `#wbf` „Wohnbau: Vorprüfung der Fläche“, wird erst beim Öffnen geladen.
   - Suchthema `wohnbau` (Bauland, Baugrundstück, Flächennutzungsplan, Neubaugebiet).
