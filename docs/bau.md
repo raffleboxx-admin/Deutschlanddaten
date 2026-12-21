@@ -84,3 +84,26 @@ Wunsch des Nutzers vom 17. Dezember 2026 („Plätze für … RZ Parks, Solarpar
 ## Flächennutzungspläne als Kartenebene (1.173.1, 18. Dezember 2026)
 
 Für die Frage „Wo kann künftig gebaut werden?“ (Wohnbau, Recherche `docs/recherche/flaechensuche-2026-12.md`): Thema `fnp` in `DIENSTE` von `lib/wmskarte.js`, Menüeintrag `lfnp`, auch im Fokus „Bebauungsplan, Flurstück, Denkmal“. Berlin (`fnp_ak`, dl-de/zero), Mecklenburg-Vorpommern (`F_Plan`) und Schleswig-Holstein (`FP_Planvektor`, nur digital gelieferte Pläne und Änderungen), beide dl-de/by-2-0. Nicht dabei: Hamburg (`HH_WMS_FNP` liefert in allen Koordinatensystemen leere Bilder), Brandenburg (PLIS ohne Lizenzangabe). Eine Abfrage am Punkt („Wohnbaufläche im FNP?“) fehlt noch; der SH-WFS liefert die XPlan-Objekte (`xplan:FP_BebauungsFlaeche`), aber nur für wenige Gemeinden.
+
+## Wohnbau: Vorprüfung der Fläche (1.183.0, 21. Dezember 2026)
+
+Wunsch des Nutzers (Flächensuche, 17. Dezember 2026; „weitermachen“ am 21. Dezember 2026). Recherche: `docs/recherche/flaechensuche-2026-12.md`.
+
+- **Schnittstelle:** `v1/wohnbau` (`lib/wohnbau.js`). Wie `v1/rechenzentrum` fügt sie vorhandene Bausteine zusammen. Jeder Teil nennt Quelle und Lizenz oder den Grund, warum er fehlt. Fällt ein fremder Dienst aus, fehlt nur dieser Teil.
+  - Planungsrecht: Bebauungspläne (`bebauungsplanAm`) und Flächennutzungsplan.
+  - Lage im Übersichtsraster der Flächensuche: Siedlung, Wald, Gewässer, Schutzgebiete (BfN), Überschwemmungs- und Wasserschutzgebiete (BfG).
+  - Lärm: Straße (Länder) und Schiene (EBA).
+  - Altlasten, wo offen; Bodenrichtwert; Fahrzeiten der Gemeinde (Hausarzt, Grundschule, Supermarkt, Apotheke).
+- **Flächennutzungsplan:** `lib/fnp.js` (`fnpAm`).
+  - Schleswig-Holstein: XPlanung-WFS `WFS_SH_PLANUNG`, Klassen `FP_BebauungsFlaeche` (Wohnbaufläche, gemischte, gewerbliche, Sonderbaufläche) sowie Grün, Landwirtschaft, Wald, Gemeinbedarf, Verkehr, Wasser und Ver- und Entsorgung; rund 90 Pläne.
+  - Mecklenburg-Vorpommern: `bauleitplan_wfs`, `sm:F_Plan_wfs`, nur der Geltungsbereich mit Link ins Bauportal MV; rund 1.770 Pläne.
+  - Beide unter dl-de/by-2-0.
+  - Brandenburg (PLIS) nennt keine Lizenz.
+- **Seite:**
+  - Abschnitt `#wbf` „Wohnbau: Vorprüfung der Fläche“, wird erst beim Öffnen geladen.
+  - Suchthema `wohnbau` (Bauland, Baugrundstück, Flächennutzungsplan, Neubaugebiet).
+  - Antwortzeile in `antwort.js`, Abdeckungsthema `wohnbau.fnp`.
+- **Grenzen:**
+  - Kein Eignungsurteil, keine Aussage über Baurecht.
+  - Nicht offen: Eigentum und Verfügbarkeit, Erschließung und Beiträge, Baulasten. Baulücken gibt es nur in einzelnen Städten.
+

@@ -499,3 +499,18 @@ const ort = await import('../functions/api/v1/ort.js');
   const t = imUmkreis({ eintraege: [e('Grevenbroich'), e('Jüchen'), ['rkn', 'gewerbeflaeche', 'B', 'Grevenbroich', 6.55, 51.09, 500, '', '']] }, 6.54, 51.09, 5000);
   assert.equal(t.length, 2); assert.equal(t.find(([x]) => x[6] === 83000)[0][3], 'Grevenbroich / Jüchen');
 }
+
+// Wohnbau: Vorprüfung ohne Netz (alle fremden Dienste fallen aus) liefert trotzdem eine Antwort mit Gründen; FNP-Parser SH/MV
+{ const m = await import('../lib/wohnbau.js'), tot = async () => { throw new Error('offline'); };
+  const r = await m.wohnbauAm(ctx('/api/v1/wohnbau'), 9.816, 54.542, tot);
+  assert.equal(r.gefunden, true); assert.ok(r.fehlt.length >= 3 && /kein Eignungsurteil/.test(r.hinweis));
+  assert.ok(r.planungsrecht.flaechennutzungsplan.abgedeckt === false && r.fahrzeiten.werte.hausarzt, 'FNP-Ausfall als Grund, Fahrzeiten aus den Dateien');
+  assert.equal((await m.wohnbauAm(ctx('/api/v1/wohnbau'), 7.0, 54.5, tot)).gefunden, false);
+  const f = await import('../lib/fnp.js');
+  const sh = f.shAusGml('<wfs:FeatureCollection><wfs:member><xplan:FP_BebauungsFlaeche gml:id="a"><xplan:xpPlanName>11AeFNP_Rieseby</xplan:xpPlanName><xplan:allgArtDerBaulNutzungWert>Wohnbauflaeche</xplan:allgArtDerBaulNutzungWert></xplan:FP_BebauungsFlaeche></wfs:member><wfs:member><xplan:FP_Gruen gml:id="b"></xplan:FP_Gruen></wfs:member></wfs:FeatureCollection>');
+  assert.deepEqual(sh.map((x) => x.darstellung), ['Wohnbaufläche', 'Grünfläche']);
+  const mv = f.mvAusGml('<wfs:FeatureCollection><sm:F_Plan_wfs><sm:anzeigename>FPlan Laage Nr. 0</sm:anzeigename><sm:rechtsstand_text>Wirksamkeit</sm:rechtsstand_text><sm:link>https://www.bauportal-mv.de/x?a=1&amp;b=2</sm:link></sm:F_Plan_wfs></wfs:FeatureCollection>');
+  assert.equal(mv[0].plan, 'FPlan Laage'); assert.equal(mv[0].link, 'https://www.bauportal-mv.de/x?a=1&b=2');
+  const { ANTWORT } = await import('../public/app/antwort.js'); assert.ok(/nicht offen/.test(ANTWORT.wohnbau.lies(r).t));
+  console.log('wohnbau ok');
+}

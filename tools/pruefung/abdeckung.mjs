@@ -38,6 +38,7 @@ export const THEMEN = [
   ['solarflaeche', 'Freiflächen-Solar: Vorprüfung der Fläche', 'Bau und Aufträge', '/api/v1/solarflaeche', (j) => (j.gefunden ? ['ja', j.ergebnis + (j.kulisse.benachteiligt === null ? ', benachteiligte Gebiete nicht offen' : '')] : ['fehlt', j.grund || ''])],
   ['abgeordnete.landtag', 'Landtagswahlkreis und Abgeordnete', 'Gemeinde und Kreis', '/api/v1/abgeordnete', (j) => (j.landtag && j.landtag.gefunden ? ['ja', 'WK ' + j.landtag.wahlkreis.nummer] : ['fehlt', (j.landtag && j.landtag.grund) || ''])],
   ['abgeordnete', 'Bundestagswahlkreis und Abgeordnete', 'Gemeinde und Kreis', '/api/v1/abgeordnete', (j) => (j.gefunden ? ['ja', 'WK ' + j.wahlkreis.nummer + (j.direktmandat ? '' : ', ohne Direktmandat')] : ['fehlt', j.grund || ''])],
+  ['wohnbau.fnp', 'Flächennutzungsplan', 'Grundstück und Planung', '/api/v1/wohnbau', (j) => { const f = j.planungsrecht && j.planungsrecht.flaechennutzungsplan; return f && f.abgedeckt ? [f.gefunden ? 'ja' : 'leer', f.gefunden ? (f.eintraege[0].darstellung || 'Geltungsbereich') : 'kein Plan am Punkt'] : ['fehlt', (f && f.grund) || '']; }],
   ['rechenzentrum', 'Rechenzentrum: Vorprüfung des Standorts', 'Bau und Aufträge', '/api/v1/rechenzentrum', (j) => (j.gefunden ? ['ja', (j.strom.umspannwerk ? 'Umspannwerk ' + j.strom.umspannwerk.entfernung_km + ' km' : 'kein Umspannwerk') + (j.ausschluesse.length ? ', Ausschluss' : '')] : ['fehlt', j.grund || ''])],
   ['fahrraddiebstahl', 'Fahrraddiebstahl im Planungsraum (Berlin)', 'Wohnen und Umfeld', '/api/v1/fahrraddiebstahl', (j) => (j.gefunden ? ['ja', j.planungsraum.name + ': ' + j.faelle + ' Taten in 12 Monaten'] : ['fehlt', j.grund || ''])],
   ['luftbild', 'Luftbild des Landes am Punkt', 'Wohnen und Umfeld', '/api/v1/luftbild', (j) => (j.gefunden ? (j.luftbild ? ['ja', j.luftbild.name + (j.zeitreise && j.zeitreise.jahrgaenge ? ', ' + j.zeitreise.jahrgaenge.length + ' frühere Jahrgänge' : '')] : ['fehlt', j.luftbild_fehlt || '']) : ['fehlt', j.grund || ''])],
@@ -141,7 +142,7 @@ export const BLICKWINKEL = [
   ['plan', 'Architekten und Planungsbüros', 'Was gilt planungsrechtlich, welche Satzungen, welcher Baugrund, welche Wassergefahr?',
     ['bebauungsplan', 'flurstueck', 'satzungen', 'regionalplan', 'denkmal', 'boden', 'grundwasser', 'georisiko', 'wasserrecht', 'waerme', 'standort.starkregen', 'bohrungen', 'standort.geologie']],
   ['energie', 'Energieberater und Installateure', 'Geht Erdwärme, gibt es ein Wärmenetz, wie alt und wie beheizt sind die Gebäude?',
-    ['waerme', 'solar', 'regionalplan', 'gebaeude', 'energie', 'standort.geologie', 'grundwasser', 'wasserrecht', 'boden', 'solarflaeche', 'rechenzentrum']],
+    ['waerme', 'solar', 'regionalplan', 'gebaeude', 'energie', 'standort.geologie', 'grundwasser', 'wasserrecht', 'boden', 'solarflaeche', 'rechenzentrum', 'wohnbau.fnp']],
   ['presse', 'Redaktionen und Kommunen', 'Wie steht die Gemeinde da, wo wird gebaut und vergeben, wo passieren Unfälle?',
     ['gemeinde', 'kennzahlen', 'wirtschaft', 'unfaelle', 'gitter', 'gebaeude', 'vergabe', 'ort.baustellen', 'schulen', 'wahl', 'radzaehlung', 'angebote', 'mietenstufe', 'fahrzeiten', 'abgeordnete', 'abgeordnete.landtag']],
 ];
