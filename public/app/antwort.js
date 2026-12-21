@@ -112,7 +112,8 @@ export const ANTWORT = {
     const bp = d.planungsrecht.bebauungsplan || {}, fn = d.planungsrecht.flaechennutzungsplan || {}, hw = (d.lage && d.lage.hochwasser_und_wasserschutz) || {};
     const bpT = bp.abgedeckt ? ((bp.plaene || []).length ? 'Bebauungsplan ' + b(esc(bp.plaene[0].name || bp.plaene[0].nummer || 'vorhanden')) : 'Im Dienst kein Bebauungsplan') : 'Bebauungspläne im Land nicht offen';
     const fnT = fn.abgedeckt ? (fn.gefunden ? ' · Flächennutzungsplan: ' + b(esc(fn.eintraege.map((e) => e.darstellung || 'Plan gilt').join(', '))) : ' · kein Flächennutzungsplan im Dienst') : '';
-    return { t: bpT + fnT + (hw.in_ueberschwemmungsgebiet ? ' · ' + b('Überschwemmungsgebiet') : '') + ' · Eigentum, Erschließung und Baulasten nicht offen', q: 'Vorprüfung', a: 'flaechennutzungsplan' }; } },
+    const bl = d.bauluecken || {};
+    return { t: bpT + fnT + (hw.in_ueberschwemmungsgebiet ? ' · ' + b('Überschwemmungsgebiet') : '') + (bl.abgedeckt ? ' · Baulücken und Potenziale (' + esc(bl.gilt_fuer) + '): ' + b(String(bl.anzahl)) : '') + ' · Eigentum, Erschließung und Baulasten nicht offen', q: 'Vorprüfung', a: 'flaechennutzungsplan' }; } },
   rechenzentrum: { url: (pt) => 'api/v1/rechenzentrum' + k5(pt), lies: (d) => { if (!d.gefunden) return { t: esc(d.grund || 'Keine Angabe für diesen Punkt.'), q: 'Vorprüfung', a: 'rechenzentrum', leer: true };
     const u = d.strom && d.strom.umspannwerk, h = d.strom && d.strom.umspannwerk_ab_220kv, km = (v) => f1.format(v).replace(',0', '') + ' km';
     return { t: (d.ausschluesse.length ? b('Ausschluss: ' + esc(d.ausschluesse.join(', '))) : 'Kein geprüfter Ausschluss') + ((d.hochwasser || []).length ? ' · Hochwasser: ' + esc(d.hochwasser.join(', ')) : '') + (u ? ' · Umspannwerk ab 110 kV ' + b(km(u.entfernung_km)) : '') + (h ? ', ab 220 kV ' + km(h.entfernung_km) : '') + ' · freie Netzkapazität nicht offen', q: 'Vorprüfung', a: 'rechenzentrum' }; } },
