@@ -11,10 +11,10 @@ Status: eingebaut: 8, offen: 1781, zurückgestellt: 14
 | 44 | emissionen, grundwasser, neu:abfall, neu:naturschutz | NW | Umweltindikatoren NRW | Mobilithek | WFS | zurückgestellt |
 | 29 | energie, neu:abfall, regionalplan | HE | Regionalplan Mittelhessen (+3 weitere) | Open Data Hessen | WMS/WFS | eingebaut |
 | 29 | energie, neu:abfall, regionalplan | HE | Regionalplan Nordhessen (+1 weitere) | Open Data Hessen | WMS/WFS | offen |
-| 29 | bebauungsplan, neu:naturschutz | HE | BFD5L_M242 | Open Data Hessen | WFS | offen |
+| 29 | bebauungsplan, neu:naturschutz | HE | BFD5L_M242 | Open Data Hessen | WFS | eingebaut |
 | 29 | energie, neu:abfall, regionalplan | HE | Regionalplan Südhessen (+1 weitere) | Open Data Hessen | WMS/WFS | offen |
-| 29 | neu:badestelle, neu:spielplatz, neu:sport | NW 05114 | Sport und Freizeit Krefeld | Stadt Krefeld, Der Oberbürgermeister, Vermess | GeoJSON | offen |
-| 28 | energie, regionalplan | NW | Windenergiebereiche der Regionalplanung NRW | Open.NRW | WFS | offen |
+| 29 | neu:badestelle, neu:spielplatz, neu:sport | NW 05114 | Sport und Freizeit Krefeld | Stadt Krefeld, Der Oberbürgermeister, Vermess | GeoJSON | zurückgestellt |
+| 28 | energie, regionalplan | NW | Windenergiebereiche der Regionalplanung NRW | Open.NRW | WFS | eingebaut |
 | 28 | grundwasser | NW | Jahressummen 1961-2022 des Sickerwassers aus der Wurzelzone (pw) aus m (+3 weitere) | Open.NRW | WFS | offen |
 | 28 | energie, regionalplan | NW | Standorte der erneuerbaren Energien und Stromerzeugenden Anlagen NRW | Mobilithek | WFS | offen |
 | 28 | grundwasser | NW | Zwischenfrucht ab Herbsteinsaat 2023 (+1 weitere) | Land NRW, Abrufdatum | WFS | offen |
