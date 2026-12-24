@@ -107,4 +107,4 @@ Auf Wunsch des Nutzers nach dem Blick auf Anthropics Forschungsprojekt Rattle (e
 
 ## Agenten und Wochenlauf (24. Dezember 2026)
 
-Bestand, Bewertung und Plan in `docs/analyse/agenten-2026-12.md`. Geplante Aufgaben in der Arbeitssitzung: Bauer täglich 03:17 (`docs/entdeckung/bauer.md`, beginnt mit dem Wächter), Blog täglich 07:43 (`docs/blog-stil.md`), Wochenbericht montags (`docs/wochenbericht.md`). Erzeugte Berichte: `docs/analyse/waechter.md`, `aufrufe.md`, `wochenbericht.md`.
+Bestand, Bewertung und Plan in `docs/analyse/agenten-2026-12.md`. Geplante Aufgaben in der Arbeitssitzung: Bauer montags, mittwochs und freitags 03:17 (`docs/entdeckung/bauer.md`, beginnt mit dem Wächter), Blog dienstags und freitags 07:43 (`docs/blog-stil.md`), Wochenbericht montags 10:12 (`docs/wochenbericht.md`). Der Wächter läuft außerdem täglich im Daten-Workflow (Lauf am Morgen) und schreibt `waechter.json` und `waechter.md` zurück. Erzeugte Berichte: `docs/analyse/waechter.md`, `aufrufe.md`, `wochenbericht.md`.

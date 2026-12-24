@@ -1,6 +1,6 @@
 # Blog: Stil und Regeln
 
-Seit 13. Dezember 2026 auf Wunsch des Nutzers bis zu zwei Beiträge am Tag, seit 24. Dezember 2026 höchstens einer je Lauf („witzig, direkt in meinem Stil aber passend“). Geschrieben werden sie von einer geplanten Sitzung, nach diesen Regeln.
+Seit 13. Dezember 2026 auf Wunsch des Nutzers bis zu zwei Beiträge am Tag, seit 24. Dezember 2026 höchstens einer je Lauf, und der Lauf nur noch dienstags und freitags (Entscheidung des Nutzers) („witzig, direkt in meinem Stil aber passend“). Geschrieben werden sie von einer geplanten Sitzung, nach diesen Regeln.
 
 ## Ausrichtung seit 24. Dezember 2026
 

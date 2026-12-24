@@ -10,8 +10,8 @@ Kennungen: **[M]** gemessen oder im Repo nachgeschlagen, **[E]** Einschätzung.
 |---|---|---|---|
 | Daten-Workflow | GitHub Actions, zweimal täglich, montags mehr | erneuert Baustellen, Ausschreibungen, Haltestellen, Abgeordnete; montags die Abdeckungsprüfung | läuft; Ausschreibungen von dort seit Mitte Dezember nicht erreichbar, der Bauer holt sie nach |
 | Sucher | im Bauer, wenn die Schlange älter als 7 Tage ist | liest GovData, bewertet Dienste, schreibt die Warteschlange | 1.803 Einträge, 1.629 offen und verwertbar |
-| Bauer | täglich 03:17, in dieser Sitzung | prüft höchstens drei Einträge, baut ein, führt zusammen | 6 Läufe seit 19.12., 5 mit Einbau; 14 Einträge eingebaut, 18 zurückgestellt |
-| Blog | täglich 07:43, in dieser Sitzung | bis zu zwei Beiträge über belegte Vorgänge | 18 Beiträge |
+| Bauer | bis 24.12. täglich, seither Mo, Mi, Fr 03:17, in dieser Sitzung | prüft höchstens drei Einträge, baut ein, führt zusammen | 6 Läufe seit 19.12., 5 mit Einbau; 14 Einträge eingebaut, 18 zurückgestellt |
+| Blog | bis 24.12. täglich, seither Di, Fr 07:43, in dieser Sitzung | bis zu zwei Beiträge über belegte Vorgänge | 18 Beiträge |
 | Abdeckung | montags im Workflow | 66 Themen an 32 Orten, 2.112 Abfragen | Matrix Land × Thema, Datenlage-Seite |
 | Sichtbarkeit und Richterin | von Hand | Beispielsuchen fotografieren, frisches Modell urteilt | 3 Läufe; nach dem Lauf vom 21.12. fünf Befunde behoben (1.188.0 bis 1.195.0), einer offen |
 | Zusagen und Tests | bei jedem Zusammenführen | feste Versprechen aller Schnittstellen | 7 Testdateien grün |
@@ -36,7 +36,7 @@ Kennungen: **[M]** gemessen oder im Repo nachgeschlagen, **[E]** Einschätzung.
 | Richterin | Ja: Wer kommt, muss die Antwort verstehen | Regelmäßig statt von Hand. |
 | IndexNow | Ja, unmittelbar | In den Wochenlauf, nach neuen Ortsseiten. |
 | Nutzungszählung | Ja: ohne Messung keine Entscheidung | Bindung muss der Nutzer einschalten; bis dahin die Tagessummen. |
-| **fehlt: Wächter** | Ja: Eine Auskunft, die still ausfällt, kostet Vertrauen | Neu gebaut. |
+| **neu: Wächter** (täglich im Daten-Workflow) | Ja: Eine Auskunft, die still ausfällt, kostet Vertrauen | Neu gebaut. |
 | **fehlt: Wochenbericht** | Ja: führt Messung, Ausfälle und offene Entscheidungen zusammen | Neu eingerichtet. |
 
 Was kein Agent leisten kann: die eigene Domain, die Search Console, die Bindung `NUTZUNG`, das Einreichen des Förderantrags, Einträge in Verzeichnisse unter dem Namen des Nutzers. Das bleibt beim Nutzer (Abschnitt 5).
@@ -59,5 +59,5 @@ Was kein Agent leisten kann: die eigene Domain, die Search Console, die Bindung 
 1. Bindung `NUTZUNG` einschalten (`wrangler.toml`, Schritte in `docs/betrieb.md`). Ohne sie bleibt jede Aussage über Besucher eine Obergrenze.
 2. Search Console: Sitemap neu einreichen und nachsehen, wie viele Ortsseiten indexiert sind. Der Wochenbericht fragt danach.
 3. Eigene Domain. `pages.dev` und der Name, der zum BKG führt, erschweren das Finden.
-4. Takt von Bauer und Blog: Beide laufen weiter täglich, wie gewünscht. Nach dieser Analyse würden für den Bauer drei Nächte je Woche und für den Blog zwei Beiträge je Woche reichen. Entscheidung offen.
+4. Takt von Bauer und Blog: entschieden vom Nutzer am 24. Dezember 2026 („Dann mach das so“). Der Bauer läuft montags, mittwochs und freitags um 03:17, der Blog dienstags und freitags um 07:43. Der Wächter läuft deshalb täglich im Daten-Workflow (Lauf am Morgen) und zusätzlich am Anfang jedes Bauer-Laufs.
 5. Förderantrag (NLnet-Frist 3. Januar 2027, `docs/foerderung/antrag-2026-12.md`) und Einträge in API-Verzeichnisse.

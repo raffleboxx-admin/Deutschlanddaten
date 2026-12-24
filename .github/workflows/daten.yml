@@ -79,14 +79,19 @@ jobs:
         continue-on-error: true
         if: github.event_name == 'workflow_dispatch' || github.event.schedule == '43 3 * * 1'
         run: node tools/pruefung/abdeckung.mjs || echo "Einzelne Dienste haben nicht geantwortet; sie stehen als ✗ in der Tabelle"
+      # Wächter (seit 24. Dezember 2026, docs/analyse/agenten-2026-12.md): einmal am Tag, im Lauf am Morgen, gegen die Produktion
+      - name: Wächter (Ausfälle der Länderdienste, einmal täglich)
+        continue-on-error: true
+        run: |
+          if [ "$(date -u +%H)" -lt 12 ]; then node tools/pruefung/waechter.mjs || echo "Wächter nicht durchgelaufen"; else echo "Nur im Lauf am Morgen."; fi
       - name: Prüfen
         run: npm test
       - name: Zurückschreiben, wenn sich etwas geändert hat
         run: |
-          if git diff --quiet -- public/data; then echo "Keine Änderung."; exit 0; fi
+          if git diff --quiet -- public/data docs/analyse/waechter.json; then echo "Keine Änderung."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data docs/analyse/abdeckung-tabelle.md
+          git add public/data docs/analyse/abdeckung-tabelle.md docs/analyse/waechter.json docs/analyse/waechter.md
           git commit -m "Daten erneuert: $(date -u +%Y-%m-%d)"
           git push origin HEAD:main
       - name: Ausfälle melden
