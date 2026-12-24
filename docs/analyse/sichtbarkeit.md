@@ -174,6 +174,6 @@ Offen: Antwortzeit unter 3 s (P2), Kartenanteil auf dem iPhone bei großen Legen
 - **Auf Wahl des Nutzers behoben (1.191.0):** Legenden passend: Jede Ebene im Kasten „Auf der Karte“ sagt, ob sie im Ausschnitt etwas zeigt; Infrastruktur-Leitungen im Fokus aus (außer Rechenzentrum, Solar); weiße Kreislinie erklärt; Farben der Einrichtungen bei „In der Nähe“; Hinweis bei Grundwasser. Dabei gesehen: Bei einer Stadt ohne genaue Adresse (Leipzig, Mainz, Potsdam) bleibt die Karte bei Zoomstufe 10,5; die Legende sagt jetzt „erst beim Hineinzoomen sichtbar“. Das gehört zum offenen Punkt „Stadtfrage“.
 - **Auf Wahl des Nutzers behoben (1.194.0):** Stadtfrage: Bei einer Stadt ohne Adresse sagt die Antwort, dass sie für die Ortsmitte gilt, und die Karte zoomt dorthin (Zoomstufe 14), außer bei Themen, die ohnehin für die ganze Gemeinde gelten. Stadtsummen gibt es noch nicht.
 - **Auf Wahl des Nutzers behoben (1.195.0):** Hebesatz mit Vergleich: Median der Gemeinden im Kreis, im Land und in Deutschland und nach Einwohnern gewichtetes Mittel, selbst gerechnet (`docs/daten.md`).
-- **Offen zur Entscheidung des Nutzers:**
-  - Fachwörter bei Solar und Rechenzentrum.
+- **Auf Wahl des Nutzers behoben (1.197.0):** Fachwörter bei Solar und Rechenzentrum: „Zelle“, „Flächenkulisse“, „EEG“, „kein geprüfter Ausschluss“ und „nicht offen“ sind durch ausgeschriebene Sätze ersetzt (`ergebnis_text` in `lib/solarflaeche.js`, Antwortzeilen, Abschnitte, Name der Kartenebene).
+- **Offen aus diesem Lauf:** nichts mehr; alle Befunde der Richterin vom 21. Dezember sind behoben (Stadtsummen und der langsame erste Abruf bleiben als eigene Punkte offen). Der nächste Lauf der Richterin prüft, ob die Änderungen tragen.
 

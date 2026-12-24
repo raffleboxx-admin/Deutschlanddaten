@@ -52,7 +52,7 @@ function messen({ schwelle, ortsworte, strasseGefragt }) {
     for (let n; (n = w.nextNode());) {
       const t = n.textContent.trim(), el = n.parentElement;
       if (!t || !el || el.closest('[hidden],button,.src,h3,summary') || getComputedStyle(el).visibility === 'hidden') continue;
-      if (/\d/.test(t) || /kein|nicht verfügbar|nicht offen|nichts|fehlt/i.test(t)) { const r = el.getBoundingClientRect(); if (r.height > 0) { antwort = { text: (el.closest('tr,li,div,p') || el).textContent.trim().replace(/\s+/g, ' ').slice(0, 160), oben: Math.round(r.top), unten: Math.round(r.bottom) }; break; } }
+      if (/\d/.test(t) || /kein|nicht verfügbar|nicht offen|nicht veröffentlicht|nichts|fehlt/i.test(t)) { const r = el.getBoundingClientRect(); if (r.height > 0) { antwort = { text: (el.closest('tr,li,div,p') || el).textContent.trim().replace(/\s+/g, ' ').slice(0, 160), oben: Math.round(r.top), unten: Math.round(r.bottom) }; break; } }
     }
   }
   const text = document.body.innerText, q = (document.getElementById('q') || {}).value || '';
