@@ -10,7 +10,7 @@ Eingerichtet am 14. Dezember 2026 auf Wunsch des Nutzers: Ein Sucher findet offe
 Vor der Warteschlange: `node tools/pruefung/waechter.mjs`. Er prüft 12 Schnittstellen in den 16 Landeshauptstädten gegen die letzte Abdeckungsprüfung und schreibt `docs/analyse/waechter.md` und `waechter.json` (seit wann etwas ausfällt). Grund: Am 24. Dezember fielen 21 von 145 Stichproben aus, ohne dass es jemand bemerkt hätte (`docs/analyse/agenten-2026-12.md`).
 
 - Fällt etwas zum ersten Mal aus: nur vermerken. Meist ist es der Dienst des Landes.
-- Fällt dieselbe Kombination an drei Läufen hintereinander aus: Ursache suchen (Dienst von Hand abfragen, Adresse oder Ebenen geändert?) und beheben. Das zählt als einer der drei Einträge des Laufs und geht vor.
+- Fällt dieselbe Kombination länger als drei Tage aus (`seit` in `waechter.json`; der Wächter läuft täglich im Daten-Workflow, der Bauer seit 24. Dezember 2026 nur montags, mittwochs und freitags): Ursache suchen (Dienst von Hand abfragen, Adresse oder Ebenen geändert?) und beheben. Das zählt als einer der drei Einträge des Laufs und geht vor.
 - Die Meldung am Ende nennt die Zahl der Ausfälle und was länger als drei Tage ausfällt.
 
 ## Ablauf eines Bauer-Laufs
