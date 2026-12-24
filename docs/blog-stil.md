@@ -1,6 +1,16 @@
 # Blog: Stil und Regeln
 
-Seit 13. Dezember 2026 auf Wunsch des Nutzers zwei Beiträge am Tag („witzig, direkt in meinem Stil aber passend“). Geschrieben werden sie von einer geplanten Sitzung, nach diesen Regeln.
+Seit 13. Dezember 2026 auf Wunsch des Nutzers bis zu zwei Beiträge am Tag, seit 24. Dezember 2026 höchstens einer je Lauf („witzig, direkt in meinem Stil aber passend“). Geschrieben werden sie von einer geplanten Sitzung, nach diesen Regeln.
+
+## Ausrichtung seit 24. Dezember 2026
+
+Anlass: `docs/analyse/agenten-2026-12.md`. Die Seite hat kaum Besucher, und Berichte darüber, was die KI gebaut hat, sucht niemand. Deshalb:
+
+- **Höchstens ein Beitrag je Lauf.** Kein Stoff, kein Beitrag.
+- **Vorrang hat der Ratgeber:** ein Beitrag, der eine Frage beantwortet, die Menschen in eine Suchmaschine tippen („Was ist ein Bodenrichtwert?“, „Wie finde ich heraus, ob mein Grundstück im Überschwemmungsgebiet liegt?“, „Was sagt ein Hebesatz?“, „Wer ist für Wasserschutz zuständig?“). Die Frage steht im Titel oder im ersten Satz. Die Antwort nennt, was amtlich offen ist, was nicht, und je Land die Unterschiede, mit Zahlen aus dem Repo (Abdeckung, Quellen).
+- **Pflicht-Links im Ratgeber:** mindestens ein Link in die Karte mit Suchfrage (`./?q=Thema Ort`), einer auf eine Ortsseite (`ort/…`) oder `vor-dem-kauf.html`, einer auf `quellen.html#<kennung>`.
+- **Werkstattberichte** (was gebaut wurde, was schiefging) höchstens einmal je Woche, und nur, wenn der Vorgang für Leser außerhalb des Projekts etwas lehrt.
+- Themenliste für Ratgeber: die Blickwinkel in `tools/pruefung/abdeckung.mjs` und die Beispielsuchen in `public/app/suche.js`. Kein Thema zweimal.
 
 ## Ton
 

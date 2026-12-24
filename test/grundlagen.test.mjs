@@ -384,3 +384,16 @@ console.log('ort ok');
   l = await hol(50.9375, 6.9603); assert.ok(!l.gefunden && /offenen Lizenz/.test(l.grund) && l.abgeordnete_im_landtag > 100, 'NRW ohne offene Grenzen');
   console.log('Landtag am Punkt ok');
 }
+
+// Wächter, Aufrufe, Wochenbericht (24. Dezember 2026): reine Funktionen ohne Netz
+{
+  const w = await import('../tools/pruefung/waechter.mjs'), a = await import('../tools/betrieb/aufrufe.mjs'), wb = await import('../tools/betrieb/wochenbericht.mjs');
+  const alt = [{ land: 'NW', ort: 'Düsseldorf', thema: 'boden', status: 'ja' }, { land: 'HH', ort: 'Hamburg-Mitte', thema: 'denkmal', status: 'leer' }, { land: 'BY', ort: 'München', thema: 'boden', status: 'fehlt' }];
+  const neu = [{ land: 'NW', ort: 'Düsseldorf', thema: 'boden', status: 'fehler', text: 'x' }, { land: 'HH', ort: 'Hamburg-Mitte', thema: 'denkmal', status: 'ja' }, { land: 'BY', ort: 'München', thema: 'boden', status: 'ja' }];
+  const v = w.veraenderungen(alt, neu); assert.deepEqual(v.schlechter.map((x) => x.land + x.vorher), ['NWja']); assert.deepEqual(v.besser.map((x) => x.land), ['BY']);
+  const g1 = w.merken({}, v.schlechter, '2026-12-24'), g2 = w.merken(g1, v.schlechter, '2026-12-25'); assert.equal(g2['NW|boden'].seit, '2026-12-24'); assert.equal(g2['NW|boden'].zuletzt, '2026-12-25'); assert.deepEqual(w.merken(g2, [], '2026-12-26'), {});
+  assert.ok(w.PFADE.length >= 10 && w.PFADE.every((p) => p.startsWith('/api/v1/')));
+  assert.match(a.tabelle([{ tag: '2026-12-21', aufrufe: 18781, fehler: 0 }], { '2026-12-21': ['abdeckung'] }), /\| 21\.12\.2026 \| 18\.781 \| 0 \| abdeckung \|/);
+  const av = wb.abdeckungsVergleich({ ergebnis: alt }, { ergebnis: neu }, [{ id: 'boden', name: 'Bodenkarte' }]); assert.equal(av.schlechter[0], 'NW Düsseldorf: Bodenkarte (ja → fehler)'); assert.equal(av.ja_neu, 2);
+  console.log('waechter, aufrufe, wochenbericht ok');
+}
