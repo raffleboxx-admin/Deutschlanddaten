@@ -21,9 +21,9 @@ Status: eingebaut: 8, offen: 1781, zurückgestellt: 14
 | 28 | grundwasser | NW | IS HÜK 500 DS - Informationssystem Hydrogeologische Übersichtskarte vo | IS HÜK 500 DS @ Geologischer Dienst NRW, Jahr | WFS | offen |
 | 28 | grundwasser | NW | IS HK 50 DS - Informationssystem Hydrogeologische Karte von Nordrhein- | ISHK50DS @Geologischer Dienst NRW, [Jahr des  | WFS | offen |
 | 28 | grundwasser | NW | IS HK 100 DS - Informationssystem Hydrogeologische Karte von Nordrhein | ISGK100DS@Geologischer Dienst NRW, [Jahr des  | WFS | offen |
-| 27 | neu:oepnv, radzaehlung, zaehlstellen | NI | Verkehrsdaten Rad (Infrarotdetektoren) Hamburg | Freie und Hansestadt Hamburg, Behörde für Ver | JSON | offen |
-| 25 | grundwasser | BY | Wasserwirtschaftsämter (Flächen) (+1 weitere) | Datenquellen: Bayerische Vermessungsverwaltun | WMS/WFS | offen |
-| 25 | denkmal | BY | Denkmalpflege (Standorte) | Datenquellen: Bayerische Vermessungsverwaltun | WMS/WFS | offen |
+| 27 | neu:oepnv, radzaehlung, zaehlstellen | NI | Verkehrsdaten Rad (Infrarotdetektoren) Hamburg | Freie und Hansestadt Hamburg, Behörde für Ver | JSON | zurückgestellt |
+| 25 | grundwasser | BY | Wasserwirtschaftsämter (Flächen) (+1 weitere) | Datenquellen: Bayerische Vermessungsverwaltun | WMS/WFS | eingebaut |
+| 25 | denkmal | BY | Denkmalpflege (Standorte) | Datenquellen: Bayerische Vermessungsverwaltun | WMS/WFS | zurückgestellt |
 | 25 | neu:oepnv, sharing | SH | CarSharing in Kiel und Umgebung | © Landeshauptstadt Kiel, Amt für Bauordnung,  | GeoJSON | offen |
 | 25 | neu:oepnv, parken | SH | "Umsteiger"-Fahrradparkhaus in Kiel | © Landeshauptstadt Kiel, Amt für Bauordnung,  | GeoJSON | offen |
 | 24 | altlasten, neu:naturschutz | BB | WF 2100 Wald auf erosionsgefährdetem Standort (+2 weitere) | Landesbetrieb Forst Brandenburg | WMS | offen |
