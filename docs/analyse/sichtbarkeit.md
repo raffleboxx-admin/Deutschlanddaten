@@ -172,8 +172,8 @@ Offen: Antwortzeit unter 3 s (P2), Kartenanteil auf dem iPhone bei großen Legen
 - **Auf Wahl des Nutzers behoben (1.188.0):** Fokuskasten zeigt nur noch die Blöcke des gesuchten Themas, der Rest auf Knopfdruck (Register `FKH`, Einzelheiten in `docs/ortsauskunft.md`).
 - **Auf Wahl des Nutzers behoben (1.189.0):** Flächen ohne Farbschlüssel: Kreisfärbung im Fokus ausgeblendet (sie war die olivfarbene Fläche), Farbschlüssel für die Solar-Flächenkulisse, Zeichenerklärung der Länderkarten im Kasten „Auf der Karte“.
 - **Auf Wahl des Nutzers behoben (1.191.0):** Legenden passend: Jede Ebene im Kasten „Auf der Karte“ sagt, ob sie im Ausschnitt etwas zeigt; Infrastruktur-Leitungen im Fokus aus (außer Rechenzentrum, Solar); weiße Kreislinie erklärt; Farben der Einrichtungen bei „In der Nähe“; Hinweis bei Grundwasser. Dabei gesehen: Bei einer Stadt ohne genaue Adresse (Leipzig, Mainz, Potsdam) bleibt die Karte bei Zoomstufe 10,5; die Legende sagt jetzt „erst beim Hineinzoomen sichtbar“. Das gehört zum offenen Punkt „Stadtfrage“.
+- **Auf Wahl des Nutzers behoben (1.194.0):** Stadtfrage: Bei einer Stadt ohne Adresse sagt die Antwort, dass sie für die Ortsmitte gilt, und die Karte zoomt dorthin (Zoomstufe 14), außer bei Themen, die ohnehin für die ganze Gemeinde gelten. Stadtsummen gibt es noch nicht.
 - **Offen zur Entscheidung des Nutzers:**
   - Fachwörter bei Solar und Rechenzentrum.
   - Hebesatz ohne Vergleichswert.
-  - Stadtfrage beantwortet für einen Punkt (Baustellen München).
 
