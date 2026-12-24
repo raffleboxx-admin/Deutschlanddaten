@@ -2914,5 +2914,230 @@
    756818,
    5666646
   ]
+ },
+ "vergleich": {
+  "hebesatz_gewerbesteuer": {
+   "deutschland": {
+    "median": 380,
+    "gemeinden": 10746,
+    "einwohner_gewichtet": 411
+   },
+   "land": {
+    "01": {
+     "median": 350,
+     "gemeinden": 1104,
+     "einwohner_gewichtet": 386
+    },
+    "03": {
+     "median": 380,
+     "gemeinden": 941,
+     "einwohner_gewichtet": 409
+    },
+    "05": {
+     "median": 450,
+     "gemeinden": 396,
+     "einwohner_gewichtet": 467
+    },
+    "06": {
+     "median": 385,
+     "gemeinden": 421,
+     "einwohner_gewichtet": 406
+    },
+    "07": {
+     "median": 380,
+     "gemeinden": 2299,
+     "einwohner_gewichtet": 393
+    },
+    "08": {
+     "median": 350,
+     "gemeinden": 1101,
+     "einwohner_gewichtet": 378
+    },
+    "09": {
+     "median": 340,
+     "gemeinden": 2056,
+     "einwohner_gewichtet": 377
+    },
+    "10": {
+     "median": 430,
+     "gemeinden": 52,
+     "einwohner_gewichtet": 445
+    },
+    "12": {
+     "median": 320,
+     "gemeinden": 413,
+     "einwohner_gewichtet": 352
+    },
+    "13": {
+     "median": 380,
+     "gemeinden": 724,
+     "einwohner_gewichtet": 397
+    },
+    "14": {
+     "median": 400,
+     "gemeinden": 418,
+     "einwohner_gewichtet": 421
+    },
+    "15": {
+     "median": 358,
+     "gemeinden": 218,
+     "einwohner_gewichtet": 396
+    },
+    "16": {
+     "median": 395,
+     "gemeinden": 599,
+     "einwohner_gewichtet": 416
+    }
+   }
+  },
+  "hebesatz_grundsteuer_b": {
+   "deutschland": {
+    "median": 400,
+    "gemeinden": 10725,
+    "einwohner_gewichtet": 497
+   },
+   "land": {
+    "01": {
+     "median": 350,
+     "gemeinden": 1091,
+     "einwohner_gewichtet": 417
+    },
+    "03": {
+     "median": 400,
+     "gemeinden": 941,
+     "einwohner_gewichtet": 449
+    },
+    "05": {
+     "median": 540,
+     "gemeinden": 396,
+     "einwohner_gewichtet": 604
+    },
+    "06": {
+     "median": 490,
+     "gemeinden": 421,
+     "einwohner_gewichtet": 529
+    },
+    "07": {
+     "median": 465,
+     "gemeinden": 2292,
+     "einwohner_gewichtet": 481
+    },
+    "08": {
+     "median": 360,
+     "gemeinden": 1100,
+     "einwohner_gewichtet": 412
+    },
+    "09": {
+     "median": 350,
+     "gemeinden": 2056,
+     "einwohner_gewichtet": 395
+    },
+    "10": {
+     "median": 440,
+     "gemeinden": 52,
+     "einwohner_gewichtet": 473
+    },
+    "12": {
+     "median": 395,
+     "gemeinden": 413,
+     "einwohner_gewichtet": 418
+    },
+    "13": {
+     "median": 404,
+     "gemeinden": 724,
+     "einwohner_gewichtet": 451
+    },
+    "14": {
+     "median": 420,
+     "gemeinden": 418,
+     "einwohner_gewichtet": 506
+    },
+    "15": {
+     "median": 400,
+     "gemeinden": 218,
+     "einwohner_gewichtet": 430
+    },
+    "16": {
+     "median": 390,
+     "gemeinden": 599,
+     "einwohner_gewichtet": 441
+    }
+   }
+  },
+  "hebesatz_grundsteuer_a": {
+   "deutschland": {
+    "median": 345,
+    "gemeinden": 10727,
+    "einwohner_gewichtet": 337
+   },
+   "land": {
+    "01": {
+     "median": 339,
+     "gemeinden": 1096,
+     "einwohner_gewichtet": 373
+    },
+    "03": {
+     "median": 400,
+     "gemeinden": 941,
+     "einwohner_gewichtet": 415
+    },
+    "05": {
+     "median": 285,
+     "gemeinden": 396,
+     "einwohner_gewichtet": 290
+    },
+    "06": {
+     "median": 410,
+     "gemeinden": 417,
+     "einwohner_gewichtet": 384
+    },
+    "07": {
+     "median": 345,
+     "gemeinden": 2294,
+     "einwohner_gewichtet": 367
+    },
+    "08": {
+     "median": 350,
+     "gemeinden": 1100,
+     "einwohner_gewichtet": 384
+    },
+    "09": {
+     "median": 350,
+     "gemeinden": 2056,
+     "einwohner_gewichtet": 367
+    },
+    "10": {
+     "median": 300,
+     "gemeinden": 52,
+     "einwohner_gewichtet": 289
+    },
+    "12": {
+     "median": 305,
+     "gemeinden": 412,
+     "einwohner_gewichtet": 317
+    },
+    "13": {
+     "median": 330,
+     "gemeinden": 724,
+     "einwohner_gewichtet": 334
+    },
+    "14": {
+     "median": 310,
+     "gemeinden": 418,
+     "einwohner_gewichtet": 320
+    },
+    "15": {
+     "median": 336,
+     "gemeinden": 218,
+     "einwohner_gewichtet": 323
+    },
+    "16": {
+     "median": 300,
+     "gemeinden": 599,
+     "einwohner_gewichtet": 309
+    }
+   }
+  },
+  "hinweis": "Selbst gerechnet aus den Hebesätzen der Gemeinden: Median (die Hälfte der Gemeinden liegt darunter, die Hälfte darüber) und nach Einwohnern gewichtetes Mittel (so viel gilt für den durchschnittlichen Einwohner). Der amtliche gewogene Durchschnittshebesatz gewichtet mit dem Grundbetrag der Steuer und kann abweichen."
  }
 }

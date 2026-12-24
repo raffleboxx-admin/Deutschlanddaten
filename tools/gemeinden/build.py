@@ -169,3 +169,5 @@ if __name__ == '__main__':
     buendeln()
     from gemeinden.zensus import ergaenzen  # Zensus-Miete und Leerstand je Gemeinde (Regionaltabelle)
     ergaenzen()
+    from gemeinden.vergleich import main as vergleich  # Median und gewichtetes Mittel der Hebesätze je Land und für Deutschland
+    vergleich()
