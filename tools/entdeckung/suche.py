@@ -144,8 +144,62 @@ def basis(url):
     return urllib.parse.urlunsplit((p.scheme, p.netloc.lower(), p.path.rstrip('/'), urllib.parse.urlencode(q), ''))
 
 
+def blickgewicht(abd):
+    """Thema -> in wie vielen Blickwinkeln der Nutzer (abdeckung.json) es vorkommt; 'laerm' zählt auch für 'laerm.strasse'."""
+    aus = {}
+    for b in abd.get('blickwinkel', []):
+        for t in {x.split('.')[0] for x in b['themen']} | set(b['themen']):
+            aus[t] = aus.get(t, 0) + 1
+    return aus
+
+
+def bewerten(e, stand, einw, blick):
+    """Punkte und Gründe eines Eintrags. Eine Lücke im Land für ein vorhandenes Thema zählt am meisten, gewichtet nach Einwohnern
+    und (seit 24. Dezember 2026, docs/analyse/agenten-2026-12.md) danach, in wie vielen Blickwinkeln der Nutzer das Thema vorkommt;
+    dann neue Themen. Themen, die kein Blickwinkel braucht, zählen halb."""
+    p, gruende = 0, []
+    for t in e['themen']:
+        if t.startswith('neu:'):
+            p += 8; gruende.append(f'neues Thema {t[4:]}')
+        elif e['land'] and e['land'] != 'DE':
+            s = stand.get((e['land'], t), set()) | set().union(*[v for (l, th), v in stand.items() if l == e['land'] and th.startswith(t + '.')] or [set()])
+            if 'ja' not in s:
+                n = blick.get(t, 0)
+                w = 10 + round(10 * einw.get(e['land'], 0) / 18e6) + 3 * n
+                if not n:
+                    w //= 2
+                p += w if e['ebene'] in ('Land', 'Bund') else w // 2
+                gruende.append(f'Lücke {t} in {e["land"]}' + ('' if e['ebene'] in ('Land', 'Bund') else f' (nur {e["ebene"]})') + (f', {n} Blickwinkel' if n else ', kein Blickwinkel'))
+    if e['lizenz'] == 'offen':
+        p += 5
+    elif e['lizenz'] in ('nur nicht kommerziell', 'offen (prüfen)'):
+        p += 1
+    else:
+        p = 0; gruende.append('Lizenz ' + e['lizenz'])
+    if 'WFS' in e['arten'] or 'OGC API' in e['arten']:
+        p += 3
+    if e['schon_genutzt']:
+        p = p // 3; gruende.append('Rechner schon genutzt')
+    return p, gruende
+
+
+def schreiben(datei, eintraege, gesamt, n_dienste, stand_datum=None):
+    eintraege.sort(key=lambda e: (e['status'] != 'offen', -e['punkte']))
+    # eine Zeile je Eintrag: kleine Datei, gut lesbare Änderungen im Git
+    kopf = json.dumps({'stand': stand_datum or datetime.date.today().isoformat(), 'quelle': 'GovData (ckan.govdata.de)', 'datensaetze': gesamt, 'dienste': n_dienste}, ensure_ascii=False)[:-1]
+    datei.write_text(kopf + ', "eintraege": [\n' + ',\n'.join(json.dumps(e, ensure_ascii=False, separators=(',', ':')) for e in eintraege) + '\n]}\n')
+    offen = [e for e in eintraege if e['status'] == 'offen' and e['punkte'] > 0]
+    z = [f'# Warteschlange offener Daten\n\nErzeugt von `tools/entdeckung/suche.py` am {datetime.date.today().isoformat()} aus GovData: {gesamt} Datensätze mit abfragbarem Dienst, {n_dienste} Dienste, {len(eintraege)} mit erkanntem Thema, davon {len(offen)} offen und verwertbar.',
+         '\nStatus: ' + ', '.join(f'{s}: {sum(1 for e in eintraege if e["status"] == s)}' for s in sorted({e["status"] for e in eintraege})),
+         '\n## Die obersten 60\n', '| Punkte | Thema | Land/Kreis | Titel | Herausgeber | Art | Gründe |', '|---:|---|---|---|---|---|---|']
+    for e in offen[:60]:
+        z.append(f"| {e['punkte']} | {', '.join(e['themen'])} | {e['land'] or '?'}{' ' + e['kreis'] if e['kreis'] and e['ebene'] not in ('Land', 'Bund') else ''} | {(e['titel'] or '').replace('|', '/')[:70]}{' (+%d weitere)' % (e['datensaetze'] - 1) if e['datensaetze'] > 1 else ''} | {(e['namensnennung'] or e['herausgeber'] or '').replace('|', '/')[:40]} | {'/'.join(e['arten'])} | {'; '.join(e.get('gruende', []))[:90]} |")
+    (ZIEL / 'warteschlange.md').write_text('\n'.join(z) + '\n')
+    print(f'{len(eintraege)} Einträge, {len(offen)} offen', file=sys.stderr)
+
+
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--max', type=int, default=0); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument('--max', type=int, default=0); ap.add_argument('--nur-bewerten', action='store_true', help='vorhandene Warteschlange neu bewerten, ohne GovData zu lesen'); a = ap.parse_args()
     ZIEL.mkdir(parents=True, exist_ok=True)
     datei = ZIEL / 'warteschlange.json'
     alt = {e['id']: e for e in json.loads(datei.read_text())['eintraege']} if datei.exists() else {}
@@ -154,6 +208,13 @@ def main():
     for r in abd['ergebnis']:
         stand.setdefault((r['land'], r['thema']), set()).add(r['status'])
     einw = abd['einwohner']
+    blick = blickgewicht(abd)
+    if a.nur_bewerten:
+        roh = json.loads(datei.read_text())
+        for e in roh['eintraege']:
+            e['punkte'], e['gruende'] = bewerten(e, stand, einw, blick)
+        schreiben(datei, roh['eintraege'], roh.get('datensaetze'), roh.get('dienste'), roh.get('stand'))
+        return
     K, genutzt = kreise(), genutzte_rechner()
     fq = 'res_format:(' + ' OR '.join(f'"{f}"' for f in (FT + 'WMS_SRVC', FT + 'WFS_SRVC', FT + 'GEOJSON', FT + 'JSON')) + ')'
     dienste, start, gesamt = {}, 0, None
@@ -212,28 +273,7 @@ def main():
         e['datensaetze'] = len(e.pop('_ds', ()))
         e['lizenz'] = lizenz(e['lizenz_url'])
         e['schon_genutzt'] = e['rechner'] in genutzt
-        # Bewertung: Lücke im Land für ein vorhandenes Thema zählt am meisten, gewichtet nach Einwohnern; dann neue Themen
-        p, gruende = 0, []
-        for t in e['themen']:
-            if t.startswith('neu:'):
-                p += 8; gruende.append(f'neues Thema {t[4:]}')
-            elif e['land'] and e['land'] != 'DE':
-                s = stand.get((e['land'], t), set())
-                if 'ja' not in s:
-                    w = 10 + round(10 * einw.get(e['land'], 0) / 18e6)
-                    p += w if e['ebene'] in ('Land', 'Bund') else w // 2
-                    gruende.append(f'Lücke {t} in {e["land"]}' + ('' if e['ebene'] in ('Land', 'Bund') else f' (nur {e["ebene"]})'))
-        if e['lizenz'] == 'offen':
-            p += 5
-        elif e['lizenz'] in ('nur nicht kommerziell', 'offen (prüfen)'):
-            p += 1
-        else:
-            p = 0; gruende.append('Lizenz ' + e['lizenz'])
-        if 'WFS' in e['arten'] or 'OGC API' in e['arten']:
-            p += 3
-        if e['schon_genutzt']:
-            p = p // 3; gruende.append('Rechner schon genutzt')
-        e['punkte'], e['gruende'] = p, gruende
+        e['punkte'], e['gruende'] = bewerten(e, stand, einw, blick)
         vorher = alt.get(e['id'], {})
         e['status'] = vorher.get('status', 'offen')
         for k in ('notiz', 'bearbeitet'):
@@ -245,18 +285,7 @@ def main():
     for i, e in alt.items():
         if i not in dienste and e.get('status') != 'offen':
             eintraege.append(e)
-    eintraege.sort(key=lambda e: (e['status'] != 'offen', -e['punkte']))
-    # eine Zeile je Eintrag: kleine Datei, gut lesbare Änderungen im Git
-    kopf = json.dumps({'stand': datetime.date.today().isoformat(), 'quelle': 'GovData (ckan.govdata.de)', 'datensaetze': gesamt, 'dienste': len(dienste)}, ensure_ascii=False)[:-1]
-    datei.write_text(kopf + ', "eintraege": [\n' + ',\n'.join(json.dumps(e, ensure_ascii=False, separators=(',', ':')) for e in eintraege) + '\n]}\n')
-    offen = [e for e in eintraege if e['status'] == 'offen' and e['punkte'] > 0]
-    z = [f'# Warteschlange offener Daten\n\nErzeugt von `tools/entdeckung/suche.py` am {datetime.date.today().isoformat()} aus GovData: {gesamt} Datensätze mit abfragbarem Dienst, {len(dienste)} Dienste, {len(eintraege)} mit erkanntem Thema, davon {len(offen)} offen und verwertbar.',
-         '\nStatus: ' + ', '.join(f'{s}: {sum(1 for e in eintraege if e["status"] == s)}' for s in sorted({e["status"] for e in eintraege})),
-         '\n## Die obersten 60\n', '| Punkte | Thema | Land/Kreis | Titel | Herausgeber | Art | Lizenz |', '|---:|---|---|---|---|---|---|']
-    for e in offen[:60]:
-        z.append(f"| {e['punkte']} | {', '.join(e['themen'])} | {e['land'] or '?'}{' ' + e['kreis'] if e['kreis'] and e['ebene'] not in ('Land', 'Bund') else ''} | {(e['titel'] or '').replace('|', '/')[:70]}{f" (+{e['datensaetze'] - 1} weitere)" if e['datensaetze'] > 1 else ''} | {(e['namensnennung'] or e['herausgeber'] or '').replace('|', '/')[:45]} | {'/'.join(e['arten'])} | {e['lizenz']} |")
-    (ZIEL / 'warteschlange.md').write_text('\n'.join(z) + '\n')
-    print(f'{len(eintraege)} Einträge, {len(offen)} offen', file=sys.stderr)
+    schreiben(datei, eintraege, gesamt, len(dienste))
 
 
 if __name__ == '__main__':

@@ -104,3 +104,7 @@ Seit 18. Dezember 2026 (Wunsch des Nutzers: „Mach alles eigenständig weiter�
 ## Zusagen statt Einzeltests (20. Dezember 2026)
 
 Auf Wunsch des Nutzers nach dem Blick auf Anthropics Forschungsprojekt Rattle (eine Programmiersprache mit bewiesenen Verträgen je Funktion; für dieses Projekt ungeeignet: nur x86-64-Linux, ausdrücklich „Research preview“, kein Weg in Browser oder Cloudflare). Übernommen ist die Idee: feste Zusagen, die für alle Schnittstellen zugleich gelten, in `test/zusagen.test.mjs`. Der Test schaltet `fetch` ab, damit fremde Dienste die Prüfung nicht beeinflussen. Beim ersten Lauf gefunden und behoben: Kreisprofile (`v1/kreis/{ags}`) nannten die Lizenz nur als englisches Feld `license`, jetzt auch `lizenz`; `v1/fahrraddiebstahl` nannte außerhalb Berlins keine Quelle.
+
+## Agenten und Wochenlauf (24. Dezember 2026)
+
+Bestand, Bewertung und Plan in `docs/analyse/agenten-2026-12.md`. Geplante Aufgaben in der Arbeitssitzung: Bauer täglich 03:17 (`docs/entdeckung/bauer.md`, beginnt mit dem Wächter), Blog täglich 07:43 (`docs/blog-stil.md`), Wochenbericht montags (`docs/wochenbericht.md`). Erzeugte Berichte: `docs/analyse/waechter.md`, `aufrufe.md`, `wochenbericht.md`.

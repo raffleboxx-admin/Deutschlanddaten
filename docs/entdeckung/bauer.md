@@ -5,11 +5,20 @@ Eingerichtet am 14. Dezember 2026 auf Wunsch des Nutzers: Ein Sucher findet offe
 - **Sucher:** `python3 tools/entdeckung/suche.py` liest GovData (Kataloge von Bund, Ländern, Kommunen und GDI-DE) und schreibt `docs/entdeckung/warteschlange.json` und `warteschlange.md`. Einträge behalten ihren Status über Läufe hinweg. Läuft zu Beginn jedes Bauer-Laufs, wenn der Stand der Schlange älter als 7 Tage ist.
 - **Bauer:** eine geplante Aufgabe startet regelmäßig eine neue Sitzung mit dem Auftrag, diese Datei zu befolgen.
 
+## Zuerst der Wächter (seit 24. Dezember 2026)
+
+Vor der Warteschlange: `node tools/pruefung/waechter.mjs`. Er prüft 12 Schnittstellen in den 16 Landeshauptstädten gegen die letzte Abdeckungsprüfung und schreibt `docs/analyse/waechter.md` und `waechter.json` (seit wann etwas ausfällt). Grund: Am 24. Dezember fielen 21 von 145 Stichproben aus, ohne dass es jemand bemerkt hätte (`docs/analyse/agenten-2026-12.md`).
+
+- Fällt etwas zum ersten Mal aus: nur vermerken. Meist ist es der Dienst des Landes.
+- Fällt dieselbe Kombination an drei Läufen hintereinander aus: Ursache suchen (Dienst von Hand abfragen, Adresse oder Ebenen geändert?) und beheben. Das zählt als einer der drei Einträge des Laufs und geht vor.
+- Die Meldung am Ende nennt die Zahl der Ausfälle und was länger als drei Tage ausfällt.
+
 ## Ablauf eines Bauer-Laufs
 
 1. `CLAUDE.md` lesen, dann diese Datei. Zweig auf `origin/main` bringen (`git fetch origin main && git merge --ff-only origin/main`, sonst neu von `origin/main`).
 2. Ist `stand` in `warteschlange.json` älter als 7 Tage: `python3 tools/entdeckung/suche.py`.
-3. Die obersten **höchstens 3** Einträge mit `status: offen` und `punkte > 0` nehmen. Je Eintrag:
+3. Die obersten **höchstens 3** Einträge mit `status: offen` und `punkte > 0` nehmen. Die Punkte gewichten seit 24. Dezember 2026, in wie vielen Blickwinkeln der Nutzer (`BLICKWINKEL` in `tools/pruefung/abdeckung.mjs`) ein Thema vorkommt; nach einer neuen Abdeckungsprüfung `python3 tools/entdeckung/suche.py --nur-bewerten`. Frage vor jedem Einbau: Beantwortet das eine Frage, die jemand an seiner Adresse stellt? Wenn nicht, zurückstellen, auch wenn der Dienst funktioniert. Je Eintrag:
+   - Ist der Rechner des Dienstes gar nicht erreichbar (Verbindung bricht ab, auch andere Dienste desselben Rechners fallen aus): Eintrag **offen** lassen, in `notiz` Datum und „nicht erreichbar“ ergänzen und den nächsten Eintrag nehmen. Erst nach drei solchen Läufen `zurückgestellt`.
    - Dienst selbst prüfen: GetCapabilities, eine Abfrage am Punkt (WMS GetFeatureInfo, WFS GetFeature mit kleiner BBOX, OGC API items) an zwei Orten im Gebiet. Antwortet der Dienst nicht oder liefert nichts Brauchbares: `status: zurückgestellt`, `notiz` mit Grund.
    - Lizenz im Metadatensatz (GDI-DE-Katalog, `gmd:otherConstraints`) oder in den Capabilities wörtlich prüfen. Zulässig nach den Regeln in `CLAUDE.md` (offen, CC BY ohne Version, Klasse „nur nicht kommerziell“ mit allem, was dazugehört). Sonst `status: abgelehnt`, `notiz` mit Wortlaut.
    - Personennamen und Kontaktdaten in den Feldern nie ausgeben.
