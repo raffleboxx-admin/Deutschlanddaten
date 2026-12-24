@@ -182,6 +182,13 @@ const ort = await import('../functions/api/v1/ort.js');
   mz = await mobilfunkZelle(mmeta, 3.0, 55.5, blade); assert.ok(!mz.in_den_daten && mz.hinweis_zelle, 'Mobilfunk: außerhalb');
   { const oo = await (await ort.onRequestGet(ctx('/api/v1/ort?lat=53.553&lon=9.9925'))).json(); assert.ok(oo.mobilfunk && oo.mobilfunk.in_den_daten, 'v1/ort ohne Block mobilfunk'); }
   // Gemeinden: Werte am 10. Dezember 2026 in den Tabellen der Regionalstatistik abgelesen
+  { const gl = await import('../lib/gemeinde.js'), meta = { felder: [{ id: 'hebesatz_gewerbesteuer', name: 'Hebesatz Gewerbesteuer', einheit: '%', zeit: '2023' }], vergleich: { hinweis: 'h', hebesatz_gewerbesteuer: { deutschland: { median: 380, gemeinden: 10746, einwohner_gewichtet: 411 }, land: { '09': { median: 350, gemeinden: 2000, einwohner_gewichtet: 400 } } } } };
+    const liste = [300, 350, 400, null].map((w, i) => ({ ags: '0917411' + i, name: 'G' + i, werte: { hebesatz_gewerbesteuer: w } })), a = gl.aufbereiten(liste[0], meta, liste).werte.hebesatz_gewerbesteuer;
+    assert.deepEqual(a.vergleich.kreis, { median: 350, gemeinden: 3 }); assert.equal(a.vergleich.land.name, 'Bayern'); assert.equal(a.vergleich.deutschland.median, 380);
+    assert.equal(gl.aufbereiten(liste[0], meta, liste.slice(0, 2)).werte.hebesatz_gewerbesteuer.vergleich.kreis, null, 'Kreis-Median erst ab drei Gemeinden');
+    assert.equal(gl.aufbereiten(liste[3], meta, liste).werte.hebesatz_gewerbesteuer.vergleich, undefined, 'ohne Wert kein Vergleich');
+    const an = (await import('../public/app/antwort.js')).ANTWORT.gemeinde.lies({ gefunden: true, name: 'G0', werte: gl.aufbereiten(liste[0], meta, liste).werte }, 'Hebesatz Gewerbesteuer');
+    assert.match(an.t, /im Kreis 350 %, in Bayern 350 %, in Deutschland 380 %/); }
   const gmm = await import('../functions/api/v1/gemeinde.js'), gml = await import('../functions/api/v1/gemeinden.js'), gmj = async (q) => (await gmm.onRequestGet(ctx('/api/v1/gemeinde?' + q))).json();
   let gm = await gmj('lat=49.467&lon=7.167'); assert.ok(gm.gefunden && gm.ags === '10046117' && gm.name === 'St. Wendel' && gm.werte.einwohner.wert === 25365 && gm.werte.einwohner.zeit === '31.12.2025' && gm.werte.hebesatz_gewerbesteuer.wert === 450 && gm.werte.hebesatz_grundsteuer_b.wert === 400 && gm.werte.einwohner_je_km2.wert === 223 && gm.lizenz === 'dl-de/by-2-0', 'Gemeinde St. Wendel');
   gm = await gmj('lat=53.553&lon=9.9925'); assert.ok(gm.ags === '02000000' && gm.werte.einwohner.wert === 1869473 && gm.werte.hebesatz_gewerbesteuer.wert === 470, 'Gemeinde Hamburg');
