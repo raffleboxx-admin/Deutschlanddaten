@@ -1,7 +1,7 @@
 <!-- erzeugt von tools/pruefung/waechter.mjs am 2026-12-25; nicht von Hand ändern -->
 # Wächter: Ausfälle der Länderdienste
 
-Stand 2026-12-25. Geprüft: 145 Kombinationen aus Land und Thema (Landeshauptstadt, 12 Schnittstellen), die bei der Abdeckungsprüfung vom 2026-12-21 antworteten. Ausgefallen: 21.
+Stand 2026-12-25. Geprüft: 145 Kombinationen aus Land und Thema (Landeshauptstadt, 12 Schnittstellen), die bei der Abdeckungsprüfung vom 2026-12-21 antworteten. Ausgefallen: 20.
 
 | Land | Thema | fällt aus seit | Meldung |
 |---|---|---|---|
@@ -24,7 +24,6 @@ Stand 2026-12-25. Geprüft: 145 Kombinationen aus Land und Thema (Landeshauptsta
 | NW | Erdwärme, Wärmeplanung | 24.12.2026 | Der Dienst der Stadt antwortet gerade nicht. |
 | SH | Bebauungsplan | 24.12.2026 | Der Dienst des Landes für Bebauungspläne antwortet gerade nicht. |
 | ST | Bodenkarte des Landes | 24.12.2026 | Der Bodenkartendienst des Landes antwortet gerade nicht. |
-| ST | Flurstück | 24.12.2026 | Der Katasterdienst des Landes antwortet gerade nicht. |
 | ST | Erdwärme, Wärmeplanung | 24.12.2026 | Der Dienst der Stadt antwortet gerade nicht. |
 
 Ein Ausfall heißt: Die Schnittstelle der Seite liefert für diesen Ort nicht mehr, was sie bei der letzten Abdeckungsprüfung lieferte, auch nicht im zweiten Versuch. Ursache ist meist der Dienst des Landes. Fällt etwas länger als sieben Tage aus, gehört es in den Wochenbericht.
