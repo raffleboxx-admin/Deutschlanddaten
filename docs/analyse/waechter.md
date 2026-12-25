@@ -1,7 +1,7 @@
-<!-- erzeugt von tools/pruefung/waechter.mjs am 2026-12-24; nicht von Hand ändern -->
+<!-- erzeugt von tools/pruefung/waechter.mjs am 2026-12-25; nicht von Hand ändern -->
 # Wächter: Ausfälle der Länderdienste
 
-Stand 2026-12-24. Geprüft: 145 Kombinationen aus Land und Thema (Landeshauptstadt, 12 Schnittstellen), die bei der Abdeckungsprüfung vom 2026-12-21 antworteten. Ausgefallen: 21.
+Stand 2026-12-25. Geprüft: 145 Kombinationen aus Land und Thema (Landeshauptstadt, 12 Schnittstellen), die bei der Abdeckungsprüfung vom 2026-12-21 antworteten. Ausgefallen: 21.
 
 | Land | Thema | fällt aus seit | Meldung |
 |---|---|---|---|

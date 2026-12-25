@@ -1,8 +1,8 @@
 # Warteschlange offener Daten
 
-Erzeugt von `tools/entdeckung/suche.py` am 2026-12-24 aus GovData: 34896 Datensätze mit abfragbarem Dienst, 2639 Dienste, 1803 mit erkanntem Thema, davon 1629 offen und verwertbar.
+Erzeugt von `tools/entdeckung/suche.py` am 2026-12-25 aus GovData: 34896 Datensätze mit abfragbarem Dienst, 2639 Dienste, 1803 mit erkanntem Thema, davon 1626 offen und verwertbar.
 
-Status: eingebaut: 14, offen: 1771, zurückgestellt: 18
+Status: eingebaut: 15, offen: 1768, zurückgestellt: 20
 
 ## Die obersten 60
 
@@ -14,9 +14,6 @@ Status: eingebaut: 14, offen: 1771, zurückgestellt: 18
 | 37 | grundwasser | NW | IS HK 50 DS - Informationssystem Hydrogeologische Karte von Nordrhein- | ISHK50DS @Geologischer Dienst NRW, [Jahr | WFS | Lücke grundwasser in NW, 3 Blickwinkel |
 | 37 | grundwasser | NW | IS HK 100 DS - Informationssystem Hydrogeologische Karte von Nordrhein | ISGK100DS@Geologischer Dienst NRW, [Jahr | WFS | Lücke grundwasser in NW, 3 Blickwinkel |
 | 34 | energie, regionalplan | NW | Standorte der erneuerbaren Energien und Stromerzeugenden Anlagen NRW | Mobilithek | WFS | Lücke regionalplan in NW, 2 Blickwinkel |
-| 31 | bebauungsplan, regionalplan | BY | Lärmschutzbereich zur Lenkung der Bauleitplanung | Datenquelle: Bayerisches Staatsministeri | WMS | Lücke bebauungsplan in BY, 3 Blickwinkel |
-| 30 | altlasten, neu:naturschutz | BB | WF 2100 Wald auf erosionsgefährdetem Standort (+2 weitere) | Landesbetrieb Forst Brandenburg | WMS | Lücke altlasten in BB, 2 Blickwinkel; neues Thema naturschutz |
-| 30 | grundwasser | HE | Grundwassermessstellen | Open Data Hessen | WFS | Lücke grundwasser in HE, 3 Blickwinkel |
 | 30 | bebauungsplan | HE | Bauleitplanübersicht der Stadt Bad Salzuflen | Open.NRW | WMS/WFS | Lücke bebauungsplan in HE, 3 Blickwinkel |
 | 28 | neu:oepnv, sharing | SH | CarSharing in Kiel und Umgebung | © Landeshauptstadt Kiel, Amt für Bauordn | GeoJSON | neues Thema oepnv; Lücke sharing in SH, 1 Blickwinkel |
 | 28 | neu:oepnv, parken | SH | "Umsteiger"-Fahrradparkhaus in Kiel | © Landeshauptstadt Kiel, Amt für Bauordn | GeoJSON | neues Thema oepnv; Lücke parken in SH, 1 Blickwinkel |
@@ -68,3 +65,6 @@ Status: eingebaut: 14, offen: 1771, zurückgestellt: 18
 | 20 | bebauungsplan, flurstueck, regionalplan | BW 08326 | V - Goldener Bühl, St. Georgener Straße im Bereich der Flurstücke 965_ (+1 weitere) | Datengrundlage: Stadt Villingen-Schwenni | WFS/WMS | Lücke bebauungsplan in BW (nur Gemeinde), 3 Blickwinkel |
 | 19 | satzungen | NW 05158 | Erhaltungssatzungen Stadt Haan (+1 weitere) | Quelle: © Stadt Haan, 2021 | WMS/WFS | Lücke satzungen in NW (nur Gemeinde), 1 Blickwinkel |
 | 19 | baeume | NW 05315 | Baumkataster Köln Fortlaufend aktualisiert | Open.NRW | WFS/WMS | Lücke baeume in NW (nur Kreis), 1 Blickwinkel |
+| 19 | bebauungsplan, satzungen, zaehlstellen | NW 05162 | Bauleitpläne der Stadt Kaarst | Open.NRW | WFS/WMS | Lücke satzungen in NW (nur Gemeinde), 1 Blickwinkel |
+| 19 | baeume | NW 05515 | Digitales Baumkataster Münster | Stadt Münster | WFS/WMS/GeoJSON | Lücke baeume in NW (nur Kreis), 1 Blickwinkel |
+| 19 | satzungen | NW 05158 | Gestaltungssatzungen Stadt Hilden | Quelle: © Stadt Hilden, 2019 | WFS | Lücke satzungen in NW (nur Gemeinde), 1 Blickwinkel |
