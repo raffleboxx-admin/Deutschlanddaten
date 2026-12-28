@@ -79,7 +79,8 @@ export const QUELLEN = {
 async function lade(kz, heute, ctx) {
   const q = QUELLEN[kz]; let d, stand;
   if (q.datei) { if (!ctx || !ctx.env || !ctx.env.ASSETS) throw new Error('ohne Dateien'); const a = await asset(ctx, q.datei); d = { features: a[q.liste] }; stand = a.meta.abruf; }
-  else { const teile = await Promise.all([].concat(q.url).map(async (u) => { const res = await fetch(u, { cf: { cacheTtl: 900, cacheEverything: true } });
+  else { const teile = await Promise.all([].concat(q.url).map(async (u) => { // Zeitgrenze je Quelle (28. Dezember 2026): Ohne sie hielt ein einziger Dienst, der nicht antwortet (Hamburg sperrte Zugriffe), die ganze Antwort und damit v1/ort rund 39 s auf.
+      const res = await fetch(u, { cf: { cacheTtlByStatus: { '200-299': 900, '300-599': 0 }, cacheEverything: true }, signal: AbortSignal.timeout(6000) });
       if (!res.ok) throw new Error('HTTP ' + res.status); const j = await res.json(); return Array.isArray(j) ? j : j.features || []; })); // Dortmund liefert eine Liste von Datensätzen, die übrigen GeoJSON
     d = { features: teile.flat() }; }
   const out = []; let i = 0;
