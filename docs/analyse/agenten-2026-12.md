@@ -61,3 +61,12 @@ Was kein Agent leisten kann: die eigene Domain, die Search Console, die Bindung 
 3. Eigene Domain. `pages.dev` und der Name, der zum BKG führt, erschweren das Finden.
 4. Takt von Bauer und Blog: entschieden vom Nutzer am 24. Dezember 2026 („Dann mach das so“). Der Bauer läuft montags, mittwochs und freitags um 03:17, der Blog dienstags und freitags um 07:43. Der Wächter läuft deshalb täglich im Daten-Workflow (Lauf am Morgen) und zusätzlich am Anfang jedes Bauer-Laufs.
 5. Förderantrag (NLnet-Frist 3. Januar 2027, `docs/foerderung/antrag-2026-12.md`) und Einträge in API-Verzeichnisse.
+
+## 6. Nachtrag 28. Dezember 2026: Der Wächter misst aus den USA
+
+Die Ausfälle seit 24. Dezember (Hamburg, Bremen, Nordrhein-Westfalen, Sachsen-Anhalt, seit 27.12. auch Niedersachsen) sind sehr wahrscheinlich keine Ausfälle der Dienste. [M] Am 28.12. waren von der Arbeitssitzung aus auch `www.hamburg.de` und `www.land.nrw` nicht erreichbar, `geoportal.hessen.de` schon. Cloudflare beantwortete die Anfragen der Sitzung von den Standorten IAD und ORD in den USA (`/cdn-cgi/trace`) und fragt die Länder dann von dort ab; die Rechner von GitHub, auf denen Wächter und Abdeckungsprüfung täglich laufen, stehen ebenfalls in den USA. [E] Die Länder sperren seit Heiligabend offenbar Zugriffe aus dem Ausland. Für Besucher aus Deutschland, die Cloudflare von einem deutschen Standort bedient, kann alles funktionieren; prüfen lässt sich das nur von einem Anschluss in Deutschland.
+
+Folgen und was geändert wurde (1.197.3):
+- Wächter und Abdeckungsprüfung halten den Messort fest (`messort` in `waechter.json` und `abdeckung.json`); der Wächter schreibt bei einem Messort außerhalb Deutschlands eine Warnung über die Liste.
+- Die Abdeckungsprüfung übernimmt für jeden neuen Fehler, wo der letzte Stand eine Antwort hatte, den letzten Stand (`uebernehmen()`, Feld `uebernommen`). Sonst hätte der Montagslauf die Sperren als Lücken in die Datenlage-Seite geschrieben.
+- Offen: eine Messung aus Deutschland. Möglichkeiten: der Nutzer öffnet eine Hamburger Adresse auf der Seite; oder ein Prüfrechner mit deutschem Standort. Beides liegt nicht bei der KI.
