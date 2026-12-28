@@ -1,6 +1,6 @@
 # Warteschlange offener Daten
 
-Erzeugt von `tools/entdeckung/suche.py` am 2026-12-25 aus GovData: 34896 Datensätze mit abfragbarem Dienst, 2639 Dienste, 1803 mit erkanntem Thema, davon 1626 offen und verwertbar.
+Erzeugt von `tools/entdeckung/suche.py` am 2026-12-28 aus GovData: 34896 Datensätze mit abfragbarem Dienst, 2639 Dienste, 1803 mit erkanntem Thema, davon 1626 offen und verwertbar.
 
 Status: eingebaut: 15, offen: 1768, zurückgestellt: 20
 
@@ -19,7 +19,6 @@ Status: eingebaut: 15, offen: 1768, zurückgestellt: 20
 | 28 | neu:oepnv, parken | SH | "Umsteiger"-Fahrradparkhaus in Kiel | © Landeshauptstadt Kiel, Amt für Bauordn | GeoJSON | neues Thema oepnv; Lücke parken in SH, 1 Blickwinkel |
 | 28 | bebauungsplan, neu:friedhof, regionalplan | BW 08326 | Wh - Neuer Friedhof - Heugasse / Wh_1999_2 | Datengrundlage: Stadt Villingen-Schwenni | WFS/WMS | Lücke bebauungsplan in BW (nur Gemeinde), 3 Blickwinkel; neues Thema friedhof |
 | 28 | denkmal | BY | INSPIRE Fachverwaltungsbehörde | Datenquellen:nBayerische Vermessungsverw | WMS | Lücke denkmal in BY, 2 Blickwinkel |
-| 28 | bebauungsplan, regionalplan | HE 06412 | INSPIRE Regionaler Flächennutzungsplan 2010 Regionalverband FrankfurtR (+1 weitere) | Open Data Hessen | WFS | Lücke bebauungsplan in HE (nur Kreis), 3 Blickwinkel; Lücke regionalplan in HE (nur Kreis) |
 | 28 | bebauungsplan | MV | Bebauungsplan Südöstlich der Schmiedegasse - Groß Kreutz (Havel) OT Sc | Quelle: © Gemeinde Groß Kreutz (Havel) d | WFS/WMS | Lücke bebauungsplan in MV, 3 Blickwinkel |
 | 26 | waerme | SN | Geothermische Entzugsleistung in W/m: 2400 Betriebsstunden - bis 130m  (+5 weitere) | Quelle: Sächsisches Landesamt für Umwelt | WMS | Lücke waerme in SN, 3 Blickwinkel |
 | 26 | bebauungsplan | SH | Planwerk der Gebietskörperschaft Schleswig-Holstein | Ministerium für Inneres, Kommunales, Woh | WMS | Lücke bebauungsplan in SH, 3 Blickwinkel |
@@ -36,7 +35,6 @@ Status: eingebaut: 15, offen: 1768, zurückgestellt: 20
 | 25 | energie, regionalplan | BB | Sachlicher Teilregionalplan Windenergienutzung 2027 der Region Havella | Quelle: © Regionale Planungsgemeinschaft | WFS/WMS | Lücke regionalplan in BB, 2 Blickwinkel |
 | 25 | regionalplan | BB | Sachlicher Teilplan Grundfunktionale Schwerpunkte der Region Prignitz- | Quelle: © Regionale Planungsgemeinschaft | WFS/WMS | Lücke regionalplan in BB, 2 Blickwinkel |
 | 25 | regionalplan | BB | Sachlicher Teilregionalplan Grundfunktionale Schwerpunkte der Region H | Quelle: © Regionale Planungsgemeinschaft | WFS/WMS | Lücke regionalplan in BB, 2 Blickwinkel |
-| 25 | bebauungsplan, regionalplan | HE 06412 | Regionaler Flächennutzungsplan (RegFNP) 2010, Beikarte 2, Planstand 31 (+5 weitere) | Open Data Hessen | WMS | Lücke bebauungsplan in HE (nur Kreis), 3 Blickwinkel; Lücke regionalplan in HE (nur Kreis) |
 | 24 | haltestellen, krankenhaus, neu:oepnv, parken | NW 05114 | Verkehr Krefeld | Stadt Krefeld, Der Oberbürgermeister, Ve | GeoJSON | neues Thema oepnv; Lücke parken in NW (nur Kreis), 1 Blickwinkel |
 | 24 | sharing | BW | KVV.nextbike-Zone (+1 weitere) | Mobilithek | GeoJSON | Lücke sharing in BW, 1 Blickwinkel |
 | 24 | emissionen | BW | Luftqualität (Klimaanalyse) | Open Data Baden-Württemberg | WMS | Lücke emissionen in BW, 1 Blickwinkel |
@@ -63,8 +61,10 @@ Status: eingebaut: 15, offen: 1768, zurückgestellt: 20
 | 20 | bebauungsplan, regionalplan, schulen | BW 08326 | V - Mittlerer Steppach, ÄNDERUNG Sonderschule B / V_K_I_1_1975 | Datengrundlage: Stadt Villingen-Schwenni | WMS/WFS | Lücke bebauungsplan in BW (nur Gemeinde), 3 Blickwinkel |
 | 20 | bebauungsplan, parken, regionalplan | BW 08326 | V - Parkhaus Theater am Ring / V_E_V_14_1978 | Datengrundlage: Stadt Villingen-Schwenni | WFS/WMS | Lücke bebauungsplan in BW (nur Gemeinde), 3 Blickwinkel |
 | 20 | bebauungsplan, flurstueck, regionalplan | BW 08326 | V - Goldener Bühl, St. Georgener Straße im Bereich der Flurstücke 965_ (+1 weitere) | Datengrundlage: Stadt Villingen-Schwenni | WFS/WMS | Lücke bebauungsplan in BW (nur Gemeinde), 3 Blickwinkel |
+| 19 | bebauungsplan, regionalplan | HE 06412 | INSPIRE Regionaler Flächennutzungsplan 2010 Regionalverband FrankfurtR (+1 weitere) | Open Data Hessen | WFS | Lücke bebauungsplan in HE (nur Kreis), 3 Blickwinkel |
 | 19 | satzungen | NW 05158 | Erhaltungssatzungen Stadt Haan (+1 weitere) | Quelle: © Stadt Haan, 2021 | WMS/WFS | Lücke satzungen in NW (nur Gemeinde), 1 Blickwinkel |
 | 19 | baeume | NW 05315 | Baumkataster Köln Fortlaufend aktualisiert | Open.NRW | WFS/WMS | Lücke baeume in NW (nur Kreis), 1 Blickwinkel |
 | 19 | bebauungsplan, satzungen, zaehlstellen | NW 05162 | Bauleitpläne der Stadt Kaarst | Open.NRW | WFS/WMS | Lücke satzungen in NW (nur Gemeinde), 1 Blickwinkel |
 | 19 | baeume | NW 05515 | Digitales Baumkataster Münster | Stadt Münster | WFS/WMS/GeoJSON | Lücke baeume in NW (nur Kreis), 1 Blickwinkel |
 | 19 | satzungen | NW 05158 | Gestaltungssatzungen Stadt Hilden | Quelle: © Stadt Hilden, 2019 | WFS | Lücke satzungen in NW (nur Gemeinde), 1 Blickwinkel |
+| 19 | satzungen | NW 05315 | Soziale Erhaltungssatzungen Köln (+1 weitere) | Open.NRW | WFS/WMS/JSON | Lücke satzungen in NW (nur Kreis), 1 Blickwinkel |
