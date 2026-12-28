@@ -1,11 +1,11 @@
-<!-- erzeugt von tools/pruefung/abdeckung.mjs am 2026-12-21; nicht von Hand ändern -->
+<!-- erzeugt von tools/pruefung/abdeckung.mjs am 2026-12-28; nicht von Hand ändern -->
 ## Land und Thema
 
 | Thema | SH | HH | NI | HB | NW | HE | RP | BW | BY | SL | BE | BB | MV | SN | ST | TH | Länder mit Daten |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | **Grundstück und Planung** | | | | | | | | | | | | | | | | | |
 | Bodenrichtwert | – | ✓ | ✓ | – | ✓ | ✓ | ○/✓ | – | – | – | ✓ | ✓ | ✓/○ | ✓ | ✓ | ✓ | 11 |
-| Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | – | – | – | ✓/○ | – | – | – | – | – | – | – | – | – | – | – | 1 |
+| Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | – | – | – | ○ | – | – | – | – | – | – | – | – | – | – | – | 1 |
 | Wohnlage nach Mietspiegel | – | ✓ | – | – | – | – | – | – | – | – | ○/✓ | – | – | – | – | – | 2 |
 | **Bau und Aufträge** | | | | | | | | | | | | | | | | | |
 | Freiflächen-Solar: Vorprüfung der Fläche | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 16 |
@@ -13,7 +13,7 @@
 | Landtagswahlkreis und Abgeordnete | ✓ | ✓ | – | ✓ | – | – | – | – | – | ✓ | ✓ | – | – | ✓ | ✓ | – | 7 |
 | Bundestagswahlkreis und Abgeordnete | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 16 |
 | **Grundstück und Planung** | | | | | | | | | | | | | | | | | |
-| Flächennutzungsplan | ○ | – | – | – | – | – | – | – | – | – | – | – | ✓ | – | – | – | 2 |
+| Flächennutzungsplan | – | ✗ | – | – | ✗ | – | – | – | – | – | – | – | ✓ | – | ✗/– | – | 1 |
 | **Bau und Aufträge** | | | | | | | | | | | | | | | | | |
 | Rechenzentrum: Vorprüfung des Standorts | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 16 |
 | **Wohnen und Umfeld** | | | | | | | | | | | | | | | | | |
@@ -34,7 +34,7 @@
 | Altlasten | – | – | ○/✓ | – | – | – | – | – | – | – | – | – | – | – | – | – | 1 |
 | Wasserschutz- und Überschwemmungsgebiet | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 16 |
 | Erdwärme, Wärmeplanung | ○ | ✓ | ✓ | ✓ | ✓ | – | ✓ | – | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | – | 11 |
-| Regionalplan | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ✓ | ✓/○ | ○ | ○ | ○ | ○ | ○/✓ | ○ | ○ | 16 |
+| Regionalplan | ○ | ○ | ○ | ○ | ○ | ✓ | ○ | ✓ | ✓/○ | ○ | ○ | ○ | ○ | ○/✓ | ○ | ○ | 16 |
 | Solarpotenzial Dach | – | ✓ | – | – | ✓/○ | – | – | – | – | – | – | – | – | – | – | – | 2 |
 | Geologie (Bund, 1:250.000) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 16 |
 | Hochwassergefahrenfläche | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 16 |
@@ -44,14 +44,14 @@
 | Industriebetriebe mit Emissionen (PRTR) | ✓ | ✓/○ | ✓/○ | ✓ | ✓/○ | ✓ | ✓/○ | ○ | ✓/○ | ✓/○ | ✓ | ○ | ○ | ✓/○ | ○/✓ | ✓/○ | 16 |
 | Klima 1991–2020 und Bodenfrost | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 16 |
 | Grünflächen und Wald in der Nähe | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 16 |
-| Stadtklima (Wärmebelastung Tag und Nacht) | – | ✓ | – | – | ✓ | – | – | – | – | – | ✓ | – | – | – | – | – | 3 |
+| Stadtklima (Wärmebelastung Tag und Nacht) | – | ✓ | – | – | ✓ | –/✗ | – | – | – | – | ✓ | – | – | – | – | – | 3 |
 | Lärm Schiene | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 16 |
 | Lärm Straße | – | ✓ | ✓ | –/✓ | ✓ | ✓ | – | – | ✓ | ✓ | ✓ | ✓ | – | ✓ | – | ✓ | 10,5 |
 | Straßenbäume | – | ✓ | – | – | – | – | – | – | – | – | ✓ | – | – | – | – | – | 2 |
 | Waldbrand- und Graslandfeuergefahr | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 16 |
 | Pollen und UV | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 16 |
 | **Bau und Aufträge** | | | | | | | | | | | | | | | | | |
-| Baustellen des Landes | ✓ | ✓ | – | – | – | – | – | ✓ | ✓/– | – | ✓ | ✓ | – | ✓ | – | – | 6,5 |
+| Baustellen des Landes | ✓ | ✓ | – | – | – | – | ✗/– | ✓ | ✓/– | – | ✓ | ✓ | ✗/– | ✓ | – | – | 6,5 |
 | Zwangsversteigerung (Verweis) | ✓ | ✓ | ✓ | ○/✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ○/✓ | ✓ | 16 |
 | Freie Gewerbeflächen und Leerstand (offene Börsen) | – | – | – | – | – | – | – | – | – | ✓/○ | – | – | – | – | – | – | 1 |
 | Ausschreibungen 50 km | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 16 |
@@ -90,7 +90,7 @@
 | Mieter und Umziehende | Wie laut ist es, was gibt es in der Nähe, wie komme ich weg, wie schnell ist das Netz? | 70 % | 83 % | 80 % | 78 % | 83 % | 78 % | 73 % | 78 % | 80 % | 78 % | 98 % | 80 % | 73 % | 80 % | 73 % | 78 % | **80 %** |
 | Bauunternehmen | Wo gibt es Aufträge, kann ich morgen arbeiten, was steckt im Boden, wie komme ich hin? | 69 % | 81 % | 78 % | 63 % | 69 % | 50 % | 75 % | 78 % | 59 % | 63 % | 75 % | 81 % | 59 % | 72 % | 66 % | 63 % | **69 %** |
 | Architekten und Planungsbüros | Was gilt planungsrechtlich, welche Satzungen, welcher Baugrund, welche Wassergefahr? | 69 % | 92 % | 85 % | 69 % | 85 % | 54 % | 85 % | 65 % | 54 % | 69 % | 92 % | 92 % | 54 % | 65 % | 69 % | 62 % | **72 %** |
-| Energieberater und Installateure | Geht Erdwärme, gibt es ein Wärmenetz, wie alt und wie beheizt sind die Gebäude? | 75 % | 92 % | 83 % | 67 % | 83 % | 67 % | 83 % | 67 % | 75 % | 75 % | 83 % | 83 % | 67 % | 67 % | 75 % | 67 % | **76 %** |
+| Energieberater und Installateure | Geht Erdwärme, gibt es ein Wärmenetz, wie alt und wie beheizt sind die Gebäude? | 67 % | 92 % | 83 % | 67 % | 83 % | 67 % | 83 % | 67 % | 75 % | 75 % | 83 % | 83 % | 67 % | 67 % | 75 % | 67 % | **76 %** |
 | Redaktionen und Kommunen | Wie steht die Gemeinde da, wo wird gebaut und vergeben, wo passieren Unfälle? | 88 % | 88 % | 75 % | 81 % | 75 % | 75 % | 75 % | 88 % | 81 % | 88 % | 88 % | 81 % | 75 % | 88 % | 81 % | 75 % | **80 %** |
 
 Prozent = Anteil der Themen des Blickwinkels, zu denen an den zwei geprüften Orten des Landes Daten vorliegen (✓ oder ○); „gesamt“ gewichtet die Länder nach Einwohnern.
@@ -103,17 +103,17 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | 2 | Freie Gewerbeflächen und Leerstand (offene Börsen) | 30 von 32 | SH, HH, NI, HB, NW, HE, RP, BW, BY, BE, BB, MV, SN, ST, TH | 82,6 | Bauunternehmen, Redaktionen und Kommunen | 165 |
 | 3 | Altlasten | 30 von 32 | SH, HH, HB, NW, HE, RP, BW, BY, SL, BE, BB, MV, SN, ST, TH | 75,6 | Hauskäufer und Eigentümer, Bauunternehmen | 151 |
 | 4 | Bebauungsplan | 12 von 32 | NI, HE, BW (teils), BY, SL, SN (teils), ST | 38,3 | Hauskäufer und Eigentümer, Bauunternehmen, Architekten und Planungsbüros | 115 |
-| 5 | Baustellen des Landes | 19 von 32 | NI, HB, NW, HE, RP, BY (teils), SL, MV, ST, TH | 50,6 | Bauunternehmen, Redaktionen und Kommunen | 101 |
+| 5 | Baustellen des Landes | 17 von 32 | NI, HB, NW, HE, RP (teils), BY (teils), SL, MV (teils), ST, TH | 47,7 | Bauunternehmen, Redaktionen und Kommunen | 95 |
 | 6 | Fahrraddiebstahl im Planungsraum (Berlin) | 30 von 32 | SH, HH, NI, HB, NW, HE, RP, BW, BY, SL, BB, MV, SN, ST, TH | 79,9 | Mieter und Umziehende | 80 |
-| 7 | Flächennutzungsplan | 28 von 32 | HH, NI, HB, NW, HE, RP, BW, BY, SL, BE, BB, SN, ST, TH | 79,0 | Energieberater und Installateure | 79 |
-| 8 | Wohnlage nach Mietspiegel | 28 von 32 | SH, NI, HB, NW, HE, RP, BW, BY, SL, BB, MV, SN, ST, TH | 78,0 | Mieter und Umziehende | 78 |
-| 9 | Satzungen (Stellplatz, Baumschutz) | 28 von 32 | SH, NI, HB, NW, HE, RP, BW, BY, SL, BB, MV, SN, ST, TH | 78,0 | Architekten und Planungsbüros | 78 |
-| 10 | Straßenbäume | 28 von 32 | SH, NI, HB, NW, HE, RP, BW, BY, SL, BB, MV, SN, ST, TH | 78,0 | Mieter und Umziehende | 78 |
-| 11 | Erdwärme, Wärmeplanung | 10 von 32 | HE, BW, MV, SN, TH | 25,2 | Hauskäufer und Eigentümer, Architekten und Planungsbüros, Energieberater und Installateure | 76 |
-| 12 | Landtagswahlkreis und Abgeordnete | 18 von 32 | NI, NW, HE, RP, BW, BY, BB, MV, TH | 67,2 | Redaktionen und Kommunen | 67 |
-| 13 | Fahrradzählstellen (BW, München) | 29 von 32 | SH, HH, NI, HB, NW, HE, RP, BY (teils), SL, BE, BB, MV, SN, ST, TH | 65,7 | Redaktionen und Kommunen | 66 |
-| 14 | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | 30 von 32 | SH, HH, NI, HB, HE, RP, BW, BY, SL, BE, BB, MV, SN, ST, TH | 65,5 | Hauskäufer und Eigentümer | 66 |
-| 15 | Solarpotenzial Dach | 28 von 32 | SH, NI, HB, HE, RP, BW, BY, SL, BE, BB, MV, SN, ST, TH | 63,7 | Energieberater und Installateure | 64 |
+| 7 | Wohnlage nach Mietspiegel | 28 von 32 | SH, NI, HB, NW, HE, RP, BW, BY, SL, BB, MV, SN, ST, TH | 78,0 | Mieter und Umziehende | 78 |
+| 8 | Satzungen (Stellplatz, Baumschutz) | 28 von 32 | SH, NI, HB, NW, HE, RP, BW, BY, SL, BB, MV, SN, ST, TH | 78,0 | Architekten und Planungsbüros | 78 |
+| 9 | Straßenbäume | 28 von 32 | SH, NI, HB, NW, HE, RP, BW, BY, SL, BB, MV, SN, ST, TH | 78,0 | Mieter und Umziehende | 78 |
+| 10 | Erdwärme, Wärmeplanung | 10 von 32 | HE, BW, MV, SN, TH | 25,2 | Hauskäufer und Eigentümer, Architekten und Planungsbüros, Energieberater und Installateure | 76 |
+| 11 | Landtagswahlkreis und Abgeordnete | 18 von 32 | NI, NW, HE, RP, BW, BY, BB, MV, TH | 67,2 | Redaktionen und Kommunen | 67 |
+| 12 | Fahrradzählstellen (BW, München) | 29 von 32 | SH, HH, NI, HB, NW, HE, RP, BY (teils), SL, BE, BB, MV, SN, ST, TH | 65,7 | Redaktionen und Kommunen | 66 |
+| 13 | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | 30 von 32 | SH, HH, NI, HB, HE, RP, BW, BY, SL, BE, BB, MV, SN, ST, TH | 65,5 | Hauskäufer und Eigentümer | 66 |
+| 14 | Solarpotenzial Dach | 28 von 32 | SH, NI, HB, HE, RP, BW, BY, SL, BE, BB, MV, SN, ST, TH | 63,7 | Energieberater und Installateure | 64 |
+| 15 | Flächennutzungsplan | 25 von 32 | SH, NI, HB, HE, RP, BW, BY, SL, BE, BB, SN, ST (teils), TH | 61,0 | Energieberater und Installateure | 61 |
 | 16 | Verkehrsmeldungen (BW, HH) | 21 von 32 | NI (teils), NW, HE, RP, BY, SL, BE, BB, MV (teils), SN, ST (teils), TH | 60,9 | Bauunternehmen | 61 |
 | 17 | Denkmal | 12 von 32 | RP, BY, MV, SN, ST, TH | 27,2 | Hauskäufer und Eigentümer, Architekten und Planungsbüros | 54 |
 | 18 | Starkregen-Gefahrenkarte | 4 von 32 | BW, BY | 24,5 | Hauskäufer und Eigentümer, Architekten und Planungsbüros | 49 |
@@ -134,6 +134,7 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | SH | Kiel | Bodenrichtwert | – | Kein offener Dienst mit Lizenz gefunden. |
 | SH | Kiel | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
 | SH | Kiel | Wohnlage nach Mietspiegel | – | Wohnlagen und Mietspiegeldaten sind bisher für Berlin, Hamburg, Wuppertal, Bielefeld und Dortmund eingebunden. |
+| SH | Kiel | Flächennutzungsplan | – | Gerade nicht verfügbar. |
 | SH | Kiel | Fahrraddiebstahl im Planungsraum (Berlin) | – | Offene Daten zu Fahrraddiebstählen je Gebiet gibt es bislang nur für Berlin. |
 | SH | Kiel | Satzungen (Stellplatz, Baumschutz) | – | Für diesen Ort sind keine offenen Daten zu Sanierungs- und Erhaltungsgebieten eingebunden. Solche Satzungen erlassen die Gemeinden; eingebunden sind bisher die  |
 | SH | Kiel | Bodenkarte des Landes | ✗ | Der Bodenkartendienst des Landes antwortet gerade nicht. |
@@ -152,6 +153,7 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | SH | Heide | Bodenrichtwert | – | Kein offener Dienst mit Lizenz gefunden. |
 | SH | Heide | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
 | SH | Heide | Wohnlage nach Mietspiegel | – | Wohnlagen und Mietspiegeldaten sind bisher für Berlin, Hamburg, Wuppertal, Bielefeld und Dortmund eingebunden. |
+| SH | Heide | Flächennutzungsplan | – | Gerade nicht verfügbar. |
 | SH | Heide | Fahrraddiebstahl im Planungsraum (Berlin) | – | Offene Daten zu Fahrraddiebstählen je Gebiet gibt es bislang nur für Berlin. |
 | SH | Heide | Satzungen (Stellplatz, Baumschutz) | – | Für diesen Ort sind keine offenen Daten zu Sanierungs- und Erhaltungsgebieten eingebunden. Solche Satzungen erlassen die Gemeinden; eingebunden sind bisher die  |
 | SH | Heide | Bodenkarte des Landes | ✗ | Der Bodenkartendienst des Landes antwortet gerade nicht. |
@@ -168,7 +170,7 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | SH | Heide | Parkhäuser mit freien Plätzen (ParkAPI) | – | keine Anlage mit offener Lizenz im Umkreis |
 | SH | Heide | Leihräder (nextbike) | – | Kein nextbike-System in der Nähe. |
 | HH | Hamburg-Mitte | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
-| HH | Hamburg-Mitte | Flächennutzungsplan | – | Flächennutzungspläne gibt es offen am Punkt bisher nur für Schleswig-Holstein und Mecklenburg-Vorpommern. Auskunft gibt die Gemeinde (Bauamt). |
+| HH | Hamburg-Mitte | Flächennutzungsplan | ✗ | Zeitüberschreitung |
 | HH | Hamburg-Mitte | Fahrraddiebstahl im Planungsraum (Berlin) | – | Offene Daten zu Fahrraddiebstählen je Gebiet gibt es bislang nur für Berlin. |
 | HH | Hamburg-Mitte | Luftbild des Landes am Punkt | – | Für Hamburg gibt es hier kein offenes Luftbild; die Karte zeigt nur das Satellitenbild. |
 | HH | Hamburg-Mitte | Georisiken (Erdfall, Bergbau, Rutschung) | – | Hamburg: kein offener Dienst des Landes mit Punktabfrage und Lizenz gefunden. |
@@ -177,7 +179,7 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | HH | Hamburg-Mitte | Fahrradzählstellen (BW, München) | – | nur Baden-Württemberg und München |
 | HH | Hamburg-Mitte | Leihräder (nextbike) | – | Kein nextbike-System in der Nähe. |
 | HH | Bergedorf | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
-| HH | Bergedorf | Flächennutzungsplan | – | Flächennutzungspläne gibt es offen am Punkt bisher nur für Schleswig-Holstein und Mecklenburg-Vorpommern. Auskunft gibt die Gemeinde (Bauamt). |
+| HH | Bergedorf | Flächennutzungsplan | ✗ | Zeitüberschreitung |
 | HH | Bergedorf | Fahrraddiebstahl im Planungsraum (Berlin) | – | Offene Daten zu Fahrraddiebstählen je Gebiet gibt es bislang nur für Berlin. |
 | HH | Bergedorf | Luftbild des Landes am Punkt | – | Für Hamburg gibt es hier kein offenes Luftbild; die Karte zeigt nur das Satellitenbild. |
 | HH | Bergedorf | Georisiken (Erdfall, Bergbau, Rutschung) | – | Hamburg: kein offener Dienst des Landes mit Punktabfrage und Lizenz gefunden. |
@@ -255,7 +257,7 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | HB | Bremerhaven | Leihräder (nextbike) | – | Kein nextbike-System in der Nähe. |
 | NW | Düsseldorf | Wohnlage nach Mietspiegel | – | Wohnlagen und Mietspiegeldaten sind bisher für Berlin, Hamburg, Wuppertal, Bielefeld und Dortmund eingebunden. |
 | NW | Düsseldorf | Landtagswahlkreis und Abgeordnete | – | Die Grenzen der Landtagswahlkreise von Nordrhein-Westfalen gibt es nicht unter einer offenen Lizenz; den Wahlkreis kann die Seite deshalb nicht bestimmen. Im La |
-| NW | Düsseldorf | Flächennutzungsplan | – | Flächennutzungspläne gibt es offen am Punkt bisher nur für Schleswig-Holstein und Mecklenburg-Vorpommern. Auskunft gibt die Gemeinde (Bauamt). |
+| NW | Düsseldorf | Flächennutzungsplan | ✗ | Zeitüberschreitung |
 | NW | Düsseldorf | Fahrraddiebstahl im Planungsraum (Berlin) | – | Offene Daten zu Fahrraddiebstählen je Gebiet gibt es bislang nur für Berlin. |
 | NW | Düsseldorf | Satzungen (Stellplatz, Baumschutz) | – | Für diesen Ort sind keine offenen Daten zu Sanierungs- und Erhaltungsgebieten eingebunden. Solche Satzungen erlassen die Gemeinden; eingebunden sind bisher die  |
 | NW | Düsseldorf | Grundwasser-Flurabstand | – | Für dieses Land ist kein offener Dienst mit dem Flurabstand des Grundwassers eingebunden. Eingebunden sind Hamburg, Berlin, Brandenburg, Rheinland-Pfalz und Nie |
@@ -268,7 +270,7 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | NW | Düsseldorf | Hamburg: Tempo, Parkhäuser, WC | – | nur Hamburg |
 | NW | Schmallenberg | Wohnlage nach Mietspiegel | – | Wohnlagen und Mietspiegeldaten sind bisher für Berlin, Hamburg, Wuppertal, Bielefeld und Dortmund eingebunden. |
 | NW | Schmallenberg | Landtagswahlkreis und Abgeordnete | – | Die Grenzen der Landtagswahlkreise von Nordrhein-Westfalen gibt es nicht unter einer offenen Lizenz; den Wahlkreis kann die Seite deshalb nicht bestimmen. Im La |
-| NW | Schmallenberg | Flächennutzungsplan | – | Flächennutzungspläne gibt es offen am Punkt bisher nur für Schleswig-Holstein und Mecklenburg-Vorpommern. Auskunft gibt die Gemeinde (Bauamt). |
+| NW | Schmallenberg | Flächennutzungsplan | ✗ | Zeitüberschreitung |
 | NW | Schmallenberg | Fahrraddiebstahl im Planungsraum (Berlin) | – | Offene Daten zu Fahrraddiebstählen je Gebiet gibt es bislang nur für Berlin. |
 | NW | Schmallenberg | Satzungen (Stellplatz, Baumschutz) | – | Für diesen Ort sind keine offenen Daten zu Sanierungs- und Erhaltungsgebieten eingebunden. Solche Satzungen erlassen die Gemeinden; eingebunden sind bisher die  |
 | NW | Schmallenberg | Grundwasser-Flurabstand | – | Für dieses Land ist kein offener Dienst mit dem Flurabstand des Grundwassers eingebunden. Eingebunden sind Hamburg, Berlin, Brandenburg, Rheinland-Pfalz und Nie |
@@ -314,7 +316,7 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | HE | Alsfeld | Altlasten | – | Für dieses Land ist kein offener Dienst mit Altlasten eingebunden. Die Altlastenkataster führen meist die Kreise und kreisfreien Städte; Auskunft gibt die unter |
 | HE | Alsfeld | Erdwärme, Wärmeplanung | – | Für dieses Land ist kein Dienst zur Wärmeplanung eingebunden; eingebunden sind bisher die Wärmepläne von Hamburg, Berlin, Köln, Hamm, Wuppertal und Trier (für B |
 | HE | Alsfeld | Solarpotenzial Dach | – | Ein Solarpotenzial je Gebäude ist bisher nur für Hamburg und Nordrhein-Westfalen eingebunden. |
-| HE | Alsfeld | Stadtklima (Wärmebelastung Tag und Nacht) | – |  |
+| HE | Alsfeld | Stadtklima (Wärmebelastung Tag und Nacht) | ✗ | Die Klimaanalyse ist gerade nicht erreichbar. |
 | HE | Alsfeld | Straßenbäume | – | Ein offenes Baumkataster ist hier bisher nicht eingebunden (eingebunden: Hamburg, Berlin, Leipzig). |
 | HE | Alsfeld | Baustellen des Landes | – | Für Hessen gibt es keine offen lizenzierten Baustellendaten ohne Anmeldung; hier stehen deshalb nur Arbeitsstellen auf Autobahnen. |
 | HE | Alsfeld | Freie Gewerbeflächen und Leerstand (offene Börsen) | – | Für diesen Ort veröffentlicht keine Stelle eine Flächen- oder Leerstandsbörse als offene Daten. |
@@ -335,7 +337,7 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | RP | Mainz | Stadtklima (Wärmebelastung Tag und Nacht) | – |  |
 | RP | Mainz | Lärm Straße | – | Straßenlärm ist für 11 Länder eingebunden (Hamburg, Berlin, Saarland, Brandenburg, Sachsen, Thüringen, Bremerhaven, Nordrhein-Westfalen, Bayern, Niedersachsen,  |
 | RP | Mainz | Straßenbäume | – | Ein offenes Baumkataster ist hier bisher nicht eingebunden (eingebunden: Hamburg, Berlin, Leipzig). |
-| RP | Mainz | Baustellen des Landes | – | Für Rheinland-Pfalz gibt es keine offen lizenzierten Baustellendaten ohne Anmeldung; hier stehen deshalb nur Arbeitsstellen auf Autobahnen. |
+| RP | Mainz | Baustellen des Landes | ✗ | Zeitüberschreitung |
 | RP | Mainz | Freie Gewerbeflächen und Leerstand (offene Börsen) | – | Für diesen Ort veröffentlicht keine Stelle eine Flächen- oder Leerstandsbörse als offene Daten. |
 | RP | Mainz | Verkehrsmeldungen (BW, HH) | – | nur Baden-Württemberg und Hamburg |
 | RP | Mainz | Fahrradzählstellen (BW, München) | – | nur Baden-Württemberg und München |
@@ -539,7 +541,7 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | MV | Schwerin | Stadtklima (Wärmebelastung Tag und Nacht) | – |  |
 | MV | Schwerin | Lärm Straße | – | Straßenlärm ist für 11 Länder eingebunden (Hamburg, Berlin, Saarland, Brandenburg, Sachsen, Thüringen, Bremerhaven, Nordrhein-Westfalen, Bayern, Niedersachsen,  |
 | MV | Schwerin | Straßenbäume | – | Ein offenes Baumkataster ist hier bisher nicht eingebunden (eingebunden: Hamburg, Berlin, Leipzig). |
-| MV | Schwerin | Baustellen des Landes | – | Für Mecklenburg-Vorpommern gibt es keine offen lizenzierten Baustellendaten ohne Anmeldung; hier stehen deshalb nur Arbeitsstellen auf Autobahnen. |
+| MV | Schwerin | Baustellen des Landes | ✗ | Zeitüberschreitung |
 | MV | Schwerin | Freie Gewerbeflächen und Leerstand (offene Börsen) | – | Für diesen Ort veröffentlicht keine Stelle eine Flächen- oder Leerstandsbörse als offene Daten. |
 | MV | Schwerin | Fahrradzählstellen (BW, München) | – | nur Baden-Württemberg und München |
 | MV | Schwerin | Hamburg: Tempo, Parkhäuser, WC | – | nur Hamburg |
@@ -603,7 +605,7 @@ Wert = Zahl der Blickwinkel, die das Thema brauchen, mal Einwohner (Mio.) der L�
 | SN | Annaberg-Buchholz | Leihräder (nextbike) | – | Kein nextbike-System in der Nähe. |
 | ST | Magdeburg | Immobilienrichtwert (Kaufpreis je m² Wohnfläche) | – | Immobilienrichtwerte gibt es als offenen Dienst bisher nur in Nordrhein-Westfalen; für andere Länder wurde keiner gefunden (Suche im Geodatenkatalog der GDI-DE  |
 | ST | Magdeburg | Wohnlage nach Mietspiegel | – | Wohnlagen und Mietspiegeldaten sind bisher für Berlin, Hamburg, Wuppertal, Bielefeld und Dortmund eingebunden. |
-| ST | Magdeburg | Flächennutzungsplan | – | Flächennutzungspläne gibt es offen am Punkt bisher nur für Schleswig-Holstein und Mecklenburg-Vorpommern. Auskunft gibt die Gemeinde (Bauamt). |
+| ST | Magdeburg | Flächennutzungsplan | ✗ | Zeitüberschreitung |
 | ST | Magdeburg | Fahrraddiebstahl im Planungsraum (Berlin) | – | Offene Daten zu Fahrraddiebstählen je Gebiet gibt es bislang nur für Berlin. |
 | ST | Magdeburg | Bebauungsplan | – | Sachsen-Anhalt: Laut Metadaten des XPlanung-Dienstes bedarf die Verwendung auf anderen Websites der Zustimmung der jeweiligen Kommune. |
 | ST | Magdeburg | Satzungen (Stellplatz, Baumschutz) | – | Für diesen Ort sind keine offenen Daten zu Sanierungs- und Erhaltungsgebieten eingebunden. Solche Satzungen erlassen die Gemeinden; eingebunden sind bisher die  |
