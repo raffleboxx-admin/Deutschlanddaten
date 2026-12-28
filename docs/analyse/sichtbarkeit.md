@@ -177,3 +177,22 @@ Offen: Antwortzeit unter 3 s (P2), Kartenanteil auf dem iPhone bei großen Legen
 - **Auf Wahl des Nutzers behoben (1.197.0):** Fachwörter bei Solar und Rechenzentrum: „Zelle“, „Flächenkulisse“, „EEG“, „kein geprüfter Ausschluss“ und „nicht offen“ sind durch ausgeschriebene Sätze ersetzt (`ergebnis_text` in `lib/solarflaeche.js`, Antwortzeilen, Abschnitte, Name der Kartenebene).
 - **Offen aus diesem Lauf:** nichts mehr; alle Befunde der Richterin vom 21. Dezember sind behoben (Stadtsummen und der langsame erste Abruf bleiben als eigene Punkte offen). Der nächste Lauf der Richterin prüft, ob die Änderungen tragen.
 
+## Lauf vom 28. Dezember 2026 (1.197.5), im Wochenlauf
+
+- **Erster Versuch (1.197.3):** Median 3,3 s, 65 nicht erfüllte Prüfpunkte, neun Fragen ohne Antwort. Ursache: `live/baustellen` wartete ohne Zeitgrenze auf eine Quelle, die nicht antwortete; `v1/ort` brauchte dadurch rund 39 s für jeden Ort. Behoben in 1.197.4 (Zeitgrenze sechs Sekunden) und 1.197.5 (Ausfall zehn Minuten gemerkt).
+- **Messung danach:** 60 Prüfungen, Median 2,5 s (21.12.: 2,4 s), 32 nicht erfüllte Prüfpunkte (21.12.: 17), eine Frage ohne Antwort (Wohnbau Rieseby auf dem iPhone).
+  - 14-mal Antwort später als 3 s, 14-mal auf dem iPhone weniger als ein Viertel Karte, viermal keine Antwort auf dem ersten Bildschirm (Grundwasser Wilhelmsburg und Wohnbau Rieseby auf dem iPhone, Aufzug Hamburg Hauptbahnhof auf beiden Geräten).
+  - Die Messung lief aus den USA; Hamburg, Bremen, Nordrhein-Westfalen und Niedersachsen sperren von dort seit 24.12. offenbar Zugriffe. Die Hamburger Beispiele sind deshalb nicht mit dem 21.12. vergleichbar.
+- **Urteil der Richterin** steht unverändert in `sichtbarkeit-richter.md` (Lauf vom 28. Dezember).
+- **Danach behoben (1.197.6), weil eindeutig Fehler:**
+  - Die Wohnbau-Antwort machte aus einem Dienst, der nicht antwortet, die Aussage „kein Bebauungsplan“. Jetzt steht dort „Der Dienst des Landes antwortet gerade nicht, also ungeprüft“; der Flächennutzungsplan wird immer genannt.
+  - Legende: bei Unfällen „Weiß gestrichelt: der Umkreis“ statt „der Kreis“; bei der Miete „gelb umrandete Zelle“ wie in der Legende; „rechts“ heißt jetzt „in der Auskunft“, weil sie auf dem Handy unten steht.
+- **Offen zur Entscheidung des Nutzers** (Befunde der Richterin vom 28.12., Nummern wie im Urteil):
+  - 1: Die Messung zählt eine fremde Zahl als Antwort (Grundwasser Wilhelmsburg: Bauwetter-Tabelle). Die Prüfung selbst muss strenger werden.
+  - 3: „Keine Hochwasser-Gefahrenfläche“ gilt nur am Punkt; in Passau steht die Nadel am Ufer.
+  - 4: Fragen nach einem Ort bekommen den Wert eines Punktes; der Hinweis seit 1.194.0 ist zu klein und fehlt bei Stadtteilen (Altona, Bergedorf, Sachsenhausen).
+  - 5: Die Karte zeigt bei mehreren Themen nichts zum Thema.
+  - 6: Auf dem Handy verdeckt die Legende die Karte.
+  - 7 (Rest): zwei Zahlen für dieselbe Sache (Abfahrten in Bergedorf, Ausschreibungen Hannover, 650 m gegen 648 m).
+  - 8: Im Fokuskasten steht bei Bebauungsplan und Grundwasser weiter Fremdes (Bauwetter, Bauaufträge), wenn der eigene Teil nicht lädt.
+  - 9 und 10: Solar-Antwort zu lang und für Laien widersprüchlich; Quellenkürzel wie „Land“ oder „Vorprüfung“ sagen nichts.

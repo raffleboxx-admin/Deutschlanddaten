@@ -2,7 +2,7 @@
  "stand": "2026-12-28",
  "basis": "https://lagebild-dah.pages.dev",
  "messort": {
-  "colo": "MSP",
+  "colo": "ORD",
   "land": "US"
  },
  "geprueft": 145,
@@ -11,11 +11,6 @@
    "seit": "2026-12-27",
    "zuletzt": "2026-12-28",
    "text": "Der Dienst des Landes für Bebauungspläne antwortet gerade nicht."
-  },
-  "SH|flurstueck": {
-   "seit": "2026-12-28",
-   "zuletzt": "2026-12-28",
-   "text": "Der Katasterdienst des Landes antwortet gerade nicht."
   },
   "HH|bodenrichtwert": {
    "seit": "2026-12-24",
@@ -107,25 +102,10 @@
    "zuletzt": "2026-12-28",
    "text": "Der Bodenrichtwert-Dienst des Landes antwortet gerade nicht."
   },
-  "NW|bebauungsplan": {
-   "seit": "2026-12-26",
-   "zuletzt": "2026-12-28",
-   "text": "Der Dienst des Landes für Bebauungspläne antwortet gerade nicht."
-  },
   "NW|denkmal": {
    "seit": "2026-12-24",
    "zuletzt": "2026-12-28",
    "text": "Der Denkmaldienst des Landes antwortet gerade nicht."
-  },
-  "NW|boden": {
-   "seit": "2026-12-28",
-   "zuletzt": "2026-12-28",
-   "text": "Der Bodenkartendienst des Landes antwortet gerade nicht."
-  },
-  "NW|wasserrecht": {
-   "seit": "2026-12-28",
-   "zuletzt": "2026-12-28",
-   "text": "Der Wasserdienst des Landes antwortet gerade nicht."
   },
   "NW|waerme": {
    "seit": "2026-12-27",
@@ -136,11 +116,6 @@
    "seit": "2026-12-24",
    "zuletzt": "2026-12-28",
    "text": "Die Straßenlärmdaten sind gerade nicht verfügbar oder der Dienst des Landes antwortet nicht."
-  },
-  "ST|bodenrichtwert": {
-   "seit": "2026-12-28",
-   "zuletzt": "2026-12-28",
-   "text": "Der Bodenrichtwert-Dienst des Landes antwortet gerade nicht."
   },
   "ST|boden": {
    "seit": "2026-12-24",
