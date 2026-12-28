@@ -117,6 +117,15 @@ async function holen(pfad, lat, lon) {
   }
 }
 
+/** Ergebnis mit dem letzten Stand abgleichen: neue Fehler, wo vorher eine Antwort war, übernehmen den alten Eintrag (Feld uebernommen = dessen Stand). */
+export function uebernehmen(neu, vorher) {
+  const k = (x) => x.land + '|' + x.ort + '|' + x.thema, alt = new Map((vorher.ergebnis || []).map((x) => [k(x), x]));
+  return neu.map((x) => { const a = alt.get(k(x)); return x.status === 'fehler' && a && ['ja', 'leer', 'nk'].includes(a.status) ? { ...a, uebernommen: a.uebernommen || vorher.stand, fehler_jetzt: x.text } : x; });
+}
+/** Von welchem Standort Cloudflare antwortet (und damit die Länderdienste abfragt): { colo, land } aus /cdn-cgi/trace, sonst null. */
+export async function messort() {
+  try { const t = await (await fetch(BASIS + '/cdn-cgi/trace', { signal: AbortSignal.timeout(15000) })).text(), f = (n) => (t.match(new RegExp('^' + n + '=(.*)$', 'm')) || [])[1] || null; return { colo: f('colo'), land: f('loc') }; } catch (e) { return null; }
+}
 export async function pruefen() {
   const pfade = [...new Set(THEMEN.map((t) => t[3]))], auftraege = [];
   for (const o of ORTE) for (const p of pfade) auftraege.push([o, p]);
@@ -200,11 +209,17 @@ export function einzeln(ergebnis) {
 
 if (import.meta.url === 'file://' + process.argv[1]) {
   const datei = new URL('../../public/data/abdeckung.json', import.meta.url), alt = AUS_DATEI && JSON.parse(readFileSync(datei));
-  const t0 = Date.now(), e = alt ? alt.ergebnis : await pruefen(), stand = alt ? alt.stand : new Date().toISOString().slice(0, 10);
+  const t0 = Date.now(), roh = alt ? alt.ergebnis : await pruefen(), stand = alt ? alt.stand : new Date().toISOString().slice(0, 10);
+  // Schutz vor Scheinausfällen (28. Dezember 2026): Die Prüfung läuft auf Rechnern von GitHub in den USA; Cloudflare fragt die Länder dann von dort ab, und
+  // mehrere Länder sperren seit 24. Dezember 2026 Zugriffe aus dem Ausland. Ein „fehler“, wo der letzte Stand „ja“, „leer“ oder „nk“ war, übernimmt deshalb
+  // den letzten Stand und merkt in `uebernommen`, von wann er ist. Erst wenn der Wächter aus Deutschland denselben Ausfall sieht, ist es einer.
+  const vorher = alt ? null : (() => { try { return JSON.parse(readFileSync(datei)); } catch (x) { return null; } })();
+  const e = vorher ? uebernehmen(roh, vorher) : roh, ort = alt ? (alt.messort || null) : await messort();
   // Blickwinkel und Einwohner stehen mit in der Datei, damit die Seite datenlage.html die Werte selbst rechnen kann
-  writeFileSync(datei, JSON.stringify({ stand, basis: alt ? alt.basis : BASIS, orte: ORTE.map(([ags, land, ort, lat, lon]) => ({ land, ort, lat, lon })), themen: THEMEN.map((t) => ({ id: t[0], name: t[1], gruppe: t[2], pfad: t[3] })),
+  writeFileSync(datei, JSON.stringify({ stand, basis: alt ? alt.basis : BASIS, messort: ort, orte: ORTE.map(([ags, land, ort, lat, lon]) => ({ land, ort, lat, lon })), themen: THEMEN.map((t) => ({ id: t[0], name: t[1], gruppe: t[2], pfad: t[3] })),
     blickwinkel: BLICKWINKEL.map(([id, name, frage, themen]) => ({ id, name, frage, themen })), einwohner: einwohnerJeLand(), ergebnis: e }, null, 0));
   writeFileSync(new URL('../../docs/analyse/abdeckung-tabelle.md', import.meta.url), `<!-- erzeugt von tools/pruefung/abdeckung.mjs am ${stand}; nicht von Hand ändern -->\n` + '## Land und Thema\n\n' + tabelle(e) + '\n\n## Blickwinkel und Lücken\n\n' + blickwinkel(e) + '\n\n## Fehlt und Fehler im Einzelnen\n\n' + einzeln(e) + '\n');
+  const ue = e.filter((x) => x.uebernommen); if (ue.length) console.log(ue.length, 'Einträge vom letzten Stand übernommen (jetzt Fehler); Messort', JSON.stringify(ort));
   const f = e.filter((x) => x.status === 'fehler');
   console.log(e.length, 'Prüfungen in', Math.round((Date.now() - t0) / 1000), 's;', f.length, 'Fehler'); for (const x of f) console.log('  ✗', x.land, x.ort, x.thema, x.text);
   if (f.length) process.exitCode = 1;

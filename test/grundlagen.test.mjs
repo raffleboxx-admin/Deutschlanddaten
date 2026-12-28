@@ -395,5 +395,8 @@ console.log('ort ok');
   assert.ok(w.PFADE.length >= 10 && w.PFADE.every((p) => p.startsWith('/api/v1/')));
   assert.match(a.tabelle([{ tag: '2026-12-21', aufrufe: 18781, fehler: 0 }], { '2026-12-21': ['abdeckung'] }), /\| 21\.12\.2026 \| 18\.781 \| 0 \| abdeckung \|/);
   const av = wb.abdeckungsVergleich({ ergebnis: alt }, { ergebnis: neu }, [{ id: 'boden', name: 'Bodenkarte' }]); assert.equal(av.schlechter[0], 'NW Düsseldorf: Bodenkarte (ja → fehler)'); assert.equal(av.ja_neu, 2);
+  { const ab = await import('../tools/pruefung/abdeckung.mjs'), u = ab.uebernehmen([{ land: 'HH', ort: 'A', thema: 'x', status: 'fehler', text: 'f' }, { land: 'HH', ort: 'A', thema: 'y', status: 'fehler', text: 'f' }, { land: 'HH', ort: 'A', thema: 'z', status: 'ja', text: 'neu' }],
+      { stand: '2026-12-21', ergebnis: [{ land: 'HH', ort: 'A', thema: 'x', status: 'ja', text: 'ok' }, { land: 'HH', ort: 'A', thema: 'y', status: 'fehlt', text: '-' }, { land: 'HH', ort: 'A', thema: 'z', status: 'fehler', text: 'alt' }] });
+    assert.deepEqual(u.map((x) => x.status + (x.uebernommen || '')), ['ja2026-12-21', 'fehler', 'ja'], 'neuer Fehler übernimmt den letzten guten Stand, sonst nichts'); assert.equal(u[0].fehler_jetzt, 'f'); }
   console.log('waechter, aufrufe, wochenbericht ok');
 }
