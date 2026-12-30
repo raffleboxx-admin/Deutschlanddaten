@@ -1,26 +1,18 @@
 # Warteschlange offener Daten
 
-Erzeugt von `tools/entdeckung/suche.py` am 2026-12-28 aus GovData: 34896 Datensätze mit abfragbarem Dienst, 2639 Dienste, 1803 mit erkanntem Thema, davon 1626 offen und verwertbar.
+Erzeugt von `tools/entdeckung/suche.py` am 2026-12-30 aus GovData: 34896 Datensätze mit abfragbarem Dienst, 2639 Dienste, 1803 mit erkanntem Thema, davon 1618 offen und verwertbar.
 
-Status: eingebaut: 15, offen: 1768, zurückgestellt: 20
+Status: eingebaut: 16, offen: 1760, zurückgestellt: 27
 
 ## Die obersten 60
 
 | Punkte | Thema | Land/Kreis | Titel | Herausgeber | Art | Gründe |
 |---:|---|---|---|---|---|---|
-| 37 | grundwasser | NW | Jahressummen 1961-2022 des Sickerwassers aus der Wurzelzone (pw) aus m (+3 weitere) | Open.NRW | WFS | Lücke grundwasser in NW, 3 Blickwinkel |
-| 37 | grundwasser | NW | Zwischenfrucht ab Herbsteinsaat 2023 (+1 weitere) | Land NRW, Abrufdatum | WFS | Lücke grundwasser in NW, 3 Blickwinkel |
-| 37 | grundwasser | NW | IS HÜK 500 DS - Informationssystem Hydrogeologische Übersichtskarte vo | IS HÜK 500 DS @ Geologischer Dienst NRW, | WFS | Lücke grundwasser in NW, 3 Blickwinkel |
-| 37 | grundwasser | NW | IS HK 50 DS - Informationssystem Hydrogeologische Karte von Nordrhein- | ISHK50DS @Geologischer Dienst NRW, [Jahr | WFS | Lücke grundwasser in NW, 3 Blickwinkel |
-| 37 | grundwasser | NW | IS HK 100 DS - Informationssystem Hydrogeologische Karte von Nordrhein | ISGK100DS@Geologischer Dienst NRW, [Jahr | WFS | Lücke grundwasser in NW, 3 Blickwinkel |
-| 34 | energie, regionalplan | NW | Standorte der erneuerbaren Energien und Stromerzeugenden Anlagen NRW | Mobilithek | WFS | Lücke regionalplan in NW, 2 Blickwinkel |
-| 30 | bebauungsplan | HE | Bauleitplanübersicht der Stadt Bad Salzuflen | Open.NRW | WMS/WFS | Lücke bebauungsplan in HE, 3 Blickwinkel |
 | 28 | neu:oepnv, sharing | SH | CarSharing in Kiel und Umgebung | © Landeshauptstadt Kiel, Amt für Bauordn | GeoJSON | neues Thema oepnv; Lücke sharing in SH, 1 Blickwinkel |
 | 28 | neu:oepnv, parken | SH | "Umsteiger"-Fahrradparkhaus in Kiel | © Landeshauptstadt Kiel, Amt für Bauordn | GeoJSON | neues Thema oepnv; Lücke parken in SH, 1 Blickwinkel |
 | 28 | bebauungsplan, neu:friedhof, regionalplan | BW 08326 | Wh - Neuer Friedhof - Heugasse / Wh_1999_2 | Datengrundlage: Stadt Villingen-Schwenni | WFS/WMS | Lücke bebauungsplan in BW (nur Gemeinde), 3 Blickwinkel; neues Thema friedhof |
 | 28 | denkmal | BY | INSPIRE Fachverwaltungsbehörde | Datenquellen:nBayerische Vermessungsverw | WMS | Lücke denkmal in BY, 2 Blickwinkel |
 | 28 | bebauungsplan | MV | Bebauungsplan Südöstlich der Schmiedegasse - Groß Kreutz (Havel) OT Sc | Quelle: © Gemeinde Groß Kreutz (Havel) d | WFS/WMS | Lücke bebauungsplan in MV, 3 Blickwinkel |
-| 26 | waerme | SN | Geothermische Entzugsleistung in W/m: 2400 Betriebsstunden - bis 130m  (+5 weitere) | Quelle: Sächsisches Landesamt für Umwelt | WMS | Lücke waerme in SN, 3 Blickwinkel |
 | 26 | bebauungsplan | SH | Planwerk der Gebietskörperschaft Schleswig-Holstein | Ministerium für Inneres, Kommunales, Woh | WMS | Lücke bebauungsplan in SH, 3 Blickwinkel |
 | 26 | grundwasser | SN | Stoffbilanz - Bodenabtrag durch Wasser von Flächen in Sachsen (+3 weitere) | Quelle: Sächsisches Landesamt für Umwelt | WMS | Lücke grundwasser in SN, 3 Blickwinkel |
 | 26 | bebauungsplan | SH | 01_LP_Landschaftsrahmenplan fuer den Planungsraum III _Stand 2020 (+1 weitere) | Ministerium für Energiewende, Klimaschut | WMS | Lücke bebauungsplan in SH, 3 Blickwinkel |
@@ -68,3 +60,11 @@ Status: eingebaut: 15, offen: 1768, zurückgestellt: 20
 | 19 | baeume | NW 05515 | Digitales Baumkataster Münster | Stadt Münster | WFS/WMS/GeoJSON | Lücke baeume in NW (nur Kreis), 1 Blickwinkel |
 | 19 | satzungen | NW 05158 | Gestaltungssatzungen Stadt Hilden | Quelle: © Stadt Hilden, 2019 | WFS | Lücke satzungen in NW (nur Gemeinde), 1 Blickwinkel |
 | 19 | satzungen | NW 05315 | Soziale Erhaltungssatzungen Köln (+1 weitere) | Open.NRW | WFS/WMS/JSON | Lücke satzungen in NW (nur Kreis), 1 Blickwinkel |
+| 19 | bebauungsplan, satzungen | NW 05382 | Bebauungsplanübersicht der Stadt Meckenheim | Open.NRW | WFS | Lücke satzungen in NW (nur Gemeinde), 1 Blickwinkel |
+| 19 | bebauungsplan, satzungen, zaehlstellen | NW 05158 | Bebauungsplanübersicht der Stadt Velbert | Open.NRW | WMS/WFS | Lücke satzungen in NW (nur Kreis), 1 Blickwinkel |
+| 19 | parken | NW 05166 | Wesentliche Parkplätze Radverkehr Kreis Viersen | Mobilithek | GeoJSON/WMS/WFS | Lücke parken in NW (nur Kreis), 1 Blickwinkel |
+| 19 | bebauungsplan, satzungen | NW 05370 | Bauleitpläne der Stadt Wegberg | Open.NRW | WMS/WFS | Lücke satzungen in NW (nur Kreis), 1 Blickwinkel |
+| 19 | bebauungsplan | NI 03404 | Bebauungsplanübersicht der Gemeinde Lotte | Open.NRW | WMS/WFS | Lücke bebauungsplan in NI (nur Gemeinde), 3 Blickwinkel |
+| 19 | bebauungsplan | HE 06432 | Kommunale Boden- und Raumplanung Gemeinde Münster (+11 weitere) | Open Data Hessen | WMS/WFS | Lücke bebauungsplan in HE (nur Gemeinde), 3 Blickwinkel |
+| 19 | bebauungsplan | HE 06535 | Flächennutzungspläne Stadt Homberg (Ohm) (+31 weitere) | Open Data Hessen | WFS | Lücke bebauungsplan in HE (nur Kreis), 3 Blickwinkel |
+| 19 | bebauungsplan | HE 06438 | INSPIRE Kommunale Boden- und Raumplanung Kreisstadt Dietzenbach (+2 weitere) | Open Data Hessen | WFS | Lücke bebauungsplan in HE (nur Gemeinde), 3 Blickwinkel |

@@ -11,7 +11,7 @@ const TRAEGER = [
   { id: 4071, name: 'Erdgas', erneuerbar: false }, { id: 4070, name: 'Pumpspeicher', erneuerbar: false },
   { id: 1227, name: 'Sonstige Konventionelle', erneuerbar: false },
 ];
-const get = async (url) => { const r = await fetch(url, { cf: { cacheTtl: 600, cacheEverything: true } }); return r.ok ? r.json() : null; };
+const get = async (url) => { const r = await fetch(url, { signal: AbortSignal.timeout(15000), cf: { cacheTtl: 600, cacheEverything: true } }); return r.ok ? r.json() : null; };
 const reihe = async (id, ts) => { const d = await get(`${BASE}/${id}/DE/${id}_DE_quarterhour_${ts}.json`); return d && Array.isArray(d.series) ? new Map(d.series) : null; };
 
 /** Jüngste Viertelstunde, für die alle gelieferten Reihen einen Wert haben. Werte sind MWh je Viertelstunde. */

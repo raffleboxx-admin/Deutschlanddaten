@@ -14,7 +14,7 @@ export function gfi(basis, lon, lat, layer, format) {
   return `${basis}${basis.includes('?') ? '&' : '?'}SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&SRS=EPSG:4326&BBOX=${bbox}&WIDTH=101&HEIGHT=101&X=50&Y=50&LAYERS=${layer}&QUERY_LAYERS=${layer}&STYLES=&FEATURE_COUNT=10&INFO_FORMAT=${encodeURIComponent(format)}`;
 }
 async function bgr(pfad, lon, lat, layer) {
-  const r = await fetch(gfi(BGR + pfad, lon, lat, layer, 'application/geo+json'), { cf: { cacheTtlByStatus: { '200-299': 86400, '300-599': 0 }, cacheEverything: true } });
+  const r = await fetch(gfi(BGR + pfad, lon, lat, layer, 'application/geo+json'), { signal: AbortSignal.timeout(15000), cf: { cacheTtlByStatus: { '200-299': 86400, '300-599': 0 }, cacheEverything: true } });
   if (!r.ok) throw new Error('BGR ' + r.status);
   return ((await r.json()).features || []).map((f) => ({ ...f.properties, _layer: f.layerName }));
 }
@@ -57,7 +57,7 @@ export function rasterwert(j, feld) { const f = ((j && j.features) || [])[0], v 
 // Textantwort des BKG mit mehreren Ebenen: „Results for FeatureType '…:hh_tiefe_agw': … Tiefe = 11.0“ -> { tiefe_agw: 11, … }
 export function starkregenAusText(s) { const o = {}; for (const m of String(s || '').matchAll(/FeatureType '[^']*:[a-z]{2}_(tiefe|geschw)_(agw|extrem)':\s*-+\s*\w+ = (-?[\d.]+)/g)) { const v = Number(m[3]); o[m[1] + '_' + m[2]] = Number.isFinite(v) && v > -9000 ? v : null; } return o; }
 export function radonAusGeojson(j) { const p = (((j && j.features) || [])[0] || {}).properties; return { in_vorsorgegebiet: !!p, gemeinde: p ? w(p.name_description) || w(p.NAME) : null }; }
-const holeJson = async (u) => { const r = await fetch(u, { cf: { cacheTtlByStatus: { '200-299': 86400, '300-599': 0 }, cacheEverything: true } }); if (!r.ok) throw new Error('HTTP ' + r.status); const j = await r.json(); if (!Array.isArray(j.features)) throw new Error('unerwartete Antwort'); return j; };
+const holeJson = async (u) => { const r = await fetch(u, { signal: AbortSignal.timeout(15000), cf: { cacheTtlByStatus: { '200-299': 86400, '300-599': 0 }, cacheEverything: true } }); if (!r.ok) throw new Error('HTTP ' + r.status); const j = await r.json(); if (!Array.isArray(j.features)) throw new Error('unerwartete Antwort'); return j; };
 // Jeder Block wartet höchstens BFG_FRIST: einzelne Dienste (BfG, BKG) hängen zeitweise eine Minute, der Rest der Antwort soll nicht warten
 const versuch = async (f, fehler) => { let t; try { return await Promise.race([f(), new Promise((_, nein) => { t = setTimeout(() => nein(new Error('Zeit')), BFG_FRIST); })]); } catch (e) { return { fehler }; } finally { clearTimeout(t); } };
 
@@ -84,7 +84,7 @@ export async function onRequestGet(ctx) {
     versuch(async () => { const r = await fetch(gfi(BFG, lon, lat, 'NZ.HazardArea', 'text/xml'), { signal: AbortSignal.timeout(BFG_FRIST), cf: { cacheTtlByStatus: { '200-299': 86400, '300-599': 0 }, cacheEverything: true } }); if (!r.ok) throw new Error('BfG ' + r.status);
       return { ...hochwasserAusXml(await r.text()), hinweis: 'Gefahrenflächen nach der Hochwasserrisikomanagement-Richtlinie, von den Ländern gemeldet. Nicht überall flächendeckend; Wassertiefen stehen im Block ueberflutungstiefe. Liegt der Punkt in keiner Fläche, heißt das nicht, dass kein Risiko besteht.',
         quelle: 'WasserBLIcK/BfG; zuständige Behörden der Länder', lizenz: nutz }; }, 'Der Dienst der BfG antwortet gerade nicht.'),
-    versuch(async () => { const r = await fetch(gfi(BFN, lon, lat, Object.keys(SCHUTZ).join(','), 'application/geo+json').replace('FEATURE_COUNT=10', 'FEATURE_COUNT=30'), { headers: { 'user-agent': 'opendata-client' }, cf: { cacheTtlByStatus: { '200-299': 86400, '300-599': 0 }, cacheEverything: true } }); if (!r.ok) throw new Error('BfN ' + r.status);
+    versuch(async () => { const r = await fetch(gfi(BFN, lon, lat, Object.keys(SCHUTZ).join(','), 'application/geo+json').replace('FEATURE_COUNT=10', 'FEATURE_COUNT=30'), { signal: AbortSignal.timeout(15000), headers: { 'user-agent': 'opendata-client' }, cf: { cacheTtlByStatus: { '200-299': 86400, '300-599': 0 }, cacheEverything: true } }); if (!r.ok) throw new Error('BfN ' + r.status);
       const j = await r.json(); if (!Array.isArray(j.features)) throw new Error('unerwartete Antwort');
       return { ...schutzgebieteAusGeojson(j), geprueft: Object.values(SCHUTZ), hinweis: 'Bundesweite Zusammenstellung der von den Ländern gemeldeten Schutzgebiete; laut Dienst nicht für Planungszwecke geeignet. Maßgeblich sind Verordnung und Karte der zuständigen Naturschutzbehörde. Gesetzlich geschützte Biotope, Denkmal- und Bodenschutz sind nicht enthalten.',
         quelle: 'Bundesamt für Naturschutz (BfN), Schutzgebiete; Daten der Länder', lizenz: nutz }; }, 'Der Dienst des Bundesamts für Naturschutz antwortet gerade nicht.'),
@@ -98,7 +98,7 @@ export async function onRequestGet(ctx) {
     versuch(async () => { const k = ags && STARKREGEN_LAND[ags.slice(0, 2)];
       if (!k) return { verfuegbar: false, grund: 'Für Bayern und Baden-Württemberg enthält die Hinweiskarte noch keine Daten (bundesweit laut BKG bis Ende 2027 geplant).' };
       const sz = k === 'sl' ? ['agw'] : ['agw', 'extrem'], u = gfi(SRG, c.lon, c.lat, sz.flatMap((s) => [`${k}_tiefe_${s}`, `${k}_geschw_${s}`]).join(','), 'text/plain');
-      const lies = async () => { const r = await fetch(u, { cf: { cacheTtlByStatus: { '200-299': 86400, '300-599': 0 }, cacheEverything: true } }); if (!r.ok) throw new Error('BKG ' + r.status); const t = await r.text(); if (!/Results for FeatureType/.test(t)) throw new Error('unerwartete Antwort'); return starkregenAusText(t); };
+      const lies = async () => { const r = await fetch(u, { signal: AbortSignal.timeout(15000), cf: { cacheTtlByStatus: { '200-299': 86400, '300-599': 0 }, cacheEverything: true } }); if (!r.ok) throw new Error('BKG ' + r.status); const t = await r.text(); if (!/Results for FeatureType/.test(t)) throw new Error('unerwartete Antwort'); return starkregenAusText(t); };
       let W; try { W = await lies(); } catch (e) { W = await lies(); }
       const satz = (s) => ({ tiefe_cm: W['tiefe_' + s] == null ? null : Math.round(W['tiefe_' + s]), geschwindigkeit_m_s: W['geschw_' + s] == null ? null : Math.round(W['geschw_' + s] * 100) / 100 });
       return { verfuegbar: true, aussergewoehnlich: satz('agw'), extrem: sz.length > 1 ? satz('extrem') : null, szenarien: 'außergewöhnlich: hundertjährlicher Regen von einer Stunde; extrem: 100 mm in einer Stunde (Nordrhein-Westfalen 90 mm)',

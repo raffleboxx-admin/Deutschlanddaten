@@ -78,7 +78,7 @@ export async function onRequestGet(ctx) {
   const bUrl = `${WFS}&typeNames=dwd:Biowettervorhersage&propertyName=PARAMETER_NAME,PARAMETER_VALUE,FORECAST_DATE,FORECAST_TIME,GEN&CQL_FILTER=${encodeURIComponent(`INTERSECTS(THE_GEOM,POINT(${lat} ${lon}))`)}`;
   const sUrl = `${WFS}&typeNames=dwd:Uv_Stationen&propertyName=ALIASNAME,STATIONSHOEHE,GEOGR_BREITE,GEOGR_LAENGE&CQL_FILTER=${encodeURIComponent("ALPHA3_COD='DEU'")}`;
   const kUrl = `${WFS}&typeNames=dwd:Warngebiete_Kreise&propertyName=NAME,CCC&CQL_FILTER=${encodeURIComponent(`INTERSECTS(SHAPE,POINT(${lat} ${lon}))`)}`;
-  const holen = async (u, o) => { try { const r = await fetch(u, { ...o, headers: { 'user-agent': 'opendata-client' } }); return r.ok ? await r.json() : null; } catch (e) { return null; } };
+  const holen = async (u, o) => { try { const r = await fetch(u, { signal: AbortSignal.timeout(15000), ...o, headers: { 'user-agent': 'opendata-client' } }); return r.ok ? await r.json() : null; } catch (e) { return null; } };
   const heute = berlinTag(), gestern = plusTage(heute, -1), HW = (d) => `https://opendata.dwd.de/climate_environment/health/forecasts/heat/hwtrend_${d.replace(/-/g, '')}.json`;
   const [P, U, S, B, K, H0, H1] = await Promise.all([holen(pUrl, TAG), holen(UVI, TAG), holen(sUrl, STAMM), holen(bUrl, TAG), holen(kUrl, STAMM), holen(HW(heute), TAG), holen(HW(gestern), TAG)]);
   const ccc = K && K.features && K.features[0] ? K.features[0].properties.CCC : null;
