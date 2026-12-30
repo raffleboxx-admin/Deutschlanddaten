@@ -2,11 +2,21 @@
  "stand": "2026-12-30",
  "basis": "https://lagebild-dah.pages.dev",
  "messort": {
-  "colo": "ORD",
+  "colo": "DFW",
   "land": "US"
  },
  "geprueft": 145,
  "ausfaelle": {
+  "SH|bebauungsplan": {
+   "seit": "2026-12-30",
+   "zuletzt": "2026-12-30",
+   "text": "Der Dienst des Landes für Bebauungspläne antwortet gerade nicht."
+  },
+  "SH|flurstueck": {
+   "seit": "2026-12-30",
+   "zuletzt": "2026-12-30",
+   "text": "Der Katasterdienst des Landes antwortet gerade nicht."
+  },
   "HH|bodenrichtwert": {
    "seit": "2026-12-24",
    "zuletzt": "2026-12-30",
@@ -82,20 +92,30 @@
    "zuletzt": "2026-12-30",
    "text": "Der Denkmaldienst des Landes antwortet gerade nicht."
   },
-  "NW|waerme": {
+  "NW|wasserrecht": {
    "seit": "2026-12-30",
    "zuletzt": "2026-12-30",
-   "text": "Der Dienst der Stadt antwortet gerade nicht."
+   "text": "Der Wasserdienst des Landes antwortet gerade nicht."
   },
   "NW|laerm.strasse": {
    "seit": "2026-12-24",
    "zuletzt": "2026-12-30",
    "text": "Die Straßenlärmdaten sind gerade nicht verfügbar oder der Dienst des Landes antwortet nicht."
   },
-  "BW|regionalplan": {
+  "SN|bebauungsplan": {
    "seit": "2026-12-30",
    "zuletzt": "2026-12-30",
-   "text": "Der Dienst der Regionalplanung antwortet gerade nicht."
+   "text": "Der Dienst des Landes für Bebauungspläne antwortet gerade nicht."
+  },
+  "ST|bodenrichtwert": {
+   "seit": "2026-12-30",
+   "zuletzt": "2026-12-30",
+   "text": "Der Bodenrichtwert-Dienst des Landes antwortet gerade nicht."
+  },
+  "ST|flurstueck": {
+   "seit": "2026-12-30",
+   "zuletzt": "2026-12-30",
+   "text": "Der Katasterdienst des Landes antwortet gerade nicht."
   },
   "ST|boden": {
    "seit": "2026-12-24",
