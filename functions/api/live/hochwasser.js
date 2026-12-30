@@ -5,7 +5,7 @@ export const KLASSEN = { 0: 'kein Hochwasser', 1: 'kleines Hochwasser', 2: 'mitt
 
 export async function onRequestGet() {
   try {
-    const res = await fetch('https://api.hochwasserzentralen.de/public/v1/data/stations', { cf: { cacheTtl: 300, cacheEverything: true } });
+    const res = await fetch('https://api.hochwasserzentralen.de/public/v1/data/stations', { signal: AbortSignal.timeout(15000), cf: { cacheTtl: 300, cacheEverything: true } });
     if (!res.ok) return json({ error: 'Das Hochwasserportal antwortet gerade nicht.', status: res.status }, 502, 60);
     const d = await res.json(), pegel = [];
     for (const f of d.features || []) {

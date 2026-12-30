@@ -18,7 +18,7 @@ export async function onRequestGet(ctx) {
   try {
     if (punkt) {
       const c = coords(url); if (c.error) return json({ error: c.error }, 400, 0);
-      const res = await fetch(`https://api.brightsky.dev/radar?tz=UTC&format=compressed&distance=0&lat=${c.lat.toFixed(3)}&lon=${c.lon.toFixed(3)}`, { cf: { cacheTtl: 300, cacheEverything: true } });
+      const res = await fetch(`https://api.brightsky.dev/radar?tz=UTC&format=compressed&distance=0&lat=${c.lat.toFixed(3)}&lon=${c.lon.toFixed(3)}`, { signal: AbortSignal.timeout(15000), cf: { cacheTtl: 300, cacheEverything: true } });
       if (!res.ok) return json({ error: 'Der Radardienst antwortet gerade nicht.', status: res.status }, 502, 60);
       const d = await res.json();
       const reihe = [];
@@ -27,7 +27,7 @@ export async function onRequestGet(ctx) {
       return json({ anfrage: { lat: c.lat, lon: c.lon }, ...QUELLE, einheit: 'mm je Stunde, hochgerechnet aus fünf Minuten', abgerufen: new Date().toISOString(),
         hinweis: 'Radar misst Niederschlag in der Luft, nicht am Boden. Vorhersagen reichen bis zwei Stunden und werden mit der Zeit unsicherer.', reihe }, 200, 300);
     }
-    const jetzt = Date.now(), res = await fetch(`https://api.brightsky.dev/radar?tz=UTC&format=compressed&date=${iso(new Date(jetzt - 25 * 60000))}&last_date=${iso(new Date(jetzt + 60000))}`, { cf: { cacheTtl: 300, cacheEverything: true } });
+    const jetzt = Date.now(), res = await fetch(`https://api.brightsky.dev/radar?tz=UTC&format=compressed&date=${iso(new Date(jetzt - 25 * 60000))}&last_date=${iso(new Date(jetzt + 60000))}`, { signal: AbortSignal.timeout(15000), cf: { cacheTtl: 300, cacheEverything: true } });
     if (!res.ok) return json({ error: 'Der Radardienst antwortet gerade nicht.', status: res.status }, 502, 60);
     const d = await res.json(), bild = (d.radar || []).filter(gemessen).pop();
     if (!bild) return json({ error: 'Gerade liegt kein gemessenes Radarbild vor.' }, 502, 60);

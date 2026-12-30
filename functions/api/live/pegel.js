@@ -5,7 +5,7 @@ const URL_PEGEL = 'https://www.pegelonline.wsv.de/webservices/rest-api/v2/statio
 
 export async function onRequestGet() {
   try {
-    const res = await fetch(URL_PEGEL, { cf: { cacheTtl: 300, cacheEverything: true } });
+    const res = await fetch(URL_PEGEL, { signal: AbortSignal.timeout(15000), cf: { cacheTtl: 300, cacheEverything: true } });
     if (!res.ok) return json({ error: 'Pegelonline antwortet gerade nicht.', status: res.status }, 502, 30);
     const list = await res.json();
     const pegel = [];
