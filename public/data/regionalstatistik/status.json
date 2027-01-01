@@ -1,5 +1,5 @@
 {
- "zeit": "2027-01-01T05:44:18+00:00",
+ "zeit": "2027-01-01T17:41:15+00:00",
  "eingerichtet": false,
  "grund": "REGIO_USER ist im Workflow leer (GitHub-Secret fehlt oder heißt anders)",
  "passwort_gesetzt": false
