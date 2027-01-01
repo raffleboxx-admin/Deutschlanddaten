@@ -3,7 +3,7 @@
 
 Stand 2027-01-01. Geprüft: 145 Kombinationen aus Land und Thema (Landeshauptstadt, 12 Schnittstellen), die bei der Abdeckungsprüfung vom 2026-12-28 antworteten. Ausgefallen: 21.
 
-**Achtung, Messung aus dem Ausland:** Cloudflare antwortete vom Standort ORD (US) und fragt die Länder von dort ab. Mehrere Länder sperren seit 24. Dezember 2026 Zugriffe aus dem Ausland. Die Liste zeigt deshalb, was von dort nicht erreichbar ist; für Besucher aus Deutschland kann dasselbe funktionieren.
+**Achtung, Messung aus dem Ausland:** Cloudflare antwortete vom Standort IAD (US) und fragt die Länder von dort ab. Mehrere Länder sperren seit 24. Dezember 2026 Zugriffe aus dem Ausland. Die Liste zeigt deshalb, was von dort nicht erreichbar ist; für Besucher aus Deutschland kann dasselbe funktionieren.
 
 | Land | Thema | fällt aus seit | Meldung |
 |---|---|---|---|
@@ -24,9 +24,9 @@ Stand 2027-01-01. Geprüft: 145 Kombinationen aus Land und Thema (Landeshauptsta
 | NW | Lärm Straße | 24.12.2026 | Die Straßenlärmdaten sind gerade nicht verfügbar oder der Dienst des Landes antwortet nicht. |
 | ST | Bodenkarte des Landes | 24.12.2026 | Der Bodenkartendienst des Landes antwortet gerade nicht. |
 | ST | Erdwärme, Wärmeplanung | 24.12.2026 | Der Dienst der Stadt antwortet gerade nicht. |
-| BW | Regionalplan | 01.01.2027 | Der Dienst der Regionalplanung antwortet gerade nicht. |
+| NW | Bebauungsplan | 01.01.2027 | Der Dienst des Landes für Bebauungspläne antwortet gerade nicht. |
 | NW | Bodenrichtwert | 01.01.2027 | Der Bodenrichtwert-Dienst des Landes antwortet gerade nicht. |
-| NW | Erdwärme, Wärmeplanung | 01.01.2027 | Der Dienst der Stadt antwortet gerade nicht. |
-| SH | Bebauungsplan | 01.01.2027 | Der Dienst des Landes für Bebauungspläne antwortet gerade nicht. |
+| ST | Bodenrichtwert | 01.01.2027 | Der Bodenrichtwert-Dienst des Landes antwortet gerade nicht. |
+| ST | Flurstück | 01.01.2027 | Der Katasterdienst des Landes antwortet gerade nicht. |
 
 Ein Ausfall heißt: Die Schnittstelle der Seite liefert für diesen Ort nicht mehr, was sie bei der letzten Abdeckungsprüfung lieferte, auch nicht im zweiten Versuch. Ursache ist meist der Dienst des Landes. Fällt etwas länger als sieben Tage aus, gehört es in den Wochenbericht.

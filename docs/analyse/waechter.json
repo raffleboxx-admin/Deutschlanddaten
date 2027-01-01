@@ -2,16 +2,11 @@
  "stand": "2027-01-01",
  "basis": "https://lagebild-dah.pages.dev",
  "messort": {
-  "colo": "ORD",
+  "colo": "IAD",
   "land": "US"
  },
  "geprueft": 145,
  "ausfaelle": {
-  "SH|bebauungsplan": {
-   "seit": "2027-01-01",
-   "zuletzt": "2027-01-01",
-   "text": "Der Dienst des Landes für Bebauungspläne antwortet gerade nicht."
-  },
   "HH|bodenrichtwert": {
    "seit": "2026-12-24",
    "zuletzt": "2027-01-01",
@@ -82,25 +77,30 @@
    "zuletzt": "2027-01-01",
    "text": "Der Bodenrichtwert-Dienst des Landes antwortet gerade nicht."
   },
+  "NW|bebauungsplan": {
+   "seit": "2027-01-01",
+   "zuletzt": "2027-01-01",
+   "text": "Der Dienst des Landes für Bebauungspläne antwortet gerade nicht."
+  },
   "NW|denkmal": {
    "seit": "2026-12-24",
    "zuletzt": "2027-01-01",
    "text": "Der Denkmaldienst des Landes antwortet gerade nicht."
-  },
-  "NW|waerme": {
-   "seit": "2027-01-01",
-   "zuletzt": "2027-01-01",
-   "text": "Der Dienst der Stadt antwortet gerade nicht."
   },
   "NW|laerm.strasse": {
    "seit": "2026-12-24",
    "zuletzt": "2027-01-01",
    "text": "Die Straßenlärmdaten sind gerade nicht verfügbar oder der Dienst des Landes antwortet nicht."
   },
-  "BW|regionalplan": {
+  "ST|bodenrichtwert": {
    "seit": "2027-01-01",
    "zuletzt": "2027-01-01",
-   "text": "Der Dienst der Regionalplanung antwortet gerade nicht."
+   "text": "Der Bodenrichtwert-Dienst des Landes antwortet gerade nicht."
+  },
+  "ST|flurstueck": {
+   "seit": "2027-01-01",
+   "zuletzt": "2027-01-01",
+   "text": "Der Katasterdienst des Landes antwortet gerade nicht."
   },
   "ST|boden": {
    "seit": "2026-12-24",
