@@ -1,115 +1,115 @@
 {
- "stand": "2027-01-01",
+ "stand": "2027-01-02",
  "basis": "https://lagebild-dah.pages.dev",
  "messort": {
-  "colo": "IAD",
+  "colo": "PDX",
   "land": "US"
  },
  "geprueft": 145,
  "ausfaelle": {
+  "SH|bebauungsplan": {
+   "seit": "2027-01-02",
+   "zuletzt": "2027-01-02",
+   "text": "Der Dienst des Landes für Bebauungspläne antwortet gerade nicht."
+  },
+  "SH|flurstueck": {
+   "seit": "2027-01-02",
+   "zuletzt": "2027-01-02",
+   "text": "Der Katasterdienst des Landes antwortet gerade nicht."
+  },
   "HH|bodenrichtwert": {
    "seit": "2026-12-24",
-   "zuletzt": "2027-01-01",
+   "zuletzt": "2027-01-02",
    "text": "Zeitüberschreitung"
   },
   "HH|bebauungsplan": {
    "seit": "2026-12-24",
-   "zuletzt": "2027-01-01",
+   "zuletzt": "2027-01-02",
    "text": "Der Dienst des Landes für Bebauungspläne antwortet gerade nicht."
   },
   "HH|flurstueck": {
    "seit": "2026-12-24",
-   "zuletzt": "2027-01-01",
+   "zuletzt": "2027-01-02",
    "text": "Der Katasterdienst des Landes antwortet gerade nicht."
   },
   "HH|denkmal": {
    "seit": "2026-12-24",
-   "zuletzt": "2027-01-01",
+   "zuletzt": "2027-01-02",
    "text": "Der Denkmaldienst des Landes antwortet gerade nicht."
   },
   "HH|boden": {
    "seit": "2026-12-24",
-   "zuletzt": "2027-01-01",
+   "zuletzt": "2027-01-02",
    "text": "Der Bodenkartendienst des Landes antwortet gerade nicht."
   },
   "HH|grundwasser": {
    "seit": "2026-12-24",
-   "zuletzt": "2027-01-01",
+   "zuletzt": "2027-01-02",
    "text": "Der Grundwasserdienst des Landes antwortet gerade nicht."
   },
   "HH|wasserrecht": {
    "seit": "2026-12-24",
-   "zuletzt": "2027-01-01",
+   "zuletzt": "2027-01-02",
    "text": "Der Wasserdienst des Landes antwortet gerade nicht."
   },
   "HH|waerme": {
    "seit": "2026-12-24",
-   "zuletzt": "2027-01-01",
+   "zuletzt": "2027-01-02",
    "text": "Der Dienst der Stadt antwortet gerade nicht."
   },
   "HB|bebauungsplan": {
    "seit": "2026-12-24",
-   "zuletzt": "2027-01-01",
+   "zuletzt": "2027-01-02",
    "text": "Der Dienst des Landes für Bebauungspläne antwortet gerade nicht."
   },
   "HB|flurstueck": {
    "seit": "2026-12-24",
-   "zuletzt": "2027-01-01",
+   "zuletzt": "2027-01-02",
    "text": "Der Katasterdienst des Landes antwortet gerade nicht."
   },
   "HB|denkmal": {
    "seit": "2026-12-24",
-   "zuletzt": "2027-01-01",
+   "zuletzt": "2027-01-02",
    "text": "Der Denkmaldienst des Landes antwortet gerade nicht."
   },
   "HB|wasserrecht": {
    "seit": "2026-12-24",
-   "zuletzt": "2027-01-01",
+   "zuletzt": "2027-01-02",
    "text": "Der Wasserdienst des Landes antwortet gerade nicht."
   },
   "HB|waerme": {
    "seit": "2026-12-24",
-   "zuletzt": "2027-01-01",
+   "zuletzt": "2027-01-02",
    "text": "Der Dienst der Stadt antwortet gerade nicht."
-  },
-  "NW|bodenrichtwert": {
-   "seit": "2027-01-01",
-   "zuletzt": "2027-01-01",
-   "text": "Der Bodenrichtwert-Dienst des Landes antwortet gerade nicht."
-  },
-  "NW|bebauungsplan": {
-   "seit": "2027-01-01",
-   "zuletzt": "2027-01-01",
-   "text": "Der Dienst des Landes für Bebauungspläne antwortet gerade nicht."
   },
   "NW|denkmal": {
    "seit": "2026-12-24",
-   "zuletzt": "2027-01-01",
+   "zuletzt": "2027-01-02",
    "text": "Der Denkmaldienst des Landes antwortet gerade nicht."
+  },
+  "NW|boden": {
+   "seit": "2027-01-02",
+   "zuletzt": "2027-01-02",
+   "text": "Der Bodenkartendienst des Landes antwortet gerade nicht."
   },
   "NW|laerm.strasse": {
    "seit": "2026-12-24",
-   "zuletzt": "2027-01-01",
+   "zuletzt": "2027-01-02",
    "text": "Die Straßenlärmdaten sind gerade nicht verfügbar oder der Dienst des Landes antwortet nicht."
-  },
-  "ST|bodenrichtwert": {
-   "seit": "2027-01-01",
-   "zuletzt": "2027-01-01",
-   "text": "Der Bodenrichtwert-Dienst des Landes antwortet gerade nicht."
   },
   "ST|flurstueck": {
    "seit": "2027-01-01",
-   "zuletzt": "2027-01-01",
+   "zuletzt": "2027-01-02",
    "text": "Der Katasterdienst des Landes antwortet gerade nicht."
   },
   "ST|boden": {
    "seit": "2026-12-24",
-   "zuletzt": "2027-01-01",
+   "zuletzt": "2027-01-02",
    "text": "Der Bodenkartendienst des Landes antwortet gerade nicht."
   },
   "ST|waerme": {
    "seit": "2026-12-24",
-   "zuletzt": "2027-01-01",
+   "zuletzt": "2027-01-02",
    "text": "Der Dienst der Stadt antwortet gerade nicht."
   }
  }
